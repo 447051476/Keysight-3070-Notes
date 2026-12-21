@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Unit Disable Test</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.074.html#">General Test Topics</a> &gt; Unit Disable Test</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1008584">Unit Disable Test</a></div>
+      <div class="Body"><a name="1008588">The unit disable test can be used in tests on devices, such as busable devices, that can be disabled. Once the test has confirmed that the inputs and outputs of the device are functioning properly, the unit disable test then enables you to check for faults on the enable inputs to the device. If the device cannot be disabled, then it is presumed to be faulty.</a></div>
+      <div class="Body"><a name="1008589">Normal pass/fail checks cannot be used to determine if a device can be disabled. Normally, to decide whether a device has passed or failed, the vectors must specify known states on the outputs. But if the device is disabled, then the output states are not known because they can float to any level, depending on the design of the board. The unit disable test addresses this problem by reversing the failure logic.</a></div>
+      <div class="Body"><a name="1008591">The unit is similar to a standard unit, except that it starts with the </a><span class="Code">unit disable test</span> statement. The vectors in the unit should be arranged to attempt to toggle all the outputs of the device while also disabling the device. Because the outputs float either to 1 or to 0, at least one of those vectors should fail, indicating that the device can be disabled—in this case the device passes the test. But, if the vectors all pass, then the device has not been disabled and the device fails the test.</div>
+      <table class="Note" style="text-align: left; width: 375.1092pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1008597"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1008599">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 292.3092pt">
+            <div class="Note_text"><a name="1008601">We recommend that you drive all outputs to at least three states (for example, 0‑1‑0) because the first vector may give inconclusive results, depending on the initial states of the outputs.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1008603">In practice, when the unit disable test is executed, as soon as any vector fails, then the device is assumed to be disabled and the test automatically exits that unit—either it goes to the next unit, or, if there are no more units, it exits the test in the normal way. If the end of the unit disable test is reached and all vectors pass, then the device is assumed to be faulty and the failure is treated accordingly.</a></div>
+      <div class="Body"><a name="1008604">There can be more than one unit disable test in a device test; this enables you to check devices that can be disabled in more than one way. If included, these units must be the last units in the VCL test, so that the device itself can be tested before confirming that it can be disabled. The following example illustrates the concept of the unit disable test:</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-28	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1008605">Unit disable test</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1008606">&nbsp;&nbsp;&nbsp;! vectors for the unit disable</a></div>
+      <div class="Code"><a name="1008607">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1008608">&nbsp;&nbsp;&nbsp;vector Ones_with_Disable</a></div>
+      <div class="Code"><a name="1008609">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Enable to "0"</a></div>
+      <div class="Code"><a name="1008610">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Inputs to "1111"</a></div>
+      <div class="Code"><a name="1008611">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Outputs to "1111"</a></div>
+      <div class="Code"><a name="1008612">&nbsp;&nbsp;&nbsp;end vector</a></div>
+      <div class="Code"><a name="1008613">&nbsp;&nbsp;&nbsp;vector Zeros_with_Disable</a></div>
+      <div class="Code"><a name="1008614">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Enable to "0"</a></div>
+      <div class="Code"><a name="1008615">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Inputs to "0000"</a></div>
+      <div class="Code"><a name="1008616">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Outputs to "0000"</a></div>
+      <div class="Code"><a name="1008617">&nbsp;&nbsp;&nbsp;end vector</a></div>
+      <div class="Code"><a name="1008618">&nbsp;&nbsp;&nbsp;! vector execution</a></div>
+      <div class="Code"><a name="1008619">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1008620">&nbsp;&nbsp;&nbsp;unit disable test</a></div>
+      <div class="Code"><a name="1008621">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Ones_with_Disable</a></div>
+      <div class="Code"><a name="1008622">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Zeros_with_Disable</a></div>
+      <div class="Code"><a name="1008623">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Ones_with_Disable</a></div>
+      <div class="Code"><a name="1008624">&nbsp;&nbsp;&nbsp;end unit</a></div>
+      <div class="Bottom_line"><a name="1008625">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

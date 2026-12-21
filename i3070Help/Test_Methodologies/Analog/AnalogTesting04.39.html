@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>The Analog Source File</title>
+    <link rel="StyleSheet" href="css/AnalogTesting04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.01.html#">Analog Functional and Mixed Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.36.html#">Mixed (Analog and Digital) Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.37.html#">Writing a Mixed Test</a> &gt; The Analog Source File</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1003299">The Analog Source File</a></div>
+      <div class="Body"><a name="1003300">The analog source file of a mixed test, like the other analog tests, is written in a block format. It begins with a </a><span class="Code">test powered mixed</span> statement and ends with an <span class="Code">end test</span> statement. The digital source file of a mixed test is written like other VCL tests.</div>
+      <div class="Body"><a name="1003301">Although the exact flow of a mixed test depends on your particular situation, the general flow of a mixed test should be as follows:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1003302">Begin the test in the digital section. Execute vectors to place the circuit in a normal state; if no vectors are needed, execute a dummy vector before passing control to the analog section.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003303">Pass control to the analog section, make connections to the measurement buses, and set up any analog sources and detectors.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003304">Pass control back to the digital section and apply stimulus vectors and trigger or arm the analog sources and detectors. Continue applying the vectors until the analog measurement is complete.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003305">Execute vectors (if needed) to place the circuit in a normal state.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003306">Pass control back to the analog section and analyze the results of any analog measurements. Make new connections on the measurement bus, set up new sources and detectors for the next measurement, and pass control back to digital. Or simply return to digital for the end of the test.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1003307">Remember that unless you process the results of each measurement before setting up the next detector, you lose the results.</a></div>
+      <div class="Body"><a name="1003308">The frequency, pulse, and interval detectors have a timeout of 150 msec. This time starts when control is passed from the digital subsystem to the analog subsystem. If required, you can specify a longer timeout with the </a><span class="Code">timeout</span> option of the <span class="Code">detector</span> statement. Note that only one detector can be active at any one time.</div>
+      <table class="Note" style="text-align: left; width: 467.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1003314"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1003316">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 377.99856pt">
+            <div class="Note_text"><a name="1003318">When specifying connections in mixed tests, be careful not to exceed the voltage, current, and power ratings of the pin card relays.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1003320">For the best performance in mixed tests:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003321">Avoid using </a><span class="Code">exit test</span> in an <span class="Code">on failure</span> block because it increases test time.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003322">Write simple tests because they are repeatable and easy to debug.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003323">Use cross triggering when overdriving to keep overdrive time to a minimum; for a description of cross triggering, see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.46.html#', '');" title="Triggering in Mixed Tests">Triggering in Mixed Tests</a></span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

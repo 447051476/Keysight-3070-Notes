@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Effects of Boundary-Scan Disabling</title>
+    <link rel="StyleSheet" href="css/Bscan_04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.01.html#">Testing Boundary-Scan Device Chains</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.28.html#">Generating Tests for Boundary-Scan Chains</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.39.html#">Using Boundary-Scan Disabling</a> &gt; Effects of Boundary-Scan Disabling</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1023176">Effects of Boundary-Scan Disabling</a></div>
+      <div class="Body"><a name="1023177">Boundary-scan disabling has these effects:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1023180">If the Boundary-scan library test does not include the HIGHZ statement, only pins of type </a><span class="k_regular">output</span> and <span class="k_regular">bidir</span> are disabled. If the Boundary-scan library test does include the HIGHZ statement, pins of type <span class="k_regular">buffer</span> are also disabled.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1023181">Adds a new ITL file with the suffix </a><span class="k_regular">_dis</span> for each chain.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1023182">Adds a new VCL program with the suffix </a><span class="k_regular">_dis</span> for each chain.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1023183">After boundary-scan disabling, boundary-scan device TAPs are placed in the Run-Test/Idle state instead of the Test-Logic-Reset state. This may create the need to add pull-down resistors to maintain the Run-Test/Idle state during subsequent testing. See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.45.html#', '');" title="Maintaining Persistence of Boundary-Scan Disables">Maintaining Persistence of Boundary-Scan Disables</a></span> for more information.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1023187">After performing boundary-scan disables, the test plan pauses, displays a message on the screen, and inserts a comment into the test program. See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.45.html#', '');" title="Maintaining Persistence of Boundary-Scan Disables">Maintaining Persistence of Boundary-Scan Disables</a></span> for more information. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1023193">On Mux systems, the IPG verbosity modes give information about boundary-scan disables.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1023195">Boundary-scan disabling may also affect testing order:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1023196">For a single chain:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1023197">Boundary-scan tests take place.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1023198">Boundary-scan disabling occurs.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1023199">In-circuit tests are performed.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1023200">For multiple chains:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1023201">Boundary-scan disabling occurs for all chains except the one being tested.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1023202">Boundary-scan tests take place for the current chain.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1023203">The two tasks above are repeated for each chain.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1023204">Boundary-scan disabling takes place for all chains.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1023205">In-circuit tests are performed.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1049101"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1049103">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1049134">Like all boundary-scan tests, the boundary-scan disabling program can fail because of bad chain integrity. The disable program checks chain integrity before performing disables. If chain integrity is bad, you will receive an error message. Subsequent tests that depend on the boundary-scan disabling will not be performed.</a></div>
+          </td>
+        </tr>
+      </table>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Generate Tests and Fixture Files</title>
+    <link rel="StyleSheet" href="css/vtep_devel.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "vtep_devel.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Develop_other_tests.html#">Using Other Test Methodologies</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="vtep_devel.01.html#">Developing VTEP/TestJet and CET Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="vtep_devel.06.html#">Developing VTEP/TestJet Tests on Mux Systems</a> &gt; Generate Tests and Fixture Files</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1003283">Generate Tests and Fixture Files</a></div>
+      <div class="Body"><a name="1003284">In this step, IPG and the Fixture Generation Software have special considerations for TestJet tests.</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1003285">Start IPG Test Consultant.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003288">When you run IPG to generate the device tests, IPG also creates the </a><span class="Code">testjet</span> file under the board directory. </div>
+      <div class="Body_indented"><a name="1003291">For connectors that have an NPM model, it will also create a </a><span class="Code">testjet_gx</span> file and <span class="Code">testjet_gx.m</span> file. See <span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fother\u002Fvtep_devel.10.html#1003308', '');" title="Generate Tests and Fixture Files">Example&nbsp;4</a></span>.</div>
+      <table class="Note" style="text-align: left; width: 467.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1003301"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1003303">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 377.99856pt">
+            <div class="Note_text"><a name="1003305">If the connector pin declared in the board file does not match the connector model, AutoDebug will show the message </a><span class="Code">R1315 NPM Pin not found in the model</span>. You can either edit the board file to match the connector model or used a connector model that matches the connector under test. </div>
+          </td>
+        </tr>
+      </table>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003308">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003309">! Map file for "DEMO 2004 Board"</a></div>
+      <div class="Code"><a name="1003310">!-------------------------------------------</a></div>
+      <div class="Code"><a name="1003311">! Pin type can be one of:</a></div>
+      <div class="Code"><a name="1003312">!&nbsp;&nbsp; gnd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ground</a></div>
+      <div class="Code"><a name="1003313">!&nbsp;&nbsp; fixed&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;from board file fixed list</a></div>
+      <div class="Code"><a name="1003314">!&nbsp;&nbsp; signal&nbsp;&nbsp;&nbsp;&nbsp; signal pin</a></div>
+      <div class="Code"><a name="1003315">!&nbsp;&nbsp; nc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; not connected</a></div>
+      <div class="Code"><a name="1003316">!&nbsp;&nbsp; na&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; no access</a></div>
+      <div class="Code"><a name="1003317">!</a></div>
+      <div class="Code"><a name="1003318">! Pin names that are defined in the board</a></div>
+      <div class="Code"><a name="1003319">! file but are not defined in the model</a></div>
+      <div class="Code"><a name="1003320">! file have the Model Pin Name defined with</a></div>
+      <div class="Code"><a name="1003321">! an "*" and require the user to fix this</a></div>
+      <div class="Code"><a name="1003322">! file to put in the correct Model Pin Name</a></div>
+      <div class="Code"><a name="1003323">! for the specified Board Pin Name.</a></div>
+      <div class="Code"><a name="1003324">!-------------------------------------------</a></div>
+      <div class="Code"><a name="1003325">&nbsp;</a></div>
+      <div class="Code"><a name="1003326">device "j602"</a></div>
+      <div class="Code"><a name="1003327">&nbsp;&nbsp; model "C:/Agilent_ICT/library/supplemental/connectors/models/pci_express_16x"</a></div>
+      <div class="Code"><a name="1003328">&nbsp;&nbsp;!-------------------------------------------</a></div>
+      <div class="Code"><a name="1003329">&nbsp;&nbsp;! Model&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Board</a></div>
+      <div class="Code"><a name="1003330">&nbsp;&nbsp;! Pin&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Pin&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pintype&nbsp;&nbsp;&nbsp;&nbsp; Tied?</a></div>
+      <div class="Code"><a name="1003331">&nbsp;&nbsp;! Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (1,2,4...)</a></div>
+      <div class="Code"><a name="1003332">&nbsp;&nbsp;!-------------------------------------------</a></div>
+      <div class="Code"><a name="1003333">&nbsp;&nbsp;&nbsp;&nbsp;A1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; signal&nbsp;&nbsp;&nbsp;&nbsp;A5, A6, A7, A8, A11, A15</a></div>
+      <div class="Code"><a name="1003334">&nbsp;&nbsp;&nbsp;&nbsp;A2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; fixed&nbsp;&nbsp;&nbsp;&nbsp; </a></div>
+      <div class="Code"><a name="1003335">&nbsp;&nbsp;&nbsp;&nbsp;A3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; fixed&nbsp;&nbsp;&nbsp;&nbsp; </a></div>
+      <div class="Code"><a name="1003336">&nbsp;&nbsp;&nbsp;&nbsp;A4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; gnd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </a></div>
+      <div class="Code"><a name="1003337">&nbsp;&nbsp;&nbsp;&nbsp;A5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; signal&nbsp;&nbsp;&nbsp;&nbsp;A1, A6, A7, A8, A11, A15</a></div>
+      <div class="Code"><a name="1003338">&nbsp;&nbsp;&nbsp;&nbsp;A6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; signal&nbsp;&nbsp;&nbsp;&nbsp;A1, A5, A7, A8, A11, A15</a></div>
+      <div class="Bottom_line"><a name="1003339">&nbsp;</a></div>
+      <div class="Body_indented"><a name="1003342">IPG also generates the </a><span class="Code">testorder</span> file. For TestJet, IPG adds the following statement to the <span class="Code">testorder</span> file:</div>
+      <div class="Code"><a name="1003343">&nbsp;&nbsp;&nbsp;test testjet "testjet"</a></div>
+      <div class="Body_indented"><a name="1003346">For NPM, IPG adds the following statement to the testorder file:</a></div>
+      <div class="Code"><a name="1003348">&nbsp;&nbsp;&nbsp;test testjet "testjet_gx"</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003349">Generate requirements files.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003350">When IPG Test Consultant compiles the test files to generate requirements, it includes the </a><span class="Code">testjet</span> file. The requirements file for <span class="Code">testjet</span> is <span class="Code">testjet.r</span>. If you are not using IPG Test Consultant, you must compile the <span class="Code">testjet</span> file manually with the following statement:</div>
+      <div class="Code"><a name="1003351">&nbsp;&nbsp;&nbsp;compile "testjet"</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003352">Generate fixture files and reports.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1003353">Assign the extra transfer probes for the control lines for the mux cards in the top side of the Keysight Express Cassette fixture.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="1003358">Probe select does not do this, this is a manual step in the fixture building process.</a></div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1010498">Run Module Pin Assignment (MPA)</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="1010512">MPA performs these additional tasks for TestJet:</a></div>
+      <table class="indent" style="text-align: left; width: 389.5092pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 2pt; padding-left: 0pt; padding-right: 0pt; padding-top: 5pt; vertical-align: top; width: 28.7964pt">
+            <div class="Body"><a name="1010502">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 2pt; padding-left: 0pt; padding-right: 0pt; padding-top: 5pt; vertical-align: top; width: 360.7128pt">
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1010504">Assigns an address to each TestJet probe. The TestJet probe address is a combination of the mux card address and the mux card port. <br />For example: </a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Code"><a name="1010669">&nbsp;&nbsp;&nbsp;&nbsp;mux 1 port 1 <br />&nbsp;&nbsp;&nbsp;&nbsp;mux 1 port 2<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />&nbsp;&nbsp;&nbsp;&nbsp;mux 15 port 64 </a></div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1010691">Assigns the timing (master) module. This is the module to which the mux card control lines are connected.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1011695">Assigns </a><span class="Code">g</span> resources. The <span class="Code">wirelist</span> file has an additional test block for the TestJet tests. The TestJet test block includes a <span class="Code">device/end device</span> block for each device in the <span class="Code">testjet</span> file. Each device block includes the device designator, the TestJet probe address, and the G bus wire assignments. </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 2pt; padding-left: 0pt; padding-right: 0pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1011714">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 2pt; padding-left: 0pt; padding-right: 0pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body_indented"><a name="1011716">For example:</a></div>
+            <div class="Code"><a name="1011717">&nbsp;&nbsp;&nbsp;&nbsp;test testjet "testjet" <br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;timing module 1<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device "u101"; top mux 1 port 1<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "gnd"&nbsp;&nbsp; to 22365 g<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "node1" to 22321 g<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "node2" to 22322 g<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end device</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 2pt; padding-left: 0pt; padding-right: 0pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1010508">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 2pt; padding-left: 0pt; padding-right: 0pt; padding-top: 5pt; vertical-align: top">
+            <div class="Code"><a name="1011708">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device "u102"; bottom mux 2 port 1<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "gnd"&nbsp;&nbsp; to 22365 g<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "node15" to 22321 g<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end device<br />&nbsp;&nbsp;&nbsp;&nbsp;end test </a></div>
+            <div class="Code"><a name="1010796">&nbsp;</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body_indented2"><a name="1010513">When MPA assigns a mux card port, it never uses that port again. If you are running MPA incrementally and do not have sufficient mux card ports, you need to manually remove unused mux ports from the </a><span class="Code">wirelist</span> file and re-run MPA. </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">c	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1003375">Run Fixture Tooling.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="1003377">Fixture Tooling places the TestJet probe and mux card information in a report called </a><span class="Code">testjet_mux</span> under the fixture directory. The information in the <span class="Code">testjet_mux</span> report includes:</div>
+      <table class="indent" style="text-align: left; width: 389.5092pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 2pt; padding-left: 0pt; padding-right: 0pt; padding-top: 5pt; vertical-align: top; width: 28.7964pt">
+            <div class="Body"><a name="1003382">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 2pt; padding-left: 0pt; padding-right: 0pt; padding-top: 5pt; vertical-align: top; width: 360.7128pt">
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1003384">Mux card address switch settings.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1003385">Mux card to testhead personality pin (brc) wiring and mux card to mux card wiring.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1003386">Mux card to TestJet probe wiring.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1003387">An illustration of a mux card.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Body_indented"><a name="1003388">Include the </a><span class="Code">testjet_mux</span> report in the material that you send to the fixture builder; the fixture builder can use this file for wiring information for the TestJet probes and mux cards.</div>
+            <div class="Body_indented"><a name="1003389">When running incrementally, Fixture Tooling lists new TestJet probes in the </a><span class="Code">testjet_mux</span> report; there is no Testjet information in the <span class="Code">difference</span> section of the <span class="Code">fixture/details</span> report.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003390">Generate the TestJet probe drill information.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003391">(Skip this step if you have used the Auto Selection method in Board Consultant to capture the device outline.)</a></div>
+      <div class="Body_indented"><a name="1003392">TestJet probes and mux cards require additional drilling and milling in the fixture; the drill files generated by the Fixture Generation Software do not include TestJet information. </a></div>
+      <div class="Body_indented"><a name="1003393">You can use the TestJet Generate program to generate the drill information for:</a></div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1003394">Standard TestJet probes</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1003395">TestJet Connector probes</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1003396">Small TestJet probes</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003399">The procedure is described in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fother\u002Fvtep_devel.11.html#', '');" title="Generate TestJet Probe Drill Information">Generate TestJet Probe Drill Information</a></span>.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003401">Examine the fixture files and reports.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003402">Generate object files.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003403">When IPG Test Consultant compiles the test files to generate object files, it includes the </a><span class="Code">testjet</span> file.</div>
+      <div class="Body_indented"><a name="1003404">The object file for </a><span class="Code">testjet</span> is <span class="Code">testjet.o</span>. If you are not using IPG Test Consultant, you must compile the <span class="Code">testjet</span> file manually. For example:</div>
+      <div class="Code"><a name="1003405">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compile "testjet"</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003406">Generate the test program.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003407">When IPG Test Consultant generates the testplan, a subroutine is added for the TestJet tests. For example:</a></div>
+      <div class="Code"><a name="1003408">&nbsp;&nbsp;&nbsp;&nbsp;sub TestJet</a></div>
+      <div class="Code"><a name="1003409">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test "testjet"</a></div>
+      <div class="Code"><a name="1003410">&nbsp;&nbsp;&nbsp;&nbsp;subend</a></div>
+      <div class="Body_indented"><a name="1003413">For NPM, IPG also adds </a><span class="Code">"testjet_gx"</span> to the testplan, and a subroutine is added for the TestJet tests. For example:</div>
+      <div class="Code"><a name="1003415">&nbsp;&nbsp; &nbsp;sub TestJet</a></div>
+      <div class="Code"><a name="1003416">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test "testjet"</a></div>
+      <div class="Code"><a name="1003417">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test "testjet_gx"</a></div>
+      <div class="Code"><a name="1003418">&nbsp;&nbsp; &nbsp;subend</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003419">Re-calculate dependencies when all the tests and fixture files and reports are complete.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">9	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003420">Exit Test Consultant.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

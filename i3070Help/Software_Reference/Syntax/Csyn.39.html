@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>condition with (VCL)</title>
+    <link rel="StyleSheet" href="css/Csyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Csyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Csyn.01.html#">C</a> &gt; condition with (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1002238">condition with (VCL)</a></div>
+      <div class="Syntax_title"><a name="1002239">Title: CONDITION AN UPSTREAM DEVICE </a></div>
+      <div class="Body"><a name="1002240">The </a><span class="Code">condition with</span> function is used in the library tests for devices that may have to be conditioned while another device is being tested. Conditioning implies setting an output, or the outputs, of a device to some known state. If conditioning and disabling is turned on for a test, the i3070 In-Circuit Test Software attempts to disable any devices first and conditions only those devices that it cannot disable.</div>
+      <div class="Body"><a name="1002244">The </a><span class="Code">condition with</span> function specifies the groups of pins to be conditioned and the states to which they are to be conditioned. The function also, optionally, specifies the groups of pins that are to be driven to do the conditioning, and the states to be driven to those pins. If there are many groups of pins to be conditioned, there can be more than one <span class="Code">condition with</span> function. A <span class="Code">condition with</span> function is ignored when the i3070 In-Circuit Test Software creates the executable version of the test in which that function appears.</div>
+      <div class="Body"><a name="1002248">There are two kinds of conditioning: single‑vector conditioning and multi‑vector conditioning. With single‑vector conditioning, the </a><span class="Code">condition with</span> statements are placed in the Declaration section of the library test. In this case, the software gathers all of the conditioning and disabling states for all devices to be preconditioned and generates a single vector, <span class="Code">DisableVector</span>, that is executed first when the test is run.</div>
+      <div class="Body"><a name="1002249">If the device can be conditioned by just one vector repeated several times, use the optional </a><span class="Code">times</span> parameter. The software then writes the required number of execution statements or places the <span class="Code">execute</span> function in a <span class="Code">repeat</span> loop.</div>
+      <div class="Body"><a name="1002250">With multi‑vector conditioning, the </a><span class="Code">condition with</span> statements are placed in a special unit, the <span class="Code">unit disable method</span>, in the Vector Execution section of the library test. In this case, the i3070 In-Circuit Test Software reads the vectors associated with the unit and places them in a subroutine, <span class="Code">DisableSub</span>, in the executable test. The subroutine is then executed first when the test runs.</div>
+      <div class="Body"><a name="1002254">When a VCL test that requires other devices to be conditioned is run, the conditioning vectors are executed first. In the case of the single‑vector conditioning, the conditioning states are then held, by default, by the remaining vectors in the test, to maintain the conditioning.</a></div>
+      <div class="Body"><a name="1002255">Multi‑vector conditioning optionally uses </a><span class="Code">hold</span> states specified in the <span class="Code">condition with</span> statements. After conditioning, <span class="Code">hold</span> states are held to maintain the conditioning for the remainder of the test. Conditioning pins that are not specified as <span class="Code">hold</span> pins go to their default states but are available for testing purposes if required.</div>
+      <div class="Head_4_top"><a name="1002256">Syntax</a></div>
+      <div class="Code"><a name="1002257">&nbsp;&nbsp;condition &lt;group list 1&gt; to &lt;states&gt;</a></div>
+      <div class="Code"><a name="1002258">&nbsp;&nbsp;condition &lt;group list 1&gt; to &lt;states&gt; with &lt;condition spec&gt; </a></div>
+      <div class="Code"><a name="1002259">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group list&gt; can be:&nbsp;&nbsp;&nbsp;&lt;group id&gt;</a></div>
+      <div class="Code"><a name="1002260">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt;, &lt;group id&gt;</a></div>
+      <div class="Code"><a name="1002261">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt;, &lt;group id&gt; . . . &lt;group id&gt;</a></div>
+      <div class="Code"><a name="1002262">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt; is a &lt;label&gt; </a></div>
+      <div class="Code"><a name="1002263">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;states&gt; is a &lt;string constant&gt;</a></div>
+      <div class="Code"><a name="1002264">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;condition spec&gt; can be:&nbsp;&nbsp;&nbsp;&lt;group list 2&gt; to &lt;drive states&gt;</a></div>
+      <div class="Code"><a name="1002266">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group list 2&gt; to &lt;drive states&gt; &lt;number of&gt; times</a></div>
+      <div class="Code"><a name="1002267">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group list 2&gt; hold &lt;hold states&gt;</a></div>
+      <div class="Code"><a name="1002268">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;drive states&gt; and &lt;hold states&gt; are &lt;string constants&gt;</a></div>
+      <div class="Code"><a name="1002269">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;number of&gt; is a &lt;numeric constant&gt; </a></div>
+      <div class="Head_4"><a name="1002296">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 111.59928pt">
+            <div class="Body"><a name="1002272">&lt;group list 1&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 370.79928pt">
+            <div class="Body"><a name="1002274">The groups of pins that are to be conditioned. The groups must be in binary format.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1002276">&lt;states&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1002278">The states to which the conditioned pins are to be set. Only 1’s and 0’s can be specified.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1002280">&lt;group list 2&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1002282">The groups of pins to be driven to do the conditioning. The groups must be in binary format.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1002284">&lt;drive states&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1002286">A string of characters indicating the states to be driven to the conditioning pins. States allowed: 1 0 T</a></div>
+            <div class="Body"><a name="1002287">In the Declaration section of the test, if the states are omitted, the function is ignored by the  software's preconditioning routine. An error occurs if invalid group names are used.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1002289">&lt;number of&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1002291">(Used with single‑vector conditioning) the number of times that the specified states are to be applied to the conditioning pins before they are held. This parameter is a positive integer less than or equal to 65536. If the value is omitted, it defaults to 1 (i.e., apply the states once only). </a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1002293">&lt;hold states&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1002295">(Used in a </a><span class="Code">unit disable method</span>) states that must be held for the duration of the test to maintain the conditioned states. States allowed: 0 1 K T</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1002297">Examples</a></div>
+      <div class="Body"><a name="1002298">(1) ! in the Declaration section</a></div>
+      <div class="Code"><a name="1002299">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . .</a></div>
+      <div class="Code"><a name="1002300">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Databus to pins 3, 4, 5, 6 </a></div>
+      <div class="Code"><a name="1002301">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign G_ab to pins 1 </a></div>
+      <div class="Code"><a name="1002302">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . .</a></div>
+      <div class="Code"><a name="1002303">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inputs G_ab </a></div>
+      <div class="Code"><a name="1002304">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bidirectional Databus </a></div>
+      <div class="Code"><a name="1002305">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;family TTL</a></div>
+      <div class="Code"><a name="1002306">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . .</a></div>
+      <div class="Code"><a name="1002307">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;condition Databus to "1111" with G_ab to "1"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! applied once and held</a></div>
+      <div class="Code"><a name="1002308">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . .</a></div>
+      <div class="Body"><a name="1002309">(2) ! apply five clock cycles as part of the condition</a></div>
+      <div class="Code"><a name="1002310">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;condition Register to "0" with Clk to "T" 10 times</a></div>
+      <div class="Body"><a name="1002311">(3) ! a multi‑vector condition</a></div>
+      <div class="Code"><a name="1002312">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! in the Declaration section</a></div>
+      <div class="Code"><a name="1002313">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1002314">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Test to pins 1</a></div>
+      <div class="Code"><a name="1002315">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Clk to pins 2</a></div>
+      <div class="Code"><a name="1002316">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Reset to pins 3</a></div>
+      <div class="Code"><a name="1002317">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Out to pins 4</a></div>
+      <div class="Code"><a name="1002318">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1002319">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inputs Clk, Test, Reset</a></div>
+      <div class="Code"><a name="1002320">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;outputs Out</a></div>
+      <div class="Code"><a name="1002321">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;family TTL on Clk, Test, Reset</a></div>
+      <div class="Code"><a name="1002322">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1002323">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf order Condition_ASIC is Test, Clk, Reset</a></div>
+      <div class="Code"><a name="1002324">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! in the Vector Execution section</a></div>
+      <div class="Code"><a name="1002325">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unit disable method "Condition Out"</a></div>
+      <div class="Code"><a name="1002326">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;condition Out to "0" with Reset hold "0"</a></div>
+      <div class="Code"><a name="1002327">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;condition Out to "0" with Clk hold "T"</a></div>
+      <div class="Code"><a name="1002328">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;condition Out to "0" with Test to "1"</a></div>
+      <div class="Code"><a name="1002329">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf</a></div>
+      <div class="Code"><a name="1002330">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use pcf order Condition_ASIC</a></div>
+      <div class="Code"><a name="1002331">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"000"</a></div>
+      <div class="Code"><a name="1002332">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"010"</a></div>
+      <div class="Code"><a name="1002333">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . . .</a></div>
+      <div class="Code"><a name="1002334">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"000"</a></div>
+      <div class="Code"><a name="1002335">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end pcf</a></div>
+      <div class="Code"><a name="1002336">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end unit</a></div>
+      <div class="Head_4"><a name="1002337">General Information</a></div>
+      <div class="Body"><a name="1002338">You can include more than one method of conditioning for a group in your test. This helps the i3070 In-Circuit Test Software decide how to condition the group if there is a topology conflict on the board. However, if the test has too many options, the test generation time may become unacceptably long.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

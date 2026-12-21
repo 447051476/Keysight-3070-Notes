@@ -1,0 +1,584 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>preset counter (VCL)</title>
+    <link rel="StyleSheet" href="css/Psyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Psyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Psyn.01.html#">P</a> &gt; preset counter (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001281">preset counter (VCL)</a></div>
+      <div class="Syntax_title"><a name="1001282">Title: PRESET COUNTER &amp; EXECUTE THE VECTOR </a></div>
+      <div class="Body"><a name="1001283">The </a><span class="Code">preset counter</span> function is used in a digital unit to execute a vector which contains a counter; first, it presets the counter to its initial value, and then it executes the vector.</div>
+      <div class="Body"><a name="1001284">A vector with a counter must be executed first by </a><span class="Code">preset counter</span>, to initialize the counter, and subsequently by <span class="Code">count</span> statements, to increment the counter (the vector cannot be executed by the <span class="Code">execute</span> function). Each time a vector with a counter is executed, its non‑counter pins behave just as they would in any other vector; that is, they are set to the states specified in the vector.</div>
+      <div class="Body"><a name="1001285">Once a counter has been started, other vectors can set its pins to different states without interrupting the count sequence. The next time a </a><span class="Code">count</span> is executed, the counter will set to the next count in its sequence, as if it had not been interrupted. The counter vector can be preset again (<span class="Code">preset counter</span> function) to restart at the counter's initial value.</div>
+      <div class="Body"><a name="1001286">In addition to identifying the vector to be executed, the function can optionally include some combination of secondary keywords, as shown in the syntax format below. Refer also to the separate descriptions of the </a><span class="Code">compress</span>, <span class="Code">exit if pass</span>, <span class="Code">piped</span> and <span class="Code">sync</span> statements for more information. </div>
+      <table class="Ruled_with_title" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table P-4	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1003058">Secondary keywords&nbsp;</a></div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1003062">Keyword</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1003064">Description</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Code"><a name="1003066">arm</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1003068">Arm the time interval counter (i.e., frequency, pulse width, and time interval) on the ASRU card to start timing. The setup must first be made in the analog portion of a mixed test.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Code"><a name="1003070">capture</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1003072">Add the states of the capture pins to the capture RAM.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Code"><a name="1003074">compress</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1003076">Add the received response (from all pins that are not </a><span class="Code">off</span>) to the CRC; cannot be used in a controller loop, homing loop or unit disable test.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Code"><a name="1003078">drive</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1003080">Drives pin states from the specified variable.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Code"><a name="1003082">drive data</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1003084">Drives the current set of pin states from the specified data block.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Code"><a name="1003086">exit if pass</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1003088">Exit a homing loop when the device is in the required state (i.e., the received outputs match the expected response in the current vector). </a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Code"><a name="1003090">piped</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1003092">Specifies the piped vectors in homing loops (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.01.html#', '');" title="Advanced Testing With VCL">Advanced Testing With VCL</a></span> in <span class="Emphasis">Digital Testing</span>)</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Code"><a name="1003094">receive</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1003096">Receives the pin states defined in the specified variable.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Code"><a name="1003098">receive data</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1003100">Receives the pin states defined by the current setting in the specified data block.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Code"><a name="1003102">sync</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1003104">Generate the sync pulse which appears at a BNC connector on the side of the testhead.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Code"><a name="1003106">trigger acv</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1003108">Trigger the AC voltmeter on the ASRU card. The setup must first be made in the analog portion of a mixed test.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Code"><a name="1003110">trigger arb</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1003112">Trigger the ARBitrary waveform generator. This function is the same as </a><span class="Code">trigger source</span> but can be used more than once between <span class="Code">continue analog</span> statements (see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FSyntax\u002FPsyn.34.html#1001453', '');" title="print level (BT-Basic)">General Information</a></span>).</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Code"><a name="1003114">trigger dcv</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1003116">Trigger the DC voltmeter on the ASRU card. The setup must first be made in the analog portion of a mixed test.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Code"><a name="1003118">trigger detector</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1003120">Same as </a><span class="Code">trigger dcv</span>.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Code"><a name="1003122">trigger digitizer</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1003124">Trigger the digitizer. This function is the same as </a><span class="Code">trigger acv</span> but can be used more than once between <span class="Code">continue analog</span> statements—but, see General Information, below.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Code"><a name="1003126">trigger external</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1003128">Trigger the external port set up in the analog portion of a mixed test.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Code"><a name="1003130">trigger source</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1003132">Trigger the source (i.e., sine, triangle, and square wave) on the ASRU card. The setup must first be made in the analog portion of a mixed test.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Code"><a name="1003134">wait</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1003136">Causes the test to wait for a trigger on the wait lines before resuming.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1001308">Because of the purpose of each option, only certain combinations can be used. Allowable combinations of options are:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001309">Use these options alone or with any other options:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1001310">drive</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1001311">drive data</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1001312">receive</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1001313">receive data</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1001314">sync</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1001315">wait</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001316">Use these options alone or with options A:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1001317">exit if pass</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1001318">piped</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001319">Use these options alone, or with options A, or with any combination allowed in D:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1001320">capture</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1001321">compress</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001322">These options can be used only in mixed tests; they can also be used with options A and C. Each one can be used only once after each return from the analog test to the digital test. They can be used alone or in any combination of the following:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1001323">arm</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001324">trigger acv or trigger arb or trigger dcv or trigger detector</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1001325">trigger external</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1001326">trigger source or trigger digitizer (cannot be used with trigger acv or trigger arb)</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4_top"><a name="1001327">Syntax</a></div>
+      <div class="Code"><a name="1001328">&nbsp;&nbsp;preset counter &lt;vector id&gt; </a></div>
+      <div class="Code"><a name="1001329">&nbsp;&nbsp;preset counter &lt;vector id&gt; &lt;options&gt;</a></div>
+      <div class="Code"><a name="1001330">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;vector id&gt; is a &lt;label&gt; </a></div>
+      <div class="Code"><a name="1001331">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;options&gt; can be any one, or any allowable combination, of:</a></div>
+      <div class="Code"><a name="1001332">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;arm</a></div>
+      <div class="Code"><a name="1001333">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;capture</a></div>
+      <div class="Code"><a name="1001334">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compress</a></div>
+      <div class="Code"><a name="1001335">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;drive &lt;variable&gt;</a></div>
+      <div class="Code"><a name="1001336">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;drive data &lt;data block id&gt;</a></div>
+      <div class="Code"><a name="1001337">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit if pass</a></div>
+      <div class="Code"><a name="1001338">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;piped</a></div>
+      <div class="Code"><a name="1001339">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;receive &lt;variable&gt;</a></div>
+      <div class="Code"><a name="1001340">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;receive data &lt;data block id&gt;</a></div>
+      <div class="Code"><a name="1001341">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sync</a></div>
+      <div class="Code"><a name="1001342">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trigger acv</a></div>
+      <div class="Code"><a name="1001343">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trigger arb</a></div>
+      <div class="Code"><a name="1001344">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trigger dcv</a></div>
+      <div class="Code"><a name="1001345">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trigger detector</a></div>
+      <div class="Code"><a name="1001346">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trigger digitizer</a></div>
+      <div class="Code"><a name="1001347">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trigger external</a></div>
+      <div class="Code"><a name="1001348">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trigger source</a></div>
+      <div class="Code"><a name="1001349">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait</a></div>
+      <div class="Code"><a name="1001350">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;variable&gt; can be:&nbsp;&nbsp;&nbsp;&lt;numeric variable id&gt;</a></div>
+      <div class="Code"><a name="1001351">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;numeric array id&gt; (&lt;element&gt;)</a></div>
+      <div class="Code"><a name="1001352">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;...id&gt; is a &lt;label&gt;</a></div>
+      <div class="Code"><a name="1001353">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;element&gt; is a &lt;integer constant&gt;</a></div>
+      <div class="Head_4"><a name="1001372">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 115.19928pt">
+            <div class="Body"><a name="1001356">&lt;vector id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 367.19928pt">
+            <div class="Body"><a name="1001358">The identifier of the vector to be executed; the vector must contain a counter. The vector cannot be a formal vector in a digital subroutine; it must have been defined in the Vector Definition section of the test. </a></div>
+            <div class="Body"><a name="1001359">If the </a><span class="Code">compress</span> secondary keyword is used, all outputs to be compressed must be on (i.e., set to 1 or 0 when the vector is executed); outputs not to be compressed, must be set to X (off). The pins in the counter will not be compressed.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001361">&lt;variable&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001363">The simple variable or array element that contains the pattern of bits to be friven to, or received from, a group of pins.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001365">&lt;data block id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001367">The data block that contains the pattern of bits to be driven to, or received from, a group of pins.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001369">&lt;label&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001371">This is the same as a BT-Basic &lt;label&gt;. It can contain up to 32 characters, but with no spaces. The first character must be an uppercase letter and the remaining characters can be letters, numbers, or underscores (_).</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="1001373">Example</a></div>
+      <div class="Code"><a name="1001374">&nbsp;&nbsp;! in the Vector Definition section </a></div>
+      <div class="Code"><a name="1001375">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001376">&nbsp;&nbsp;vector Count1 </a></div>
+      <div class="Code"><a name="1001377">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Enable to "11" </a></div>
+      <div class="Code"><a name="1001378">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Inputs to "00101"&nbsp;&nbsp;&nbsp;! will preset counter to 5 </a></div>
+      <div class="Code"><a name="1001379">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Mode to "00" </a></div>
+      <div class="Code"><a name="1001380">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;upcounter Inputs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! establishes an upcounter on the pin‑group named "Inputs" </a></div>
+      <div class="Code"><a name="1001381">&nbsp;&nbsp;end vector</a></div>
+      <div class="Code"><a name="1001382">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001383">&nbsp;&nbsp;! in the Vector Execution section </a></div>
+      <div class="Code"><a name="1001384">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001385">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;preset counter Count1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 11 00101 00&nbsp;&nbsp;‑‑ resulting vector </a></div>
+      <div class="Code"><a name="1001386">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;count Count1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 11 00110 00 </a></div>
+      <div class="Code"><a name="1001387">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;count Count1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 11 00111 00 </a></div>
+      <div class="Code"><a name="1001388">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001389">&nbsp;&nbsp;! random examples of "preset counter" statements</a></div>
+      <div class="Code"><a name="1001390">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;preset counter Outputs compress </a></div>
+      <div class="Code"><a name="1001391">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;preset counter Data0 sync compress </a></div>
+      <div class="Code"><a name="1001392">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;preset counter Outputs compress </a></div>
+      <div class="Code"><a name="1001393">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;preset counter Outputs sync compress </a></div>
+      <div class="Code"><a name="1001394">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;preset counter Outputs trigger source trigger dcv wait arm</a></div>
+      <div class="Code"><a name="1001395">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;preset counter V20 drive A(22)</a></div>
+      <div class="Code"><a name="1001396">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;preset counter V21 receive A(6)</a></div>
+      <div class="Code"><a name="1001397">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;preset counter V22 drive A(14) receive X(14) drive B(14)&nbsp;! must use the same indices</a></div>
+      <div class="Code"><a name="1001399">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;preset counter V23 drive data Hex_record_Addresses</a></div>
+      <div class="Head_4"><a name="1001400">General Information</a></div>
+      <div class="Body"><a name="1001401">Multiple </a><span class="Code">trigger arb</span> and <span class="Code">trigger digitizer</span> options can be specified without executing a <span class="Code">continue analog</span> function between them. However, make certain that there is at least one active vector executed between the trigger options, to reset the trigger drivers on the ASRU card—a trigger cannot be initiated if its driver has not been reset. Consider the following example:</div>
+      <div class="Code"><a name="1001402">&nbsp;&nbsp;execute V1 trigger arb</a></div>
+      <div class="Code"><a name="1001403">&nbsp;&nbsp;wait 20m</a></div>
+      <div class="Code"><a name="1001404">&nbsp;&nbsp;execute V1 trigger arb</a></div>
+      <div class="Body"><a name="1001405">A wait consists of some number of no‑op vectors that execute keeps on all drivers, including the trigger drivers on the ASRU card. Therefore, since the trigger drivers have not been reset, the second trigger will not occur. To avoid the problem, place at least one vector that is not a no‑op vector either before or after the wait. If you do not, the compiler will issue a warning.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

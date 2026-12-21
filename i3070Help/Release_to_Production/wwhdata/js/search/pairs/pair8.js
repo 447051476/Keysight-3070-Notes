@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("implement","optional");
+x.t("interface","output");
+x.t("require","enable");
+x.t("releasing","test");
+x.t("features","implement");
+x.t("features","releasing");
+x.t("features","may");
+x.t("features","customize");
+x.t("features","release");
+x.t("test","features");
+x.t("test","fixture");
+x.t("fixture","production");
+x.t("display","board");
+x.t("may","require");
+x.t("customize","operator");
+x.t("release","production");
+x.t("enable","optional");
+x.t("board","graphics");
+x.t("output","display");
+x.t("optional","features");
+x.t("optional","test");
+x.t("production","implement");
+x.t("operator","interface");
+}

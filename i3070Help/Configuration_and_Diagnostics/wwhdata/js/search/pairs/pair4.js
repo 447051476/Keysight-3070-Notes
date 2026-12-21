@@ -1,0 +1,19 @@
+function FileData_Pairs(x)
+{
+x.t("hardware","addresses");
+x.t("file","hosts");
+x.t("network","configuration");
+x.t("addresses","hardware");
+x.t("addresses","bootptab");
+x.t("networking","information");
+x.t("bootptab","file");
+x.t("testhead","addresses");
+x.t("configuration","additional");
+x.t("additional","networking");
+x.t("hosts","file");
+x.t("information","testhead");
+x.t("information","additional");
+x.t("information","system");
+x.t("administration","network");
+x.t("system","administration");
+}

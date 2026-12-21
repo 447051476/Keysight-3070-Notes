@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("channel","receive");
+x.t("card","formatter");
+x.t("card","test");
+x.t("formatter","channel");
+x.t("test","calibrates");
+x.t("test","4530");
+x.t("path","delays");
+x.t("calibrates","asru");
+x.t("tests","asru");
+x.t("4530","test");
+x.t("4530","calibrate");
+x.t("4530","diagnostics");
+x.t("autoadjust","tests");
+x.t("receive","path");
+x.t("format","chip");
+x.t("asru","card");
+x.t("calibrate","format");
+x.t("delays","test");
+x.t("diagnostics","autoadjust");
+x.t("chip","receive");
+}

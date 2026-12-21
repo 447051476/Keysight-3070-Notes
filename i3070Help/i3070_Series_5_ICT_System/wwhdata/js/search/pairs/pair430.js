@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("miscellaneous","guide");
+x.t("lists","parts");
+x.t("parts","parts");
+x.t("parts","controllers");
+x.t("parts","i3070");
+x.t("parts","cards");
+x.t("electro-mechanical","parts");
+x.t("fuses","electro-mechanical");
+x.t("guide","lists");
+x.t("products","miscellaneous");
+x.t("test","system");
+x.t("i317x","i327x");
+x.t("controllers","power");
+x.t("power","products");
+x.t("i3070","series");
+x.t("in-circuit","test");
+x.t("cards","fuses");
+x.t("system","i307x");
+x.t("series","in-circuit");
+x.t("i307x","i317x");
+}

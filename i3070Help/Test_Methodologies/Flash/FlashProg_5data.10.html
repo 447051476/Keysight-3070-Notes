@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Intel Hexadecimal Record Types</title>
+    <link rel="StyleSheet" href="css/FlashProg_5data.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FlashProg_5data.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="FlashProgramming_toc.html#">Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_5data.01.html#">Data Sources for Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_5data.05.html#">Formatted Records</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_5data.09.html#">Intel Hexadecimal Records </a> &gt; Intel Hexadecimal Record Types</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1003604">Intel Hexadecimal Record Types</a></div>
+      <div class="Body"><a name="1003605">The Intel 32-bit Hexadecimal Object file record format contains six record types, as follows:</a></div>
+      <div class="Body"><a name="1003606">&nbsp;&nbsp;&nbsp;00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data Record <br />&nbsp;&nbsp;&nbsp;01&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;End Record <br />&nbsp;&nbsp;&nbsp;02&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Extended Segment Address Record <br />&nbsp;&nbsp;&nbsp;03&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Start Segment Address Record <br />&nbsp;&nbsp;&nbsp;04&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Extended Linear Address Record <br />&nbsp;&nbsp;&nbsp;05&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Start Linear Address Record</a></div>
+      <div class="Head_4"><a name="1003608">Data Record</a></div>
+      <div class="Body"><a name="1003609">Record type 00, the data record, is the record which contains the data of the file. The data record begins with the colon start character (:) followed by the byte count, the address of the first byte and the record type (00). Following the record type are the data bytes. The checksum follows the data bytes and is the two’s compliment of the preceding bytes in the record, excluding the start character. </a></div>
+      <div class="Body"><a name="1003610">The following are examples of data records (spaces are included for clarity only and do not occur in a real object file).</a></div>
+      <div class="Code"><a name="1003611">:10 0000 00 FFFEFDFCFBFAF9F8F7F6F5F4F3F2F1F0 FF</a></div>
+      <div class="Code"><a name="1003612">:05 0010 00 0102030405 AA </a></div>
+      <div class="Head_4"><a name="1003613">End Record</a></div>
+      <div class="Body"><a name="1003614">Record type 01, the end record, signals the end of the data file. The end record starts with the colon start character (:) followed by the byte count (00), the address (0000), the record type (01) and the checksum (FF).</a></div>
+      <div class="Code"><a name="1003615">:00 0000 01 FF</a></div>
+      <div class="Head_4"><a name="1003616">Extended Segment Address Record</a></div>
+      <div class="Body"><a name="1003617">Record type 02, the extended segment address record, defines bits 4 through 19 of the segment base address. It can appear anywhere within the object file and it affects the absolute memory address of all subsequent data records in the file until it is changed. The extended segment address record starts with the colon start character (:) followed by the byte count (02), the address (0000), the record type (02), the 4 character ASCII representation of the hexadecimal number represented by bits 4 through 19 of the segment base address and the 2 character checksum.</a></div>
+      <div class="Code"><a name="1003618">:02 0000 02 1000 55</a></div>
+      <div class="Head_4"><a name="1003619">Start Segment Address Record</a></div>
+      <div class="Body"><a name="1003620">Record type 03, the start segment address record, defines bits 4 through 19 of the execution start segment base address for the object file. This record is currently ignored by the i3070 In-Circuit Test Software.</a></div>
+      <div class="Code"><a name="1003624">:02 0000 03 0000 55</a></div>
+      <div class="Head_4"><a name="1003625">Extended Linear Address Record</a></div>
+      <div class="Body"><a name="1003626">Record type 04, the extended linear address record, defines bits 16 through 31 of the destination address. It can appear anywhere in the object file and it effects the absolute memory address of all subsequent data records in the file until it is changed. The extended linear address record starts with the colon start character (:) followed by the byte count (02), the address (0000), the record type (04),the 4 character ASCII representation of the hexadecimal number represented by bits 16 through 31 of the destination address and the 2 character checksum.</a></div>
+      <div class="Code"><a name="1003627">:02 0000 04 FFFF 55</a></div>
+      <div class="Head_4"><a name="1003628">Start Linear Address Record</a></div>
+      <div class="Body"><a name="1004849">Record type 05, the start linear address record, defines bits 16 through 31 of the execution start address for the object file.This record is currently ignored by the i3070 In-Circuit Test Software: </a></div>
+      <div class="Code"><a name="1004853">:02 0000 05 0000 55</a></div>
+      <div class="Body"><a name="1003634">When programming flash devices with Intel Hex data records:</a></div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1003635">All values are hexadecimal</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1003636">Record types 03 and 05 are ignored</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1003637">Checksum values are ignored</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1003638">Unknown record types are ignored</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1003639">Lines not starting with a colon (</a><span class="k_regular">:</span>) cannot be interpreted by the compiler. </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

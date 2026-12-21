@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("describes","tests");
+x.t("mux","relays");
+x.t("supply","relays");
+x.t("card","tests");
+x.t("card","utility");
+x.t("muxed","power");
+x.t("relays","muxed");
+x.t("relays","tests");
+x.t("tests","chapter");
+x.t("tests","programming");
+x.t("tests","diagnostics");
+x.t("tests","optional");
+x.t("tests","utility");
+x.t("tests","numbered");
+x.t("chapter","describes");
+x.t("power","supply");
+x.t("balanced","mux");
+x.t("programming","cards");
+x.t("diagnostics","utility");
+x.t("optional","utility");
+x.t("utility","card");
+x.t("numbered","8000s");
+x.t("cards","balanced");
+}

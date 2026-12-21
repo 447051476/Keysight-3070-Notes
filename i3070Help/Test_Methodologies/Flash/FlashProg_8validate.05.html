@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>The id Test</title>
+    <link rel="StyleSheet" href="css/FlashProg_8validate.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FlashProg_8validate.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="FlashProgramming_toc.html#">Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_8validate.01.html#">Validating Tests for Production</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_8validate.04.html#">Using Generated Flash Tests to Set Up OBP</a> &gt; The id Test</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1003278">The id Test</a></div>
+      <div class="Body"><a name="1003280">The identification test establishes that the correct device is installed and that the pin interconnects on the board are working. The test reads the manufacturer code and device identification number from the memory chip. If the device utilizes CFI standards, the test might also verify additional register contacts that more fully test pin states for interconnect verification. Run the id test first in OBP test suites. If the test fails, it is likely that the part installed is not the one the test expected to read. </a></div>
+      <div class="Body"><a name="1003281">Possible causes for </a><span class="Code">id</span> test failure follow:</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003282">The installed flash device is different than the device for which the flash test suite was developed.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003283">Pin assignments do not match data sheet specifications for the device.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003284">If this occurs, verify that the pin name matches the pin number shown in the data sheet.</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003285">Upstream devices have not been disabled.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003286">Important disable warnings can be hidden inside the test file disable warnings because flash device tests cannot disable themselves.</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003287">V</a><span class="Subscript">PP</span> and V<span class="Subscript">CC</span> voltage levels have been incorrectly set for flash devices in the testplan.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003288">Device reset is not held high.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003289">Thresholds are not correct for the device signal lines.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003290">Voltage levels for flash devices must be defined in the board file. </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_8validate.05.html#1003297', '');" title="The id Test">Example&nbsp;8-1</a></span> shows sample voltage specifications for a flash family.</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003294">Timing variations in vector cycles, bus cycles, and offsets, making it impossible for the id test to read the device.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003295">Debug the </a><span class="Code">id</span> test by comparing the graphic representation of control lines to the data sheet for the part.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 8-1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003297">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003298">&nbsp;&nbsp;&nbsp;family FLASH_3V3</a></div>
+      <div class="Code"><a name="1003299">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Drive High&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.5;</a></div>
+      <div class="Code"><a name="1003300">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Drive Low&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.2;</a></div>
+      <div class="Code"><a name="1003301">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Receive High&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2;</a></div>
+      <div class="Code"><a name="1003302">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Receive Low&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.3;</a></div>
+      <div class="Code"><a name="1003303">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Edge Speed&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;275;</a></div>
+      <div class="Code"><a name="1003304">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Open Input Default&nbsp;&nbsp;X;</a></div>
+      <div class="Code"><a name="1003305">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Load&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UP;</a></div>
+      <div class="Bottom_line"><a name="1003306">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>on error (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Osyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Osyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Osyn.01.html#">O</a> &gt; on error (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000061">on error (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1000062">Title: BRANCH ON ERROR</a></div>
+      <div class="Body"><a name="1000063">The </a><span class="Code">on error</span> function defines the program activity that will occur if an untrapped, run time error occurs (i.e., an error caused by a function which does not specify an error variable). </div>
+      <div class="Body"><a name="1000064">The function has three secondary keywords: </a><span class="Code">goto</span>, <span class="Code">call</span>, and <span class="Code">recover</span>.</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1000065">goto</a></span> — if an error occurs, branches to a label which must be in the same environment as the <span class="Code">on error</span> function; if the error occurs in a different environment then the branch does not occur.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1000066">call</a></span> — if an error occurs, calls a subroutine. After the exit from that subroutine, the program resumes with the first function on the line which was being executed when the error occurred—this applies regardless of the number of statements on the line, or which function was being executed when the error occurred. (Note that this differs from the standard subroutine call, which resumes execution with the function following the subroutine call.) </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1000067">The call enables you to execute a subroutine to modify some variables and then automatically execute the line again, but with the modified data. </a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1000068">recover</a></span> — if an error occurs, branches to a label which can be in the same environment as the <span class="Code">on error</span> function or in a higher environment. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1000069">If the </a><span class="Code">on error recover</span> is in the main program, the destination line must also be in the main program. Unless temporarily overridden, this recover is always in effect. If the error occurs while a subroutine is being executed, program execution branches to the line in the main program, no matter how many subroutine nesting levels are currently active. </div>
+      <div class="Body_indented"><a name="1000070">If the </a><span class="Code">on error recover</span> is in a subroutine, the destination line can be either in that subroutine or in the main program. When the function is executed, it determines the destination line by first searching the subroutine for the label and then, if not successful, by searching the main program. This recover is in effect only while the subroutine which contains it is being executed; this includes execution of any nested subroutines called by that subroutine.</div>
+      <div class="Body"><a name="1000071">Regardless of the type of branch or call, the </a><span class="Code">on error</span> activity is cancelled by an <span class="Code">off error</span>, or another <span class="Code">on error</span> function, or by the <span class="Code">run</span> function. An <span class="Code">on error</span> function executed in a lower environment is no longer active when the program returns to a higher environment. If an active <span class="Code">on error</span> is cancelled or overriden in a lower environment, then it will be automatically reinstated when the program returns to the environment in which it was active. </div>
+      <div class="Head_4"><a name="1000072">Syntax</a></div>
+      <div class="Code"><a name="1000073">&nbsp;&nbsp;on error goto &lt;line id&gt; </a></div>
+      <div class="Code"><a name="1000074">&nbsp;&nbsp;on error call &lt;sub id&gt; </a></div>
+      <div class="Code"><a name="1000075">&nbsp;&nbsp;on error recover &lt;line id&gt; </a></div>
+      <div class="Code"><a name="1000076">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;line id&gt; and &lt;sub id&gt; are &lt;label&gt;'s </a></div>
+      <div class="Head_4"><a name="1000088">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 97.19928pt">
+            <div class="Body"><a name="1000079">&lt;line id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 385.19928pt">
+            <div class="Body"><a name="1000081">The label at the beginning of the line where program execution is to resume (see&nbsp;the definitions of &lt;label&gt; and &lt;line&gt;). </a></div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1000082">For a </a><span class="Code">goto</span>, the function, the referenced line, and the error must all be in the same environment. </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1000083">For a </a><span class="Code">recover</span>, the referenced line must be in the same environment as the function, or in the main program; if the line label is in both, the function selects the line in its own environment. </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000085">&lt;sub id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000087">The identifier of the subroutine to be called.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000089">Example</a></div>
+      <div class="Code"><a name="1000090">&nbsp;&nbsp;on error goto Message </a></div>
+      <div class="Code"><a name="1000091">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1000092">&nbsp;&nbsp;Message: </a></div>
+      <div class="Code"><a name="1000093">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print "Error "; errn; "on line "; errl </a></div>
+      <div class="Code"><a name="1000094">&nbsp;&nbsp;goto Next_test </a></div>
+      <div class="Head_4"><a name="1000095">General Information</a></div>
+      <div class="Body"><a name="1000096">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Administering Datalogging</title>
+    <link rel="StyleSheet" href="css/SystemAdmin-tasks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "SystemAdmin-tasks.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="SystemAdmin_toc.html#">System Administration</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="SystemAdmin-tasks.1.html#">Administration Tasks</a> &gt; Administering Datalogging</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000332">Administering Datalogging</a></div>
+      <div class="Body"><a name="1000336">See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Quality_Control_Tools', '..\u002FQuality_Control_Tools\u002FDatalogging.01.html#', '');" title="Datalogging">Datalogging</a></span> for information on setting up and using datalogging.</div>
+      <div class="Body"><a name="1000337">Occasionally, the datalogging process may require your attention. If an i3070 ICT system fails to log data, do the following:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000341">Verify that the </a><span class="Code">translogd</span> process, which automatically transfers log data from source queues to destination queues, is running. To do this, use the Processes tab in the Windows Task Manager. If datalogging files are present in the source queues, <span class="Code">translogd</span> transfers them to the destination queues for processing by quality management software.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000343">Verify that the </a><span class="Code">tld.conf</span> configuration file used by <span class="Code">translogd</span> is present and is not corrupt. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1000346">Locate the file in the directory: </a><span class="Code">$AgilentICT_ROOT/qm/logdata/</span></div>
+      <div class="Body_indented"><a name="1000348">Unless you have modified this file, it should be exactly like the original in the directory </a><span class="Code">$AgilentICT_ROOT/standard</span>.</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000352">Use an ASCII editor such as Notepad to examine the </a><span class="Code">translogd</span> error file to see if any error messages were logged there. The error file is: <span class="Code">$AgilentICT_ROOT/qm/logdata/tld.log</span></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1000357">After you have corrected a datalogging problem, you can delete the error messages, but do not delete the file.</a></div>
+      <table class="Caution" style="text-align: left; width: 375.1092pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1000363"><img class="Default" src="images/02-CAUTION.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1000365">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #fcc207; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 292.3092pt">
+            <div class="Note_text"><a name="1000367">You must never delete the </a><span class="Code">tld.log</span> error file. </div>
+          </td>
+        </tr>
+      </table>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000369">A repetitive error will cause the </a><span class="Code">$AgilentICT_ROOT/qm/logdata/tld.log </span>error file to grow without bounds. If the size of the file exceeds 2.5 MB, the following message will be displayed:</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000531">&nbsp;&nbsp;&nbsp;&nbsp;WARNING -- TRANSLOGD IS EXPERIENCING ERRORS. LOG FILE IS '&lt;path&gt;'</a></div>
+      <div class="Code"><a name="1000374">&nbsp;&nbsp;&nbsp;&nbsp;LOG FILE SIZE TOO LARGE (LIMIT=&lt;number&gt; SIZE=&lt;number&gt;)</a></div>
+      <div class="Code"><a name="1000375">&nbsp;&nbsp;&nbsp;&nbsp;PLEASE EXAMINE (THEN TRUNCATE) THIS FILE!</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000376">You may need to clear out the directories where datalogging information is stored (the board subdirectories beneath the </a><span class="Code">testerq</span> directory or the log data files beneath the <span class="Code">pbqmq </span>directory). Under normal circumstances, these files are removed automatically once they have been processed.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>receive delay (VCL) (ITL)</title>
+    <link rel="StyleSheet" href="css/Rsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Rsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Rsyn.01.html#">R</a> &gt; receive delay (VCL) (ITL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000164">receive delay (VCL) (ITL)</a></div>
+      <div class="Syntax_title"><a name="1000165">Title: SET RECEIVE‑DELAY TIME</a></div>
+      <div class="Body"><a name="1000166">The </a><span class="Code">receive delay</span> statement appears in the Declaration section of the test to establish the delay time between driving a pattern of bits to the device or circuit under test (i.e., starting a vector) and receiving (examining) the response from that device or circuit.</div>
+      <div class="Body"><a name="1000167">Once established, the receive delay time remains the same for all vectors throughout the VCL test. The </a><span class="Code">receive delay</span> statement is not used in VCL tests which have timing sets (on Mux systems only). </div>
+      <div class="Head_4"><a name="1000171">Syntax</a></div>
+      <div class="Code"><a name="1000172">&nbsp;&nbsp;receive delay &lt;time&gt;</a></div>
+      <div class="Code"><a name="1000173">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;time&gt; is a &lt;numeric constant&gt; </a></div>
+      <div class="Head_4"><a name="1000180">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 86.39928pt">
+            <div class="Body"><a name="1000176">&lt;time&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 395.99928pt">
+            <div class="Body"><a name="1000178">The receive delay time, in seconds. The range of the time is from zero to 1.59375 ms. The minimum time between two vector receives is 80 ns (50 ns in 20 MHz systems).</a></div>
+            <div class="Body"><a name="1000179">If not specified the delay time defaults to 400 ns.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000181">Example</a></div>
+      <div class="Code"><a name="1000182">&nbsp;&nbsp;receive delay 560n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 560 ns</a></div>
+      <div class="Code"><a name="1000183">&nbsp;&nbsp;receive delay 0.0015&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 1.5 ms</a></div>
+      <div class="Code"><a name="1000184">&nbsp;&nbsp;receive delay 2.5u&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 2.5 us</a></div>
+      <div class="Head_4"><a name="1000185">General Information</a></div>
+      <div class="Body"><a name="1000186">Timing for the </a><span class="Code">vector cycle</span> and <span class="Code">receive delay</span> statements is controlled in the hardware by a phase‑lock loop (PLL), whose output is a pulse named <span class="Code">TCLK</span>. The compiler sets the period of <span class="Code">TCLK</span>, based on the vector cycle and delay times requested for the test and on the constraints of the multiplier and divider circuits in the <span class="Code">PLL</span>. This also establishes the number of <span class="Code">TCLKs</span> in each vector cycle—there can be up to 255 <span class="Code">TCLKs</span> per vector cycle, but there will usually be less.</div>
+      <div class="Body"><a name="1000187">The compiler sets the </a><span class="Code">receive delay</span> for the test by specifying the number of <span class="Code">TCLK</span> periods that comes closest to generating the required delay. If the result is not sufficiently close, the compiler can include an offset, which can be between ‑30&nbsp;ns and +100&nbsp;ns. The compiler issues a warning if the final result is then not within 1% of the <span class="Code">receive delay</span> time that was requested.</div>
+      <div class="Body"><a name="1000188">In tests that have long vector cycle times and short receive delay times, the compiler sometimes sets a receive delay time that is significantly different from the time requested. The following example, which uses arbitrary values, shows how this can happen:</a></div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1000189">received delay requested 1 µs</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1000190">period of TCLK 3.125 µs</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1000191">receive delay set 100&nbsp;ns</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1000192">In this case, the closest delay time, 100&nbsp;ns, consists of zero </a><span class="Code">TCLKs</span> with a +100&nbsp;ns offset added.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

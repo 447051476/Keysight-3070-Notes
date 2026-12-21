@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Move Reference Voltage Returns</title>
+    <link rel="StyleSheet" href="css/pushbutton_debug.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "pushbutton_debug.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="pushbutton_debug.01.html#">Using Pushbutton Debug</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="pushbutton_debug.43.html#">Debugging Connect Check Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="pushbutton_debug.44.html#">Debug a Known Good Board</a> &gt; Move Reference Voltage Returns</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1001964">Move Reference Voltage Returns</a></div>
+      <div class="Body"><a name="1001965">In most cases, the one location chosen for the reference voltage return is sufficient; however, you need to be aware of the situation shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fother\u002Fpushbutton_debug.47.html#1001986', '');" title="Move Reference Voltage Returns">Figure&nbsp;16</a></span>.</div>
+      <div class="Body"><a name="1001969">When the stimulus voltage is applied, I</a><span class="Subscript">RS</span> could cause enough of the response voltage to be dropped across circuit resistance 1 and 2 to turn off the diode on the DUT response pin. The test would still calculate a large enough difference in I1 and I2 to report a passing response pin even if the pin was open. To correct this, move the location of the reference voltage return as shown by the dashed line in the figure to eliminate some of the circuit resistance. On a large PC board, you might need to add additional reference voltage return wires to correct this situation.</div>
+      <div class="Body"><a name="1001970">To move the reference voltage return to a different device pin on the board ground node:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1001971">List the </a><span class="Code">wirelist.o</span> file to determine the brrcc of the reference voltage return wire.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1001972">&nbsp;&nbsp;&nbsp;&nbsp;list object "wirelist.o" to "wirelist"</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1001973">Find the brrcc of the reference voltage return wire in the </a><span class="Code">wirelist</span> file.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1001974">&nbsp;&nbsp;&nbsp;&nbsp;get "wirelist" | find "ccrefret"</a></div>
+      <div class="Body_indented"><a name="1001975">This goes to the line in the </a><span class="Code">wirelist</span> similar to:</div>
+      <div class="Code"><a name="1001976">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "ground" to 20262 ccrefret</a></div>
+      <div class="Code"><a name="1001977">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Wire to the board ground node.</a></div>
+      <div class="Body_indented"><a name="1001978">In this example the brrcc is 20262.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1001981">Use Keysight Fixture Consultant to remove the existing wire and add the new one. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1001983">Choose an empty probe on the appropriate device pin. If there is no empty probe on an appropriate pin, you can change an alternate to a probe.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1001984">Run the Develop Board Test function of IPG Test Consultant to update all files.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 54pt; white-space: nowrap">Figure 16	</div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1001986">Moving or adding a reference voltage return</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1002149"><img class="Default" src="images/pushbutton_debug.47.1.png" width="480" height="321" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

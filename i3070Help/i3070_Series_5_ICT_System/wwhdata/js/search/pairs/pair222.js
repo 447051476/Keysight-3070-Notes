@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("hardware","reference");
+x.t("4-1","shows");
+x.t("4-1","hybrid-144");
+x.t("shows","block");
+x.t("pin","card");
+x.t("pin","cards");
+x.t("card","block");
+x.t("card","unmux");
+x.t("card","figure");
+x.t("block","diagram");
+x.t("unmux","system");
+x.t("reference","pin");
+x.t("figure","4-1");
+x.t("diagram","hardware");
+x.t("diagram","block");
+x.t("diagram","figure");
+x.t("diagram","hybrid-144");
+x.t("non-multiplexed","pin");
+x.t("hybrid-144","card");
+x.t("hybrid-144","non-multiplexed");
+x.t("cards","hybrid-144");
+x.t("system","block");
+}

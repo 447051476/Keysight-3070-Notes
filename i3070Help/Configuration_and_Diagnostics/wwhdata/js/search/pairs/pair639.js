@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("moves","new");
+x.t("upload","pin");
+x.t("upload","test");
+x.t("mux","system");
+x.t("tables","disk");
+x.t("download","upload");
+x.t("pin","card");
+x.t("card","autoadjust");
+x.t("new","autoadjust");
+x.t("test","moves");
+x.t("test","4351");
+x.t("tests","download");
+x.t("disk","mux");
+x.t("autoadjust","tables");
+x.t("autoadjust","tests");
+x.t("diagnostics","autoadjust");
+x.t("4351","upload");
+x.t("4351","test");
+x.t("4351","diagnostics");
+x.t("system","test");
+}

@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Measurement Options</title>
+    <link rel="StyleSheet" href="css/AnalogTesting03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting03.01.html#">Analog Tests: Reference</a> &gt; Measurement Options</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1005490">Measurement Options</a></div>
+      <div class="Body"><a name="1005493">Analog test statements provide a field for measurement options. These options modify various measurement characteristics to improve accuracy and repeatability. The measurement options are shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.13.html#1005525', '');" title="Measurement Options">Table&nbsp;3-17</a></span>.</div>
+      <div class="Body"><a name="1005499">Included in the descriptions are limits and ranges. These limits are checked each time an option is specified, and an error message is issued if an option is out of its limits.</a></div>
+      <div class="Head_4"><a name="1005501">Execute/Ignore Flag</a></div>
+      <div class="Body"><a name="1005504">You can use an execute/ignore flag variable with some of the options. These options are:</a></div>
+      <div class="Code"><a name="1005505">&nbsp;&nbsp;ed, en, pf, sa, sb, sl, wb, comp, nocomp</a></div>
+      <div class="Body"><a name="1005506">To programmatically control the option, you can add a variable to the option in the option field. From the testplan, you then pass a parameter to the analog test. If the value of the variable is 0, the option is ignored. If the value of the variable is 1, the option is executed. As discussed in the analog block section earlier in this chapter, the test block must be explicit to allow passing a parameter.</a></div>
+      <div class="Body"><a name="1005507">You could use this feature to build in a fast-test option. You can add the same flag to all the </a><span class="Code">ed</span> options. If you want an accurate test, turn on the <span class="Code">ed</span> options. If you want a fast test, widen the test limits with the <span class="Code">tolerance margin</span> statement, and turn off the <span class="Code">ed</span> options.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-15	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005508">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1005509">Testplan:</a></div>
+      <div class="Code"><a name="1005510">&nbsp;&nbsp;Flag = 1</a></div>
+      <div class="Code"><a name="1005511">&nbsp;&nbsp;test "analog/R1"; Flag &nbsp;&nbsp;!! "ed" executed</a></div>
+      <div class="Code"><a name="1005512">&nbsp;&nbsp;Flag = 0</a></div>
+      <div class="Code"><a name="1005513">&nbsp;&nbsp;test "analog/R1"; Flag&nbsp;&nbsp;&nbsp;!! "ed" ignored</a></div>
+      <div class="Body"><a name="1005514">Test block:</a></div>
+      <div class="Code"><a name="1005515">&nbsp;&nbsp;test analog; Flag</a></div>
+      <div class="Code"><a name="1005516">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clear connect s to "R1-1"; i to "R1-2"</a></div>
+      <div class="Code"><a name="1005517">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resistor 100, 5, 5, wb, ed Flag</a></div>
+      <div class="Code"><a name="1005518">&nbsp;&nbsp;end test</a></div>
+      <div class="Bottom_line"><a name="1005519">&nbsp;</a></div>
+      <table class="Ruled_with_title" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table 3-17	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1005525">Measurement options&nbsp;</a></div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005532">Option</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005534">Definition</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005536">Result</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005538">ad</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.14.html#', '');" title="Adjust" name="1005543">Adjust</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005545">Enables you to adjust a variable component before taking a measurement.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005547">am</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.15.html#', '');" title="Amplitude" name="1005552">Amplitude</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005554">Enables you to set the amplitude of the source voltage.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005556">ar</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.16.html#', '');" title="ASRU Range" name="1005561">ASRU Range</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005563">Specifies the ASRU gain range in terms of voltage.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005565">as</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.17.html#', '');" title="ASRU Speedup" name="1005570">ASRU Speedup</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005572">Directs the system to use the Digitized Measurement Circuit (DMC) on the ASRU Revision&nbsp;N Card to speed up testing.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005577">co</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.18.html#', '');" title="Voltage Compliance" name="1005582">Voltage Compliance</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005584">Sets the source voltage limit.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005586">comp/ nocomp</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.19.html#', '');" title="Capacitor Compensation" name="1005591">Capacitor Compensation</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005594">Specifies whether or not capacitor compensation is performed on the test.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005596">dwa</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.20.html#', '');" title="Detector Wait" name="1005601">Detector Wait</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005603">Causes the detector to wait the specified number of seconds between measurements when enhancement is used.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005605">ed</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.21.html#', '');" title="Extra Digit" name="1005610">Extra Digit</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005612">Directs the system to integrate the measurement over a complete line cycle.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005614">en</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.22.html#', '');" title="Enhancement" name="1005619">Enhancement</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005621">Directs the system to perform an enhanced component test.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005623">fi</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.23.html#', '');" title="Filter" name="1005628">Filter</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005630">Directs the system to take a specified number of readings during a component test and output the average as the test result.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005632">fr</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.24.html#', '');" title="Frequency" name="1005637">Frequency</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005639">Sets the frequency of the AC source in Hz.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005641">idelta</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.25.html#', '');" title="Current Change" name="1005646">Current Change</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005648">Specifies the change in DC current to use when testing npn or pnp transistors.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005650">ico</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.26.html#', '');" title="Current Compliance" name="1005655">Current Compliance</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005657">Specifies the source current limit.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005659">idc</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.27.html#', '');" title="DC Current" name="1005664">DC Current</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005666">Specifies the DC source current for the </a><span class="Code">diode</span>, <span class="Code">zener</span>, <span class="Code">npn</span>, and <span class="Code">pnp</span> statements.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005668">of</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.28.html#', '');" title="DC Offset" name="1005673">DC Offset</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005675">Selects a DC offset voltage for an AC source.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005677">op</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.29.html#', '');" title="Opposite" name="1005682">Opposite</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005684">Causes the expected result of a test to be reversed.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005686">oxt</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005688">override adaptive measurements</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005690">Force non-adaptive measurements. The default is to use adaptive measurement techniques. Using the oxt command forces behavior to the non-adaptive method. </a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005692">pc</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005694">parallel capacitor (debug&nbsp;only)</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005698">Used during debug only. It connects a 100pF capacitor in parallel with the device under test. This helps you determine if your small value capacitor tests are valid.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005700">pf</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.31.html#', '');" title="Pass/Fail" name="1005705">Pass/Fail</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005707">Instructs the component measuring statements to set a return variable (if one is specified) to 1 for pass, and to 0 for fail, instead of the measured value result. The actual measured value is reported.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005710">pm</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.32.html#', '');" title="Parallel Model" name="1005715">Parallel Model</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005717">Selects the parallel model for capacitor and inductor tests.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005719">re</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.33.html#', '');" title="Reference Element" name="1005724">Reference Element</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005726">Selects the reference resistor for the MOA feedback loop.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005728">sa</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.34.html#', '');" title="Sense A" name="1005733">Sense A</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005735">Directs the system to use the A bus to sense the source voltage being applied to the component under test. This option must be used with the </a><span class="Code">en</span> option.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005737">sb</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.35.html#', '');" title="Sense B" name="1005742">Sense B</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005744">Directs the system to use the B bus to sense the detector voltage.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005746">sl</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.36.html#', '');" title="Sense L" name="1005751">Sense L</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005753">Directs the system to use the L bus to sense the guard point.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005755">sm</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.37.html#', '');" title="Serial Model" name="1005760">Serial Model</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005762">Selects the serial model for capacitor and inductor tests.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005764">wa</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.38.html#', '');" title="Wait" name="1005769">Wait</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005771">Specifies a wait interval, in seconds, between applying a stimulus and taking a reading.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005773">wb</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.39.html#', '');" title="Wideband" name="1005778">Wideband</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005780">Selects the wideband characteristics of the MOA.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1005782">All option values are truncated to the lowest allowable limit. For example, if you specify 5.0005 VDC, the option defaults to 5.000 VDC because the ASRU card resolution is 1 mV.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

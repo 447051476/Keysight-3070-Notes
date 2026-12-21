@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>unit (VCL)</title>
+    <link rel="StyleSheet" href="css/Usyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Usyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Usyn.01.html#">U</a> &gt; unit (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="999904">unit (VCL)</a></div>
+      <div class="Syntax_title"><a name="999905">Title: START DIGITAL UNIT</a></div>
+      <div class="Body"><a name="999906">The </a><span class="Code">unit</span> function is used in the Vector Execution section of a VCL test to mark the start of a digital unit; the <span class="Code">end unit</span> function marks the end of the unit. Each test must contain at least one unit, unless the test is a <span class="Code">setup‑only</span> test (see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.001.html#', '');" title="Vector Control Language (VCL)">Vector Control Language (VCL)</a></span> in <span class="Emphasis">Digital Testing</span>). The units contain the statements to execute the vectors.</div>
+      <div class="Body"><a name="999910">The purpose of the unit is to divide the test into small segments so that the program generators can tailor the test to suit the board topology. For a sequential device (i.e., it has memory), the program generators will discard a complete unit if that unit contains any vector execution statements which conflict with the topology of the device as it is connected to the PC board. For a combinatorial device, the program generators normally discard only the individual execution statements with conflicts; however, they will discard the complete unit if there is a conflict and the unit has a </a><span class="Code">tied</span> function. </div>
+      <div class="Body"><a name="999911">To ensure that the program generators do not discard more of a test than necessary, each unit should test only a small part of the device. The vectors which the unit executes should manipulate only the pins needed to test that part of the device; the other pins can be allowed to go to their default states. The program generators will then discard that unit only if it has a topology conflict on pins which are critical to that unit.</a></div>
+      <div class="Body"><a name="999912">Each unit should be independent of all other units in the test. That is, the vectors which it executes should not rely (for </a><span class="Code">keeps</span> and <span class="Code">toggles</span>) on states established by vectors executed in another unit, in case the program generators should discard that other unit. The first vectors executed in a unit should reset the device, or, if necessary, home it to a known state by a homing loop. </div>
+      <div class="Head_4"><a name="999913">Syntax</a></div>
+      <div class="Code"><a name="999914">&nbsp;&nbsp;unit </a></div>
+      <div class="Code"><a name="999915">&nbsp;&nbsp;unit &lt;unit id&gt; </a></div>
+      <div class="Code"><a name="999916">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;unit id&gt; is a &lt;string constant&gt; </a></div>
+      <div class="Head_4"><a name="999922">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 89.99928pt">
+            <div class="Body"><a name="999919">&lt;unit id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 392.39928pt">
+            <div class="Body"><a name="999921">The identifier of the unit. Since it is a string, this parameter can be any length and can contain any printable characters, including spaces. The identifier is not required, but it helps you to identify the unit when you are editing the program. Also, if the program generators discard that unit, they will print the identifier in the test summary report. </a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="999923">Example</a></div>
+      <div class="Code"><a name="999924">&nbsp;&nbsp;unit "Testing Preset Line of the Flip‑Flop"</a></div>
+      <div class="Code"><a name="999925">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Clear_high </a></div>
+      <div class="Code"><a name="999926">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Preset_low </a></div>
+      <div class="Code"><a name="999927">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Testpreset </a></div>
+      <div class="Code"><a name="999928">&nbsp;&nbsp;end unit </a></div>
+      <div class="Code"><a name="999929">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unit "Testing Clear Line of the Flip‑Flop" </a></div>
+      <div class="Code"><a name="999930">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Clear_low </a></div>
+      <div class="Code"><a name="999931">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Preset_high </a></div>
+      <div class="Code"><a name="999932">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Testclear </a></div>
+      <div class="Code"><a name="999933">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end unit </a></div>
+      <div class="Head_4"><a name="999934">General Information</a></div>
+      <div class="Body"><a name="999935">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

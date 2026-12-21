@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("statements","functions");
+x.t("covers","log");
+x.t("records","generated");
+x.t("records","general");
+x.t("record","format");
+x.t("gathering","datalogging");
+x.t("gathering","section");
+x.t("gathering","data");
+x.t("functions","datalogging");
+x.t("datalogging","datalogging");
+x.t("datalogging","routines");
+x.t("datalogging","data");
+x.t("section","covers");
+x.t("format","user\u2011definable");
+x.t("purpose","statements");
+x.t("generated","record");
+x.t("data","gathering");
+x.t("user\u2011definable","records");
+x.t("general","purpose");
+x.t("log","records");
+}

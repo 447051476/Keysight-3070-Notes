@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>use timing set (VCL)</title>
+    <link rel="StyleSheet" href="css/Usyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Usyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Usyn.01.html#">U</a> &gt; use timing set (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000249">use timing set (VCL)</a></div>
+      <div class="Syntax_title"><a name="1000250">Title: ASSIGN A TIMING SET TO A VECTOR </a></div>
+      <div class="Body"><a name="1000253">(Mux systems only)</a></div>
+      <div class="Body"><a name="1000255">The </a><span class="Code">use timing set</span> function designates the timing set to be used with a vector. The function is used in a vector definition block to associate that vector with a specific timing set. The function is also used in the Vector Execution section in the PCF blocks. In a PCF block, all the vectors following the function are associated with the same timing set, until the next <span class="Code">use timing set</span> function or until the end of the PCF block. There can be more than one <span class="Code">use timing set</span> function in a PCF block. </div>
+      <div class="Body"><a name="1000256">When a vector execution function is encountered, if timing sets are being used, the function executes the timing set referenced by the vector. The timing set contains the instructions which execute the actual vector.</a></div>
+      <div class="Body"><a name="1000257">A vector can use only one timing set; so if it references more than one, then only the last one is valid. If a vector does not reference a timing set (or if vectors in a PCF block are not preceded by a </a><span class="Code">use timing set</span> function) then the default timing set is automatically assumed (see the <span class="Code">timing set</span> function).</div>
+      <div class="Body"><a name="1000258">If a vector definition starts with an </a><span class="Code">initialize to</span> (VCL) function, then that vector will automatically reference the same timing set as the initializing vector; if required, you can override that by inserting a <span class="Code">use timing set</span> function after the <span class="Code">initialize to</span> function.</div>
+      <div class="Head_4"><a name="1000259">Syntax</a></div>
+      <div class="Code"><a name="1000260">&nbsp;&nbsp;&nbsp;use timing set &lt;set id&gt; </a></div>
+      <div class="Code"><a name="1000261">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;set id&gt; is a &lt;label&gt; </a></div>
+      <div class="Head_4"><a name="1000267">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 435.59928pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 89.99928pt">
+            <div class="Body"><a name="1000264">&lt;set id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 345.6pt">
+            <div class="Body"><a name="1000266">The identifier of the required timing set.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000268">Example</a></div>
+      <div class="Code"><a name="1000269">&nbsp;&nbsp;&nbsp;! in the Vector Definition section</a></div>
+      <div class="Code"><a name="1000270">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1000271">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vector V1 </a></div>
+      <div class="Code"><a name="1000272">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use timing set T1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! specifies T1</a></div>
+      <div class="Code"><a name="1000273">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Enable to "11"</a></div>
+      <div class="Code"><a name="1000274">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Inputs to "00101"</a></div>
+      <div class="Code"><a name="1000275">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end vector </a></div>
+      <div class="Code"><a name="1000276">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vector V2 </a></div>
+      <div class="Code"><a name="1000277">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initialize to V1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! specifies T1 </a></div>
+      <div class="Code"><a name="1000278">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Address to "011101"</a></div>
+      <div class="Code"><a name="1000279">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end vector </a></div>
+      <div class="Code"><a name="1000280">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vector V3 </a></div>
+      <div class="Code"><a name="1000281">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initialize to V1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! specifies T1 </a></div>
+      <div class="Code"><a name="1000282">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use timing set T2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! overrides T1 and specifies T2</a></div>
+      <div class="Code"><a name="1000283">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Enable to "01"</a></div>
+      <div class="Code"><a name="1000284">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PortA to "00101101"</a></div>
+      <div class="Code"><a name="1000285">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end vector </a></div>
+      <div class="Code"><a name="1000286">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1000287">&nbsp;&nbsp;&nbsp;! in the Vector Execution section</a></div>
+      <div class="Code"><a name="1000288">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1000289">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute V1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! uses timing set T1 </a></div>
+      <div class="Code"><a name="1000290">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute V3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! uses timing set T2 </a></div>
+      <div class="Code"><a name="1000291">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1000292">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf </a></div>
+      <div class="Code"><a name="1000293">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! default timing set applies</a></div>
+      <div class="Code"><a name="1000294">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"11110HHHL" &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! uses default timing set</a></div>
+      <div class="Code"><a name="1000295">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"11000LHHL" </a></div>
+      <div class="Code"><a name="1000296">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use timing set T2 </a></div>
+      <div class="Code"><a name="1000297">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"10100LLLH" &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! uses timing set T2</a></div>
+      <div class="Code"><a name="1000298">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . &nbsp;</a></div>
+      <div class="Code"><a name="1000299">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"11111HHHH" </a></div>
+      <div class="Code"><a name="1000300">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use timing set T1 </a></div>
+      <div class="Code"><a name="1000301">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"01010LHLH" &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! uses timing set T1</a></div>
+      <div class="Code"><a name="1000302">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end pcf </a></div>
+      <div class="Code"><a name="1000303">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1000304">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute V2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! uses timing set T1 </a></div>
+      <div class="Code"><a name="1000305">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Head_4"><a name="1000306">General Information</a></div>
+      <div class="Body"><a name="1000307">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

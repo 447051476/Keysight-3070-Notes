@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Buffered Reporting</title>
+    <link rel="StyleSheet" href="css/Btbas_04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Btbas_04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BT-Basic_toc.html#">BT-Basic Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_04.01.html#">Input / Output</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_04.03.html#">I/O Operations</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_04.04.html#">Simple I/O Operations</a> &gt; Buffered Reporting</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1001663">Buffered Reporting</a></div>
+      <div class="Body"><a name="1001666">A feature called buffered reporting can be used when reporting failures immediately would greatly increase the time required to test a board (such as when the test yield is low). Buffered reporting, which is enabled or disabled by the </a><span class="Code">buffered reporting on/off</span> statement, stores failure data in an internal buffer during testing. After the tests have been completed, the data is sent to the default report device.</div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_04.07.html#1001672', '');" title="Buffered Reporting" name="1001669">Example&nbsp;5-1</a></span> shows an example of buffered reporting.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1001672">Example of buffered reporting</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1001673">&nbsp;&nbsp;&nbsp;buffered reporting on&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Enable buffered reporting.</a></div>
+      <div class="Code"><a name="1001674">&nbsp;&nbsp;&nbsp;save failures on</a></div>
+      <div class="Code"><a name="1001675">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1001676">&nbsp;&nbsp;&nbsp;log is *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Disable the log device.</a></div>
+      <div class="Code"><a name="1001677">&nbsp;&nbsp;&nbsp;log level is failures</a></div>
+      <div class="Code"><a name="1001678">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1001679">&nbsp;&nbsp;&nbsp;report is *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Disable the report device.</a></div>
+      <div class="Code"><a name="1001680">&nbsp;&nbsp;&nbsp;report level is report</a></div>
+      <div class="Code"><a name="1001681">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1001682">&nbsp;&nbsp;&nbsp;Test:</a></div>
+      <div class="Code"><a name="1001683">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test "analog/r1"</a></div>
+      <div class="Code"><a name="1001684">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test "analog/r2"</a></div>
+      <div class="Code"><a name="1001685">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test "analog/r3"</a></div>
+      <div class="Code"><a name="1001686">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test "analog/r4"</a></div>
+      <div class="Code"><a name="1001687">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test "analog/r5"</a></div>
+      <div class="Code"><a name="1001688">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test "analog/c1"</a></div>
+      <div class="Code"><a name="1001689">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1001690">&nbsp;&nbsp;&nbsp;if boardfailed then</a></div>
+      <div class="Code"><a name="1001691">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;probe failures</a></div>
+      <div class="Code"><a name="1001692">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;log out "LOGFILE_B" &amp; val$(I); append</a></div>
+      <div class="Code"><a name="1001693">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Send log data to a file.</a></div>
+      <div class="Code"><a name="1001694">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report out "REPFILE_B" &amp; val$(I); append</a></div>
+      <div class="Code"><a name="1001695">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Send report data to a file.</a></div>
+      <div class="Code"><a name="1001696">&nbsp;&nbsp;&nbsp;end if</a></div>
+      <div class="Code"><a name="1001697">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1001698">&nbsp;&nbsp;&nbsp;buffered reporting off&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Disable buffered reporting.</a></div>
+      <div class="Bottom_line"><a name="1001699">&nbsp;</a></div>
+      <div class="Body"><a name="1001702">In </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_04.07.html#1001672', '');" title="Buffered Reporting">Example&nbsp;5-1</a></span>, a <span class="Code">report out</span> statement sends the report data to a file. If it is desirable to simply discard the contents of the report buffer, a <span class="Code">report clear</span> statement could be used.</div>
+      <div class="Body"><a name="1001704">Buffered reporting is also useful when testing multi-board panels. When multiple board states (</a><span class="Code">board number is</span> statement) are in effect, multiple buffers are maintained: one log buffer and one report buffer for each board on the panel.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

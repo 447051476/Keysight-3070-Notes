@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Resolving Topology Conflicts</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.074.html#">General Test Topics</a> &gt; Resolving Topology Conflicts</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1008550">Resolving Topology Conflicts</a></div>
+      <div class="Body"><a name="1008553">A potential topology conflict exists when the digital program generator determines that the pin connections of a digital device on the PC board (as input to the i3070 In-Circuit Test Software) are not the same as the connections assumed in the library test for that device. For example, on the board, two inputs to a gate are connected together, but in the test they are assumed to be separate. The actual conflict occurs if any one vector is arranged to set those two pins to different states; vectors which set both pins to the same state are not in conflict. </a></div>
+      <div class="Body"><a name="1008558">Rather than simply not testing the device, the digital program generator resolve such conflicts in the executable test by preventing any conflicting vectors from being executed. This means that the device can be at least partially tested. However, you can make provision in a VCL library test for the different configurations to be tested (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.079.html#', '');" title="Improving Tests with Topology Conflicts">Improving Tests with Topology Conflicts</a></span>).</div>
+      <div class="Body"><a name="1008562">Conflicts can arise for a variety of reasons. Perhaps some part of the device (for example, one of several gates) is not being used on the PC board, or one of its functions is permanently disabled. In this case it makes no sense to attempt to test the unused or disabled parts of the device. Another type of conflict occurs when a device pin is connected to one of the power nodes. Obviously the power nodes cannot be overdriven by a digital driver.</a></div>
+      <div class="Body"><a name="1008565">When a pin is found which either is not used, or is connected to a power (fixed voltage) node, the digital program generator replace that pin's id with an asterisk * in the </a><span class="Code">assign to</span> statements which reference that pin. This ensures that a driver/receiver is not assigned to that pin for testing. However, for shorts testing, the digital program generator do assign driver/receivers to pins connected to power nodes. The drivers on these nodes remains in the off (hi‑impedance) state during the VCL test, so as not to create a conflict between drive levels and the voltage potential of the power node.</div>
+      <div class="Body"><a name="1008570">The digital program generator prevent a vector with conflicts from being executed in the executable version of the test. In a combinatorial test (the device has no memory), they discard the individual vector execution statements which can execute that vector. In a sequential test (the device has memory), they discard all units that contain statements that would execute that vector.</a></div>
+      <div class="Body"><a name="1008571">Because the output states of a combinatorial device at any one time are determined only by the last set of input states, it is acceptable to remove just the individual execution statements. Also, if a pin is connected to a power node and there is a vector that drives that pin to the same logic level as the power node, then that vector is not in conflict and is allowed to be executed.</a></div>
+      <div class="Body"><a name="1008572">For sequential devices, the digital program generator cannot simply discard individual statements: program logic may be such that some later statement relies on the states that should have been set by a statement that was removed. This is why, for sequential devices, the digital program generator remove the complete unit containing the conflicting vector execution statement.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

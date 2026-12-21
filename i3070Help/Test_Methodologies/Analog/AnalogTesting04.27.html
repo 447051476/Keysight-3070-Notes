@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Using External Instrumentation</title>
+    <link rel="StyleSheet" href="css/AnalogTesting04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.01.html#">Analog Functional and Mixed Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.02.html#">Analog Functional Testing</a> &gt; Using External Instrumentation</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1002775">Using External Instrumentation</a></div>
+      <div class="Body"><a name="1002776">The test system provides two functional ports per module for connecting external sources and detectors. The external buses are multiplexed to the Pin Cards in such a way that only one of each pair of ports can be used on any one Pin Card. To use a functional port you must have at least two Pin cards.</a></div>
+      <div class="Body"><a name="1002779">The external instruments are connected to the device under test with the </a><span class="Code">connect</span> (ANALOG) and <span class="Code">clear connect</span> (ANALOG) statements.</div>
+      <div class="Body"><a name="1002780">The external instrument is specified by its corresponding functional port name that describes the instrument, such as </a><span class="Code">freq_counter</span>.</div>
+      <div class="Body"><a name="1002783">The functional ports must be declared in both the testhead configuration file and the board configuration file. The instruments connected to these ports must be declared in the board configuration file with the </a><span class="Code">connect</span> (CONFIGURATION) statement. This allows the external devices to be used as though they were a physical part of the system.</div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.27.html#1002789', '');" title="Using External Instrumentation" name="1002786">Example&nbsp;4-14</a></span> contains an example of a module description from a board configuration file that declares a DC source connected to functional port <span class="Code">ext1</span> and an external voltmeter connected to functional port <span class="Code">ext2</span>.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-14	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1002789">Example of a module description</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1002790">module 2</a></div>
+      <div class="Code_full"><a name="1002791">&nbsp;&nbsp;cards 1 asru</a></div>
+      <div class="Code_full"><a name="1002792">&nbsp;&nbsp;cards 2 to 5 hybrid</a></div>
+      <div class="Code_full"><a name="1002793">&nbsp;&nbsp;cards 6 control</a></div>
+      <div class="Code_full"><a name="1002794">&nbsp;&nbsp;ports ext1, ext2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Declares external ports 1 &amp; 2.</a></div>
+      <div class="Code_full"><a name="1002795">&nbsp;&nbsp;connect "dcsource" signal to ext1&nbsp;&nbsp;! Assigns "dcsource" to external port ext1.</a></div>
+      <div class="Code_full"><a name="1002796">&nbsp;&nbsp;connect "dvm" signal to ext2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Assigns "dvm" to external port ext2.</a></div>
+      <div class="Code_full"><a name="1002797">end module</a></div>
+      <div class="Bottom_line_full"><a name="1002798">&nbsp;</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.27.html#1002804', '');" title="Using External Instrumentation" name="1002801">Example&nbsp;4-15</a></span> contains an example of an analog functional test that uses an external DC voltage source called <span class="Code">dcsource</span> and an external voltmeter called <span class="Code">dvm</span>.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-15	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1002804">Example of using an external DC voltage source</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1002805">test powered analog; Result</a></div>
+      <div class="Code_full"><a name="1002806">&nbsp;&nbsp;clear connect "dcsource" to "node_1"; "dvm" to "node_2"</a></div>
+      <div class="Code_full"><a name="1002807">&nbsp;&nbsp;pause&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Return to BT-Basic to program the external instruments. </a></div>
+      <div class="Code_full"><a name="1002808">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Set up and turn on the source, wait for the source and circuit</a></div>
+      <div class="Code_full"><a name="1002809">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! to settle, take the measurement with the dvm, and return to </a></div>
+      <div class="Code_full"><a name="1002810">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! this test with the "test cont" statement.</a></div>
+      <div class="Code_full"><a name="1002811">&nbsp;&nbsp;report analog 5.05, 5, Result</a></div>
+      <div class="Code_full"><a name="1002812">end test</a></div>
+      <div class="Bottom_line_full"><a name="1002813">&nbsp;</a></div>
+      <div class="Body"><a name="1002814">To connect external instrumentation to the test system, you can use the AccessPlus Card (Mux system) or the optional Utility Card (Mux and UnMux).</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

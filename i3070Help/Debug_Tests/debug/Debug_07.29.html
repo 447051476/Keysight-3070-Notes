@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Changing the States of Drivers and Receivers</title>
+    <link rel="StyleSheet" href="css/Debug_07.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Debug_07.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Debug_toc.html#">Using the Engineer Test Interface</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.01.html#">Debugging Digital Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.22.html#">Debugging Tests by Changing Parameters</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.26.html#">Changing Vectors</a> &gt; Changing the States of Drivers and Receivers</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1001134">Changing the States of Drivers and Receivers</a></div>
+      <div class="Body"><a name="1001136">The </a><span class="Code">set driver state on</span> and <span class="Code">set receiver state on</span> statements modify the driver or receiver state on a specified node or pin for one or more machine vectors.</div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1001142"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1001144">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1001146">These statements require free space in the directory RAM, sequence RAM and pin RAM. Use the </a><span class="Code">debug status</span> statement to determine how much RAM space is available.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1001148">A state can be set to </a><span class="Code">0</span>, <span class="Code">1</span>, <span class="Code">L</span>, <span class="Code">H</span>, <span class="Code">X</span> or <span class="Code">Z</span> for a specific machine vector or for a group of machine vectors. You cannot modify no-op vectors using these statements.</div>
+      <div class="Body"><a name="1001149">Here are some examples. The following statement modifies a single machine vector (number 45):</a></div>
+      <div class="Code"><a name="1001150">set driver state on node "Add3" to "1" at 45</a></div>
+      <div class="Body"><a name="1001151">The next statement sets a state over a set of twenty contiguous machine vectors, starting at machine vector number 41:</a></div>
+      <div class="Code"><a name="1001152">set receiver state on pin 6 to "0" at 41, 60</a></div>
+      <div class="Body"><a name="1001153">The next statement uses the </a><span class="Code">all</span> option to set a pin to a single state over the entire test:</div>
+      <div class="Code"><a name="1001154">&nbsp;&nbsp;set receiver state on device "DAC1" pin "3" <br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "1" at all</a></div>
+      <div class="Body"><a name="1001155">This sets the receiver state on pin 3 of a device named </a><span class="Code">DAC1</span> to 1 for the entire test. </div>
+      <div class="Body"><a name="1001156">To prevent changes in the state of a driver or receiver from affecting subsequent vectors, the vector following the modified vector is automatically modified. This procedure is called </a><span class="Code">vector + 1</span> patching. The <span class="Code">off</span> option of the <span class="Code">set driver state on</span> and <span class="Code">set receiver state on</span> statements, prevents <span class="Code">vector + 1</span> patching. To understand whether or not you want to use this option, you must understand the keep/toggle compression algorithm the test system uses to store large sets of vectors (see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.081.html#', '');" title="Storing Large Sets of Vectors">Storing Large Sets of Vectors</a></span> in <span class="Emphasis">Digital Testing</span>). </div>
+      <div class="Body"><a name="1001162">For example, suppose the following vector states represent the signal on a pin over time:</a></div>
+      <div class="Code"><a name="1001163">&nbsp;&nbsp;&nbsp;10011000101</a></div>
+      <div class="Body"><a name="1001164">This sequence is represented in hardware by the following pattern:</a></div>
+      <div class="Code"><a name="1001165">&nbsp;&nbsp;&nbsp;1TKTKTKKTTT</a></div>
+      <div class="Body"><a name="1001166">If the state of vector 3 is changed from a 0 to a 1, then the vector states become:</a></div>
+      <div class="Code"><a name="1001167">&nbsp;&nbsp;&nbsp;1T1TKTKKTTT</a></div>
+      <div class="Body"><a name="1001168">Converting this pattern to absolute states the following signal results:</a></div>
+      <div class="Code"><a name="1001169">&nbsp;&nbsp;&nbsp;10100111010</a></div>
+      <div class="Body"><a name="1001170">If you compare the absolute states of the original vector pattern to the resulting vector pattern, you will notice the states following vector 3 have been toggled. To compensate for this a patch on vector 4 (vector + 1) is automatically performed by inverting the state of vector 4 from a </a><span class="Code">T</span> to a <span class="Code">K</span>. If vector 4 had been represented in the hardware as an absolute state, then no patching on vector 4 would have occurred.</div>
+      <div class="Body"><a name="1001171">In some cases you may define vectors using keeps and toggles in the VCL source and may want to retain these states. If you do not want the </a><span class="Code">vector&nbsp;+&nbsp; 1</span> patching to occur, an <span class="Code">off</span> option is available to suppress the <span class="Code">vector&nbsp;+&nbsp;1</span> patching. For example,</div>
+      <div class="Code"><a name="1001172">&nbsp;&nbsp;&nbsp;set driver state on node "IN_4" <br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "1" at 45; off</a></div>
+      <div class="Body"><a name="1001173">sets the driver state of node </a><span class="Code">IN_4 to 1</span> at machine vector 45 and suppresses patching of vector 46. </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Faster Tests with the Flash70 Algorithm</title>
+    <link rel="StyleSheet" href="css/FlashProg_3digital.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FlashProg_3digital.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="FlashProgramming_toc.html#">Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_3digital.1.html#">Flash70 Digital Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_3digital.4.html#">Flash70 </a> &gt; Faster Tests with the Flash70 Algorithm</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1003216">Faster Tests with the Flash70 Algorithm</a></div>
+      <div class="Body"><a name="1003217">Flash70 utilizes an algorithm that improves the speed of programming flash devices. This improvement is the result of vector expansion. Vector expansion differs from the standard flash algorithm in the following way. With the standard flash compiler, pin RAM is used to store the combinations of ones and zeros needed to program data. Since pin RAM is only 8k, the time required to reload data becomes detrimental to flash programming performance. For example, a 35 pin address and data bus has 2</a><span class="Superscript">35 </span>possible binary combinations to hold address and data information. Potentially, up to 34 gigabits of information are needed to program the device. Theoretically, if the data file is perfectly random, the pin RAM must be reloaded 4,000 times to program all the combinations (34Gb/8k = 4,000 Pin RAM reloads).</div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1003223"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1003225">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1003227">It is not necessary to know the internal details of the Flash70 algorithm to program flash devices. Read this section if you want to learn why the Flash70 algorithm is faster. </a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1003229">The Flash70 algorithm eliminates the time consuming need to reload pin RAM. Flash70 vector expansion divides the data into more easily managed chunks by programming eight to ten pins at a time. The pin RAM required to contain every combination for eight to ten pins is only 2</a><span class="Superscript">8</span> to 2<span class="Superscript">10</span> bits (i.e. 256 to 1024 combinations). Since the required memory is less than the 8K of pin RAM available, programming a device becomes a matter of loading the Pin RAM once with every combination possible for the smaller sections, and then using Control XTP Sequence RAM to organize the data.</div>
+      <div class="Body"><a name="1003230">The Flash70 algorithm expands one vector into a multiple vector execution sequence. Some data records may require several vectors to implement programming completely, since multiple vectors are executed for one dynamic vector. The execution rate for the subvectors is 80ns per vector. In the example below, a single 160ns dynamic vector will become four 80ns vectors. The dynamic vector completes its cycle in 320ns while all other vectors operate at the user-selected vector cycle.</a></div>
+      <div class="Body"><a name="1003231">To better understand vector expansion, consider the following, drive only, example.</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003232">Vector expansion</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1003233">Data to be programmed (from data file):</a></div>
+      <div class="Code"><a name="1003234">Address_19:&nbsp;&nbsp;"000 0000 1010 1111 0101"&nbsp;&nbsp;&nbsp;Data_16: "1001 1100 0100 0010"</a></div>
+      <div class="Body"><a name="1003235">The execute statement:</a></div>
+      <div class="Code"><a name="1003236">execute Keep_control drive data Address_19 drive data Data_16</a></div>
+      <div class="Bottom_line"><a name="1003237">&nbsp;</a></div>
+      <div class="Body"><a name="1003238">The execution statement above expands the address information to multiple vectors. </a><span class="Code">Keep_control</span> specifies that the state of some of the pins from the previous sector remains unchanged. Each vector cycle changes only part of the data on the bus (between 8 to 10 bits). On the final vector cycle, the flash device receives the complete record.</div>
+      <div class="Body"><a name="1003239">Flash70 creates a four vector execution sequence from the single data record. In the example above, the execution sequence expands in the following order:</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003241">Flash70 dynamic vector expansion</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1003280"><img class="Default" src="images/FlashProg_3digital.6.2.png" width="519" height="221" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Bottom_line"><a name="1003281">&nbsp;</a></div>
+      <div class="Body"><a name="1003282">The Flash70 algorithm programs the entire device by transferring data records section by section to the data bus in the following order:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003283">Drive Vector 1: 10 high order address bits</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003284">Drive Vector 2:&nbsp;&nbsp; 9 low order address bits</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003285">Drive Vector 3:&nbsp;&nbsp; 8 high order data bits</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003286">Drive Vector 4:&nbsp;&nbsp; 8 low order data bits</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003287">On the final vector, WE# is asserted to program the entire address and data information to the flash device</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1003288">For example, WE# or OE# are offset from the expanded vector in which they are active, proportional to the user vectors. Final control lines are driven in the last vector to meet DUT requirements. Since there are no receives in this statement, the 6 MHz hybrid card receive limitations are not encountered.</a></div>
+      <div class="Body"><a name="1003289">Data read sequences depend on the multiple vector algorithm to create the vectors which comply with the 6 MHz hybrid card limitations. All control lines are driven in the second address vector. The DUT has at least one vector to settle its outputs before the receive vector is active. If more than one receive vector is executed, the only read receive is on the last vector. </a></div>
+      <div class="Body"><a name="1003290">Other notes concerning the Flash70 algorithm:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003291">The receive delay should always be set to 100ns or less. The vector cycle should be less than 160ns. The Flash70 compiler uses offsets for the receive delay. If the delay setting is greater than these values, offsets cannot be used. In this case, each of the expanded vectors operate at the user defined vector speed.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003292">RAM behind the pins is loaded with fixed, static data.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003293">Sequence RAM dynamically controls the sequence of the data applied to pin RAM.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003294">The number of data and address pins on the data bus determines the quantity of vectors expanded. This process is controlled by the sequence RAM. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4"><a name="1003296">Obtaining 12MHz Speed on 6MHz Cards</a></div>
+      <div class="Body"><a name="1003297">With Flash70, if you have double density 6 MHz hybrid cards in your system, it is possible to achieve additional improvement in programming speed. Flash70 enables some users to program at rates faster than the 160 ns specification indicates. With good fixturing and fast memory, 80 ns vector cycle time may be achievable. Since vector execution is very fast in flash programming, the faster cycling can improve programming performance significantly.</a></div>
+      <div class="Body"><a name="1003298">The 6 MHz hybrid cards are unable to drive signals to a device and receive output is less than 160 ns. The flash libraries are designed to drive and receive on different vectors to avoid violating the 6 MHz hybrid card specifications. The Flash70 compiler allows up to 80&nbsp;ns vector cycles when you override the board configuration to optimize overall programming times, even on 6 MHz cards. </a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 3-1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1003300">Flash library vector cycle</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1003304"><img class="Default" src="images/flash_vector_cycle.png" width="480" height="298" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_3digital.6.html#1003300', '');" title="Faster Tests with the Flash70 Algorithm" name="1003308">Figure&nbsp;3-1</a></span> shows a standard programming sequence with the required device bus cycles. Observe the in-circuit test drive and receive requirements. Note that the changes of inputs do not coincide with data receive vectors. This means that the test will never be required to change driven data and received data on the same vector. Since this is the case for programming tests, using 80 ns vector cycles on an UnMux system does not violate the specifications. This is why Flash70 allows you to override the system configuration. If you choose to override the system configuration on any test but the <span class="Code">program test</span> or <span class="Code">verify test</span>, the specification will be violated and the test cannot be expected to operate.</div>
+      <div class="Body"><a name="1003313">The Flash70 algorithm can operate at up to 160 ns vector cycles (80 ns on the Mux system). Improving programming speed is a matter of trial and error. The flash programming libraries specify a vector cycling time that has been proven in the Keysight lab environment. This vector time, however, is not guaranteed, because the speed at which VCL tests can program depends heavily on fixturing. Efficient fixturing can reduce the time specified. The fastest vector cycle used cannot be less than 80 ns. </a></div>
+      <div class="Body"><a name="1003320">To improve the speed of your flash programming, try these procedures:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003321">Enable Flash70 in the board configuration file and VCL test files. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_inner"><a name="1003322">Enter </a><span class="Code">enable flash70</span> in the board <span class="Code">config</span> file. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_inner"><a name="1003323">At the beginning of the Declaration section, enter the </a><span class="Code">flash</span> statement in the <span class="Code">verify</span> and <span class="Code">program</span> test files for the DUT.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003324">Before attempting to maximize the speed, make sure the flash device programs as expected based on the library definitions provided. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003325">In the VCL test, reduce the vector cycle time to 160 ns (80 ns on the Mux system)and the receive delay to less than 160&nbsp;ns (80 ns on the Mux system).</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003334">For example, in the </a><span class="Code">program</span> test for the Intel 28f160 on an UnMux system, the following VCL statements appear:</div>
+      <div class="Code"><a name="1003336">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vector cycle 500ns</a></div>
+      <div class="Code"><a name="1003337">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;receive delay 400ns</a></div>
+      <div class="Body_indented"><a name="1003338">In this case, you would change the vector cycle to 160 ns and the receive delay to 130 ns.</a></div>
+      <table class="Note" style="text-align: left; width: 375.8292pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1003344"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1003346">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 293.0292pt">
+            <div class="Note_text"><a name="1003348">The receive delay must always be less than the vector cycle time. </a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003350">Compile and run the test on the device to be programmed.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_inner"><a name="1003351">Either the flash device programs successfully, or</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_inner"><a name="1003352">If the flash device does not program successfully, increase the vector cycle and receive delay times until it does. In many cases, vector cycles can be faster than 160ns.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1003358"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1003360">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1003362">In rare cases, the vector cycle specified in the VCL library test is too fast for reliable programming. If this occurs, the vector cycle time should be increased beyond the library recommendation.</a></div>
+          </td>
+        </tr>
+      </table>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

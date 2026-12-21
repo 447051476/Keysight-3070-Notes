@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Test 3410</title>
+    <link rel="StyleSheet" href="css/diags_hyb_anlgplus_3000.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "diags_hyb_anlgplus_3000.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Diagnostics_toc.html#">Diagnostics</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="diags_hyb_anlgplus_3000.001.html#">HybridPlus and AnalogPlus Pin Card Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="diags_hyb_anlgplus_3000.054.html#">Format Chip</a> &gt; Test 3410</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1019200">Test 3410</a></div>
+      <div class="Head_4"><a name="1019201">Verify Driver Data from ADRV and Format Chip</a></div>
+      <div class="Body"><a name="1019202">This test verifies that the format chip can drive and receive data on each channel.</a></div>
+      <div class="Body"><a name="1019203">Subtests 0 to 127 are grouped in eight sections (eight channels) of 16. Of the 16 subtests for each channel, eight use the ADRV0 and ADRV1 lines from the Module Control Card to set driver data on the Pin Card; the other eight use data from the format chip’s flip-flops, FF1 and FF2. After driving the data, each subtest reads 1’s and 0’s from the receiver GTL and GTH lines. The receiver data are returned to the Module Control Card via the ARCV0 line.</a></div>
+      <div class="Body"><a name="1019204">Test 3410 runs 16 types of subtests, affecting eight channels. Each subtest type repeats every 16 subtests. Given the following table and the description of the first 16 subtests, you can determine the function and channel for any subtest.</a></div>
+      <div class="Body"><a name="1019208">For example, </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fdgn\u002Fdiags_hyb_anlgplus_3000.055.html#1019213', '');" title="Test 3410">Table&nbsp;5-38</a></span> shows that subtest 67 affects driver channel E. You can figure subtest 67’s function by dividing the subtest number by 16 (recall each subtest type repeats every 16 subtests); the remainder of the division is the subtest type: <br />&nbsp;&nbsp;67/16 = 4, remainder = 3</div>
+      <div class="Body"><a name="1019209">Subtest 67, like subtest 3, sends a 0 from ADRV0 and checks the receiver GTL line.</a></div>
+      <table class="Ruled_with_title" style="text-align: left; width: 482.40000000000003pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table 5-38	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1019213">T3410 subtest driver channels</a></div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1019229">Channel A</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1019231">Channel B</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1019233">Channel C</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1019235">Channel D</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1019237">Channel E</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1019239">Channel F</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1019241">Channel G</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1019243">Channel H</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top" colspan="8">
+            <div class="Table_-_head"><a name="1019245">Page A</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019261">0a-15a</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019263">16a-31a</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019265">32a-47a</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019267">48a-63a</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019269">64a-79a</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019271">80a-95a</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019273">96a-111a</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019275">112a-127a</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top" colspan="8">
+            <div class="Table_-_head"><a name="1019277">Page B</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019293">0b-15b</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019295">16b-31b</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019297">32b-47b</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019299">48b-63b</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019301">64b-79b</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019303">80b-95b</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019305">96b-111b</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019307">112b-127b</a></div>
+          </td>
+        </tr>
+      </table>
+      <table class="Ruled_with_title" style="text-align: left; width: 356.39928pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table 5-39	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1019311">&nbsp;</a></div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1019315">Subtest</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1019317">Function</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019319">0</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019321">Send a 1 from ADRV0 and check receiver GTH data: Channel &lt;c&gt;</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019323">1</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019325">Send a 1 from ADRV0 and check receiver GTL data: Channel &lt;c&gt;</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019327">2</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019329">Send a 0 from ADRV0 and check receiver GTH data: Channel &lt;c&gt;</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019331">3</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019333">Send a 0 from ADRV0 and check receiver GTL data: Channel &lt;c&gt;</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019335">4</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019337">Send a 1 from ADRV1 and check receiver GTH data: Channel &lt;c&gt;</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019339">5</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019341">Send a 1 from ADRV1 and check receiver GTL data: Channel &lt;c&gt;</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019343">6</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019345">Send a 0 from ADRV1 and check receiver GTH data: Channel &lt;c&gt;</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019347">7</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019349">Send a 0 from ADRV1 and check receiver GTL data: Channel &lt;c&gt;</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019351">8</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019353">Send a 1 from FF1 and check receiver GTH data: Channel &lt;c&gt;</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019355">9</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019357">Send a 1 from FF1 and check receiver GTL data: Channel &lt;c&gt;</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019359">10</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019361">Send a 0 from FF1 and check receiver GTH data: Channel &lt;c&gt;</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019363">11</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019365">Send a 0 from FF1 and check receiver GTL data: Channel &lt;c&gt;</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019367">12</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019369">Send a 1 from FF2 and check receiver GTH data: Channel &lt;c&gt;</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019371">13</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019373">Send a 1 from FF2 and check receiver GTL data: Channel &lt;c&gt;</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019375">14</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019377">Send a 0 from FF2 and check receiver GTH data: Channel &lt;c&gt;</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019379">15</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1019381">Send a 0 from FF2 and check receiver GTL data: Channel &lt;c&gt;</a></div>
+          </td>
+        </tr>
+      </table>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Using The Arbitrary Waveform Generator</title>
+    <link rel="StyleSheet" href="css/AnalogTesting04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.01.html#">Analog Functional and Mixed Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.02.html#">Analog Functional Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.17.html#">Setting Up a Source</a> &gt; Using The Arbitrary Waveform Generator</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1002282">Using The Arbitrary Waveform Generator</a></div>
+      <div class="Body"><a name="1002284">Use the arbitrary waveform generator source (ARB) to apply waveforms other than sine, square, or triangle, to the device or circuit under test. You set up the ARB source with the </a><span class="Code">source</span> (ANALOG) statement and define the waveform with voltage values (samples) in an array or in an analog data block.</div>
+      <div class="Body"><a name="1002285">Remember that data blocks are automatically global to the analog test; that is, they can be used in the test level and the subtest level without declaring them as global. Numeric arrays, however, must be declared as global to be used in both the test and subtest levels.</a></div>
+      <div class="Body"><a name="1002286">Use the </a><span class="Code">source</span> statement to specify the ARB source and appropriate options. The options for the ARB source are shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.19.html#1002295', '');" title="Using The Arbitrary Waveform Generator">Table&nbsp;4-7</a></span>.</div>
+      <table class="Ruled_with_title" style="text-align: left; width: 483.10992pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table 4-7	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1002295">Options for the ARB </a><span class="Code">source</span> statement&nbsp;</div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002300">Option</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002302">Description</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002304">digital</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002306">Sets the source to receive a digital trigger.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002308">icompliance</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002310">Specifies the current compliance.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002312">on</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002314">Turns the source on immediately.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002316">samples &lt;value&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002318">Specifies the number of samples in the array or data block. This value can be 1024 or 4096 if the </a><span class="Code">single step</span> option is NOT used. If the <span class="Code">single step</span> option IS used, the value can range from 1 to 1024 (the number of samples must match the number of digital triggers). In either case, if no value is included, the source assumes 1024 samples.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002320">repetition &lt;value&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002322">Specifies how many times each second the entire waveform is to be repeated (frequency in Hertz). This value can be from 1 to 32768 for waveforms consisting of 1024 samples. This value can be from 1 to 8192 for waveforms consisting of 4096 samples. In either case, if no value is included, the source assumes 512 repetitions.</a></div>
+            <div class="Table_-_row"><a name="1002323">Note that the output is controlled by a two-pole filter with a 3db bandwidth at 120KHz.</a></div>
+            <div class="Table_-_row"><a name="1002324">This option cannot be used with the </a><span class="Code">single step</span> option.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002326">terminated &lt;value&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002328">Specifies the value of the resistor (in ohms) that is in series with the source. The value can be 5, 50, 500, or 5K. If no value is specified, the value is 50.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002330">single step</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002332">Instructs the ARB source to </a><span class="Code">single step</span> through the voltage samples. The source samples the next value each time it receives a digital trigger. The number of samples must match the number of digital triggers.</div>
+            <div class="Table_-_row"><a name="1002333">This option requires the </a><span class="Code">digital</span> option.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002335">voltages &lt;data id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002337">Specifies the array or analog data block that contains the voltage samples. If the voltage samples are in an array, &lt;data id&gt; is a label that identifies the array. If the voltage samples are in an analog data block, &lt;data id&gt; is a string expression that identifies the data block.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1002341">If you use an array to define the waveform, it must be a one-dimensional numeric array. The array can have up to 32767 elements.</a></div>
+      <div class="Body"><a name="1002344">When dimensioning the array, be aware that if you specify only the length of the array, not the starting number, the starting number is 0. For example:</a></div>
+      <div class="Code"><a name="1002345">&nbsp;&nbsp;dim Waveform (100)</a></div>
+      <div class="Body"><a name="1002346">dimensions an array that has 101 elements starting at 0.</a></div>
+      <div class="Body"><a name="1002347">The array can be dimensioned in BT-Basic and passed to the analog test as shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.19.html#1002352', '');" title="Using The Arbitrary Waveform Generator">Example&nbsp;4-5</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1002352">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1002353">Testplan:</a></div>
+      <div class="Code"><a name="1002354">dim WaveForm (1:1024)</a></div>
+      <div class="Code"><a name="1002355">test "Ana_Func_Test"; WaveForm (*)</a></div>
+      <div class="Body"><a name="1002356">Analog Test:</a></div>
+      <div class="Code"><a name="1002357">test powered analog; WaveForm (*)</a></div>
+      <div class="Code"><a name="1002358">&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1002359">&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1002360">&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1002361">end test</a></div>
+      <div class="Bottom_line"><a name="1002362">&nbsp;</a></div>
+      <div class="Body"><a name="1002363">Or, the array can be dimensioned in the analog test. Arrays and analog data blocks must be defined immediately following the test powered statement as shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.19.html#1002368', '');" title="Using The Arbitrary Waveform Generator">Example&nbsp;4-6</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1002368">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1002369">Testplan:</a></div>
+      <div class="Code"><a name="1002370">test powered analog</a></div>
+      <div class="Code"><a name="1002371">&nbsp;&nbsp;dim WaveForm (1:1024)</a></div>
+      <div class="Code"><a name="1002372">&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1002373">&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1002374">&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1002375">end test</a></div>
+      <div class="Body"><a name="1002376">Analog Test:</a></div>
+      <div class="Code"><a name="1002377">test powered analog</a></div>
+      <div class="Code"><a name="1002378">&nbsp;&nbsp;data</a></div>
+      <div class="Code"><a name="1002379">&nbsp;&nbsp;&nbsp;&nbsp;values 0.0, 0.5, 1.0, 1.5</a></div>
+      <div class="Code"><a name="1002380">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...</a></div>
+      <div class="Code"><a name="1002381">&nbsp;&nbsp;end data</a></div>
+      <div class="Code"><a name="1002382">&nbsp;&nbsp;&nbsp;&nbsp;...</a></div>
+      <div class="Code"><a name="1002383">end test</a></div>
+      <div class="Bottom_line"><a name="1002384">&nbsp;</a></div>
+      <div class="Body"><a name="1002385">If the array contains fewer samples than are specified by the </a><span class="Code">samples</span> option in the <span class="Code">source</span> statement, the source assumes values of 0 (zero) for the remaining samples. If the array contains more samples than are specified in the <span class="Code">samples</span> option, the extra values are ignored.</div>
+      <div class="Body"><a name="1002386">If you use an analog data block to define the waveform, it must be defined in the analog test immediately following the </a><span class="Code">test powered</span> statement. An analog data block is defined with the <span class="Code">data</span>, <span class="Code">end data</span>, and <span class="Code">values</span> statements.</div>
+      <div class="Body"><a name="1002389">The voltage values (samples) in the data block can range from –10.0 to 10.0.</a></div>
+      <div class="Body"><a name="1002390">The analog data block must contain the same number of samples as are specified in the </a><span class="Code">source</span> statement. See <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.19.html#1002395', '');" title="Using The Arbitrary Waveform Generator">Example&nbsp;4-7</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><span class="Code"><a name="1002395">source</a></span> statement example</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002396">test powered analog</a></div>
+      <div class="Code"><a name="1002397">&nbsp;&nbsp;data "WaveForm"</a></div>
+      <div class="Code"><a name="1002398">&nbsp;&nbsp;&nbsp;&nbsp;values 0.0, 0.5, 1.0, 1.5, 2.0, 2.5</a></div>
+      <div class="Code"><a name="1002399">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1002400">&nbsp;&nbsp;&nbsp;&nbsp;values 0.0, -0.5, -1.0, -1.5, -2.0, -2.5</a></div>
+      <div class="Code"><a name="1002401">&nbsp;&nbsp;end data</a></div>
+      <div class="Code"><a name="1002402">&nbsp;&nbsp;connect s to "Node_1"</a></div>
+      <div class="Code"><a name="1002403">&nbsp;&nbsp;connect i to "Node_2"; l to "Node_3"</a></div>
+      <div class="Code"><a name="1002404">&nbsp;&nbsp;source arb, samples 1024, repetition 512, voltages "WaveForm", on</a></div>
+      <div class="Code"><a name="1002405">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; .&nbsp;&nbsp;.&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1002406">end test</a></div>
+      <div class="Bottom_line"><a name="1002407">&nbsp;</a></div>
+      <div class="Body"><a name="1002408">There are three ways to create a data block or array with the voltage samples:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002409">Manually type the data.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002410">Write a BT-Basic program to create the values; then manually edit the file to the correct format with the </a><span class="Code">data</span>, <span class="Code">values</span>, and <span class="Code">end data</span> statements. For example:</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002411">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign @Wave to "wave_data"</a></div>
+      <div class="Code"><a name="1002412">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;D=-.01</a></div>
+      <div class="Code"><a name="1002413">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for I = 1 to 250</a></div>
+      <div class="Code"><a name="1002414">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A=D+.01</a></div>
+      <div class="Code"><a name="1002415">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;B=A+.01</a></div>
+      <div class="Code"><a name="1002416">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;C=B+.01</a></div>
+      <div class="Code"><a name="1002417">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;D=C+.01</a></div>
+      <div class="Code"><a name="1002418">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;output @Wave;A, B, C, D</a></div>
+      <div class="Code"><a name="1002419">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next I</a></div>
+      <div class="Code"><a name="1002420">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A=0 | B=0 | C=0 | D=0</a></div>
+      <div class="Code"><a name="1002421">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for L = 1 to 6</a></div>
+      <div class="Code"><a name="1002422">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;output @Wave;A, B, C, D</a></div>
+      <div class="Code"><a name="1002423">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next L</a></div>
+      <div class="Code"><a name="1002424">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign @Wave to *</a></div>
+      <div class="Body_indented"><a name="1002425">The following file segment represents the file produced by the above program. The file contains one period of a ramp waveform with 1000 data points from 0 to 10. The last 24 data points are 0.</a></div>
+      <div class="Code"><a name="1002426">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.01&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.02&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.03</a></div>
+      <div class="Code"><a name="1002427">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.04&nbsp;&nbsp;&nbsp;&nbsp;.05&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.06&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.07</a></div>
+      <div class="Code"><a name="1002428">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1002429">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;9.97&nbsp;&nbsp;&nbsp;&nbsp;9.98&nbsp;&nbsp;&nbsp;&nbsp;9.99&nbsp;&nbsp;&nbsp;&nbsp;10</a></div>
+      <div class="Code"><a name="1002430">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1002431">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;0</a></div>
+      <div class="Body_indented"><a name="1002433">Now edit the file to add the data block statements and commas (,) between the values. Then merge the file into the analog test file. For example:</a></div>
+      <div class="Code"><a name="1002434">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data "WaveForm"</a></div>
+      <div class="Code"><a name="1002435">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;values 0, .01, .02, .03</a></div>
+      <div class="Code"><a name="1002436">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;values .04, .05, .06, .07</a></div>
+      <div class="Code"><a name="1002437">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1002438">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;values 9.97, 9.98, 9.99, 10</a></div>
+      <div class="Code"><a name="1002439">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1002440">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;values 0, 0, 0, 0</a></div>
+      <div class="Code"><a name="1002441">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end data</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002443">Use an external program or instrument.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.19.html#1002449', '');" title="Using The Arbitrary Waveform Generator" name="1002446">Example&nbsp;4-8</a></span> contains an example of an analog test that uses the ARB to apply the waveform specified by the analog data block “WaveForm.” The <span class="Code">measure</span> statement stores the results in an array called <span class="Code">Results</span>, and compares the results to data blocks that contain the high limits and low limits.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1002449">Example of the ARB applying the waveform specified by the analog data block</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1002450">test powered analog</a></div>
+      <div class="Code_full"><a name="1002451">&nbsp;&nbsp;data "WaveForm"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Data block that contains the 1024</a></div>
+      <div class="Code_full"><a name="1002452">&nbsp;&nbsp;&nbsp;&nbsp;values 0.0, 0.5, 1.0, 1.5, 2.0, 2.5&nbsp;&nbsp;! values that define the waveform.</a></div>
+      <div class="Code_full"><a name="1002453">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002454">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002455">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002456">&nbsp;&nbsp;end data</a></div>
+      <div class="Code_full"><a name="1002457">&nbsp;&nbsp;data "HiLimits"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Data block that contains the 1024</a></div>
+      <div class="Code_full"><a name="1002458">&nbsp;&nbsp;&nbsp;&nbsp;values 0.5, 1.0, 1.5, 2.0, 2.5, 3.0&nbsp;&nbsp;! values that define the high limits.</a></div>
+      <div class="Code_full"><a name="1002459">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002460">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002461">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002462">&nbsp;&nbsp;end data</a></div>
+      <div class="Code_full"><a name="1002463">&nbsp;&nbsp;data "LoLimits"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Data block that contains the 1024</a></div>
+      <div class="Code_full"><a name="1002464">&nbsp;&nbsp;&nbsp;&nbsp;values -0.5, 0.0, 0.5, 1.0, 1.5, 2.0&nbsp;! values that define the low limits.</a></div>
+      <div class="Code_full"><a name="1002465">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002466">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002467">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002468">&nbsp;&nbsp;end data</a></div>
+      <div class="Code_full"><a name="1002469">&nbsp;&nbsp;dim Results (1024)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Dimension the array for the results.</a></div>
+      <div class="Code_full"><a name="1002470">&nbsp;&nbsp;connect s to "Node_1"</a></div>
+      <div class="Code_full"><a name="1002471">&nbsp;&nbsp;connect i to "Node_2"; l to "Node_3"</a></div>
+      <div class="Code_full"><a name="1002472">&nbsp;&nbsp;source arb, samples 1024, repetition 1, voltages "Waveform", on</a></div>
+      <div class="Code_full"><a name="1002473">&nbsp;&nbsp;detector digitizer, expect 4.5, rising 0.2, interval 100u, samples 1024</a></div>
+      <div class="Code_full"><a name="1002474">&nbsp;&nbsp;measure "HiLimits", "LoLimits", Results(*)</a></div>
+      <div class="Code_full"><a name="1002475">end test</a></div>
+      <div class="Bottom_line_full"><a name="1002476">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

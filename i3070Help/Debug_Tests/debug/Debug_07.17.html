@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Sending Signals to the Debug Ports</title>
+    <link rel="StyleSheet" href="css/Debug_07.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Debug_07.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Debug_toc.html#">Using the Engineer Test Interface</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.01.html#">Debugging Digital Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.08.html#">Waveform and Logic Analysis</a> &gt; Sending Signals to the Debug Ports</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1000779">Sending Signals to the Debug Ports</a></div>
+      <div class="Body"><a name="1000785">The debug ports are three BNC connectors on the side of the testhead, labelled </a><span class="Code">sync</span>, <span class="Code">clock</span> and <span class="Code">data</span>. You can connect the ports to various resources in the system to send signals to external equipment. Three statements are associated with these ports:</div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1003024">add sync at</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1003040">dbconnect</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1000788">remove sync</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1000795">The </a><span class="Code">add sync at</span> statement associates a debug sync pulse with a specific vector and <span class="Code">remove sync</span> cancels the pulse. The <span class="Code">dbconnect</span> (debug connect) statement connects selected resources to the three ports.</div>
+      <div class="Body"><a name="1000796">As an example of how these signals might be used, suppose that you are currently debugging device U18 and suspect ringing on output pin 9. You decide that you want to look at the waveform on pin 9 resulting from vector number 56. One way to capture the waveform and see the ringing would be to run the test (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fdebug\u002FDebug_07.16.html#', '');" title="Executing the Test">Executing the Test</a></span>) and monitor the pin with an external instrument, such as a logic analyzer or a storage oscilloscope. To do this, you connect the instrument's data input to the <span class="Code">data</span> port, and the instrument's trigger input to the <span class="Code">sync</span> port. Then execute the following debug statements to set up the sync pulse, to connect the signal sources to the two ports, and to execute the test:</div>
+      <div class="Code"><a name="1000800">&nbsp;&nbsp;&nbsp;add sync at 56</a></div>
+      <div class="Code"><a name="1000801">&nbsp;&nbsp;&nbsp;dbconnect sync to debug sync</a></div>
+      <div class="Code"><a name="1000802">&nbsp;&nbsp;&nbsp;dbconnect data to device "U18" pin 9</a></div>
+      <div class="Code"><a name="1000803">&nbsp;&nbsp;&nbsp;execute to end</a></div>
+      <div class="Body"><a name="1000804">If you want to change the setup, you simply execute another statement. For instance,</a></div>
+      <div class="Code"><a name="1000805">&nbsp;&nbsp;&nbsp;add sync at 32</a></div>
+      <div class="Body"><a name="1000806">removes the sync pulse from vector 56 and associates it with vector 32. Similarly, </a></div>
+      <div class="Code"><a name="1000807">&nbsp;&nbsp;&nbsp;dbconnect data to device "U18" pin 12</a></div>
+      <div class="Body"><a name="1000808">disconnects pin 9 from the </a><span class="Code">data</span> port and connects pin&nbsp;12.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

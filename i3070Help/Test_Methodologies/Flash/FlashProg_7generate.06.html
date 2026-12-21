@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>OBP Production Programming Task Flow</title>
+    <link rel="StyleSheet" href="css/FlashProg_7generate.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FlashProg_7generate.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="FlashProgramming_toc.html#">Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_7generate.01.html#">Generating Flash Digital Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_7generate.05.html#">Locating Flash PDL and Test Directories</a> &gt; OBP Production Programming Task Flow</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1003404">OBP Production Programming Task Flow</a></div>
+      <div class="Body"><a name="1003407">The six library test models per flash device that the i3070 In-Circuit Test Software places in the </a><span class="Code">digital/</span> directory are used at some point during test development. The only required step for flash programming, however, is <span class="Code">program</span> (and <span class="Code">erase</span> if the part is not already blank). Often, unneeded library test models are not executed in the production test suite to save manufacturing time.</div>
+      <div class="Body"><a name="1003409">It is important to think about flash OBP programming tasks in two distinct phases: test development, and production. The first phase, test development, involves designing effective tests for your manufacturing requirements; whereas the production phase is used to program flash parts and verify that the data is correct during board test.</a></div>
+      <div class="Body"><a name="1003410">Once the test suite has been developed, production test strategies attempt to reduce the manufacturing time it takes to complete the programming during board test.This is usually accomplished by excluding tests like </a><span class="Code">verify</span> from the production test suite. For example, a <span class="Code">CRC</span> test could be substituted for verify in production. CRC tests are much faster and can effectively verify flash program accuracy, provided that the test suite has been developed correctly. The check ID test is useful for the software to ensure that the flash device installed is the one that appears in the board file. This test is used in the standard digital execution section to find manufacturing faults. See <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_8validate.05.html#', '');" title="The id Test">The id Test</a></span>.</div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1003419"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1003421">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1003426">To incorporate the CRC test as shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_7generate.06.html#1003429', '');" title="OBP Production Programming Task Flow">Figure&nbsp;7-2</a></span>, a known-good board with programmed flash devices is needed. Ideally, the known-good board flash devices should be programmed by a mechanism other than the program test to ensure reliable CRC verification.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 7-2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1003429">Flash programming flowchart for production</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1003433"><img class="Default" src="images/FlashProg_7generate.06.2.png" width="519" height="260" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

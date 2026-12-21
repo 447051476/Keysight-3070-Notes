@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Incorporating X-Tree Tests into the Board Test</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.53.html#">X-Tree Testing</a> &gt; Incorporating X-Tree Tests into the Board Test</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1005822">Incorporating X-Tree Tests into the Board Test</a></div>
+      <div class="Body"><a name="1005823">From a test development standpoint, tests for X-Tree devices are incorporated into a board test in a similar manner as tests for standard digital devices. </a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1005824">Create a setup digital library. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1005825">The library should define the pin assignments and disabling information for the device when operating in a normal or non-test mode. </a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1005826">Create an X-Tree digital library.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1005827">The library should identify the type of testability structure implemented and the inputs, output, and control pins associated with the testability structure when in test mode. No disabling information is included.    </a></div>
+      <div class="Body_indented"><a name="1005828">If the device has multiple testability structures or chains, an X-Tree digital library needs to be created for each testability structure including only the pins associated with testing or controlling the specific chain.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1005829">Create a Part Description Library. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1005830">The part description library is defined to reference the setup digital library to identify the necessary disabling information and normal operation of the device pins. </a></div>
+      <div class="Body_indented"><a name="1005831">The part description library is defined to reference one or more X-Tree digital libraries to identify the test structure type information for proper test vector generation and the test mode operation of the device pins.   </a></div>
+      <div class="Body"><a name="1005832">From a test generation standpoint, tests for X-Tree devices are also incorporated into a board test in a similar manner as tests for standard digital devices. One difference is that for X-Tree tests the program generators will also create the PCF vectors, taking into account the disabling and topology constraints of the board, that are needed to test X-Tree devices. The output will be standard VCL test sources. </a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

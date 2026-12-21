@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>safeguard &lt;type&gt; (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Ssyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Ssyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Ssyn.01.html#">S</a> &gt; safeguard &lt;type&gt; (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000162">safeguard &lt;type&gt; (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1000163">Title: SELECT SAFEGUARD LEVEL</a></div>
+      <div class="Body"><a name="1000166">The </a><span class="Code">safeguard &lt;type&gt;</span> statement sets the SAFEGUARD level to be applied to the digital tests. As can be seen from the syntax, below, the four levels are <span class="Code">all</span>, <span class="Code">digital</span>, <span class="Code">cool</span>, and <span class="Code">none</span> (off).</div>
+      <div class="Body"><a name="1000168">When digital tests are compiled, the compiler performs safety analysis based on the information in the safeguard file under the board directory, and on the information in the </a><span class="Code">board.o</span> file. The safety analysis routines determine the time-out for each test and cool‑down delays to be inserted between tests.</div>
+      <div class="Body"><a name="1000169">With </a><span class="Code">safeguard none</span>, no digital test will be prevented from running (inhibited) for safety reasons, and the cool‑down delays are not enforced. </div>
+      <div class="Body"><a name="1000170">With </a><span class="Code">safeguard cool</span>, no digital test is prevented from running (inhibited) for safety reasons, but the cool‑down delays are enforced. </div>
+      <div class="Body"><a name="1000171">With </a><span class="Code">safeguard digital</span>, a digital test will be inhibited if that test would damage either the device under test or an upstream digital device; in addition, the established cool‑down delays are enforced. </div>
+      <div class="Body"><a name="1000172">With </a><span class="Code">safeguard all</span>, a digital test will be inhibited if the device under test has any upstream, <span class="Code">non‑digital</span> devices connected to it (you can use this to determine if there are any such devices and then alter the testplan accordingly). <span class="Code">safeguard all</span> also inhibits tests for the same reasons that <span class="Code">safeguard digital </span>inhibits tests, and enforces the cool‑down delays. </div>
+      <div class="Body"><a name="1000173">The default safety level automatically switches to </a><span class="Code">safeguard all</span> whenever a new run of the testplan starts.</div>
+      <div class="Head_4"><a name="1000174">Syntax</a></div>
+      <div class="Code"><a name="1000175">&nbsp;&nbsp;safeguard all </a></div>
+      <div class="Code"><a name="1000176">&nbsp;&nbsp;safeguard digital </a></div>
+      <div class="Code"><a name="1000177">&nbsp;&nbsp;safeguard cool </a></div>
+      <div class="Code"><a name="1000178">&nbsp;&nbsp;safeguard none </a></div>
+      <div class="Head_4"><a name="1000179">Parameters</a></div>
+      <div class="Body"><a name="1000180">(none)</a></div>
+      <div class="Head_4"><a name="1000181">Example</a></div>
+      <div class="Code"><a name="1000182">&nbsp;&nbsp;safeguard all&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! safeguard all devices </a></div>
+      <div class="Code"><a name="1000183">&nbsp;&nbsp;safeguard digital&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! safeguard only digital devices </a></div>
+      <div class="Code"><a name="1000184">&nbsp;&nbsp;safeguard cool&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! turn off safeguard; enforce cool‑downs. </a></div>
+      <div class="Code"><a name="1000185">&nbsp;&nbsp;safeguard none&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! turn off all safeguard controls </a></div>
+      <div class="Head_4"><a name="1000186">General Information</a></div>
+      <div class="Body"><a name="1000187">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

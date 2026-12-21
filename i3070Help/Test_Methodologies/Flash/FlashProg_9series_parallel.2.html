@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Series Flash Topology Cluster Test Programming Model</title>
+    <link rel="StyleSheet" href="css/FlashProg_9series_parallel.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FlashProg_9series_parallel.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="FlashProgramming_toc.html#">Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_9series_parallel.1.html#">Series and Parallel Programming</a> &gt; Series Flash Topology Cluster Test Programming Model</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1004796">Series Flash Topology Cluster Test Programming Model</a></div>
+      <div class="Body"><a name="1004797">Although you can use two tests to program two devices on the same bus sequentially, it is easy to program two or more devices with one test. This test strategy sends all the programming commands to both devices at the same time. The dynamic vectors, which give each device the appropriate data, select one device. The last device to receive the programming data will be the first device to be polled if data polling is required. For best results, both source files should contain contiguous address locations. This way, only one address is required for programming both devices. An An example of a serial flash topology is shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_2design.11.html#', '');" title="A Series of Flash Devices Connected to a Single Data Bus">A Series of Flash Devices Connected to a Single Data Bus</a></span>.</div>
+      <table class="Caution" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1005175"><img class="Default" src="images/02-CAUTION.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1005177">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #fcc207; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1005211">FF stripping should be turned off with </a><span class="Code">generate flash inhibit data removal</span> to prevent the skipping of FF locations to lead to programming at the physical address called out by one of the data blocks. </div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1004812">The procedure for performing serial programming for a flash cluster topology is as follows:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1004813">Select one of the working program tests in the digital subdirectory to be the multi-device programming test. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004814"> Add the nodes that apply only to the other device(s) to the assign statements. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1004815">Most of the pins will have common nodes in this topology, so you should not need to add many. </a></div>
+      <div class="Code"><a name="1004816">&nbsp;&nbsp;&nbsp;&nbsp;assign CE_bar&nbsp;&nbsp;to pins 10 !&lt; original test</a></div>
+      <div class="Code"><a name="1004817">&nbsp;&nbsp;&nbsp;&nbsp;assign CE_bar_u9&nbsp;&nbsp;to nodes "U9_READ"</a></div>
+      <div class="Code"><a name="1004818">&nbsp;&nbsp;&nbsp;&nbsp;input CE_bar, CE_bar_u9</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004819">Add the node to each vector that sets that pin type.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1004820">Set it to the same value for every vector, except for the dynamic host vector. For this, keep the original vector intact, but add keeps for the new nodes. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1004821">Duplicate the vector for the new device.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1004822">In some cases, the standard tests keep CE asserted at all times. For these tests, you may need to make minor changes to ensure both devices are not written in the same vector. For example, prior to the dynamic vector, you may need to add a new </a><span class="Code">End_cycle_full</span> statement to take the <span class="Code">CE_bar</span> high for both devices. </div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_9series_parallel.2.html#1004831', '');" title="Series Flash Topology Cluster Test Programming Model" name="1004825">Example&nbsp;9-1</a></span> and <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_9series_parallel.2.html#1004840', '');" title="Series Flash Topology Cluster Test Programming Model">Example&nbsp;9-2</a></span> show how to change the dynamic vector.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 9-1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004831">Original vector</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004832">&nbsp;&nbsp;vector Data_W</a></div>
+      <div class="Code"><a name="1004833">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initialize to Keep_Control</a></div>
+      <div class="Code"><a name="1004834">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;drive Data_bus</a></div>
+      <div class="Code"><a name="1004835">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set&nbsp;&nbsp;&nbsp;WE_bar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "0"</a></div>
+      <div class="Code"><a name="1004836">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set&nbsp;&nbsp;&nbsp;Data_bus&nbsp;&nbsp;&nbsp;&nbsp;to "0000"</a></div>
+      <div class="Code"><a name="1004837">&nbsp;&nbsp;end vector</a></div>
+      <div class="Bottom_line"><a name="1004838">&nbsp;</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 9-2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004840">New vectors</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004841">&nbsp;&nbsp;vector Data_W_u8</a></div>
+      <div class="Code"><a name="1004842">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initialize&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to Keep_Control</a></div>
+      <div class="Code"><a name="1004843">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;drive Data_bus</a></div>
+      <div class="Code"><a name="1004844">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set&nbsp;&nbsp;&nbsp;CE_bar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "0" !&lt;&lt;&lt; added set statement</a></div>
+      <div class="Code"><a name="1004845">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set&nbsp;&nbsp;&nbsp;WE_bar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "0"</a></div>
+      <div class="Code"><a name="1004846">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set&nbsp;&nbsp;&nbsp;Data_bus&nbsp;&nbsp;&nbsp;&nbsp;to "0000"</a></div>
+      <div class="Code"><a name="1004847">&nbsp;&nbsp;end vector</a></div>
+      <div class="Code"><a name="1004848">&nbsp;</a></div>
+      <div class="Code"><a name="1004849">&nbsp;&nbsp;vector&nbsp;&nbsp;Data_W_u9</a></div>
+      <div class="Code"><a name="1004850">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initialize&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to Keep_Control</a></div>
+      <div class="Code"><a name="1004851">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;drive Data_bus</a></div>
+      <div class="Code"><a name="1004852">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set&nbsp;&nbsp; CE_bar_u9&nbsp;&nbsp;&nbsp;to "0" !&lt;&lt;&lt; added set statement </a></div>
+      <div class="Code"><a name="1004853">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set&nbsp;&nbsp; WE_bar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "0"</a></div>
+      <div class="Code"><a name="1004854">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set&nbsp;&nbsp; Data_bus&nbsp;&nbsp;&nbsp;&nbsp;to "0000"</a></div>
+      <div class="Code"><a name="1004855">&nbsp;&nbsp;end vector</a></div>
+      <div class="Bottom_line"><a name="1004856">&nbsp;</a></div>
+      <div class="Body"><a name="1004857">The wait or homingloop vector requires similar treatment. The homingloop for data contents requires separate vectors. For the wait or homingloop on devices with ready pins, both devices can be activated with one vector.</a></div>
+      <div class="Body"><a name="1004858">A new data block is required to reference the data file for u9. If contiguous address data files are in use, only one data block is required for the address, since both files have full addressing. Using contiguous addressing results in faster test speed since the total number of dynamic pins is smaller than it would be if explicit addresses were used (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_9series_parallel.2.html#1004864', '');" title="Series Flash Topology Cluster Test Programming Model">Example&nbsp;9-3</a></span>). Since in this topology, the buses are the same, groups Data_bus are used in both data blocks.</div>
+      <div class="Body"><a name="1004862">If much of the information in the data files are FF, it may be faster to use separate address blocks. In such a case, FF stripping would not need to be inhibited.</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 9-3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004864">Original data blocks</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004865">data Data&nbsp;&nbsp;&nbsp;&nbsp; to groups&nbsp;&nbsp; Data_bus</a></div>
+      <div class="Code"><a name="1004866">&nbsp;&nbsp;&nbsp;file&nbsp;&nbsp;"2Mx8.data" 1048576 s record data</a></div>
+      <div class="Code"><a name="1004867">end data</a></div>
+      <div class="Code"><a name="1004868">&nbsp;</a></div>
+      <div class="Code"><a name="1004869">data Address&nbsp;&nbsp;to groups&nbsp;&nbsp; Address_bus</a></div>
+      <div class="Code"><a name="1004870">&nbsp;&nbsp;&nbsp;file&nbsp;&nbsp;"2Mx8.data" 1048576 s record address</a></div>
+      <div class="Code"><a name="1004871">end data</a></div>
+      <div class="Bottom_line"><a name="1004872">&nbsp;</a></div>
+      <div class="Body"><a name="1004873">After the repeat loop, add a separate read status register to ensure each chip has valid programming.</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 9-4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004874">Add one new data block</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004875">data Data_u9&nbsp;&nbsp;&nbsp;&nbsp; to groups&nbsp;&nbsp; Data_bus</a></div>
+      <div class="Code"><a name="1004876">&nbsp;&nbsp;&nbsp;file&nbsp;&nbsp;"2Mx8.data_u9" 1048576 s record data</a></div>
+      <div class="Code"><a name="1004877">end data</a></div>
+      <div class="Code"><a name="1004878">&nbsp;</a></div>
+      <div class="Body"><a name="1004879">The execution statements should remain the same, since they have been enhanced to add selects for the new device or devices. The only changes should be as follows:</a></div>
+      <div class="Code"><a name="1004880">...</a></div>
+      <div class="Code"><a name="1004881">execute End_Cycle</a></div>
+      <div class="Code"><a name="1004882">execute End_Cycle_full&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! take CE high for both parts</a></div>
+      <div class="Code"><a name="1004883">execute Data_W_u8 drive data Address drive data Data </a></div>
+      <div class="Code"><a name="1004884">execute End_Cycle_full </a></div>
+      <div class="Code"><a name="1004885">execute Data_W_u9 drive data Data_u9&nbsp;&nbsp;&nbsp;&nbsp;! write to second device</a></div>
+      <div class="Code"><a name="1004886">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! address is kept from first dynamic vector</a></div>
+      <div class="Code"><a name="1004887">&nbsp;</a></div>
+      <div class="Code"><a name="1004888">execute End_Cycle_full </a></div>
+      <div class="Code"><a name="1004889">&nbsp;</a></div>
+      <div class="Code"><a name="1004890">&nbsp;&nbsp;wait 4u</a></div>
+      <div class="Code"><a name="1004891">&nbsp;&nbsp;homingloop 60000 times</a></div>
+      <div class="Code"><a name="1004892">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute XSR_Ready exit if pass </a></div>
+      <div class="Code"><a name="1004893">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Three_state</a></div>
+      <div class="Code"><a name="1004894">&nbsp;&nbsp;end homingloop</a></div>
+      <div class="Code"><a name="1004895">&nbsp;</a></div>
+      <div class="Code"><a name="1004896">&nbsp;&nbsp;homingloop&nbsp;&nbsp;60000 times&nbsp;&nbsp;! wait for second device</a></div>
+      <div class="Code"><a name="1004897">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute XSR_Ready_u9 exit if pass</a></div>
+      <div class="Code"><a name="1004898">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Three_state</a></div>
+      <div class="Code"><a name="1004899">&nbsp;&nbsp;end homingloop</a></div>
+      <div class="Code"><a name="1004900">&nbsp;</a></div>
+      <div class="Code"><a name="1004901">next Address&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!point to next address for both</a></div>
+      <div class="Code"><a name="1004902">next Data&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!point to next data for u8 </a></div>
+      <div class="Code"><a name="1004903">next Data_u9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!point to next data for u9 </a></div>
+      <div class="Bottom_line"><a name="1004904">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

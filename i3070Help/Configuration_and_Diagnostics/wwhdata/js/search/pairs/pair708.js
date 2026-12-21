@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("receiver","data");
+x.t("pin","card");
+x.t("card","tests");
+x.t("card","driver");
+x.t("capture","confirmation");
+x.t("confirmation","test");
+x.t("test","verifies");
+x.t("test","13035");
+x.t("tests","confirmation");
+x.t("verifies","pin");
+x.t("confirm","driver");
+x.t("hybrid32","pin");
+x.t("handling","working");
+x.t("13035","test");
+x.t("13035","confirm");
+x.t("13035","diagnostics");
+x.t("diagnostics","hybrid32");
+x.t("data","capture");
+x.t("data","handling");
+x.t("driver","receiver");
+}

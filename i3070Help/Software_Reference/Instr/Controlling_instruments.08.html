@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Passing Parameters to Instrument Server Functions</title>
+    <link rel="StyleSheet" href="css/Controlling_instruments.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Controlling_instruments.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Section_InstrControl.html#">Instrument Control</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Controlling_instruments.01.html#">Controlling Instruments</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Controlling_instruments.05.html#">Modifying the Testplan to Control Instruments</a> &gt; Passing Parameters to Instrument Server Functions</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1000039">Passing Parameters to Instrument Server Functions</a></div>
+      <div class="Body"><a name="1000040">In the preceding example, the </a><span class="Code">rcall</span> statement that makes the measurement passes the variable <span class="Code">F</span> to the function so that the result of the measurement is saved there. The test also passes the results back to BT-Basic for evaluation, by passing that variable from the testplan to the analog functional test, as shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FControlling_instruments.08.html#1000047', '');" title="Passing Parameters to Instrument Server Functions">Example&nbsp;5</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1000047">Example of parameter passing to an Analog Functional test</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000048">! IN THE BT-Basic TESTPLAN:</a></div>
+      <div class="Code"><a name="1000049">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000050">&nbsp;&nbsp;&nbsp;test "measure1"; F&nbsp;&nbsp;&nbsp;&nbsp;! Do analog functional test and </a></div>
+      <div class="Code"><a name="1000051">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! return result to variable F.</a></div>
+      <div class="Code"><a name="1000052">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000053">&nbsp;</a></div>
+      <div class="Code"><a name="1000054">! IN AN ANALOG FUNCTIONAL TEST CALLED "measure1":</a></div>
+      <div class="Code"><a name="1000055">!</a></div>
+      <div class="Code"><a name="1000056">&nbsp;&nbsp;&nbsp;test powered analog; F&nbsp;&nbsp;&nbsp;! Variable F contains the result.</a></div>
+      <div class="Code"><a name="1000057">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000058">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . (contents of analog functional test)</a></div>
+      <div class="Code"><a name="1000059">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000060">&nbsp;&nbsp;&nbsp;end test</a></div>
+      <div class="Bottom_line"><a name="1000061">&nbsp;</a></div>
+      <div class="Body"><a name="1000062">When you pass multiple parameters to an instrument server function, be sure that the parameters in the </a><span class="Code">rcall</span> statement’s parameter list are in the order in which the function expects them, and that each parameter is of the proper type—simple numeric variable, string, array, etc. To BT-Basic, the order of the parameters in the list is important, because it recognizes parameters by their position in the <span class="Code">rcall</span> parameter list. </div>
+      <div class="Body"><a name="1000065">You can pass arrays of data between your board test and the instrument server functions, as shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FControlling_instruments.08.html#1000070', '');" title="Passing Parameters to Instrument Server Functions">Example&nbsp;6</a></span>.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1000070">Example of passing an array to and Analog Functional test</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1000071">! IN THE BT-Basic TESTPLAN:</a></div>
+      <div class="Code_full"><a name="1000072">!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt;&gt;&gt; Near the beginning of the testplan &lt;&lt;&lt;</a></div>
+      <div class="Code_full"><a name="1000073">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000074">&nbsp;&nbsp;&nbsp;dim A(1:100)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Dimension array A with 100 elements.</a></div>
+      <div class="Code_full"><a name="1000075">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000076">&nbsp;&nbsp;&nbsp;if nrun = 1 then</a></div>
+      <div class="Code_full"><a name="1000077">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000078">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call Initialize_IServer&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Start instrument server once</a></div>
+      <div class="Code_full"><a name="1000079">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! when the testplan is run.</a></div>
+      <div class="Code_full"><a name="1000080">&nbsp;&nbsp;&nbsp;end if</a></div>
+      <div class="Code_full"><a name="1000081">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000082">! &gt;&gt;&gt; In the main body of the testplan &lt;&lt;&lt;</a></div>
+      <div class="Code_full"><a name="1000083">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000084">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . (other tests)</a></div>
+      <div class="Code_full"><a name="1000085">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000086">&nbsp;&nbsp;&nbsp;test "measure100"; A(*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Do the analog functional test.</a></div>
+      <div class="Code_full"><a name="1000087">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000088">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . (other tests)</a></div>
+      <div class="Code_full"><a name="1000089">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000090">&nbsp;&nbsp;&nbsp;call Print_the_data(A(*))&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Call subroutine that prints results.</a></div>
+      <div class="Code_full"><a name="1000091">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000092">! &gt;&gt;&gt; With subroutines near the end of the testplan &lt;&lt;&lt;</a></div>
+      <div class="Code_full"><a name="1000093">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000094">&nbsp;&nbsp;&nbsp;sub Print_the_data(A(*))&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Extract the 100 measurements from</a></div>
+      <div class="Code_full"><a name="1000095">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for I = 1 to 100&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! array "A" and print them.</a></div>
+      <div class="Code_full"><a name="1000096">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print "Measurement", I, "was:", A(I)</a></div>
+      <div class="Code_full"><a name="1000097">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next I</a></div>
+      <div class="Code_full"><a name="1000098">&nbsp;&nbsp;&nbsp;subend</a></div>
+      <div class="Code_full"><a name="1000099">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000100">&nbsp;&nbsp;&nbsp;sub Initialize_IServer</a></div>
+      <div class="Code_full"><a name="1000101">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! NOTE: Use the appropriate "rinit" to start the type of </a></div>
+      <div class="Code_full"><a name="1000102">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! instrument server you are using.</a></div>
+      <div class="Code_full"><a name="1000103">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rinit "C_Server";program btgetenv$("AgilentICT_ROOT")&amp;"my_brd/workfile.uci", servicetype "UCI"</a></div>
+      <div class="Code_full"><a name="1000104">&nbsp;&nbsp;&nbsp;subend</a></div>
+      <div class="Code_full"><a name="1000105">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000106">&nbsp;</a></div>
+      <div class="Code_full"><a name="1000107">! IN AN ANALOG FUNCTIONAL TEST CALLED "measure100":</a></div>
+      <div class="Code_full"><a name="1000108">!</a></div>
+      <div class="Code_full"><a name="1000109">&nbsp;&nbsp;&nbsp;test powered analog; A(*)</a></div>
+      <div class="Code_full"><a name="1000110">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rcall FREQ_CNTR_SETUP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Initialize frequency counter.</a></div>
+      <div class="Code_full"><a name="1000111">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connect "FREQ_CNTR_HIGH" high to "Node1"&nbsp;&nbsp;&nbsp;&nbsp;! Make connections between </a></div>
+      <div class="Code_full"><a name="1000112">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connect "FREQ_CNTR_LOW" shield to "Node2"&nbsp;&nbsp;&nbsp;! frequency counter and DUT.</a></div>
+      <div class="Code_full"><a name="1000113">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rcall FREQ_CNTR_SETUP_READING(A(*))&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Make 100 measurements, put</a></div>
+      <div class="Code_full"><a name="1000114">&nbsp;&nbsp;&nbsp;end test&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! result in array "A".</a></div>
+      <div class="Bottom_line_full"><a name="1000115">&nbsp;</a></div>
+      <div class="Body"><a name="1000116">In the preceding example, array </a><span class="Code">A</span> in the board test environment is passed by reference to the instrument server function. The frequency counter takes 100 measurements, enters them into the array, and then passes the array back to the board test environment for processing. This simplified example shows the results being printed from BT-Basic, but a better reason for making multiple measurements might be to average them and minimize the effects of noisy readings.</div>
+      <div class="Body"><a name="1000117">Something that may not be obvious from this example is how 100 measurements are made by a single </a><span class="Code">rcall</span> statement in the analog functional test. The front panels of some instruments, such as frequency counters or digitizing oscilloscopes, let you specify how many readings to make or how many points of data to collect when making a measurement. The example above assumes that the user function named <span class="Code">FREQ_CNTR_SETUP_READING</span> includes an instruction that programs the counter to take 100 readings and place them into array <span class="Code">A</span>.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+function FileData_Pairs(x)
+{
+x.t("table","download");
+x.t("table","test");
+x.t("4373","download");
+x.t("4373","test");
+x.t("4373","diagnostics");
+x.t("upload","test");
+x.t("download","upload");
+x.t("download","routine");
+x.t("download","bad");
+x.t("modified","autoadjust");
+x.t("test","4373");
+x.t("test","bad");
+x.t("tests","download");
+x.t("autoadjust","table");
+x.t("autoadjust","tests");
+x.t("diagnostics","autoadjust");
+x.t("bad","modified");
+}

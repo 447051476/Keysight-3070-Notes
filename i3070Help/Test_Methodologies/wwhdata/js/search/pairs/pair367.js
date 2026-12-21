@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("registers","tap");
+x.t("describes","boundary-scan");
+x.t("tap","controller");
+x.t("tap","signals");
+x.t("register","data");
+x.t("introduction","boundary-scan");
+x.t("testing","introduction");
+x.t("controller","boundary-scan");
+x.t("device","section");
+x.t("device","boundary-scan");
+x.t("device","elements");
+x.t("signals","employed");
+x.t("section","describes");
+x.t("boundary-scan","testing");
+x.t("boundary-scan","device");
+x.t("boundary-scan","boundary-scan");
+x.t("instruction","register");
+x.t("data","registers");
+x.t("employed","tap");
+x.t("elements","tap");
+x.t("elements","instruction");
+}

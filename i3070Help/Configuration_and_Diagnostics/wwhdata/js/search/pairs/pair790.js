@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("leakage","current");
+x.t("current","channel");
+x.t("current","test");
+x.t("pin","card");
+x.t("checks","three-state");
+x.t("channel","drivers");
+x.t("card","tests");
+x.t("test","checks");
+x.t("test","13770");
+x.t("tests","driver");
+x.t("hybrid32","pin");
+x.t("drivers","volts");
+x.t("13770","test");
+x.t("13770","diagnostics");
+x.t("13770","driver");
+x.t("volts","volts");
+x.t("diagnostics","hybrid32");
+x.t("three-state","leakage");
+x.t("driver","test");
+x.t("driver","three-state");
+}

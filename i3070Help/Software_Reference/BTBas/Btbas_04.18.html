@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Inputting Data in Imaged Format</title>
+    <link rel="StyleSheet" href="css/Btbas_04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Btbas_04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BT-Basic_toc.html#">BT-Basic Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_04.01.html#">Input / Output</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_04.11.html#">Data Formatting</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_04.17.html#">Imaged Formatting</a> &gt; Inputting Data in Imaged Format</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1001987">Inputting Data in Imaged Format</a></div>
+      <div class="Body"><a name="1001989">When using imaged format for input, the input data appears as a string of characters and the image specifications are used to make sense of them. In the example in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_04.18.html#1001994', '');" title="Inputting Data in Imaged Format">Example&nbsp;5-12</a></span> the image specifications format input from a file. The input consists of text to be stored in a string variable, and three numbers to be stored in numeric variables. The image specifications are arranged to split the input characters into logical groups: the text, and three numbers. If a data item does not match its image specification—e.g., text is input for a numeric specification—then an error occurs. (Obviously, the test developer has to know beforehand what the input data looks like!)</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-12	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1001994">Example of the image specifications format being input</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1001995">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! The file contains (with no leading blanks):</a></div>
+      <div class="Code"><a name="1001996">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Test 1:+1.5231.5251524E‑03</a></div>
+      <div class="Code"><a name="1001997">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1001998">&nbsp;&nbsp;&nbsp;assign @File to "my_data_file"</a></div>
+      <div class="Code"><a name="1001999">&nbsp;&nbsp;&nbsp;T1: image 7a, sd.ddd, d.3d, d.dde</a></div>
+      <div class="Code"><a name="1002000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Note: d.dde is the same as dddde for the purpose of</a></div>
+      <div class="Code"><a name="1002001">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! inputting</a></div>
+      <div class="Code"><a name="1002002">&nbsp;&nbsp;&nbsp;enter @File using T1; A$, P,R,T</a></div>
+      <div class="Code"><a name="1002003">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1002004">&nbsp;&nbsp;&nbsp;print A$, P; R; T</a></div>
+      <div class="Code"><a name="1002005">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1002006">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! prints:&nbsp;&nbsp;Test 1:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.523&nbsp;&nbsp;1.525&nbsp;&nbsp;1.524</a></div>
+      <div class="Code"><a name="1002007">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;‑‑‑‑‑20 spaces‑‑‑‑&gt;&lt;‑‑7‑‑&gt;&lt;‑‑7‑‑&gt;&lt;‑6‑‑&gt;</a></div>
+      <div class="Code"><a name="1002008">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! &nbsp;&nbsp;&nbsp;(Note that last print field is not packed, so it ends </a></div>
+      <div class="Code"><a name="1002009">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! &nbsp;&nbsp;&nbsp;&nbsp;at column #40)</a></div>
+      <div class="Bottom_line"><a name="1002010">&nbsp;</a></div>
+      <div class="Body"><a name="1002011">During the input, the image specifications interpret the data, so any commas (delimiters) are ignored for numeric data. If the input is to a string, the commas are entered into the string as characters. When the input is completed—that is, when all of the listed variables have been filled—a final (EOI) End Of Input (EOR, EOF, etc.) is required. If data continues to be sent before the final EOI, then that data will be ignored. If an EOI is received before all of the variables have been filled, an error occurs.</a></div>
+      <div class="Body"><a name="1002012">Data can be input from only one record at a time, unless the image statement specifies otherwise. The </a><span class="Code">&lt;line spec&gt; (/)</span> is used to cross over a record boundary, as shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_04.18.html#1002017', '');" title="Inputting Data in Imaged Format">Example&nbsp;5-13</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-13	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1002017">Example of crossing of a record boundary</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002018">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! File "Headings" contains the following records:</a></div>
+      <div class="Code"><a name="1002019">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;"Test Data is in this record"(EOR)</a></div>
+      <div class="Code"><a name="1002020">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;"Digital"(EOR)</a></div>
+      <div class="Code"><a name="1002021">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1002022">&nbsp;&nbsp;&nbsp;Read: image 9a,/,7a</a></div>
+      <div class="Code"><a name="1002023">&nbsp;&nbsp;&nbsp;assign @Title to "Headings"</a></div>
+      <div class="Code"><a name="1002024">&nbsp;&nbsp;&nbsp;enter @Title using Read; T$, D$</a></div>
+      <div class="Code"><a name="1002025">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1002026">&nbsp;&nbsp;&nbsp;print D$; tab(9), T$</a></div>
+      <div class="Code"><a name="1002027">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1002028">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! prints&nbsp;&nbsp;&nbsp;Digital Test Data</a></div>
+      <div class="Bottom_line"><a name="1002029">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Testhead De-Skew</title>
+    <link rel="StyleSheet" href="css/diags_autoadjust_routines.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "diags_autoadjust_routines.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Diagnostics_toc.html#">Diagnostics</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="diags_autoadjust_routines.1.html#">AutoAdjust Routines</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="diags_autoadjust_routines.5.html#">Timing AutoAdjust</a> &gt; Testhead De-Skew </div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1051835">Testhead De-Skew </a></div>
+      <div class="Body"><a name="1051838">Testhead de-skew is used in multi-module testheads. One module is designated the main module. (This designations are made by the system; the programmer need not be concerned with this.) The main module sends its TCLK signal to all other modules via the high-speed link. The CPUs in all other modules are synchronized to the TCLK signal from the main module. </a></div>
+      <div class="Body"><a name="1051839">A complication of using the high-speed link to synchronize the modules is that the link cable introduces propagation delay to the TCLK signal as it travels from module to module around the loop. The value of the cable delay is a known constant, but the link interface circuitry also contributes circuit delay. An AutoAdjust routine measures the circuit delay between modules by sending a calibration pulse around the loop. The circuit delay is added to the cable delay to determine the total link propagation delay, and this value is stored in the AutoAdjust table. Then a programmable delay line in each module’s TCLK generator (in the phase-lock loop) is programmed to compensate for the link propagation delay. Thus, the TCLK signal is de-skewed across module boundaries.</a></div>
+      <table class="Caution" style="text-align: left; width: 467.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1051845"><img class="Default" src="images/02-CAUTION.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1051847">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #fcc207; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 377.99856pt">
+            <div class="Note_text"><a name="1051849">If a good file from a passing AutoAdjust test is not available, constants are downloaded from a default file. Do not delete these default files from the system or the test accuracy will be severely impaired.</a></div>
+          </td>
+        </tr>
+      </table>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

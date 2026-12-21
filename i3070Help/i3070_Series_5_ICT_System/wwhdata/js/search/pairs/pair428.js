@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("half","asru-c");
+x.t("diagrams","asru");
+x.t("relay","locator");
+x.t("card","top");
+x.t("card","relays");
+x.t("card","asru-c");
+x.t("card","bottom");
+x.t("top","half");
+x.t("testing","replacing");
+x.t("relays","relay");
+x.t("relays","asru");
+x.t("relays","troubleshooting");
+x.t("revision","card");
+x.t("asru","card");
+x.t("asru","revision");
+x.t("locator","diagrams");
+x.t("troubleshooting","testing");
+x.t("asru-c","card");
+x.t("replacing","relays");
+x.t("bottom","half");
+}

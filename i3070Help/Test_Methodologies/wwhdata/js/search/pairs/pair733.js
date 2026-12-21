@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("digital","test");
+x.t("digital","tests");
+x.t("flash","digital");
+x.t("flash","compiler");
+x.t("flash","tests");
+x.t("flash","programming");
+x.t("describes","difference");
+x.t("objectives","chapter");
+x.t("compiler","flash70");
+x.t("details","flash");
+x.t("test","flash");
+x.t("flash70","digital");
+x.t("flash70","data");
+x.t("tests","flash");
+x.t("tests","details");
+x.t("tests","flash70");
+x.t("tests","standard");
+x.t("standard","digital");
+x.t("blocks","objectives");
+x.t("chapter","describes");
+x.t("programming","flash70");
+x.t("data","blocks");
+x.t("difference","flash");
+}

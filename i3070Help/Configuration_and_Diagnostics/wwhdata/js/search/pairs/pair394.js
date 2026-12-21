@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("relay","k2605");
+x.t("relay","test");
+x.t("relay","closed");
+x.t("relay","subtest");
+x.t("checks","open");
+x.t("checks","relay");
+x.t("card","tests");
+x.t("k2605","moa");
+x.t("moa","feedback");
+x.t("test","verifies");
+x.t("test","2706");
+x.t("relays","test");
+x.t("closed","subtest");
+x.t("tests","relays");
+x.t("verifies","relay");
+x.t("asru","card");
+x.t("2706","moa");
+x.t("2706","test");
+x.t("2706","diagnostics");
+x.t("diagnostics","asru");
+x.t("feedback","relay");
+x.t("subtest","checks");
+}

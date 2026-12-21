@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Tests with Homing Loops</title>
+    <link rel="StyleSheet" href="css/Debug_07.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Debug_07.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Debug_toc.html#">Using the Engineer Test Interface</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.01.html#">Debugging Digital Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.08.html#">Waveform and Logic Analysis</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.09.html#">Displaying Waveforms</a> &gt; Tests with Homing Loops</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1000722">Tests with Homing Loops</a></div>
+      <div class="Body"><a name="1000725">When you are debugging a test with a homing loop, the vectors in the loop are displayed and numbered only for the first pass of the loop. The reason for this is that the loop could possibly cycle a different number of times each time the test containing it is executed. If the vectors were to be numbered for each pass of the loop, then the numbers of the vectors after the loop would be different each time the test is run and you would not be able to compare runs consistently.</a></div>
+      <div class="Body"><a name="1000726">You also see some number of extra vectors at the end of the loop, identified by the letter </a><span class="Code">P</span>. These are referred to as piped vectors (see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.44.html#', '');" title="The Pipe">The Pipe</a></span> in <span class="Emphasis">Digital Testing </span>for a description of these vectors). The number of piped vectors depends on the type of module control card in your testhead. For example, the standard module control card has twelve piped vectors. However, only the first eleven are displayed because the vector counter is turned off at the same time that the twelfth vector is being executed.</div>
+      <div class="Body"><a name="1000731">The expand homingloop at statement displays all homingloop vectors and piped vectors for each pass through the homingloop. You must specify the machine vector number of the last piped vector in the statement for the homingloop you are expanding. For example, if twelve piped vectors for a homingloop are shown on the display and occur between machine vectors 30 and 43, the last piped vector would be vector number 42. You would expand this homingloop by executing:</a></div>
+      <div class="Code"><a name="1000732">&nbsp;&nbsp;&nbsp;expand homingloop at 42</a></div>
+      <div class="Body"><a name="1000733">Once a homingloop has been expanded, the information in the header is not correct for the vectors following the expanded homingloop. The machine vector numbers do not correspond correctly to the user vector numbers or the VCL source line numbers. For this reason, do not attempt to modify, add or delete any vectors following an expanded homingloop. You should also expand only one homingloop at a time if a test contains several homingloops. </a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>log level is (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Lsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Lsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Lsyn.01.html#">L</a> &gt; log level is (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001039">log level is (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1001040">Title: ESTABLISH LOG INFORMATION LEVEL</a></div>
+      <div class="Body"><a name="1001041">The </a><span class="Code">log level is</span> function establishes the level of information that is to be generated as log records. When a level is selected, all lower levels, except <span class="Code">none</span>, are automatically included; when <span class="Code">none</span> is specified, it turns all logging off.</div>
+      <div class="Body"><a name="1001042">Once the level is established, it remains established through all subsequent program runs until another </a><span class="Code">log level is</span> function changes it, or until the user logs out of the system. The log records are generated (unless <span class="Code">none</span> is specified) even if the default log file is not open. The log records are held in a buffer until a <span class="Code">log out</span>, <span class="Code">log clear</span>, <span class="Code">log clear for retest</span>, or <span class="Code">wait for start</span> function is executed.</div>
+      <div class="Body"><a name="1001043">The current log level can be overridden for selected devices by the </a><span class="Code">log devices</span> function, unless the level is <span class="Code">none</span>.</div>
+      <div class="Head_4"><a name="1001044">Syntax</a></div>
+      <div class="Code"><a name="1001045">&nbsp;&nbsp;log level is &lt;level&gt;</a></div>
+      <div class="Code"><a name="1001046">&nbsp;&nbsp;log level is &lt;level&gt; without &lt;exclusion&gt;</a></div>
+      <div class="Code"><a name="1001047">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;level&gt; can be:&nbsp;&nbsp;&nbsp;none</a></div>
+      <div class="Code"><a name="1001048">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;manual&nbsp;&nbsp;&nbsp;—&nbsp;&nbsp;lowest level</a></div>
+      <div class="Code"><a name="1001049">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;board</a></div>
+      <div class="Code"><a name="1001050">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;failures</a></div>
+      <div class="Code"><a name="1001051">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;indictments</a></div>
+      <div class="Code"><a name="1001052">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;analog</a></div>
+      <div class="Code"><a name="1001053">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;all&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;—&nbsp;&nbsp;highest level</a></div>
+      <div class="Code"><a name="1001054">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;exclusion&gt; can be:&nbsp;&nbsp;&nbsp;nhls</a></div>
+      <div class="Code"><a name="1001055">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pins</a></div>
+      <div class="Code"><a name="1001056">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nhls,pins</a></div>
+      <div class="Code"><a name="1001057">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pins,nhls</a></div>
+      <div class="Head_4"><a name="1001058">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 89.99928pt">
+            <div class="Body"><a name="1001061">&lt;level&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 392.39928pt">
+            <div class="Body"><a name="1001063">The level of information to be generated as log records. The information is logged, but is not sent to a file until a </a><span class="Code">log out</span> function is executed. Until a <span class="Code">log level is</span> function is executed, the level defaults to <span class="Code">none</span>. </div>
+            <div class="Body"><a name="1001064">The types of records generated for each level follows. Note that each level also generates all of the records specified for all lower levels (except </a><span class="Code">none</span>).</div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1001065">none</a></span> – Turns all types of logging off (the default). This includes logging activities for all other logging statements. This parameter can be used to temporarily stop data logging. Resume data logging by using another <span class="Code">log level is</span> function.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1001066">manual</a></span> – Generate records for the <span class="Code">log</span> and <span class="Code">log using</span> statements.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1002013">board</a></span> – Generate records for the <span class="Code">log board</span>, <span class="Code">log board start</span> and <span class="Code">log board end</span> statements. Includes <span class="Code">manual</span> level.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1002014">failures</a></span> – Generate records for tests that fail. Includes <span class="Code">board</span> and <span class="Code">manual</span> levels.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001068">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1001073">indictments</a></span> – Generates records as in the failures level, plus specific information on devices indicted as potential (or known) failures.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1001074">analog</a></span> – Generate records for analog tests which pass. Includes <span class="Code">failures</span>, <span class="Code">board</span> and <span class="Code">manual</span> levels.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1001075">all</a></span> – Generate records for digital tests which pass. Includes <span class="Code">analog</span>, <span class="Code">indictments</span>, <span class="Code">failures</span>, <span class="Code">board</span> and <span class="Code">manual</span> levels.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001077">&lt;exclusion&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001079">Indicates which records are to be subtracted from the indicated log level if the log level is </a><span class="Code">failures</span>, <span class="Code">analog</span>, or <span class="Code">all</span>. Turns off generation of the following records:</div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1001080">nhls: nominal‑high‑low (@LIM3)</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1001081">high‑low (@LIM2)</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1001082">pins: interface pin list(@PIN, @DPIN, @NODE)</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1001083">(@TS-D, @TS-O, @TS-P)</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1001084">(@TS-S, @BT-NOD)</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001086">Examples</a></div>
+      <div class="Code"><a name="1001087">&nbsp;&nbsp;log level is failures without pins, nhls</a></div>
+      <div class="Code"><a name="1001088">&nbsp;&nbsp;log level is none</a></div>
+      <div class="Head_4"><a name="1001089">General Information</a></div>
+      <div class="Body"><a name="1001090">The </a><span class="Code">exclusion</span> parameters, <span class="Code">nhls</span> and <span class="Code">pins</span>, turn off generation of specific types of records:</div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1001091">nhls</a></span> turns off the logging of a component's nominal value (if any), and the high and low value limits.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1001092">pins</a></span> turns off the logging of failed interface pins.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1001093">The exclusion parameters affect only the log levels of </a><span class="Code">failures</span>, <span class="Code">analog</span>, or <span class="Code">all</span>; they do not apply to the other log levels. </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

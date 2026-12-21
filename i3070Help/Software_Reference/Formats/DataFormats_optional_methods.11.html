@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Setting up the DUT Power Supplies</title>
+    <link rel="StyleSheet" href="css/DataFormats_optional_methods.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DataFormats_optional_methods.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DataFormats_toc.html#">Data Formats</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DataFormats_optional_methods.01.html#">Structure and Syntax for Optional Test Methods</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DataFormats_optional_methods.02.html#">Multiple-Board Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DataFormats_optional_methods.08.html#">Testplan and Testmain for Multiple-Board Tests</a> &gt; Setting up the DUT Power Supplies</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1010501">Setting up the DUT Power Supplies</a></div>
+      <div class="Body"><a name="1010502">The Testplan Generator includes a </a><span class="Code">Setup_Power_Supplies</span> subroutine in the testplan that reflects the use of the DUT power supplies that you entered in the Power Node Options form (dedicated or multiplexed).</div>
+      <div class="Body"><a name="1010505">For dedicated supplies, the </a><span class="Code">Setup_Power_Supplies</span> subroutine contains the statements required to connect the DUT power supplies to the correct nodes, set the voltage and current limit values, and to test for current limit. No modification is needed for dedicated supplies.</div>
+      <div class="Body"><a name="1010506">For multiplexed supplies, you need to modify the </a><span class="Code">Setup_Power_Supplies</span> subroutine to add the statements that control the fixture electronics or external instruments that multiplex the supplies.</div>
+      <div class="Body"><a name="1010507">For multiplexed supplies, the testplan also includes an </a><span class="Code">Isolate_Pslimit_To_Board</span> subroutine to isolate the board that causes a current limit failure. When a current limit failure occurs, this subroutine connects the DUT power supply to one board at a time and checks for a current limit failure. Each board that causes a current limit failure is reported as failing. You need to modify this subroutine to include any statements for the fixture electronics or external instruments that multiplex the DUT power supply.</div>
+      <div class="Body"><a name="1010508">The </a><span class="Code">Isolate_Pslimit_To_Board</span> subroutine includes comments to help you. The subroutine provides supply-to-board mapping and board-to-supply mapping. It also includes an outline of one method of isolating current limit failures.</div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FFormats\u002FDataFormats_optional_methods.11.html#1010518', '');" title="Setting up the DUT Power Supplies" name="1010512">Table&nbsp;6-4</a></span> describes the statements that control the DUT power supplies.</div>
+      <table class="Ruled_with_title" style="text-align: left; width: 388.79855999999995pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table 6-4	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1010518">DUT power supply control statements&nbsp;</a></div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010523">Statement</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010525">Description</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010527">cps</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1010529">Sets all DUT power supplies to zero volts and connects them to the testhead.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010531">dps</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1010533">Sets the specified DUT power supplies to zero volts and disconnects them from the testhead. If no power supplies are specified, the </a><span class="Code">dps</span> statement sets all power supplies to zero volts and disconnects them from the testhead.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010535">pslimit</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1010537">Determines if any of the DUT power supplies are in current limit. This statement returns a 16 bit integer (one bit for each supply). The least significant bit indicates the status of power supply one; the most significant bit indicates the status of power supply 16. If a power supply is in current limit, its corresponding bit is a 1. If a power supply is not in current limit, its corresponding bit is a 0.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010539">rps</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1010541">Returns the voltage and current of the specified DUT power supply.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010543">sps</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1010545">Sets the voltage, current limit, and optionally a wait time, for the specified DUT power supply.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1010547">If you modify the </a><span class="Code">Setup_Power_Supplies</span> subroutine or the <span class="Code">Isolate_Pslimit_To_Board</span> subroutine, add the <span class="Code">testplan generation off </span>statement to the <span class="Code">testorder</span> file to prevent the Testplan Generator from overwriting your modifications.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

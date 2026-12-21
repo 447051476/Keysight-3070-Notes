@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("card","tests");
+x.t("test","1090");
+x.t("test","1091");
+x.t("test","1092");
+x.t("test","1093");
+x.t("test","1094");
+x.t("test","1095");
+x.t("test","1096");
+x.t("tests","dutclk");
+x.t("control","card");
+x.t("1090","test");
+x.t("1091","test");
+x.t("1092","test");
+x.t("1093","test");
+x.t("1094","test");
+x.t("dutclk","generator");
+x.t("generator","test");
+x.t("generator","dutclk");
+x.t("generator","diagnostics");
+x.t("1095","test");
+x.t("diagnostics","module");
+x.t("module","control");
+}

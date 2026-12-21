@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>log — statement (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Lsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Lsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Lsyn.01.html#">L</a> &gt; log — statement (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000649">log — statement (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1000650">Title: GENERATE A USER‑DEFINED LOG RECORD</a></div>
+      <div class="Body"><a name="1000651">Use the </a><span class="Code">log</span> statement to generate user‑defined log records in free‑field format. User‑defined log records can duplicate existing log records, or they can be created from scratch for custom applications (which require custom routines to process the non-standard log records).</div>
+      <div class="Body"><a name="1000652">Operation of the </a><span class="Code">log</span> statement is similar to the operation of the <span class="Code">print</span> function, except that <span class="Code">print</span> prints to the default printer, and <span class="Code">log</span> prints to the log buffer.</div>
+      <table class="Note" style="text-align: left; width: 467.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: none; border-bottom-style: none; border-bottom-width: 0.0pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1000658"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="border-bottom-color: none; border-bottom-style: none; border-bottom-width: 0.0pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1000660">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 385.19856pt">
+            <div class="Note_text"><a name="1000662">Use the </a><span class="Code">log using</span> statement when the log record exceeds 80 characters, and the log data is used with Pushbutton Q-STATS or other log-data consumers. </div>
+            <div class="Note_text"><a name="1000666">Records greater than 80 characters are automatically broken into separate lines of 80 characters or less by the </a><span class="Code">log </span>statement, thus corrupting the log data and causing errors to occur with Pushbutton Q-STATS and other log-data consumers. To avoid this, use the <span class="Code">log using</span> statement whenever the output might exceed 80 characters. </div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000671">Syntax</a></div>
+      <div class="Code"><a name="1000672">&nbsp;&nbsp;log</a></div>
+      <div class="Code"><a name="1000673">&nbsp;&nbsp;log &lt;log list&gt;</a></div>
+      <div class="Code"><a name="1000674">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;log list&gt; can be:</a></div>
+      <div class="Code"><a name="1000675">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;item&gt;</a></div>
+      <div class="Code"><a name="1000676">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;item&gt;&lt;delimiter&gt;&lt;item&gt;</a></div>
+      <div class="Code"><a name="1000677">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;item&gt;&lt;delimiter&gt;&lt;item&gt;&lt;delimiter&gt; . . . &lt;item&gt;</a></div>
+      <div class="Code"><a name="1000678">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;item&gt; can be:&nbsp;&nbsp;&nbsp;&lt;numeric expression&gt;</a></div>
+      <div class="Code"><a name="1000679">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1000680">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;tab function&gt;</a></div>
+      <div class="Code"><a name="1000681">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[If &lt;expression&gt; is an array, use &lt;array id&gt;(*)]</a></div>
+      <div class="Code"><a name="1000682">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;delimiter&gt; can be:&nbsp;&nbsp;&nbsp;,&nbsp;&nbsp;(comma)</a></div>
+      <div class="Code"><a name="1000683">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;(semicolon)</a></div>
+      <div class="Head_4"><a name="1000692">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 79.19928pt">
+            <div class="Body"><a name="1000686">&lt;log list&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 403.19928pt">
+            <div class="Body"><a name="1000688">The list of data items to be output in free‑field format. A data item is output in a standard field if its delimiter is a comma, and it is output in a packed field if its delimiter is a semicolon. If the list has no items, a blank log record is output.</a></div>
+            <div class="Body"><a name="1000689">To output a complete array of data, use &lt;array id&gt;(*).</a></div>
+            <div class="Body"><a name="1000690">If the &lt;item&gt; is a tab function, the log position moves to the column indicated; the next field then starts in that column. If the column indicated is to the left of the current position, an EOL is output and the next field starts at the indicated column in the next record.</a></div>
+            <div class="Body"><a name="1000691">There is no difference between the comma and the semicolon used as the delimiter after a tab function; neither affects the format in this case.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000693">Examples</a></div>
+      <div class="Code"><a name="1000694">&nbsp;&nbsp;input "What is your name", Operator$</a></div>
+      <div class="Code"><a name="1000695">&nbsp;&nbsp;log "{My_Record|‑‑ Operator: "; Operator$; " started at ";time$; "}"</a></div>
+      <div class="Head_4"><a name="1000696">General Information</a></div>
+      <div class="Body"><a name="1000697">These records are generated for all log levels except </a><span class="Code">none</span>. For imaged formatting, refer to the <span class="Code">log using</span> function.</div>
+      <div class="Body"><a name="1000699">When using multiple board states (</a><span class="Code">board number is</span> function) to test a multi‑board panel, the <span class="Code">log</span> statement sends log records to the log buffer for the current board. </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

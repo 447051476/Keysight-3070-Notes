@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>pause (VCL)</title>
+    <link rel="StyleSheet" href="css/Psyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Psyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Psyn.01.html#">P</a> &gt; pause (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000241">pause (VCL)</a></div>
+      <div class="Syntax_title"><a name="1000242">Title: TEMPORARILY STOP A DIGITAL PROGRAM </a></div>
+      <div class="Body"><a name="1000243">The </a><span class="Code">pause</span> function is used in the Vector Execution section of a digital test to stop the test and return control to the testplan. When the test stops, the current states of the drivers are maintained on the input pins. If the test is using a DUT clock, the clock continues to run during the pause.</div>
+      <div class="Body"><a name="1000244">Provided that digital timeout does not occur during the pause, the test can be continued from the point at which it stopped by a (BT-Basic) </a><span class="Code">test cont</span> function. When the test is continued the timeout timer resets and begins timing from the beginning of its cycle. If digital timeout occurs during a pause, the pause changes to <span class="Code">halt</span> and the outputs are three‑stated. See the <span class="Code">halt</span> (VCL) function.</div>
+      <div class="Body"><a name="1000247">For SAFEGUARD considerations, refer to General Information below. </a></div>
+      <div class="Head_4"><a name="1000249">Syntax</a></div>
+      <div class="Code"><a name="1000250">&nbsp;&nbsp;pause</a></div>
+      <div class="Code"><a name="1000251">&nbsp;&nbsp;pause with clocks running</a></div>
+      <div class="Head_4"><a name="1000252">Parameters</a></div>
+      <div class="Body"><a name="1000253">(none)</a></div>
+      <div class="Head_4"><a name="1000254">Example</a></div>
+      <div class="Code"><a name="1000255">&nbsp;&nbsp;unit </a></div>
+      <div class="Code"><a name="1000256">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000257">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000258">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pause </a></div>
+      <div class="Code"><a name="1000259">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000260">&nbsp;&nbsp;end unit </a></div>
+      <div class="Head_4"><a name="1000261">General Information</a></div>
+      <div class="Body"><a name="1000262">When a test is paused, the drive states from the latest vector are maintained on the inputs to the device. If the test remains in the paused state too long, there is a possibility of damage occurring to the device under test, or to any other device connected to the inputs of the device under test. </a></div>
+      <div class="Body"><a name="1000263">When a digital test is generated, if that test contains a </a><span class="Code">pause</span> function, then the SAFEGUARD safety analysis routines will flag the test as inhibited. The test can then be executed only if you set the safety protection to <span class="Code">safeguard cool</span> or <span class="Code">safeguard none</span> (see the BT-Basic <span class="Code">safeguard &lt;type&gt;</span> function). However, if digital timeout occurs during a pause, then the pause reverts to a halt (i.e., drivers are three‑stated, as described for the <span class="Code">halt</span> function). </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Register Access Description</title>
+    <link rel="StyleSheet" href="css/Bscan_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_02.01.html#">IEEE BSDL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_02.10.html#">Components of a BSDL Description</a> &gt; Register Access Description</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1003054">Register Access Description</a></div>
+      <div class="Body"><a name="1003055">All instructions must place a test data register between TDI and TDO. User-defined instructions may access test data registers mandated by the IEEE standard or design-specific registers. The IEEE standard allows a designer to place additional test data registers, referenced by user-defined instructions, in the component.</a></div>
+      <div class="Body"><a name="1003056">It is important for test development software to know of the existence and length of all test data registers and the names of their associated instructions. Register address description uses the following format:</a></div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-25	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1003057">Register Access Description Syntax</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1003058">&lt;register access description&gt; ::=</a></div>
+      <div class="Code_full"><a name="1003059">&nbsp;&nbsp;attribute REGISTER_ACCESS of &lt;component name&gt; : entity is &lt;register string&gt; ;</a></div>
+      <div class="Code_full"><a name="1003060">&lt;register string&gt; ::= " &lt;register association&gt; { , &lt;register association&gt; } "</a></div>
+      <div class="Code_full"><a name="1003061">&lt;register association&gt; ::= &lt;register&gt; ( &lt;instruction capture list&gt; )</a></div>
+      <div class="Code_full"><a name="1003062">&lt;instruction capture list&gt; ::= &lt;instruction capture&gt; { , &lt;instruction capture&gt; }</a></div>
+      <div class="Code_full"><a name="1003063">&lt;instruction capture&gt; ::= &lt;instruction name&gt; [ CAPTURES &lt;pattern&gt; ]</a></div>
+      <div class="Code_full"><a name="1003064">&lt;register&gt; ::= BOUNDARY | BYPASS | DEVICE_ID | </a></div>
+      <div class="Code_full"><a name="1003065">&nbsp;&nbsp;&lt;VHDL identifier&gt; &lt;left bracket&gt; &lt;register length&gt; &lt;right bracket&gt;</a></div>
+      <div class="Code_full"><a name="1003066">&lt;register length&gt; ::= &lt;integer&gt;</a></div>
+      <div class="Bottom_line_full"><a name="1003067">&nbsp;</a></div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-26	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1003068">Register Access Description Example</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1003069">attribute REGISTER_ACCESS of ttl74bct8374 : entity is</a></div>
+      <div class="Code_full"><a name="1003070">&nbsp;&nbsp;"BOUNDARY (READBN, READBT, CELLTST), " &amp;</a></div>
+      <div class="Code_full"><a name="1003071">&nbsp;&nbsp;"BYPASS (TOPHIP, SETBYP, RUNT, TRIBYP)," &amp;</a></div>
+      <div class="Code_full"><a name="1003072">&nbsp;&nbsp;"BCR [2] (SCANCN, SCANCT CAPTURES OX)";</a></div>
+      <div class="Bottom_line_full"><a name="1003073">&nbsp;</a></div>
+      <div class="Body"><a name="1003074">In this example, READBN, READBT, CELLTST, TOPHIP, SETBYP, RUNT, TRIBYP, SCANCN must be defined in the &lt;instruction opcode stmt&gt;. The first three instructions select the boundary-scan register, while the next four instructions select the bypass register. Note that the last two instructions (SCANCN and SCANCT) select a two-bit register called BCR [2]. This is a design-specific test data register. The SCANCT instruction also shows a capture value 0X that is loaded into BCR[2] when passing through Capture-Dr. No capture value is specified for the SCANCN instruction.</a></div>
+      <div class="Body"><a name="1003075">By identifying the association between instructions and test data registers, the i3070 In-Circuit Test Software can determine the length of the test data scan sequence for a given instruction. The lengths of the mandatory boundary-scan register, bypass register, and instruction register, as well as the optional identification register, are known from other statements as well as from their relationship to the component’s instructions. A semantic check will be made to ensure that each instruction has an associated test data register as required by IEEE.</a></div>
+      <div class="Body"><a name="1003076">Exceptions to this are private instructions. They are not to be accessed, nor do their target registers need to be identified. Because these instructions should not be used by component users, their associated test data registers need not be defined in the BSDL description.</a></div>
+      <div class="Body"><a name="1003077">Note that IEEE allows user instructions to reference several registers at once in a concatenated mode. In BSDL, the logical register resulting from such a concatenation is treated as if it were a separate register with a distinct name and length.</a></div>
+      <div class="Body"><a name="1003078">The association of registers with the BYPASS, CLAMP, EXTEST, HIGHZ, IDCODE, INTEST, SAMPLE, PRELOAD, and USERCODE instructions is mandated by IEEE. Description of these assignments is redundant and not needed in BSDL, but if they are given, then:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003079">They must be checked against the mandatory assignment specified by IEEE and an error issued if not correct.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003080">They nust not have a "CAPTURES &lt;pattern&gt;" element in their description.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1003081">Any public instruction defined in the &lt;instruction register description&gt; not listed in any of the above registers, has to have an associated test data register defined.</a></div>
+      <div class="Body"><a name="1003082">The length of each publicly accessible design-specific test data register has to be specified and must be greater than 0; if the &lt;register&gt; appears in more than one &lt;register association&gt; the first appearance must define the length and subsequent appearances may either not define it again, or define it identically.</a></div>
+      <div class="Body"><a name="1003083">All instructions, the names of which appear as the value of an &lt;instruction name&gt; element in any &lt;instruction capture&gt; element of the &lt;register string&gt;, have to appear as an &lt;instruction name&gt; element in an &lt;opcode description&gt; element in the &lt;instruction opcode stmt&gt;.</a></div>
+      <div class="Body"><a name="1003084">Any &lt;instruction name&gt; element must appear in only one &lt;instruction capture list&gt; within the &lt;register string&gt;.</a></div>
+      <div class="Body"><a name="1003085">The &lt;pattern&gt; value in an &lt;instruction capture&gt; element has to contain the same number of bits as the &lt;register&gt; in the same &lt;register association&gt;.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

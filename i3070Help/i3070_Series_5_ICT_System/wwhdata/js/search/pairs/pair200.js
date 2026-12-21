@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("hardware","reference");
+x.t("receives","addresses");
+x.t("timing","chip");
+x.t("source","detector");
+x.t("source","control");
+x.t("trigger","signals");
+x.t("card","scat");
+x.t("addresses","data");
+x.t("signals","controls");
+x.t("control","timing");
+x.t("reference","cards");
+x.t("asru","card");
+x.t("primary","source");
+x.t("scat","source");
+x.t("scat","chip");
+x.t("non-pin","cards");
+x.t("data","trigger");
+x.t("controls","primary");
+x.t("cards","asru");
+x.t("cards","non-pin");
+x.t("chip","hardware");
+x.t("chip","receives");
+x.t("chip","scat");
+}

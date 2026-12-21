@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("description","pdl");
+x.t("description","libraries");
+x.t("description","language");
+x.t("non-testable","devices");
+x.t("traits","parent");
+x.t("overview","examples");
+x.t("inherit","traits");
+x.t("libraries","child");
+x.t("part","description");
+x.t("shortcut","denoting");
+x.t("denoting","non-testable");
+x.t("parent","devices");
+x.t("language","overview");
+x.t("language","part");
+x.t("reference","description");
+x.t("examples","part");
+x.t("nested","entries");
+x.t("child","devices");
+x.t("restrictions","nested");
+x.t("entries","reference");
+x.t("devices","inherit");
+x.t("devices","shortcut");
+x.t("devices","restrictions");
+}

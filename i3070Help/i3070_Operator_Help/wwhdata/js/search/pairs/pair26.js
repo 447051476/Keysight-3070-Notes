@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("interface","functions");
+x.t("provided","following");
+x.t("file","menu");
+x.t("menu","actions");
+x.t("menu","edit");
+x.t("menu","view");
+x.t("actions","menu");
+x.t("edit","launch");
+x.t("contain","operator");
+x.t("functions","provided");
+x.t("functions","menus");
+x.t("launch","menus");
+x.t("menus","file");
+x.t("menus","contain");
+x.t("menus","functions");
+x.t("menus","operator");
+x.t("view","menu");
+x.t("following","menus");
+x.t("operator","interface");
+x.t("operator","functions");
+}

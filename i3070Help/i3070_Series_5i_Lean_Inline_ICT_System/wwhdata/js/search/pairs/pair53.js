@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("calibrating","presser");
+x.t("calibrating","drawer");
+x.t("gap","sensors");
+x.t("press","hook");
+x.t("hook","sensor");
+x.t("limit","sensor");
+x.t("maintenance","troubleshooting");
+x.t("lower","limit");
+x.t("calibration","troubleshooting");
+x.t("troubleshooting","calibrating");
+x.t("troubleshooting","gap");
+x.t("troubleshooting","press");
+x.t("troubleshooting","board");
+x.t("troubleshooting","sensor");
+x.t("troubleshooting","service");
+x.t("presser","lower");
+x.t("board","sensors");
+x.t("drawer","sensors");
+x.t("sensors","troubleshooting");
+x.t("sensor","calibrating");
+x.t("sensor","layout");
+x.t("sensor","calibration");
+x.t("sensor","sensor");
+x.t("service","maintenance");
+}

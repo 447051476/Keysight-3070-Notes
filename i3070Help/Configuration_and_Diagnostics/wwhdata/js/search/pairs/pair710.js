@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("pin","card");
+x.t("reset","initialize");
+x.t("card","initialization");
+x.t("card","test");
+x.t("card","communication");
+x.t("card","tests");
+x.t("initialization","properly");
+x.t("test","verifies");
+x.t("test","13112");
+x.t("communication","test");
+x.t("initialize","hybrid32");
+x.t("tests","card");
+x.t("verifies","hybrid32");
+x.t("sets","format");
+x.t("hybrid32","pin");
+x.t("properly","sets");
+x.t("format","chip");
+x.t("diagnostics","hybrid32");
+x.t("13112","reset");
+x.t("13112","test");
+x.t("13112","diagnostics");
+x.t("chip","registers");
+}

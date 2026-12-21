@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("receiver","test");
+x.t("receiver","ringing");
+x.t("version","test");
+x.t("fast-mode","version");
+x.t("13529","receiver");
+x.t("pin","card");
+x.t("card","tests");
+x.t("test","fast-mode");
+x.t("test","13529");
+x.t("test","13539");
+x.t("tests","driver");
+x.t("clamp","circuit");
+x.t("hybrid32","pin");
+x.t("verify","driver");
+x.t("ringing","clamp");
+x.t("13539","test");
+x.t("13539","verify");
+x.t("13539","diagnostics");
+x.t("circuit","disabled");
+x.t("diagnostics","hybrid32");
+x.t("driver","receiver");
+x.t("driver","test");
+}

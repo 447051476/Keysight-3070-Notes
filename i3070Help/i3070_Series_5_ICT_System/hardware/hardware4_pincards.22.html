@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Ground-Bounce Circuit (20-MP/s Single-Density Card)</title>
+    <link rel="StyleSheet" href="css/hardware4_pincards.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "hardware4_pincards.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="hardware_toc.html#">Hardware&nbsp;Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware4_pincards.01.html#">Pin Cards</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware4_pincards.11.html#">Hybrid Pin Card (Mux System)</a> &gt; Ground-Bounce Circuit (20-MP/s Single-Density Card) </div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1002265">Ground-Bounce Circuit (20-MP/s Single-Density Card) </a></div>
+      <div class="Head_4"><a name="1002266">What is Ground-Bounce? </a></div>
+      <div class="Body"><a name="1002267">When testing high-speed CMOS logic, if several pins on the DUT change state in the same direction at the same time, a phenomenon called “ground-bounce” can occur. During ground-bounce the ground potential of the DUT momentarily changes relative to the ground potential of the testhead. This produces an invalid logic level at the receiver on the Hybrid Card. This phenomenon occurs only when fast-rise-time (sub-nanosecond) currents are conducted through the series inductance of the testhead-to-DUT interface (the interface includes the fixture wiring and the driver/receiver channel paths). </a></div>
+      <div class="Head_4"><a name="1002268">The Ground-Bounce Solution </a></div>
+      <div class="Body"><a name="1002269">The solution to the ground-bounce problem is to increase the number of ground connections between the testhead and the DUT, thereby decreasing the effective series inductance and decreasing the ground-bounce effect. </a></div>
+      <div class="Body"><a name="1002270">In double-density testheads, the ground-bounce solution is to connect every other Page B driver/receiver pin to ground. This is the default operation of the double-density card. To turn off this ground-bounce solution in order to use all of the double-density resources, include the statement </a><span class="Code">enable all high accuracy resources</span> in the board configuration file.</div>
+      <div class="Body"><a name="1002276">The ground-bounce circuit shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fhardware\u002Fhardware4_pincards.22.html#1002279', '');" title="Ground-Bounce Circuit (20-MP/s Single-Density Card)">Figure&nbsp;4-15</a></span> is enabled on a per-board test basis. If the testplan calls for ground-bounce protection, the ground-bounce control signal (GB_CNTL) causes 13 relays to close, connecting all 38 ground-bounce MINT pins to ground. The ground-bounce relays are closed (by the GB_CNTL signal) whenever the driver/receiver ground pin relays are closed (all driver/receiver ground relays close simultaneously).</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 4-15	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1002279">Ground-bounce circuit</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1002283"><img class="Default" src="images/04_ground_bounce.png" width="368" height="190" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>supplies utility (CONFIGURATION)</title>
+    <link rel="StyleSheet" href="css/Ssyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Ssyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Ssyn.01.html#">S</a> &gt; supplies utility (CONFIGURATION)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1003469">supplies utility (CONFIGURATION)</a></div>
+      <div class="Syntax_title"><a name="1003470">Title: POWER SUPPLY CONFIGURATION ON UTILITY CARD</a></div>
+      <div class="Body"><a name="1003471">The </a><span class="Code">supplies utility</span> statement configures the power supply channels (channels 7 and 8) on the Utility Card. It must be used within a block defined by a <span class="Code">module</span> and <span class="Code">end module</span> statement. This statement is used in both the system configuration file and the board configuration file. The Utility Card must already be enabled.</div>
+      <div class="Body"><a name="1003472">There can only be one </a><span class="Code">supplies utility</span> statement for each channel on the Utility Card in each module (that is, maximum of 8 if all four modules are used). Each channel can be used either for muxed power supply or high current power supply. Channel 7 and 8 may be configured differently, but it is not possible to set different voltage levels for the sub-channels within a channel.</div>
+      <div class="Body"><a name="1003473">Note the following:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003474">The same power supply cannot be used more than once in a module. For example, the following is not valid and will result in an error during compilation:<br /></a><span class="Code">&nbsp;&nbsp;&nbsp;supplies utility hp6621.1 channel 7<br />&nbsp;&nbsp;&nbsp;supplies utility hp6621.1 channel 8</span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003475">Different power supplies can be used in the same module. However, the old power supplies (66xx) cannot be used together with the newer power supplies (N67xx).</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003476">The same power supply cannot be shared by different modules.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1003480">See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fconfig\u002FSystemConfig_03.01.html#', '');" title="Configuration Files">Configuration Files</a></span> in <span class="Emphasis">System Configuration </span>for configuration rules and specifications of the DUT power supplies. </div>
+      <div class="Head_4"><a name="1003481">Syntax</a></div>
+      <div class="Body"><a name="1003482">System config:</a></div>
+      <div class="Code"><a name="1003483">supplies utility &lt;ps type&gt;.&lt;ps output id&gt; channels &lt;channel id range&gt;</a></div>
+      <div class="Body"><a name="1003484">Board config:</a></div>
+      <div class="Code"><a name="1003485">supplies utility &lt;ps type&gt;.&lt;ps output id&gt; &lt;logical id&gt; channels &lt;channel id range&gt; [mux]</a></div>
+      <div class="Code"><a name="1003486">&nbsp;</a></div>
+      <div class="Code"><a name="1003487">&nbsp;&nbsp;&lt;ps type&gt; can be:&nbsp;&nbsp;hp6621</a></div>
+      <div class="Code"><a name="1003488">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hp6624</a></div>
+      <div class="Code"><a name="1003489">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hp6634</a></div>
+      <div class="Code"><a name="1003490">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hp6642</a></div>
+      <div class="Code"><a name="1003491">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ps5747</a></div>
+      <div class="Code"><a name="1003492">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ps6751</a></div>
+      <div class="Code"><a name="1003493">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ps6752</a></div>
+      <div class="Code"><a name="1003494">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ps6746</a></div>
+      <div class="Code"><a name="1003495">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ps6773</a></div>
+      <div class="Code"><a name="1003496">&nbsp;&nbsp;&lt;ps output id&gt; is an integer from 1 to 4</a></div>
+      <div class="Code"><a name="1003497">&nbsp;&nbsp;&lt;logical id&gt; can be: an integer from 1 to 24 for DUT power supplies</a></div>
+      <div class="Code"><a name="1003498">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;an integer from 25 to 32 for muxed power supplies</a></div>
+      <div class="Code"><a name="1003499">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;channel id range&gt; can be:&nbsp;&nbsp;7</a></div>
+      <div class="Code"><a name="1003500">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;8</a></div>
+      <div class="Code"><a name="1003501">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7,8</a></div>
+      <div class="Code"><a name="1003502">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7 to 8</a></div>
+      <div class="Head_4"><a name="1003527">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.40000000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 136.8pt">
+            <div class="Body"><a name="1003505">&lt;ps type&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 345.6pt">
+            <div class="Body"><a name="1003507">The type of power supply. </a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003509">&lt;ps output id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003511">The output ID for the specified power supply (1 to 4).</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003513">&lt;logical id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003515">The power supply number:</a></div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1003516">1 to 24 for DUT power supplies</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1003517">25 to 32 for muxed power supplies</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Body"><a name="1003518">The power supply number must be unique in every </a><span class="Code">supplies utility</span> statement.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003520">&lt;channel id range&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003522">The power supply channel (7 and/or 8).</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003524">mux (optional)</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003526">Specify </a><span class="Code">mux</span> to use the sub-channels to route individual power supply outputs to a panelized board. Without the mux option, the sub-channels are connected together to provide a high current output.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1003528">Examples</a></div>
+      <div class="Code"><a name="1003529">supplies utility hp6624.2 25 channels 8</a></div>
+      <div class="Code"><a name="1003530">supplies utility hp6624.3 26 channels 7 mux</a></div>
+      <div class="Code"><a name="1003531">supplies utility hp6621.1 25 channels 7,8 mux</a></div>
+      <div class="Code"><a name="1003532">supplies utility hp6621.1 25 channels 7 to 8 mux</a></div>
+      <div class="Code"><a name="1003533">supplies utility ps5747.1 25 channels 7</a></div>
+      <div class="Code"><a name="1003534">supplies utility ps5747.1 26 channels 8 mux</a></div>
+      <div class="Code"><a name="1003535">supplies utility ps6752.1 25 channels 7 </a></div>
+      <div class="Code"><a name="1003536">supplies utility ps6746.1 25 channels 7, 8</a></div>
+      <div class="Code"><a name="1003537">supplies utility ps6773.1 25 channels 8 mux</a></div>
+      <div class="Head_4"><a name="1003538">General Information</a></div>
+      <div class="Body"><a name="1003539">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

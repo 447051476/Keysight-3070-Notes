@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Expanding Test to Full Memory Size of Device</title>
+    <link rel="StyleSheet" href="css/FlashProg_8validate.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FlashProg_8validate.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="FlashProgramming_toc.html#">Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_8validate.01.html#">Validating Tests for Production</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_8validate.04.html#">Using Generated Flash Tests to Set Up OBP</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_8validate.14.html#">The program Test</a> &gt; Expanding Test to Full Memory Size of Device</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3_top"><a name="1003818">Expanding Test to Full Memory Size of Device</a></div>
+      <div class="Body"><a name="1003819">When the test is working as expected, the repeat loop size may be expanded to program the full memory size of the device. Usually the size of the repeat loop is commented within the test. It is not necessary to adjust the repeat loop to the exact size of the data to be programmed, as the features that perform automatic FF stripping and extra segment removal will minimize the test appropriately. Simply expand the test to the full repeat size and uncomment the </a><span class="Code">segment</span> and <span class="Code">end segment</span> statements. After compilation, execute the test to ensure it will program the entire device properly. </div>
+      <div class="Body"><a name="1003820">If the test passes and there is already a learned crc from a known good board, evaluate the data with the crc test. If the test passes, but there is no known good board, use the verify test to verify the data against the data file. Remember that the verify test should use the same data structure as the program test. Examine the data carefully using the blank test in the debug mode to check that the beginning, the end, and other address locations in the device are properly programmed.</a></div>
+      <div class="Body"><a name="1003821">If the device programs correctly until the last data location of the device fails, you may need to add the end of data instructions to the test. For example, most devices will not respond as expected if a second write is attempted to a previously programmed data location. This problem arises when the test runs out of data before completion of the test. The default action is to apply FF at the highest address location for the remainder of the repeats. If the highest order address is already programmed, this action will result in a failure since the location cannot be programmed to FF. To use a location that has not been programmed, use the end of data command reuse to reprogram a location containing FF or unused to program a location not defined in the data file. For each of these actions the system selects the address to be programmed. In some cases, these addresses might also interfere with data programmed prior to this program operation. Possibly, serial numbers that have been loaded by another test could be the source of interference. In this case, you can select a specific address to be programmed with FF. This is the user end of data option.</a></div>
+      <div class="Body"><a name="1003822">One good tool for validating the program test is a 55, AA, 55 data source. This data source may be used as the source file. Then the blank check can be modified to verify alternating AA and 55. Since it checks every location, and is easy to use with debug, failing address locations can easily be identified. Contributed utilities, such as genSrec or WinHex, can be used to generate any size s-record with a variety of data contents. To determine the content of a user file, the third party tool WinHex can be used. This parses the data file as the compiler would. Along with the PDL generation tool, these contributed files are quite useful. </a></div>
+      <div class="Body"><a name="1003823">If the tests operate properly, the user has an opportunity to improve the operation of the test speed. First determine the true operating speed of the test by using a construct similar to the BT-Basic command line shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_8validate.23.html#1003828', '');" title="Expanding Test to Full Memory Size of Device">Example&nbsp;8-6</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 8-6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003828">BT-Basic command to determine test speed</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003829">A=msec | test 'u3:program' | print (msec -A)/1000; seconds </a></div>
+      <div class="Bottom_line"><a name="1003830">&nbsp;</a></div>
+      <div class="Body"><a name="1003831">Notice that the test will take several runs to achieve full operation speed. </a></div>
+      <div class="Body"><a name="1003832">Changing the vector cycle time and adding hardware waits may improve the speed of the program. Hardware waits can be used on newer flash devices that have separate output pins to indicate a busy state. Hardware waits may only be used if functional, combo, or flash70 testing is available on the system. If the device and system meets these criteria, try adding a hardware wait to the digital test. This does require a special trigger resource in the fixture.</a></div>
+      <div class="Body"><a name="1003833">The vector cycle may be decreased to 80n if the fixture and the device will operate at this speed. If flash70 is available, it is important to keep the receive delay in multiples of 50n seconds for most efficient generation of the expanded dynamic vectors. Try to decrease the vector cycle. If intermittent failures occur, return to the standard vector cycle. </a></div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1003839"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1003841">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1003843">An artifact of the single failure message of the flash functionality is that </a><span class="Code">display next failure</span> will result in a passing test. The failing vectors will be shown in the graphical debug window. Paging through the window can show subsequent failures. </div>
+          </td>
+        </tr>
+      </table>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

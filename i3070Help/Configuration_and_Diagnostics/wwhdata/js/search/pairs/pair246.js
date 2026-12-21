@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("fclk","requires");
+x.t("fclk","three");
+x.t("sequencer","test");
+x.t("pin","verification");
+x.t("verification","fixture");
+x.t("card","tests");
+x.t("1259","fclk");
+x.t("1259","test");
+x.t("1259","diagnostics");
+x.t("test","1259");
+x.t("test","verifies");
+x.t("requires","pin");
+x.t("subtests","represent");
+x.t("tests","sequencer");
+x.t("verifies","fclk");
+x.t("fixture","test");
+x.t("three","subtests");
+x.t("control","card");
+x.t("diagnostics","module");
+x.t("represent","fclk0");
+x.t("fclk0","fclk2");
+x.t("module","control");
+}

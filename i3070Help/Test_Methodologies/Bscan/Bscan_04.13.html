@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>TAP Integrity Check</title>
+    <link rel="StyleSheet" href="css/Bscan_04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.01.html#">Testing Boundary-Scan Device Chains</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.08.html#">InterconnectPlus</a> &gt; TAP Integrity Check</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1010071">TAP Integrity Check</a></div>
+      <div class="Body"><a name="1010072">The TAP integrity check is a preamble to all other boundary-scan tests; it is an integral part of each test and is executed before each test runs. It is created automatically, and in most cases will work without debug. This section is provided for reference only. </a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.13.html#1010081', '');" title="TAP Integrity Check" name="1010075">Figure&nbsp;4-13</a></span> illustrates the boundary-scan TAP integrity check. It verifies that the chain is operable, and that the scan path is intact. This is done by verifying the two least significant bits of the Instruction Register, which are captured during the IR-CAPTURE state.</div>
+      <div class="Body"><a name="1010079">Whenever possible, this integrity check also verifies that the correct devices have been loaded onto the board by checking their IDCODES, if provided. If IDCODES are not provided, the data captured by the Instruction Register during the CAPTURE-IR state is verified, which provides some capability for device identification.</a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 4-13	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1010081">Boundary-scan TAP integrity check</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1010652"><img class="Default" src="images/bscan04_d11.png" width="475" height="316" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1010654">The TAP integrity check looks for the basic integrity of the devices' TAP controllers and the boundary-scan chain. Examples of problems that could be encountered include:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1010655">one of the devices is bad and simply does not work</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1010656">a wrong device was loaded</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1010657">one of the TDI or TDO connections is bad (for example, an open between u3 and u4)</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1010658">TCK is disconnected from one or more devices</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1010659">Integrity checks are an integral part of every chain test. An integrity check occurs at the beginning of each powered shorts test, at the beginning of each interconnect test, at the beginning of each buswire test, and at the beginning of each connect test.</a></div>
+      <div class="Body"><a name="1010660">When testing begins, the devices load a pre-determined pattern (BYPASS or IDCODE as specified in the BSDL file) into the Instruction Registers. The devices then all go through SHIFT-IR and new instruction bits are shifted in through TDI. These bits are typically for the IDCODE instruction, if a device includes this feature, or BYPASS.</a></div>
+      <div class="Body"><a name="1010661">When the devices go through CAPTURE-IR, the preloaded pattern is captured. When new bits are shifted in, the preloaded bits are shifted out. The software can examine this pattern for each device to see if the chain is working. This first pass through the IR column of the TAP State Diagram verifies the operation of the Instruction Register and the TDI-to-TDO links. An operational chain, in this case, implies operational TAPs for each device.</a></div>
+      <div class="Body"><a name="1010662">The devices then change over to their new instructions, and new data bits are shifted in through TDI. When the devices pass through CAPTURE-DR, the new bits are captured, then shifted out for examination. These bits verify the IDCODES of the devices that feature them, or they tell the software that the device successfully executed the BYPASS function. An operational chain, in this case, implies proper devices loaded, and devices that are basically functional.</a></div>
+      <div class="Body"><a name="1010663">Any failure during TAP integrity check causes the test to stop and the board to power down (per the default in the testplan), and a general failure message is generated. The message provides a diagnosis to the general area (for example, to a device), but it does not say exactly where the failure occurred. A failure could occur in a device upstream from the device that the message cites as the starting point for looking for the cause of the failure. The diagnosis is limited in its ability to pinpoint the cause of the failure.</a></div>
+      <div class="Body"><a name="1010664">The type of failures detected during this test would prevent the chain itself from working properly: if the chain is bad, you cannot do meaningful testing. So the chain must be repaired before further testing can be done.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

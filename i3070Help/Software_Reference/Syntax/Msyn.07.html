@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>merge (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Msyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Msyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Msyn.01.html#">M</a> &gt; merge (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000026">merge (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1000027">Title: MERGE FILES</a></div>
+      <div class="Body"><a name="1000028">The </a><span class="Code">merge</span> function lets you merge all or part of one or more files (called secondary files) into another file (called a primary file).</div>
+      <div class="Body"><a name="1000029">First, the primary file is brought into the workspace; e.g., get </a><span class="Code">TestFile</span>. Then a <span class="Code">merge</span> function specifying the secondary file(s) is executed. The specified secondary file material is then placed into the workspace in the line above the current line (cursor position). Finally, a <span class="Code">store</span> or <span class="Code">re-store</span> is executed to place the final, merged file (workspace) back into the file system.</div>
+      <div class="Body"><a name="1000030">Several secondary files can be specified to be merged. In this case, they are merged in the order of their appearance, left to right, in the </a><span class="Code">merge</span> function.</div>
+      <div class="Body"><a name="1000031">In addition, first and/or last line numbers of the secondary file(s) can be specified. If only a first line number is specified, the system merges from that line number to the end of the secondary file. Note that you must not specify a first line number that is out of range of the secondary file or an error results.</a></div>
+      <div class="Body"><a name="1000032">If only a last line number is specified, the system merges from the beginning of the secondary file to that (last) line number. If you specify a last line number that is beyond the end of the file, the entire file will be merged.</a></div>
+      <div class="Body"><a name="1000033">If no line numbers are specified, the entire file(s) will be merged.</a></div>
+      <div class="Body"><a name="1000034">Note that numeric expressions used as line numbers must evaluate to positive numbers or an error message is issued.</a></div>
+      <div class="Body"><a name="1000035">The mode (basic, text, etc.) of the workspace determines the mode of the final, merged file material. That is, regardless of the mode of the secondary file material, the final, merged file will be of the same mode as the workspace. In addition, if the workspace is in basic mode and the secondary file material is non‑BT-Basic or is not of a current revision, then syntax checking is turned on when the merge is executed. In this case, the screen is cleared and any syntax errors encountered are displayed.</a></div>
+      <div class="Head_4"><a name="1000036">Syntax</a></div>
+      <div class="Code"><a name="1000037">&nbsp;&nbsp;merge &lt;file&gt;</a></div>
+      <div class="Code"><a name="1000038">&nbsp;&nbsp;merge &lt;file&gt;;&lt;file&gt;</a></div>
+      <div class="Code"><a name="1000039">&nbsp;&nbsp;merge &lt;file&gt;;&lt;file&gt;; . . . &lt;file&gt;</a></div>
+      <div class="Code"><a name="1000040">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file&gt; can be:</a></div>
+      <div class="Code"><a name="1000041">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt;</a></div>
+      <div class="Code"><a name="1000042">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt;,&lt;1st line #&gt;</a></div>
+      <div class="Code"><a name="1000043">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt;,&lt;1st line #&gt;,&lt;last line #&gt;</a></div>
+      <div class="Code"><a name="1000044">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt;,,&lt;last line #&gt;</a></div>
+      <div class="Code"><a name="1000045">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;1st line #&gt; and &lt;last line #&gt; are &lt;numeric expressions&gt;</a></div>
+      <div class="Code"><a name="1000046">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Head_4"><a name="1000056">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 111.59928pt">
+            <div class="Body"><a name="1000049">&lt;file id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 370.79928pt">
+            <div class="Body"><a name="1000051">A string expression representing a file in the file system.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000053">&lt;1st line #&gt;, <br />&lt;last line #&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000055">Numeric expressions representing the first and last line numbers of the secondary file(s). See the function definition above for rules on proper line ranges.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000057">Example</a></div>
+      <div class="Code"><a name="1000058">&nbsp;&nbsp;get "TestFile1"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Place "TestFile1" in the workspace</a></div>
+      <div class="Code"><a name="1000059">&nbsp;&nbsp;merge "TestFile2",5,10&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Lines 5‑10 of "TestFile2" will be</a></div>
+      <div class="Code"><a name="1000060">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! merged into "TestFile1" above the</a></div>
+      <div class="Code"><a name="1000061">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! current line in the workspace.</a></div>
+      <div class="Head_4"><a name="1000062">General Information</a></div>
+      <div class="Body"><a name="1000063">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("statements","addressing");
+x.t("addressing","bus");
+x.t("(gpib)","gpib");
+x.t("description","gpib");
+x.t("interface","bus");
+x.t("introduction","general");
+x.t("control","using");
+x.t("purpose","interface");
+x.t("reference","description");
+x.t("gpib","statements");
+x.t("bus","(gpib)");
+x.t("bus","introduction");
+x.t("bus","bus");
+x.t("bus","instrument");
+x.t("bus","using");
+x.t("bus","devices");
+x.t("instrument","control");
+x.t("using","interface");
+x.t("general","purpose");
+x.t("devices","reference");
+}

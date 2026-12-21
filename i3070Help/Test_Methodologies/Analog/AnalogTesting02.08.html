@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Guarding (G Bus)</title>
+    <link rel="StyleSheet" href="css/AnalogTesting02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting02.01.html#">Analog In-Circuit Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting02.06.html#">Basic Analog In-Circuit Measurements</a> &gt; Guarding (G Bus)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1001835">Guarding (G Bus)</a></div>
+      <div class="Body"><a name="1001836">The device under test may have one or more parallel impedance paths due to the circuit topology of the board under test. These parallel impedance paths cause measurement errors by providing current paths around the component under test. Z</a><span class="Subscript">sg</span> and Z<span class="Subscript">ig</span>, in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting02.08.html#1001841', '');" title="Guarding (G Bus)">Figure&nbsp;2-3</a></span>, represent the components forming parallel impedance paths around the component under test, R<span class="Subscript">x</span>. When such parallel paths are formed, parallel current, I<span class="Subscript">p</span>, flows around R<span class="Subscript">x</span> and through the MOA feedback path. The added current through the feedback paths cause R<span class="Subscript">x</span> to appear as a smaller impedance than it actually is.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1001841">Parallel resistance paths cause measurement errors</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1001936"><img class="Default" src="images/AnalogTesting02.08.1.png" width="519" height="175" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1001940">The G bus is used to guard the component under test by breaking parallel impedance paths. </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting02.08.html#1001948', '');" title="Guarding (G Bus)">Figure&nbsp;2-4</a></span> shows where the G bus is connected in the circuit when the component under test is shunted by a parallel impedance path. By connecting the G bus as shown, the current that would flow through both Z<span class="Subscript">sg</span> and Z<span class="Subscript">ig</span> becomes insignificant. </div>
+      <div class="Body"><a name="1005421">When the non-inverting input to the MOA is grounded as shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting02.08.html#1001948', '');" title="Guarding (G Bus)">Figure&nbsp;2-4</a></span>, the inverting input becomes a virtual ground due to characteristics of the op amp. This also places the I bus connection at virtual ground. With the G bus also at ground potential, no difference of potential exists across Z<span class="Subscript">ig</span>, and no current flows through the parallel path around R<span class="Subscript">x</span> and through the MOA feedback path. V<span class="Subscript">s</span> does, however, supply current to Z<span class="Subscript">sg</span>. This current does not affect the measurement as long as the V<span class="Subscript">s</span> output impedance is very low compared to Z<span class="Subscript">sg</span>. Because there may be one or more parallel paths around the device under test, there may be one or more G bus connections.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1001948">The G Bus breaks parallel resistance paths</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1002068"><img class="Default" src="images/AnalogTesting02.08.2.png" width="506" height="183" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

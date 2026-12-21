@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("shows","typical");
+x.t("interface","engineer");
+x.t("interface","board");
+x.t("interface","figure");
+x.t("test","interface");
+x.t("workflow","engineer");
+x.t("engineer","test");
+x.t("board","debug");
+x.t("flowchart","figure");
+x.t("flowchart","debug");
+x.t("flowchart","using");
+x.t("figure","1-1");
+x.t("process","debug");
+x.t("typical","debug");
+x.t("debug","workflow");
+x.t("debug","flowchart");
+x.t("debug","process");
+x.t("using","engineer");
+x.t("1-1","shows");
+x.t("1-1","debug");
+}

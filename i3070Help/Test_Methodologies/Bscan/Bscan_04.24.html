@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Connect Test</title>
+    <link rel="StyleSheet" href="css/Bscan_04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.01.html#">Testing Boundary-Scan Device Chains</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.08.html#">InterconnectPlus</a> &gt; Connect Test</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1018483">Connect Test</a></div>
+      <div class="Body"><a name="1018484">This test is created automatically, and in most cases will work without debug. This section is provided for reference only.</a></div>
+      <div class="Body"><a name="1018487">InterconnectPlus connect test allows you to test for opens on device inputs and outputs that have physical probes assigned to them. Shorts between pins with testhead access are detected by the unpowered shorts test. Connect tests are run sequentially, from the first device in the chain (uX) to the last device in the chain (uY) until all devices have been tested. All other devices in the chain are placed in BYPASS. At least one connect test is generated for each scan device specified to be connect tested. Multiple tests will be generated if the Connect Max parameter is used. </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.24.html#1018494', '');" title="Connect Test">Figure&nbsp;4-26</a></span> illustrates a boundary-scan connect test.</div>
+      <div class="Body"><a name="1018491">If an upstream boundary-scan device in the same chain is in BYPASS and it has outputs that affect the DUT, the development software will generate the required disabling methods to eliminate conflicts if a library test is available with a suitable disable construct.</a></div>
+      <div class="Body"><a name="1018492">More commonly, this is addressed by setting the Boundary-Scan Disables flag in the board file, or by editing the chain definition in the ITL file to disable the desired device.</a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 4-26	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1018494">Connect Test checks the connections of each device in a chain</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1019146"><img class="Default" src="images/bscan04_d23.png" width="460" height="303" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1019148">Note that the nodes tested by a connect test would not have been tested by interconnect test if they were not part of the interconnect circuitry.</a></div>
+      <div class="Body"><a name="1019149">The connect test employs the Parallel Toggle macro. The default test pattern is all ones and all zeros. The developer can change this to alternating ones and zeros using the </a><span class="Code">checkerboard</span> keyword. Complementary patterns are captured, shifted, and compared to check for opens. A test is created for each boundary-scan device that:</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1019150">is not TAP ONLY (as indicated in the data entry phase), and </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1019151">has one or more of its pins connected to real testhead probes.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1019152">A connect test performs the following actions:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1019153">Inputs are confirmed by placing an alternating 0/1 pattern on the testhead nails and looking for this pattern on the device inputs.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1019154">Outputs are confirmed by first placing all device outputs high, then low (in alternating patterns), and looking for this pattern at the testhead nails.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1019155">This output testing is skipped entirely if the </a><span class="Code">test inputs only</span> command is put into the ITL file.</div>
+      <div class="Body"><a name="1019156">A connect test can fail in one of three ways:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1019157">the TAP integrity procedure could detect a problem</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1019158">ground bounce can be detected</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1019159">the connect verification routines could detect a problem</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1019160">Failure messages describing the exact nature of problems detected during the TAP Integrity procedure are encoded directly in the VCL source itself. The failing vector number is also printed on the repair ticket along with a failure message. These two items provide you with a place to begin looking for the problem.</a></div>
+      <div class="Body"><a name="1019161">Connect tests can be created for each device in each boundary-scan chain if those devices have any input or output pins connected directly to the testhead (that is, if those devices have any accessible nodes). These tests </a><span class="Emphasis">do not</span> check for shorts between nodes; they look for opens only. </div>
+      <table class="Note" style="text-align: left; width: 374.39856000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1019167"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1019169">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 291.59856pt">
+            <div class="Note_text"><a name="1019171">Tests using checkerboard pattern will detect some shorts, but not all.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1019173">Therefore, connect tests should not be executed until both the unpowered shorts test and the (powered) interconnect test have been run. If this procedure is not followed, undetected shorts could cause device damage and inaccurate diagnosis. </a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

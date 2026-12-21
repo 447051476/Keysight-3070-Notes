@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>System Clocks</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; System Clocks</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1003532">System Clocks</a></div>
+      <div class="Body"><a name="1003536">The test system has two types of clocks, shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.06.html#1003559', '');" title="System Clocks">Figure&nbsp;3-1</a></span>: the reference clock, called <span class="Code">TCLK</span>, and an internal clock, also known as the DUT clock. </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003538">The reference clock controls the test timing and can be synchronized to the internal clock or to an external clock, which would usually be on the board under test.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003539">The DUT clock, derived from the internal clock, drives a continuous square wave to the board under test. The internal clock can either drive the DUT clock output or synchronize the reference clock. Normally, the internal clock cannot be used for both purposes at the same time. However, it can be made to do so indirectly, through the VCL program — see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.13.html#', '');" title="Synchronizing the Test to the DUT Clock">Synchronizing the Test to the DUT Clock</a></span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.06.html#1003559', '');" title="System Clocks" name="1003548">Figure&nbsp;3-1</a></span> diagrams the clocking scheme in a single module in the testhead. The clock circuits are located on the Module Control Card in slot 6 of the module, so each module has an identical set of clock circuits. However, only one module can be used to control the test timing in any one digital test.</div>
+      <div class="Body"><a name="1003553">The figure shows two clocks: the Reference Clock and the Internal Clock. The reference clock generates a signal named TCLK, which determines test timing. This clock, which is generated by a phase‑locked loop, must be synchronized to either the internal clock or to an external clock. If the reference clock is synchronized to an external clock, the internal clock can drive the DUT clock output. In a single testhead module, the internal clock can either drive the DUT clock output or synchronize the reference clock. This is shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.06.html#1003559', '');" title="System Clocks">Figure&nbsp;3-1</a></span>, by the switch connected to the output of the internal clock.</div>
+      <div class="Body"><a name="1003557">In the DUT configuration, there is nothing to synchronize the reference clock; therefore, there must be another module in the testhead to provide a reference clock to control test timing. However, regardless of the number of modules, any VCL test can use no more than one reference clock and no more than one DUT clock.</a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 3-1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1003559">The clocking scheme in a testhead module</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1003628"><img class="Default" src="images/DigitalTesting_03.06.1.png" width="505" height="299" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1003630">When not being used to synchronize the reference clock, the internal (DUT) clock is completely independent from the reference clock and they can both have different frequencies. If the testhead has more than one module, then one module can control the test timing while another module provides independent clocking (DUT clock) for devices on the board. This is sometimes required for testing microprocessors and some telecommunications devices.</a></div>
+      <div class="Body"><a name="1003631">If you use the DUT clock, and an external clock to synchronize the reference clock, then, again, the two clocks are independent. However, if the external clock source is itself derived from a circuit which is clocked by the DUT clock, then the reference clock (and the test timing) can be indirectly synchronized to the DUT clock. This has the advantage of providing consistent clock timing for both the board and the test while making it appear to the test system as if the timing were derived from the board under test (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.13.html#', '');" title="Synchronizing the Test to the DUT Clock">Synchronizing the Test to the DUT Clock</a></span>).</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

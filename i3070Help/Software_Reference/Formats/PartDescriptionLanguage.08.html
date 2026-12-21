@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Using Inherited Traits to Model Devices</title>
+    <link rel="StyleSheet" href="css/PartDescriptionLanguage.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "PartDescriptionLanguage.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="PartDescriptionLanguage.01.html#">Part Description Language</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="PartDescriptionLanguage.07.html#">How Child Devices Inherit Traits From Parent Devices</a> &gt; Using Inherited Traits to Model Devices</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="999995">Using Inherited Traits to Model Devices</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FFormats\u002FPartDescriptionLanguage.08.html#1000002', '');" title="Using Inherited Traits to Model Devices" name="999998">Figure&nbsp;3</a></span> shows one section of a hypothetical device called PK1. Suppose PK1 already has a library test (but not a part description library) written for it. That library test describes the device so that software can generate a test for PK1. But the library test does not help when modeling the effect that PK1 has on adjacent circuitry.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 54pt; white-space: nowrap">Figure 3	</div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1000002">Modeling a pull-up resistor inside a library device</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1000006"><img class="Default" src="images/library_device.png" width="203" height="218" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1000008">Notice that PK1 has an internal pull-up resistor, </a><span class="Code">r1</span>, connected between the collector of an output transistor (which we will say is part of driver circuit <span class="Code">driver_xyz</span>) and power supply VCC.</div>
+      <div class="Body"><a name="1000011">Seen from an external viewpoint, PK1 looks like </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FFormats\u002FPartDescriptionLanguage.08.html#1000014', '');" title="Using Inherited Traits to Model Devices">Figure&nbsp;4</a></span>.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 54pt; white-space: nowrap">Figure 4	</div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1000014">An external view of device PK1</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1000018"><img class="Default" src="images/device_pk1.png" width="260" height="197" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1000020">Because of pull-up resistor </a><span class="Code">r1</span> inside <span class="Code">driver_xyz</span>, it appears as if a 5K resistor is connected across pins 4 and 10 of device PK1. The resistor provides a shunt resistance across any external circuitry connected between VCC and pin 4 of PK1. If the test development software does not know about the presence of <span class="Code">r1</span>, it may not be able to write an accurate test for circuitry external to PK1.</div>
+      <div class="Body"><a name="1000024">You can fix this problem by writing a part description library that describes the analog characteristics of PK1 as they relate to device </a><span class="Code">driver_xyz</span>. Suppose we call this library test <span class="Code">pk1_internal</span>. An excerpt from the library entry for this device in the <span class="Code">board</span> file might look like this:</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1000025">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000026">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Excerpt from </a><span class="Code">board</span> file</div>
+      <div class="Code"><a name="1000027">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1000028">&nbsp;&nbsp;&nbsp;PIN LIBRARY</a></div>
+      <div class="Code"><a name="1000029">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pk1 PN"pk1_internal"</a></div>
+      <div class="Code"><a name="1000030">&nbsp;&nbsp;&nbsp;CONNECTIONS</a></div>
+      <div class="Code"><a name="1000031">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000032">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NODE_D</a></div>
+      <div class="Code"><a name="1000033">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pk1.4;</a></div>
+      <div class="Code"><a name="1000034">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000035">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NODE_J</a></div>
+      <div class="Code"><a name="1000036">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pk1.10;</a></div>
+      <div class="Code"><a name="1000037">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Bottom_line"><a name="1000038">&nbsp;</a></div>
+      <div class="Body"><a name="1000039">An excerpt from the corresponding part description library file (</a><span class="Code">pk1_internal</span>) might look like this:</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1000040">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000041">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Excerpt from part description library </a></div>
+      <div class="Code"><a name="1000042">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! "pk1_internal"</a></div>
+      <div class="Code"><a name="1006708">&nbsp;&nbsp;&nbsp;pin library *, pn"driver_xyz"</a></div>
+      <div class="Code"><a name="1006709">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Notice the asterisk as a device designator</a></div>
+      <div class="Code"><a name="1006710">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .&nbsp;&nbsp;! in this example.</a></div>
+      <div class="Code"><a name="1000046">&nbsp;&nbsp;&nbsp;resistor "r1", 5k, 5, 5, f, nt</a></div>
+      <div class="Code"><a name="1000047">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000048">&nbsp;&nbsp;&nbsp;external pins 4</a></div>
+      <div class="Code"><a name="1000049">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device "r1" pins 2</a></div>
+      <div class="Code"><a name="1000050">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device * pins 5</a></div>
+      <div class="Code"><a name="1000051">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000052">&nbsp;&nbsp;&nbsp;external pins 10</a></div>
+      <div class="Code"><a name="1000053">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device "r1" pins 1</a></div>
+      <div class="Code"><a name="1000054">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device * pins 4</a></div>
+      <div class="Bottom_line"><a name="1000055">&nbsp;</a></div>
+      <div class="Body"><a name="1000056">The use of an asterisk as a part designator aliases the name of this occurrence of child device </a><span class="Code">driver_xyz</span> with its parent device, PK1. The traits the part description library inherits from its parent include the parent's name and failure message. Because of this inheritance of traits, part description library <span class="Code">driver_xyz</span> will be identified as <span class="Code">pk1</span> if it fails.</div>
+      <div class="Body"><a name="1000057">Notice that each </a><span class="Code">external pins</span> statement is followed by two <span class="Code">device</span> statements - one for device <span class="Code">*</span> (the alias for <span class="Code">driver_xyz</span>) and one for a connection to resistor <span class="Code">r1</span>. For example, external pin 10 of parent device PK1 is connected to pin 1 of child device <span class="Code">r1</span> and pin 4 of child device <span class="Code">*</span>. These descriptions show that resistor <span class="Code">r1</span> is in parallel with pins on device&nbsp;<span class="Code">*</span>.</div>
+      <div class="Body"><a name="1000058">If you prefer a more specific failure message associated with the part description library - for example, to identify accurately why PK1 fails - simply specify an alternate failure message, like this:</a></div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 9	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1000059">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1000060">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Excerpt from part description library</a></div>
+      <div class="Code_full"><a name="1000061">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code_full"><a name="1000062">&nbsp;&nbsp;&nbsp;pin library *, pn"driver_xyz", "Pullup resistor inside driver_xyz failed."</a></div>
+      <div class="Code_full"><a name="1000063">&nbsp;&nbsp;&nbsp;resistor "r1", 5K, 5, 5, f, nt</a></div>
+      <div class="Code_full"><a name="1000064">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000065">&nbsp;&nbsp;&nbsp;external pins 4</a></div>
+      <div class="Code_full"><a name="1000066">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device "r1" pins 2</a></div>
+      <div class="Code_full"><a name="1000067">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device * pins 5</a></div>
+      <div class="Code_full"><a name="1000068">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000069">&nbsp;&nbsp;&nbsp;external pins 10</a></div>
+      <div class="Code_full"><a name="1000070">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device "r1" pins 1</a></div>
+      <div class="Code_full"><a name="1000071">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device * pins 4</a></div>
+      <div class="Bottom_line_full"><a name="1000072">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+function FileData_Pairs(x)
+{
+x.t("timing","mux");
+x.t("mux","system");
+x.t("trigger","timing");
+x.t("card","test");
+x.t("test","calibrates");
+x.t("test","4752");
+x.t("calibrates","event");
+x.t("tests","module");
+x.t("4752","test");
+x.t("4752","calibrate");
+x.t("4752","diagnostics");
+x.t("autoadjust","tests");
+x.t("control","card");
+x.t("calibrate","event");
+x.t("event","trigger");
+x.t("diagnostics","autoadjust");
+x.t("module","control");
+x.t("system","test");
+}

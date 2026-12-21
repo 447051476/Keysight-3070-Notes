@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Creating a UCI Server File</title>
+    <link rel="StyleSheet" href="css/UCIserver_C++.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "UCIserver_C++.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Section_InstrControl.html#">Instrument Control</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="UCIserver_C++.01.html#">A UCI Instrument Server Using C/C++</a> &gt; Creating a UCI Server File</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="999804">Creating a UCI Server File</a></div>
+      <div class="Body"><a name="999807">The Universal C Interface (UCI) is an instrument server, with accompanying software, that enables user functions written in C and C++ to be called from a BT-Basic testplan and from analog tests. UCI includes a library of API (Application Program Interface) calls to be used in your C/C++ server programs. The names of these calls are prefixed with </a><span class="Code">uci</span>, for easy identification.</div>
+      <div class="Body"><a name="999808">A board test that uses C/C++ functions to control external instruments must access a UCI server and a set of user functions. The UCI server, together with its user functions, is a single C/C++ program. This program can be located in a central file where it can be accessed by one or more board tests. Alternatively, if a server program is unique to a board test, it can be saved in a file located directly under the board test directory. This file can have any name, but we recommend that you name it </a><span class="Code">workfile.uci</span>, for identification purposes. Once started, the UCI server program runs in the background to service the instrument calls from the board test.</div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="999809">Create a program that uses the UCI function library.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="999810">Create a stand-alone C or C++ program that uses the UCI function library to act as an instrument server.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="999811">Include the user functions in this program.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999812">Create the executable server file.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="999813">Compile the program. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <table class="Note" style="text-align: left; width: 467.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="999819"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="999821">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 377.99856pt">
+            <div class="Note_text"><a name="999823">Note that your compiler must link to the </a><span class="Code">$AgilentICT_ROOT/standard/uciapi.lib</span> file to resolve the UCI API calls used by the UCI dynamic linked library file: <span class="Code">$AgilentICT_ROOT/bin/uciapi.dll</span>. Make sure the “linker” protion of the compile includes the path to the <span class="Code">uciapi.lib</span> file.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="999825">Save the resulting executable UCI server file as </a><span class="Code">workfile.uci </span>under the board test directory for that test. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="999826">If the server is to be accessed by more than one board test, save it in a more central location where all of the tests can access it more easily.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999827">Modify the testplan.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="999828">Modify the testplan to start the UCI server at the beginning of the testplan, and then to terminate the server at the end of the testplan.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="999829">Modify the analog tests and, if required, the testplan to call the user functions at the appropriate places in the board test.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4_top"><a name="999830">Executable Examples</a></div>
+      <div class="Body"><a name="999831">The following example files are located under </a><span class="Code">$AgilentICT_ROOT/standard/servers</span>:</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="Code"><a name="999835">ucisample1</a></span> — executable BT-Basic program that demonstrates calls to C/C++ user functions to manipulate data.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="Code"><a name="999836">ucisample1.c</a></span> — C/C++ program containing the user functions called by <span class="Code">ucisample1</span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="999839">The example file is also listed in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FUCIserver_C++.03.html#999854', '');" title="Example of an Executable UCI Server Program">Example&nbsp;1</a></span>. </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

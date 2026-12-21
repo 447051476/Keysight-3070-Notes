@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>First Pass Yield (FPY)</title>
+    <link rel="StyleSheet" href="css/release_to_production.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "release_to_production.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="release_to_production.01.html#">Release to Production</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="release_to_production.09.html#">Implement Optional Features</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="release_to_production.11.html#">Customize Operator Interface and Output</a> &gt; First Pass Yield (FPY)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1000283">First Pass Yield (FPY)</a></div>
+      <div class="Body"><a name="1000287">The First Pass Yield (FPY) information displayed in the Operator Interface (</a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Release_to_Production', '..\u002FRelease_to_Production\u002Frelease_to_production.11.html#1000251', '');" title="Customize Operator Interface and Output">Figure&nbsp;1</a></span>) is based upon specific events from the execution of a testplan.</div>
+      <div class="Body"><a name="1000292">The testplan updates the FPY display based on the number of boards tested and passed. The data is also recorded to a file </a><span class="Code">FirstPassYield\first_pass_yield.txt</span> located in the board directory.</div>
+      <div class="Body"><a name="1000295">By default, a testplan generated using the i3070 In-Circuit Test Software will contain the commands to display the FPY information (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Release_to_Production', '..\u002FRelease_to_Production\u002Frelease_to_production.13.html#1000312', '');" title="First Pass Yield (FPY)">Example&nbsp;8</a></span> and <span class="CrossRef"><a href="javascript:WWHClickedPopup('Release_to_Production', '..\u002FRelease_to_Production\u002Frelease_to_production.13.html#1000332', '');" title="First Pass Yield (FPY)">Example&nbsp;9</a></span>).</div>
+      <div class="Body"><span class="Code"><a name="1000303">first pass yield 1,1</a></span> – boards tested, passed<br /><span class="Code">first pass yield 0,1</span> – boards tested, failed</div>
+      <div class="Body"><a name="1000304">See also:<br /></a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Release_to_Production', '..\u002FRelease_to_Production\u002Frelease_to_production.13.html#1000360', '');" title="First Pass Yield (FPY)">Clearing the FPY Counters</a></span><br /><span class="CrossRef"><a href="javascript:WWHClickedPopup('Release_to_Production', '..\u002FRelease_to_Production\u002Frelease_to_production.13.html#1000367', '');" title="First Pass Yield (FPY)">Changing FPY Parameters</a></span></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1000312">Code to display FPY information: Single board</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000313">if boardfailed then</a></div>
+      <div class="Code"><a name="1000314">if not Using_BtBasic then first pass yield 0, 1</a></div>
+      <div class="Code"><a name="1000315">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! FPY: not passed, tested</a></div>
+      <div class="Code"><a name="1000316">&nbsp;&nbsp;print "&nbsp;&nbsp;&nbsp;&nbsp; **&nbsp;&nbsp;";Fail_Msg$;"&nbsp;&nbsp;**"</a></div>
+      <div class="Code"><a name="1000317">&nbsp;&nbsp;copy Fail_File$ over "/dev/tty"</a></div>
+      <div class="Code"><a name="1000318">&nbsp;&nbsp;if Status = Failed_Pin_Test then</a></div>
+      <div class="Code"><a name="1000319">&nbsp;&nbsp;&nbsp;&nbsp;print " ** ";Pin_Msg$;" **"</a></div>
+      <div class="Code"><a name="1000320">&nbsp;&nbsp;end if</a></div>
+      <div class="Code"><a name="1000321">&nbsp;&nbsp;if learning then Status = Failed_In_Learn</a></div>
+      <div class="Code"><a name="1000322">&nbsp;&nbsp;if Serializing then report Serial_Nr$ &amp; Serial$</a></div>
+      <div class="Code"><a name="1000323">&nbsp;&nbsp;report using Eject_Ticket</a></div>
+      <div class="Code"><a name="1000324">&nbsp;&nbsp;if Using_Buffered_Reporting then report out</a></div>
+      <div class="Code"><a name="1000325">else</a></div>
+      <div class="Code"><a name="1000326">&nbsp;&nbsp;if not Using_BtBasic then first pass yield 1, 1 </a></div>
+      <div class="Code"><a name="1000327">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! FPY: passed, tested</a></div>
+      <div class="Code"><a name="1000328">&nbsp;&nbsp;print "&nbsp;&nbsp;&nbsp;&nbsp; **&nbsp;&nbsp;";Pass_Msg$;"&nbsp;&nbsp;**"</a></div>
+      <div class="Code"><a name="1000329">&nbsp;&nbsp;copy Pass_File$ over "/dev/tty"</a></div>
+      <div class="Bottom_line"><a name="1000330">&nbsp;</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 9	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1000332">Code to display FPY information: Multiple board panel</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000333">or I = 1 to Number_Boards_On_Panel</a></div>
+      <div class="Code"><a name="1000334">&nbsp;&nbsp;board number is I</a></div>
+      <div class="Code"><a name="1000335">&nbsp;&nbsp;if Status(I) &lt;&gt; Xed_Out then</a></div>
+      <div class="Code"><a name="1000336">&nbsp;&nbsp;&nbsp;&nbsp;if boardfailed then</a></div>
+      <div class="Code"><a name="1000337">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if not Using_BtBasic then first pass yield 0, 1</a></div>
+      <div class="Code"><a name="1000338">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! FPY not Passed and Tested</a></div>
+      <div class="Code"><a name="1000339">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if Using_Graphics then</a></div>
+      <div class="Code"><a name="1000340">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;board graphics highlight fail board I, Err</a></div>
+      <div class="Code"><a name="1000341">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else</a></div>
+      <div class="Code"><a name="1000342">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Err = True</a></div>
+      <div class="Code"><a name="1000343">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end if</a></div>
+      <div class="Code"><a name="1000344">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if Err then print "Board "; I; " failed"</a></div>
+      <div class="Code"><a name="1000345">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if Status(I) = Failed_Pin_Test then</a></div>
+      <div class="Code"><a name="1000346">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print But$, I, " ** ";Pin_Msg$;" **"</a></div>
+      <div class="Code"><a name="1000347">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end if</a></div>
+      <div class="Code"><a name="1000348">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if learning then Status(I) = Failed_In_Learn</a></div>
+      <div class="Code"><a name="1000349">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if Serializing then report Serial_Nr$ &amp; Serial$(I)</a></div>
+      <div class="Code"><a name="1000350">&nbsp;&nbsp;&nbsp;&nbsp;else</a></div>
+      <div class="Code"><a name="1000351">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if not Using_BtBasic then first pass yield 1, 1 </a></div>
+      <div class="Code"><a name="1000352">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! FPY Passed and Tested</a></div>
+      <div class="Code"><a name="1000353">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if Using_Graphics then</a></div>
+      <div class="Code"><a name="1000354">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;board graphics highlight pass board I, Err</a></div>
+      <div class="Code"><a name="1000355">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end if</a></div>
+      <div class="Code"><a name="1000356">&nbsp;&nbsp;&nbsp;&nbsp;end if</a></div>
+      <div class="Code"><a name="1000357">end if </a></div>
+      <div class="Bottom_line"><a name="1000358">&nbsp;</a></div>
+      <div class="Head_4"><a name="1000360">Clearing the FPY Counters</a></div>
+      <div class="Body"><a name="1000361">The command </a><span class="Code">first pass yield 0,0</span> will reset the counters for the number of boards passed and tested to zero. </div>
+      <div class="Body"><a name="1000364">From the Operator Interface, the counters can be reset by selecting </a><span class="k_regular">View</span> &gt; <span class="k_regular">Operator</span> &gt; <span class="k_regular">Clear First Pass Yield</span>.</div>
+      <div class="Head_4_top"><a name="1000367">Changing FPY Parameters</a></div>
+      <div class="Body"><a name="1000368">If you wish, you can customize the first pass yield warning and alarm levels and thresholds. Follow the steps below.</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1000369">Change the parameters in the </a><span class="Code">Operator_en_US.properties</span> file as shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Release_to_Production', '..\u002FRelease_to_Production\u002Frelease_to_production.13.html#1002100', '');" title="First Pass Yield (FPY)">Example&nbsp;10</a></span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1000387">The contents of these scripts are user defined, not predefined. A typical action would include notification of support personnel using email. If the script is missing, no action will be taken for a warning or alarm level transition. The scripts can be stored in any location within the user’s search path, for example, </a><span class="Code">$PATH</span>. </div>
+      <div class="Body_indented"><a name="1000388">Since any process can move up and down through a given alarm threshold, care must be taken to provide a certain amount of hysteresis to prevent multiple triggers from annoying the recipient of alarms. For example, if a value drops below an alarm threshold of 90% it will not be re-armed until the value exceeds 92% if the hysteresis is set to "2". Modify this value to meet your process needs. For example:</a></div>
+      <div class="Code"><a name="1000389">&nbsp;&nbsp;&nbsp;&nbsp;fpy.hysterisis: 2 </a></div>
+      <div class="Body_indented"><a name="1000390">When a low number of boards have been tested it is too easy to reach alarm levels. For example, if five boards have been tested and one has failed, the first pass yield percentage would be 80%. This is below the default alarm level and would trigger an alarm unnecessarily. A threshold, based on the number of boards tested, defines when alarm triggers will be armed or enabled. Modify this value to meet your process needs. For example:</a></div>
+      <div class="Code"><a name="1000391">&nbsp;&nbsp;&nbsp;&nbsp;fpy.armTriggers: 20</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000392">Save the </a><span class="Code">Operator_en_US.properties</span> file. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000395">Restart the Operator Interface to test it and make sure the changes were implemented correctly. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 10	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1002100">First Pass Yield parameters</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1002101">The following lines set the percentage at which a warning and an alarm level will be indicated as being reached. Modify these values to meet your process needs:</a></div>
+      <div class="Code"><a name="1002102">fpy.warningLevel: 94</a></div>
+      <div class="Code"><a name="1002103">fpy.alarmLevel: 90</a></div>
+      <div class="Code"><a name="1002104">&nbsp;</a></div>
+      <div class="Body"><a name="1002105">As the First Pass Yield drops below the warning or alarm level, individual Korn shell scripts will be executed. The names of the scripts follow the ":" in the following lines. </a></div>
+      <div class="Code"><a name="1002106">fpy.warningDownTransitionAction: warningDownTransitionAction.ksh</a></div>
+      <div class="Code"><a name="1002107">fpy.alarmDownTransitionAction: alarmDownTransitionAction.ksh</a></div>
+      <div class="Code"><a name="1002108">&nbsp;</a></div>
+      <div class="Body"><a name="1002109">As the First Pass Yield rises above the warning or alarm level, individual Korn shell scripts will be executed. The names of the scripts follow the ":" in the following lines. </a></div>
+      <div class="Code"><a name="1002110">fpy.warningUpTransitionAction: warningUpTransitionAction.ksh</a></div>
+      <div class="Code"><a name="1002111">fpy.alarmUpTransitionAction: alarmUpTransitionAction.ksh</a></div>
+      <div class="Bottom_line"><a name="1002112">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

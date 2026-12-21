@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("version","tracking");
+x.t("user","remain");
+x.t("until","log-out");
+x.t("command","issued");
+x.t("issued","baseline");
+x.t("logged","until");
+x.t("records","baseline");
+x.t("remain","logged");
+x.t("commands","baseline");
+x.t("database","logging");
+x.t("log-out","command");
+x.t("baseline","commands");
+x.t("baseline","database");
+x.t("baseline","logout");
+x.t("save","baseline");
+x.t("enhanced","log");
+x.t("logout","version");
+x.t("logout","user");
+x.t("logout","baseline");
+x.t("logout","save");
+x.t("tracking","enhanced");
+x.t("log","records");
+}

@@ -1,0 +1,20 @@
+function FileData_Pairs(x)
+{
+x.t("interface","bus");
+x.t("external","dll");
+x.t("dll","programming");
+x.t("c/c","using");
+x.t("controlling","instruments");
+x.t("instruments","uci");
+x.t("control","controlling");
+x.t("control","instrument");
+x.t("uci","instrument");
+x.t("rs-232","external");
+x.t("bus","using");
+x.t("instrument","control");
+x.t("instrument","server");
+x.t("using","interface");
+x.t("using","c/c");
+x.t("using","rs-232");
+x.t("server","using");
+}

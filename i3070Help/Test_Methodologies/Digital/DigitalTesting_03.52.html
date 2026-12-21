@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Program Segments</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.45.html#">Tools for Testing Non-Volatile Memories</a> &gt; Program Segments</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1005709">Program Segments</a></div>
+      <div class="Body"><a name="1005711">Tests for non-volatile memories often use large sets of variable vectors in data blocks that could overflow the vector RAM space in which the test stores its vectors. Program segmenting enables you to avoid overflowing the RAM.</a></div>
+      <div class="Body"><a name="1005718">As explained in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.001.html#', '');" title="Vector Control Language (VCL)">Vector Control Language (VCL)</a></span>, compiled vectors are algorithmically compressed so that very large vector sets can be saved in the RAM. But the compiler cannot compress variable vectors because they are passed to the test at run time. As a result, each variable vector is treated as unique and requires its own location in the RAM. The RAM has 8192 vector locations, which must be shared by both the compressed and the variable vectors.</div>
+      <div class="Body"><a name="1005719">With program segmenting, VCL segments the test at the points you specify while maintaining the single-test structure. When the test is executed from the testplan, the first segment of vectors, and any vectors that are not in segments, are downloaded and executed. Then the non-segmented vectors remain in memory and the next segment is downloaded. Again, all vectors in memory are executed. This process is repeated until all segments have been downloaded and executed. Notice that the non-segmented vectors remain in memory throughout and are executed, in the proper sequence, each time a segment of vectors is downloaded. </a></div>
+      <div class="Body"><a name="1005721">The execution sequence is intended to program and test large Flash&nbsp;RAMs while ensuring that the proper control states are maintained. The recommended procedure is to structure the vectors into three groups, in this sequence:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005722">the initialization vectors, that initialize the device for programming;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005723">the segmented vectors, contained in a </a><span class="Code">repeat</span> loop that programs and tests the device;</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005724">the cleanup vectors, that shut the device down and set all system drivers to the high-impedance state while the next segment of vectors is being downloaded.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1005726">The segment block must contain a </a><span class="Code">repeat</span> loop. The initialization and cleanup parts are not segmented. Initialization will be executed before each segment, and cleanup will be executed after each segment. </div>
+      <div class="Body"><a name="1005727">The segmented block of the test is located in the Vector Execution section of the test and is bounded by the </a><span class="Code">segment</span> and <span class="Code">end segment</span> statements. The block is then segmented into as many parts as necessary, depending on the parameter in the <span class="Code">segment</span> statement.</div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.52.html#1005736', '');" title="Program Segments" name="1005732">Example&nbsp;3-26</a></span> shows a segmented test. In this example, the repeat loop is to be repeated 32768 times. This loop contains variable vectors and therefore must be segmented. </div>
+      <div class="Body"><a name="1005734">Following the example is an explanation of how to select the segmentation number — in this example, 2048.</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-26	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005736">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005737">! in the Vector Execution section</a></div>
+      <div class="Code"><a name="1005738">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1005739">&nbsp;&nbsp;&nbsp;segment 2048</a></div>
+      <div class="Code"><a name="1005740">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;repeat 32768 times </a></div>
+      <div class="Code"><a name="1005741">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;homingloop 25 times</a></div>
+      <div class="Code"><a name="1005742">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1005743">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Write</a></div>
+      <div class="Code"><a name="1005744">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Data_Write drive data Address1</a></div>
+      <div class="Code"><a name="1005745">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute End_Cycle</a></div>
+      <div class="Code"><a name="1005746">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1005747">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Write </a></div>
+      <div class="Code"><a name="1005748">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Data_Write drive data Data1</a></div>
+      <div class="Code"><a name="1005749">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute End_Cycle</a></div>
+      <div class="Code"><a name="1005750">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1005751">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Verify</a></div>
+      <div class="Code"><a name="1005752">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Data_Read receive data Data1 exit if pass</a></div>
+      <div class="Code"><a name="1005753">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute End_Cycle</a></div>
+      <div class="Code"><a name="1005754">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1005755">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end homingloop</a></div>
+      <div class="Code"><a name="1005756">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Address1</a></div>
+      <div class="Code"><a name="1005757">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Data1</a></div>
+      <div class="Code"><a name="1005758">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end repeat</a></div>
+      <div class="Code"><a name="1005759">&nbsp;&nbsp;&nbsp;end segment</a></div>
+      <div class="Bottom_line"><a name="1005760">&nbsp;</a></div>
+      <div class="Body"><a name="1005762">How was the segmentation value of 2048 derived? A variable vector requires one location in the vector RAM each time that vector is to be executed. In the above example, there are three variable vectors:</a></div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1005763">Data_Write drive data Address1</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1005764">Data_Write drive data Data1</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1005765">Data_Read receive data Data1</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1005766">The segmentation value is the number of times these three vectors will be saved in the vector RAM during one download. You cannot calculate this number because you do not know how much RAM space will be available. That depends on how much space the compiler needs to save the compressed vectors. However, you can quickly converge on a suitable number using the guess and compile technique described here.</a></div>
+      <div class="Body"><a name="1005767">Assume that, excluding the variable vectors, the test vectors will compress to about 20 unique vectors. Each of these will require one location in the vector RAM:</a></div>
+      <div class="Body"><a name="1005768">&nbsp;&nbsp;&nbsp;8192 - 20 = 8172 remaining RAM locations for the variable vectors</a></div>
+      <div class="Body"><a name="1005769">There are three variable vectors that are to be executed 32768 times in the repeat loop, requiring a total of 98304 unique vectors (that is, 3 * 32768). The effect of the </a><span class="Code">homingloop</span> is not considered because the same unique vectors will be executed for each of the (up to) 25 passes of that loop. Because there are 8172 vector locations available, the number of times the three vectors can be saved in each download is:</div>
+      <div class="Body"><a name="1005770">&nbsp;&nbsp;&nbsp;8172/3 = 2724</a></div>
+      <div class="Body"><a name="1005771">As explained below, the value of 2048 was then selected as it is the next lower power of 2.</a></div>
+      <div class="Body"><a name="1005772">The calculated value of 2724 is theoretically the largest sequence size possible, given the original 20 unique vectors and the three variable vectors. But, we assumed that the other vectors would compress to 20 unique vectors in the RAM. In fact those vectors might compress to more or less than 20.</a></div>
+      <div class="Body"><a name="1005773">The practical way to determine whether any given segmentation number is suitable is to use it and compile the test. Although compiling several times with different values takes time, the object is to find the largest suitable value. This ensures the test will contain the lowest number of segments, thus keeping download time to a minimum and optimizing the runtime of the test.</a></div>
+      <div class="Body"><a name="1005774">After compiling, the compiler indicates how much RAM it used. Add the unused number of RAM locations, divided by the number of variable vectors in the segmented section, to your original guess and then try again. If you need a precise value (to prevent the final download from containing just a few vectors, for example), then you can use increasingly small values to adjust your optimum value.</a></div>
+      <div class="Body"><a name="1005776">If there is a counter in the segmented part of the test, the final segmentation number must be derived from powers of 2 (for example, 2048 + 512). During one pass of the segment, the counter must be counted by some power of 2. Preset the counter before the segmented part of the test is executed. During test execution, provided the rest of the counter resides only in the segment, the counter will be preset only once. After the first segment has been executed, the </a><span class="Code">preset</span> that precedes that segment will be ignored during each subsequent iteration of the test.</div>
+      <div class="Body"><a name="1005777">Here is a summary of the procedure:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1005778">Select the largest power of 2 that is less than the theoretical value.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1005779">Compile the test.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1005780">If the test does not compile because of insufficient space in the RAM, you can decrease the value by subtracting some power of two and compiling again. For example, after 2048 you could try 1920 (2048 - 128).</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1005781">If the test compiles but you wish to optimize the runtime by decreasing the number of downloads, then increase the segmentation number and recompile. Use powers of 2 to converge quickly on the number and then (provided the segment does not contain a counter) use any other suitable values to make finer adjustments to the number.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1005782">The segmentation value of 2048 in the example test results in 16 equal segments to be downloaded (32768/2048 = 16). But there will not always be an exact number of vectors for each download. Suppose there had been an additional 2000 vectors so that a seventeenth download was required. In this case, the first 2000 vectors in that download would be executed as before, but the final 48 vectors would be executed as follows. Using the same vector execution statements that were used in the preceding segments:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005784">drivers in the part of the vector associated with the data block are set to 1;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005785">receivers in the part of the vector associated with the data block are set to X;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005786">the pin groups driven or received by the standard part of the vectors are driven or received as usual, with the states defined in the vector definitions.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1005789">On Mux systems, tests that have timing sets may require more segments than tests that do not use timing sets. With timing sets, the drives and receives do not all necessarily occur at the same time as they would with ordinary vectors. In a test without timing sets, each variable vector is represented in the vector RAM by just one unique vector. In tests with timing sets, a variable vector may be represented by more that one unique vector because of the variations in timing of the timing sets. Each timing variation of the variable vector will require its own unique vector in the vector RAM.</a></div>
+      <div class="Body"><a name="1005794">For more information about Flash device programming, see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_1intro.02.html#', '');" title="Flash RAM and On-board Programming">Flash RAM and On-board Programming</a></span> in <span class="Emphasis">Flash Programming</span>.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Techniques for Reducing Measurement Errors</title>
+    <link rel="StyleSheet" href="css/Debug_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Debug_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Debug_toc.html#">Using the Engineer Test Interface</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_03.01.html#">Debugging Analog In-Circuit Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_03.26.html#">Measurement Options and Techniques: Quick Reference</a> &gt; Techniques for Reducing Measurement Errors</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1002082">Techniques for Reducing Measurement Errors</a></div>
+      <div class="Body"><a name="1002083">The effects of other devices connected to the device under test can cause errors in the basic measurement made using the </a><span class="Code">S</span> and <span class="Code">I</span> buses. Guarding using the <span class="Code">G</span> bus to break parallel impedance paths around the device under test may also introduce measurement errors. These errors, summarized in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fdebug\u002FDebug_03.28.html#1002098', '');" title="Techniques for Reducing Measurement Errors">Table&nbsp;3-16</a></span>, cause the measured value of the device under test to be higher than the actual value.</div>
+      <div class="Body"><a name="1002087">The addition of three more buses, </a><span class="Code">A</span>, <span class="Code">B</span>, and <span class="Code">L</span>, help overcome the measurement problems. Each is paired with one of the basic measurement buses <span class="Code">S</span>, <span class="Code">I</span>, and <span class="Code">G</span>. The <span class="Code">A</span> bus senses the source (<span class="Code">S</span> bus) directly at the device under test, the <span class="Code">B</span> bus senses the detector (<span class="Code">I</span> bus) directly at the device under test, and the <span class="Code">L</span> bus senses the guard (<span class="Code">G</span> bus) directly at the board under test.</div>
+      <div class="Body"><a name="1002088">Any combination of the additional buses may be needed for a measurement. </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fdebug\u002FDebug_03.28.html#1002098', '');" title="Techniques for Reducing Measurement Errors">Table&nbsp;3-16</a></span> describes cases where sensing could be used to reduce measurement errors. Sensing is specified in the <span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fdebug\u002FDebug_03.20.html#', '');" title="Sense Panel">Sense Panel</a></span>.</div>
+      <table class="Ruled_with_title" style="text-align: left; width: 483.1092pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table 3-16	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1002098">Measurement errors</a></div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002102">Error</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002104">Cause/Solution</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002106">Source voltage error</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002108">Is caused by the thermally induced offset voltages of relay contacts, impedances of the measurement buses, and loading of the stimulus source by small parallel impedances on the board under test.</a></div>
+            <div class="Table_-_row"><a name="1002109">Can be reduced by:·</a></div>
+            <div class="Table_-_bullet_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_bullet_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_bullet_inner"><a name="1002110">Sensing the source with the </a><span class="Code">A</span> bus. Sensing the source requires the <span class="Code">en</span> option.·</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Table_-_bullet_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_bullet_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_bullet_inner"><a name="1002111">Sensing the </a><span class="Code">I</span> bus with the <span class="Code">B</span> bus.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002113">Current splitting</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002115">Is caused by a small impedance path in parallel with the input to the MOA, and by an apparent increase in the input impedance of the MOA when AC stimulus sources are used. MOA input impedance increases as the frequency of the source is increased. A large value reference resistor in the MOA feedback path also contributes to current splitting.</a></div>
+            <div class="Table_-_row"><a name="1002116">Can be reduced by:·</a></div>
+            <div class="Table_-_bullet_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_bullet_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_bullet_inner"><a name="1002117">placing the </a><span class="Code">S</span> and <span class="Code">I</span> buses such that maximum circuit impedance is between the <span class="Code">I</span> and <span class="Code">G</span> buses</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Table_-_bullet_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_bullet_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_bullet_inner"><a name="1002118">using the </a><span class="Code">B</span> bus</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Table_-_bullet_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_bullet_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_bullet_inner"><a name="1002119">increasing the gain of the MOA by changing the bandwidth·</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Table_-_bullet_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_bullet_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_bullet_inner"><a name="1002120">lowering the frequency of the AC source</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002122">Guard offset error</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002124">Is caused by the voltage drop across the impedance of the </a><span class="Code">G</span> bus. This voltage drop appears as an offset voltage at the input terminals of the MOA. Guard offset error is sometimes called guard gain.</div>
+            <div class="Table_-_row"><a name="1002128">Can be reduced by using the </a><span class="Code">L</span> bus. Specify this in the <span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fdebug\u002FDebug_03.21.html#', '');" title="Guard Panel">Guard Panel</a></span>.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1002130">For more information on solving in-circuit measurement problems, see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.01.html#', '');" title="Analog Tests: Reference">Analog Tests: Reference</a></span> in <span class="Emphasis">Analog Testing</span>.</div>
+      <div class="Body"><a name="998318">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

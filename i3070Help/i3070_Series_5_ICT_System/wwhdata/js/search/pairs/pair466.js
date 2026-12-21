@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("miscellaneous","customer");
+x.t("table","customer");
+x.t("description","e9947a");
+x.t("parts","miscellaneous");
+x.t("support","kit");
+x.t("customer","support");
+x.t("customer","self-support");
+x.t("customer","service");
+x.t("product","number");
+x.t("e9947a","level-one");
+x.t("kit","table");
+x.t("kit","parts");
+x.t("kit","customer");
+x.t("kit","e9949a");
+x.t("kit","e9948a");
+x.t("kits","product");
+x.t("e9949a","level-three");
+x.t("number","description");
+x.t("level-one","customer");
+x.t("e9948a","level-two");
+x.t("level-three","customer");
+x.t("level-two","customer");
+x.t("self-support","kit");
+x.t("service","kits");
+}

@@ -1,0 +1,19 @@
+function FileData_Pairs(x)
+{
+x.t("debugging","analog");
+x.t("describes","following");
+x.t("interface","debugging");
+x.t("histogram","moa");
+x.t("histogram","section");
+x.t("histogram","using");
+x.t("moa","graphic");
+x.t("test","interface");
+x.t("tests","moa");
+x.t("section","describes");
+x.t("engineer","test");
+x.t("graphic","histogram");
+x.t("in-circuit","tests");
+x.t("following","moa");
+x.t("using","engineer");
+x.t("analog","in-circuit");
+}

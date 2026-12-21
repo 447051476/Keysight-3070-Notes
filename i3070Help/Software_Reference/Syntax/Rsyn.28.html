@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>report is (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Rsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Rsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Rsyn.01.html#">R</a> &gt; report is (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000814">report is (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1000815">Title: SET DEFAULT REPORT PRINTER</a></div>
+      <div class="Body"><a name="1000816">The </a><span class="Code">report is</span> statement changes the default report printer, which is the file, device, or window to which failure data and messages are sent by a <span class="Code">report</span> statement. At login the default is <span class="Code">report is *</span>; i.e., report output is discarded.</div>
+      <div class="Body"><span class="Code"><a name="1000817">report is</a></span> opens the report printer exclusively; i.e., no one else can access the report printer. Once the default is established, it remains in effect until changed by another <span class="Code">report is</span> statement, or until the user logs out. The <span class="Code">report is</span> statement is global, which means it can be executed in any environment (from the keyboard, from the main program, from a subroutine, etc.) and it will then be in effect for all other environments.</div>
+      <div class="Body"><a name="1000818">When </a><span class="Code">report is</span> is executed, it closes the existing report printer before opening the new one. If the report printer is a file that does not exist, it is created automatically. However, if <span class="Code">new</span> is specified, an error occurs if the file already exists. If the open is not successful, the active window (the screen) becomes the new report device.</div>
+      <div class="Body"><a name="1000819">&lt;access&gt; parameters determine how the report printer is opened. These parameters can be omitted and defaulted; see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FSyntax\u002FRsyn.28.html#1000899', '');" title="report is (BT-Basic)">Parameters</a></span> below.</div>
+      <div class="Head_4"><a name="1000824">Syntax</a></div>
+      <div class="Code"><a name="1000825">&nbsp;&nbsp;report is &lt;report list&gt;</a></div>
+      <div class="Code"><a name="1000826">&nbsp;&nbsp;report is &lt;report list&gt;;&lt;access&gt;</a></div>
+      <div class="Code"><a name="1000827">&nbsp;&nbsp;report is *</a></div>
+      <div class="Code"><a name="1000828">&nbsp;&nbsp;report is &lt;report list&gt;,&lt;error variable&gt;</a></div>
+      <div class="Code"><a name="1000829">&nbsp;&nbsp;report is &lt;report list&gt;,&lt;error variable&gt;;&lt;access&gt;</a></div>
+      <div class="Code"><a name="1000830">&nbsp;&nbsp;report is *,&lt;error variable&gt;</a></div>
+      <div class="Code"><a name="1000831">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;error variable&gt; is a &lt;numeric variable&gt;</a></div>
+      <div class="Code"><a name="1000832">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;report list&gt; can be:</a></div>
+      <div class="Code"><a name="1000833">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt;</a></div>
+      <div class="Code"><a name="1000834">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;window</a></div>
+      <div class="Code"><a name="1000835">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt;,window</a></div>
+      <div class="Code"><a name="1000836">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;window,&lt;file id&gt;</a></div>
+      <div class="Code"><a name="1000837">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;access&gt; can be:</a></div>
+      <div class="Code"><a name="1000838">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a/n/o&gt;</a></div>
+      <div class="Code"><a name="1000839">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a/n/o&gt;,&lt;e/s&gt;</a></div>
+      <div class="Code"><a name="1000840">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a/n/o&gt;,&lt;e/s&gt;,echo</a></div>
+      <div class="Code"><a name="1000841">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a/n/o&gt;,echo</a></div>
+      <div class="Code"><a name="1000842">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;e/s&gt;</a></div>
+      <div class="Code"><a name="1000843">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;e/s&gt;,echo</a></div>
+      <div class="Code"><a name="1000844">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;echo</a></div>
+      <div class="Code"><a name="1000845">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a/n/o&gt; can be:</a></div>
+      <div class="Code"><a name="1000846">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;append</a></div>
+      <div class="Code"><a name="1000847">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new</a></div>
+      <div class="Code"><a name="1000848">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;over</a></div>
+      <div class="Code"><a name="1000849">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;e/s&gt; can be:</a></div>
+      <div class="Code"><a name="1000850">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exclusive</a></div>
+      <div class="Code"><a name="1000851">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;shared</a></div>
+      <div class="Code"><a name="1000852">&nbsp;</a></div>
+      <table class="Note" style="text-align: left; width: 467.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: none; border-bottom-style: none; border-bottom-width: 0.0pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1000858"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="border-bottom-color: none; border-bottom-style: none; border-bottom-width: 0.0pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1000860">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 385.19856pt">
+            <div class="Note_text"><a name="1000862">The &lt;access&gt; parameters do not have to be in the order shown. They can be arranged in any order; see the examples below.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000899">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 118.79928pt">
+            <div class="Body"><a name="1000867">&lt;report list&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 363.59928pt">
+            <div class="Body"><a name="1000869">A list containing the identifier(s) of the new default report printer(s). The old printer is closed and the new printer is then opened. If the new printer cannot be opened, &lt;report list&gt; defaults to the screen. </a></div>
+            <div class="Body"><a name="1000870">All identifiers in &lt;report list&gt; share a single set of &lt;access&gt; parameters. &lt;report list&gt; can contain the following identifiers in the combinations shown under </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FSyntax\u002FRsyn.28.html#1000824', '');" title="report is (BT-Basic)">Syntax</a></span>.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000873">&lt;error variable&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000875">The identifier of an error variable.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000877">&lt;access&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000879">Determines how the new report printer is opened.</a></div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1000880">&lt;file id&gt; – The data is sent to the specified file.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1000881">window</a></span> – A new window is opened and the data appears in that window.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1000882">*</a></span> – An asterisk closes the default report printer and discards report output (except under some conditions; see General Information below), and subsequent <span class="Code">report</span> statements are ignored. This is the default at login.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000884">&lt;a/n/o&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000886">Determines how the data is written. If the new report printer is a file, the file is created if it does not exist. &lt;a/n/o&gt; can be:</a></div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1000887">append</a></span> – Adds new data to the end of any existing data in the file, device, or window. If none is present, writes from the beginning.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1000888">new</a></span> – Creates a new file, device, or window and writes from the beginning. An error occurs if the new report printer is a file that already exists.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1000889">over</a></span> – Writes from the beginning and destroys any existing data.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Body"><a name="1000890">If none of the above is specified, &lt;a/n/o&gt; defaults to </a><span class="Code">over</span>.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000892">&lt;e/s&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000894">Determines whether the report printer is for exclusive or shared use. If not specified, defaults to </a><span class="Code">shared</span>.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000896">echo</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000898">Output goes to the report printer and to the workstation screen (only to the screen if it is the default). If this parameter is not specified, echoing is not turned on.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="1000901">Example</a></div>
+      <div class="Code"><a name="1000902">&nbsp;&nbsp;report is "/scopes/test_data";exclusive, over</a></div>
+      <div class="Code"><a name="1000903">&nbsp;&nbsp;T$ = "/scopes/test_data"</a></div>
+      <div class="Code"><a name="1000904">&nbsp;&nbsp;report is T$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Same as above, using the defaults</a></div>
+      <div class="Code"><a name="1000905">&nbsp;&nbsp;report is "/dev/rpr1", Err1; echo, append, exclusive</a></div>
+      <div class="Code"><a name="1000906">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! statement with error variable</a></div>
+      <div class="Code"><a name="1000907">&nbsp;&nbsp;report is window, "temp_file", Error; echo</a></div>
+      <div class="Code"><a name="1000908">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Data is sent to a new window and to a file.</a></div>
+      <div class="Code"><a name="1000909">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! The data is echoed to the screen, and the</a></div>
+      <div class="Code"><a name="1000910">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! statement includes an error variable.</a></div>
+      <div class="Code"><a name="1000911">&nbsp;&nbsp;testhead is 2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Closes existing report printer and opens "/dev/rpr2"</a></div>
+      <div class="Code"><a name="1000912">&nbsp;&nbsp;report is *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Closes the report printer (unless buffered reporting is enabled).</a></div>
+      <div class="Head_4"><a name="1000913">General Information</a></div>
+      <div class="Body"><a name="1000914">When using buffered reporting (</a><span class="Code">buffered reporting on/off</span> statement), <span class="Code">report is *</span> does not discard report output. Instead, report data is sent to the report buffer.</div>
+      <div class="Body"><a name="1000915">When using multiple board states (</a><span class="Code">board number is</span> statement) <span class="Emphasis">and</span> buffered reporting to test a multi‑board panel, <span class="Code">report is * </span>sends report data to the report buffer for the current board.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

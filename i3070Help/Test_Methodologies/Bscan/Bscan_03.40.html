@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>A Sample Micro-programming Session</title>
+    <link rel="StyleSheet" href="css/Bscan_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_03.01.html#">Scan Port Driver</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_03.36.html#">Test Development with SPD</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_03.39.html#">Using Micro-programming for Test Generation</a> &gt; A Sample Micro-programming Session </div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1003501">A Sample Micro-programming Session </a></div>
+      <div class="Body"><a name="1003502">The following process generates a test for the sample device 74bct8374.</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1003503">Launch SPD.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003504">In the I/O Specification Form, select the BSDL Input File. Use the following sample file: $AgilentICT_Root\library\supplemental\bsdl\74bct8374</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003505">Type a name for the VCL Output File and click </a><span class="k_regular">OK</span>. (Use a name that will not affect actual board files.)</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003506">SPD compiles the BSDL input file.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003507">From the </a><span class="k_regular">Macros</span> menu, select <span class="k_regular">Add Comment</span> and type the following comment:</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><span class="Code"><a name="1003508">This begins the sample micro-program test session. BYPASS test will be executed first.</a></span> </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003509">Click on the </a><span class="k_regular">SHIFT-IR </span>iterator button and type <span class="Code">11111111</span> in the Input field. (For information on SHIFT-IR, see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_03.31.html#', '');" title="SHIFT-IR">SHIFT-IR</a></span>.)</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003513">This code should appear in the Pending Instruction field in the Status Area.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003514">Click on the </a><span class="k_regular">UPDATE-IR</span> state. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003515">Notice that only the Vector field in the Status Area changes.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003516">Click on the</a><span class="k_regular"> SELECT-DR-SCAN</span> state. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003517">The current instruction is now the same as the pending instruction and that the target register is now BYPASS.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003518">Click on the </a><span class="k_regular">SHIFT-IR </span>iterator button again and type <span class="Code">EXTEST</span> in the Input field. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003519">The pending instruction changes to </a><span class="Code">00000000</span>, the code for EXTEST. Whenever you work in the IR column, the Instruction Register is the target register.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">9	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003520">Click on the</a><span class="k_regular"> SELECT-DR-SCAN</span> state. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003521">The current instruction changes to </a><span class="Code">00000000</span> and the target register changes to BOUNDARY with a length of 18.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">10	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003522">Click on the </a><span class="k_regular">SHIFT-DR</span> iterator button and type <span class="Code">1111111111</span> in the Input field. (For information on SHIFT-DR, see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_03.34.html#', '');" title="SHIFT-DR">SHIFT-DR</a></span>.)</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003526">The message in the Input area will show: <br /></a><span class="k_regular">Enter update data to be shifted into BOUNDARY [18]</span></div>
+      <div class="Body_indented"><a name="1003527">Enter </a><span class="Code">101010101010101010</span> in the Input field. </div>
+      <div class="Body_indented"><a name="1003528">Note that at this level, the test focuses on the target register.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">11	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003529">Click on the </a><span class="k_regular">SHIFT-IR </span>state twice (not the iterator button). </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003530">At the second click, the message in the Input area will show:<br /></a><span class="k_regular">Enter a Bit (0 or 1) to shift into TDI </span></div>
+      <div class="Body_indented"><a name="1003531">Enter </a><span class="Code">1</span> in the text field. </div>
+      <div class="Body_indented"><a name="1003534">(For more information, see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_03.32.html#', '');" title="SHIFT-IR and EXIT1-IR">SHIFT-IR and EXIT1-IR</a></span>.)</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">12	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003536">You will now enter the BYPASS instruction one bit at a time. Click on the </a><span class="k_regular">SHIFT-IR </span>state six more times and enter a <span class="Code">1</span> in the Input field at each prompt. Notice how the 1s shift their way through the pending instruction each time you enter a bit.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">13	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003537">Click on the </a><span class="k_regular">EXIT1-IR</span> state. You will be prompted once again for a bit to shift into TDI. This occurs because you must shift the last bit of the instruction in when you pass out of <span class="k_regular">SHIFT‑IR</span>. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003538">Enter a </a><span class="Code">1</span> once more.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">14	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003539">Click on the</a><span class="k_regular"> SELECT-DR-SCAN</span> state. Notice that the pending instruction becomes the current instruction, and the target register changes to BYPASS.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">15	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003540">Click on the </a><span class="k_regular">SHIFT-IR </span>iterator button once again. In the Input field, enter <span class="Code">SCANCT (</span>a user-defined function). Notice the pending instruction.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">16	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003541">Click on the</a><span class="k_regular"> SELECT-DR-SCAN</span> state. Notice that the pending instruction becomes the current instruction, and the target register changes to <span class="Code">BCR</span>, a user-defined register with two cells.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">17	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003542">Click on the </a><span class="k_regular">SHIFT-DR</span> iterator. This prompt should appear in the User Input Area:</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003543">The message in the Input area will show: <br /></a><span class="k_regular">Enter the data captured in BCR [2]: (return -&gt; none)</span></div>
+      <div class="Body_indented"><a name="1003544">Press </a><span class="k_regular">Enter</span> because the data sheet does not tell you what is captured. </div>
+      <div class="Body_indented"><a name="1003545">This message will appear: <br /></a><span class="k_regular">Enter update data to be shifted into BCR [2]:</span></div>
+      <div class="Body_indented"><a name="1003546">Enter </a><span class="Code">10</span> in the Input field. This code is listed in the device's data sheet and causes the device to run a parallel signature analysis (PSA).</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">18	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003547">Click on the </a><span class="k_regular">TEST-LOGIC-RESET</span> state to reset the device's TAP controller.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003548">This completes the test session.</a></div>
+      <div class="Body"><a name="1003549">Print the output file so that you can examine its contents. Note where the comment appears in the file. For details about what appears in the file, refer to the </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_03.44.html#', '');" title="Sample VCL Source Code File">Sample VCL Source Code File</a></span>.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

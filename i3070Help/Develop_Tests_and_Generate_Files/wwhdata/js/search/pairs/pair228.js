@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("available","mux");
+x.t("mux","systems");
+x.t("methodologies","developing");
+x.t("file","connect");
+x.t("check","available");
+x.t("check","tests");
+x.t("check","existing");
+x.t("test","methodologies");
+x.t("connectcheck","file");
+x.t("tests","mux");
+x.t("tests","fixtures");
+x.t("tests","developing");
+x.t("tests","using");
+x.t("tests","connect");
+x.t("fixtures","connectcheck");
+x.t("developing","connect");
+x.t("existing","tests");
+x.t("systems","adding");
+x.t("connect","check");
+x.t("using","test");
+x.t("adding","connect");
+}

@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>input using (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Isyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Isyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Isyn.01.html#">I</a> &gt; input using (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001207">input using (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1001208">Title: INPUT IMAGED DATA</a></div>
+      <div class="Body"><a name="1001209">The </a><span class="Code">input using</span> function is the same as the <span class="Code">input</span> function except that <span class="Code">input using</span> enables the input data to be image‑formatted. Data is input sequentially from the default input device, which is established by a <span class="Code">keyboard is</span> function.</div>
+      <div class="Body"><a name="1001210">The specifications which format and interpret the input data are referenced by means of the function's &lt;image data&gt; parameter. This parameter can itself contain the formatting specifications, or it can reference an </a><span class="Code">image</span> function which contains the specifications. The &lt;variable list&gt; contains the identifiers of the variables where the input data is to be stored.</div>
+      <div class="Body"><a name="1001211">As with the </a><span class="Code">input</span> function, the input data items are assigned, in the order in which they are input, to the variables listed in the function. The data, as formatted by the image specifications, must correspond item for item to the types (numeric or string) of the listed variables. Also, there must be sufficient data to fill all of the listed variables.</div>
+      <div class="Body"><a name="1001212">Manual input, i.e., from the workstation keyboard, is not normally used with image‑formatting, so a new default (device or file) must usually be established. The </a><span class="Code">input using</span> function accesses the data sequentially, starting at the first record. Only one record is read unless the image &lt;line spec&gt; (/) is used to enable the record boundary to be crossed. If all of the input variables have been satisfied before the end of the current record has been reached, then the data continues to be read, until the EOR (End Of Record) is read. However, this data is discarded. If the input is from an GPIB or RS‑232 device and the <span class="Code">image</span> function contains an inhibit‑EOL spec (#), reading stops as soon as sufficient bytes of data are read to satisfy the input variables.</div>
+      <div class="Body"><a name="1001213">As data is read, the system tracks its current read position by moving a pointer through the data. Unless you close the data source, the next access to that data starts at the current position of the pointer, i.e., at the beginning of the next record. If you wish to skip over one or more records you can do so by omitting the variable list from the </a><span class="Code">input using</span> function. One record is skipped, unless the <span class="Code">image</span> specification &lt;line spec&gt; is used to skip more than one record. The default file or device must be closed (another default designated) to return to the first record.</div>
+      <div class="Body"><a name="1001214">The following rules apply to the input data:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1001215">Each item of data must be the same type (numeric or string) as the variable to which it is to be assigned.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1001216">Numbers must contain only valid characters, in the proper order.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1001217">An input string cannot be longer than the dimensioned length of the variable to which it is assigned. After the input, the actual length of the variable is the same as the length of the string assigned to it. (The standard rules for assigning a string to a substring also apply.)</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1001218">Delimiters (commas, etc.) in the input are ignored. The image specifications determine the start and end of each data item.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1001219">Input data can cross record boundaries, but an individual item cannot. Only one record is read, unless an image specification specifies otherwise.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1001220">Sufficient data must be input to fill all of the variables in the variable list. At the end of the input, an end‑of‑input is required unless an inhibit EOL (#‑spec) is included in the image specifications (the inhibit can be used only with GPIB or RS‑232 devices).</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4"><a name="1001221">Syntax</a></div>
+      <div class="Code"><a name="1001222">&nbsp;&nbsp;input using &lt;image data&gt;</a></div>
+      <div class="Code"><a name="1001223">&nbsp;&nbsp;input using &lt;image data&gt;;&lt;variable list&gt;</a></div>
+      <div class="Code"><a name="1001224">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;image data&gt; can be:&nbsp;&nbsp;&nbsp;&lt;image id&gt;</a></div>
+      <div class="Code"><a name="1001225">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;image specifications&gt;</a></div>
+      <div class="Code"><a name="1001226">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;image id&gt; is a &lt;label&gt;</a></div>
+      <div class="Code"><a name="1001227">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;image specifications&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1001228">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;variable list&gt; can be:&nbsp;&nbsp;&nbsp;&lt;variable&gt;</a></div>
+      <div class="Code"><a name="1001229">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;variable&gt;,&lt;variable&gt;</a></div>
+      <div class="Code"><a name="1001230">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;variable&gt;,&lt;variable&gt;, . . . &lt;variable&gt;</a></div>
+      <div class="Code"><a name="1001231">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;variable&gt; can be numeric or string</a></div>
+      <div class="Code"><a name="1001232">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Use &lt;array id&gt;(*) to specify a complete array]</a></div>
+      <div class="Head_4"><a name="1001251">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.40000000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 136.8pt">
+            <div class="Body"><a name="1001235">&lt;image id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 345.6pt">
+            <div class="Body"><a name="1001237">The identifier of the </a><span class="Code">image</span> function containing the specifications to be used to format the input data.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001239">&lt;image specifications&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001241">The list of specifications to be used to format the input data. Refer to the </a><span class="Code">image</span> function for a complete description of the specifications.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top" rowspan="2">
+            <div class="Body"><a name="1001243">&lt;variable list&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top" rowspan="2">
+            <div class="Body"><a name="1001245">The identifiers of the variables to which the input data are to be assigned. Any type of variable, including substrings, can appear in the list. If a complete array is specified, sufficient data must be supplied to fill all elements in that array.</a></div>
+            <div class="Body"><a name="1001246">If the variable list is omitted, the read pointer advances one or more records, as determined by the image specifications. The data skipped during the advance is ignored.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001252">Examples</a></div>
+      <div class="Code"><a name="1001253">&nbsp;&nbsp;L1: image dd.dd, sd.de, z.d</a></div>
+      <div class="Code"><a name="1001254">&nbsp;&nbsp;input using L1; A, B, C</a></div>
+      <div class="Code"><a name="1001255">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;B&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;C</a></div>
+      <div class="Code"><a name="1001256">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! user inputs&nbsp;&nbsp;&nbsp;&nbsp;‑1.42+4.234&nbsp;&nbsp;2.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;‑1.42&nbsp;&nbsp;&nbsp;4.234&nbsp;&nbsp;&nbsp;2.1</a></div>
+      <div class="Code"><a name="1001257">&nbsp;&nbsp;input using "dd.dd, sd.de, z.d"; A, B, C</a></div>
+      <div class="Code"><a name="1001258">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! equivalent to the two statements above</a></div>
+      <div class="Code"><a name="1001259">&nbsp;&nbsp;F$ = "12a, 6d"</a></div>
+      <div class="Code"><a name="1001260">&nbsp;&nbsp;input using F$; Name$, ID_number</a></div>
+      <div class="Code"><a name="1001261">&nbsp;&nbsp;L2: image 10a, 30(ddd), 30(sd.dddE)</a></div>
+      <div class="Code"><a name="1001262">&nbsp;&nbsp;input using L2; Board$, Test(*), R_values(*)</a></div>
+      <div class="Code"><a name="1001263">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! input to arrays</a></div>
+      <div class="Code"><a name="1001264">&nbsp;</a></div>
+      <table class="Note" style="text-align: left; width: 467.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: none; border-bottom-style: none; border-bottom-width: 0.0pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1001270"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="border-bottom-color: none; border-bottom-style: none; border-bottom-width: 0.0pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1001272">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 385.19856pt">
+            <div class="Note_text"><a name="1001274">Refer to the description of the image function for examples showing how the image specifications format the input data.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001276">General Information</a></div>
+      <div class="Body"><a name="1001277">Data entered from the keyboard is checked for errors, such as entering a string where a number is required, and can be corrected (edited) immediately, while erroneous data input from a device or file can generate an error and cause your program to abort.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

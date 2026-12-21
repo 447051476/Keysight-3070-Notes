@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>fn (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Fsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Fsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Fsyn.01.html#">F</a> &gt; fn (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001053">fn (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1001054">Title: USER‑DEFINABLE FUNCTION CALL</a></div>
+      <div class="Body"><span class="Code"><a name="1001055">fn</a></span> calls and starts a user definable function; it can also pass parameters (data) to it. When the <span class="Code">fn</span> function is executed, current system activity is suspended while the statements in the function are executed. When the function terminates, it returns a value (numeric or string) to the expression which invoked the function (i.e., it operates like any standard function in the system); system activity then resumes. </div>
+      <div class="Body"><a name="1001056">When the function is invoked, a list of parameters (data) can be optionally passed to it as the argument of the function. Each passed parameter is assigned, in turn, a name from the function's formal parameter list, in the order in which the parameters appear in the lists. Each parameter passed must match the formal parameter to which it is assigned (i.e., numeric or string, strings of the proper length, simple or array, etc.). </a></div>
+      <div class="Body"><a name="1001057">If no parameters are passed to the function, then it must operate on its local parameters, or on global parameters (see the </a><span class="Code">global</span> function). </div>
+      <div class="Head_4"><a name="1001058">Syntax</a></div>
+      <div class="Code"><a name="1001059">&nbsp;&nbsp;fn&lt;function id&gt; </a></div>
+      <div class="Code"><a name="1001060">&nbsp;&nbsp;fn&lt;function id&gt; (&lt;parameter&gt;) </a></div>
+      <div class="Code"><a name="1001061">&nbsp;&nbsp;fn&lt;function id&gt; (&lt;parameter&gt;,&lt;parameter&gt;) </a></div>
+      <div class="Code"><a name="1001062">&nbsp;&nbsp;fn&lt;function id&gt; (&lt;parameter&gt;,&lt;parameter&gt;, . . . &lt;parameter&gt;) </a></div>
+      <div class="Code"><a name="1001063">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;function id&gt; can be:&nbsp;&nbsp;&nbsp;&lt;label&gt; </a></div>
+      <div class="Code"><a name="1001064">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;label&gt;$ </a></div>
+      <div class="Code"><a name="1001065">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;parameter&gt; can be:&nbsp;&nbsp;&nbsp;&lt;numeric expression&gt; </a></div>
+      <div class="Code"><a name="1001066">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;string expression&gt; </a></div>
+      <div class="Code"><a name="1001067">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;array id&gt;(*)</a></div>
+      <div class="Code"><a name="1001068">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@&lt;name&gt; </a></div>
+      <div class="Code"><a name="1001069">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;name&gt; is a &lt;label&gt;</a></div>
+      <div class="Head_4"><a name="1001081">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 115.19928pt">
+            <div class="Body"><a name="1001072">&lt;function id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 367.19928pt">
+            <div class="Body"><a name="1001074">The name of the function being invoked. If the id has a dollar sign ($), it is a string function; if not, it is a numeric function. The function must be in the workspace when it is invoked.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001076">&lt;parameter&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001078">An actual parameter to be passed to the function. A parameter can be either a source of data on which the function is to operate, or a destination where the function is to send results. A parameter can be both at the same time. Each passed parameter must be of the same type as the formal parameter which is assigned to it. The number of parameters passed must be the same as the number of formal parameters. The function can have up to 31 formal parameters.</a></div>
+            <div class="Body"><a name="1001079">A parameter can be numeric or string; it can be a value, a variable id, or an @&lt;name&gt;. A variable can be a simple variable, an array element, an array, or a substring. An @&lt;name&gt; represents a file or device. A substring cannot be a destination.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1002643">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1002645">The function can change the contents of any variable, file or device passed to it as a parameter; the change is then in effect after the return from the function. However, if the parameter is a substring, then that substring retains its original contents after the return, regardless of any changes made during execution of the function. </a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001082">Examples</a></div>
+      <div class="Code"><a name="1001083">&nbsp;&nbsp;! Main program containing calls to functions: </a></div>
+      <div class="Code"><a name="1001084">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dim Sales(1:10) , Board_Name$(1:3), Components(1:3) </a></div>
+      <div class="Code"><a name="1001085">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1001086">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;input X&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;print 3*fnSinesquared(X)/4 </a></div>
+      <div class="Code"><a name="1001087">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1001088">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for I = 1 to 10&nbsp;&nbsp;|&nbsp;&nbsp;input Sales(I)&nbsp;&nbsp;|&nbsp;&nbsp;next I </a></div>
+      <div class="Code"><a name="1001089">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print fnSum(@Printer, Sales(*), 10)</a></div>
+      <div class="Code"><a name="1001090">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1001091">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for I=1 to 3&nbsp;&nbsp;|&nbsp;&nbsp;input Board_Name$(I), Components(I)&nbsp;&nbsp;|&nbsp;&nbsp;next I </a></div>
+      <div class="Code"><a name="1001092">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print "Board with largest number of components is:" </a></div>
+      <div class="Code"><a name="1001093">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print fnLargest$(Board_Name$(*), Components(*)) </a></div>
+      <div class="Code"><a name="1001094">&nbsp;&nbsp;end </a></div>
+      <div class="Code"><a name="1001095">&nbsp;&nbsp;! The function definitions follow: </a></div>
+      <div class="Code"><a name="1001096">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;def fnSinesquared(V)&nbsp;&nbsp;|&nbsp;&nbsp;return sin(V)^2&nbsp;&nbsp;|&nbsp;&nbsp;fnend </a></div>
+      <div class="Code"><a name="1001097">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;def fnSum( @Dev, Any_array(*), Size) </a></div>
+      <div class="Code"><a name="1001098">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for P=1 to Size </a></div>
+      <div class="Code"><a name="1001099">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;output @Dev; Any_array(P)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Prints each value </a></div>
+      <div class="Code"><a name="1001100">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Total = Total + Any_array(P) </a></div>
+      <div class="Code"><a name="1001101">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next P </a></div>
+      <div class="Code"><a name="1001102">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return Total </a></div>
+      <div class="Code"><a name="1001103">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fnend </a></div>
+      <div class="Code"><a name="1001104">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;def fnLargest$ (N$(*), A(*)) </a></div>
+      <div class="Code"><a name="1001105">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if A(1) &gt; A(2)&nbsp;&nbsp;then </a></div>
+      <div class="Code"><a name="1001106">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Q=A(1) | W$=N$(1)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! </a></div>
+      <div class="Code"><a name="1001107">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else | Q=A(2) | W$=N$(2)&nbsp;&nbsp;&nbsp;! Function selects largest of three different values</a></div>
+      <div class="Code"><a name="1001108">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end if&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! </a></div>
+      <div class="Code"><a name="1001109">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if A(3) &gt; Q&nbsp;&nbsp;&nbsp;then</a></div>
+      <div class="Code"><a name="1001110">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return N$(3) </a></div>
+      <div class="Code"><a name="1001111">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else | return W$ </a></div>
+      <div class="Code"><a name="1001112">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end if </a></div>
+      <div class="Code"><a name="1001113">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fnend </a></div>
+      <div class="Head_4"><a name="1001114">General Information</a></div>
+      <div class="Body"><a name="1001115">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

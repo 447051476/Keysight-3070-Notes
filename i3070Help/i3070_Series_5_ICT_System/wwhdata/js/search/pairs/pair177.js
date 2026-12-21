@@ -1,0 +1,21 @@
+function FileData_Pairs(x)
+{
+x.t("miscellaneous","functions");
+x.t("hardware","reference");
+x.t("outputs","pdu");
+x.t("card","miscellaneous");
+x.t("functions","module");
+x.t("control","hardware");
+x.t("control","module");
+x.t("control","blower");
+x.t("reference","cards");
+x.t("non-pin","cards");
+x.t("module","blower");
+x.t("blower","control");
+x.t("blower","switched");
+x.t("switched","outputs");
+x.t("switched","switched");
+x.t("cards","non-pin");
+x.t("cards","system");
+x.t("system","card");
+}

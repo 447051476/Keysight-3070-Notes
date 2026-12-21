@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Example of an Executable UCI Server Program</title>
+    <link rel="StyleSheet" href="css/UCIserver_C++.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "UCIserver_C++.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Section_InstrControl.html#">Instrument Control</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="UCIserver_C++.01.html#">A UCI Instrument Server Using C/C++</a> &gt; Example of an Executable UCI Server Program</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="999842">Example of an Executable UCI Server Program</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FUCIserver_C++.03.html#999854', '');" title="Example of an Executable UCI Server Program" name="999845">Example&nbsp;1</a></span> contains a complete UCI server program written in C/C++. The program illustrates the structure of a typical server program and shows how it can be used in a board test. The example can also serve as a template to help you write your server programs. </div>
+      <div class="Body"><a name="999847">This program executes two simple functions named </a><span class="Code">UserFunc1</span> and <span class="Code">UserFunc2</span>. The C/C++ program is preceded by BT-Basic and ATL statements that could be used in the testplan to make calls to this server.</div>
+      <div class="Body"><a name="999848">The program and these statements can be found in: </a><span class="Code">$AgilentICT_ROOT/standard/servers/ucisample1</span></div>
+      <div class="Body"><a name="999852">Notice that the names of the functions in the C/C++ program are not necessarily the same as the names used in the </a><span class="Code">rcall</span> statements in the BT-Basic testplan and analog tests. The <span class="Code">rcall</span> statements use the names that are given to the functions when they are registered, by the <span class="Code">uciRegisterFunction</span> call. For example, the function named <span class="Code">UserFunc1</span> in the program is later registered as <span class="Code">Func1</span>, which is the name used in the <span class="Code">rcall</span> statement to call that function.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="999854">An Executable UCI Server Program</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="999855">! in the BT-Basic testplan</a></div>
+      <div class="Code_full"><a name="999856">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="999857">rinit "U_Server";</a></div>
+      <div class="Code_full"><a name="999858">program btgetenv$("AgilentICT_ROOT") &amp; "/boards/my_board/workfile.uci", servicetype "UCI"</a></div>
+      <div class="Code_full"><a name="999859">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="999860">&nbsp;&nbsp;&nbsp;rcall Func1(Value_1, Value_2, Sum)</a></div>
+      <div class="Code_full"><a name="999861">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="999862">&nbsp;&nbsp;&nbsp;rcall Func2(Number, Word$)</a></div>
+      <div class="Code_full"><a name="999863">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="999864">rexit "U_Server"</a></div>
+      <div class="Code_full"><a name="999865">&nbsp;</a></div>
+      <div class="Code_full"><a name="999866">************ C/C++ Program***************</a></div>
+      <div class="Code_full"><a name="999867">&nbsp;</a></div>
+      <div class="Code_full"><a name="999870">#</a><span class="Code">include "</span>&lt;$AgilentICT_ROOT&gt;<span class="Code">/standard/uciapi.h"</span></div>
+      <div class="Code_full"><a name="999872">#include &lt;stdio.h&gt;</a></div>
+      <div class="Code_full"><a name="999873">&nbsp;</a></div>
+      <div class="Code_full"><a name="999874">/* --------------------------------------------------------------*/</a></div>
+      <div class="Code_full"><a name="999876">/*</a></div>
+      <div class="Code_full"><a name="999877">&nbsp;&nbsp;This user function adds 64-bit real values from parameters 1 </a></div>
+      <div class="Code_full"><a name="999878">&nbsp;&nbsp;and 2, and returns the sum in parameter 3.</a></div>
+      <div class="Code_full"><a name="999879">*/</a></div>
+      <div class="Code_full"><a name="999880">&nbsp;</a></div>
+      <div class="Code_full"><a name="999881">void UserFunc1(UCIPARMHANDLE ph)</a></div>
+      <div class="Code_full"><a name="999882">{</a></div>
+      <div class="Code_full"><a name="999883">&nbsp;&nbsp;double num1, num2, sum;</a></div>
+      <div class="Code_full"><a name="999884">&nbsp;</a></div>
+      <div class="Code_full"><a name="999885">&nbsp;&nbsp;if (UCI_SUCCESS != uciGetReal64(ph, 1, &amp;num1)) {</a></div>
+      <div class="Code_full"><a name="999886">&nbsp;&nbsp;&nbsp;&nbsp;uciRaiseError(ph, "Couldn't read parameter 1 in UserFunc1");</a></div>
+      <div class="Code_full"><a name="999887">&nbsp;&nbsp;&nbsp;&nbsp;return;</a></div>
+      <div class="Code_full"><a name="999888">&nbsp;&nbsp;}</a></div>
+      <div class="Code_full"><a name="999889">&nbsp;</a></div>
+      <div class="Code_full"><a name="999890">&nbsp;&nbsp;if (UCI_SUCCESS != uciGetReal64(ph, 2, &amp;num2)) {</a></div>
+      <div class="Code_full"><a name="999891">&nbsp;&nbsp;&nbsp;&nbsp;uciRaiseError(ph, "Couldn't read parameter 2 in UserFunc1");</a></div>
+      <div class="Code_full"><a name="999892">&nbsp;&nbsp;&nbsp;&nbsp;return;</a></div>
+      <div class="Code_full"><a name="999893">&nbsp;&nbsp;}</a></div>
+      <div class="Code_full"><a name="999894">&nbsp;</a></div>
+      <div class="Code_full"><a name="999895">&nbsp;&nbsp;sum = num1 + num2;</a></div>
+      <div class="Code_full"><a name="999896">&nbsp;</a></div>
+      <div class="Code_full"><a name="999897">&nbsp;&nbsp;if (UCI_SUCCESS != uciSetReal64(ph, 3, sum)) {</a></div>
+      <div class="Code_full"><a name="999898">&nbsp;&nbsp;&nbsp;&nbsp;uciRaiseError(ph, "Couldn't write parameter 3 in UserFunc1");</a></div>
+      <div class="Code_full"><a name="999899">&nbsp;&nbsp;&nbsp;&nbsp;return;</a></div>
+      <div class="Code_full"><a name="999900">&nbsp;&nbsp;}</a></div>
+      <div class="Code_full"><a name="999901">}</a></div>
+      <div class="Code_full"><a name="999903">&nbsp;</a></div>
+      <div class="Code_full"><a name="999904">/* --------------------------------------------------------------*/</a></div>
+      <div class="Code_full"><a name="999906">/*</a></div>
+      <div class="Code_full"><a name="999907">&nbsp;&nbsp;This user function converts the 64-bit real number in parameter </a></div>
+      <div class="Code_full"><a name="999908">&nbsp;&nbsp;1 to a string and returns it in parameter 2.</a></div>
+      <div class="Code_full"><a name="999909">*/</a></div>
+      <div class="Code_full"><a name="999910">&nbsp;</a></div>
+      <div class="Code_full"><a name="999911">void UserFunc2(UCIPARMHANDLE ph)</a></div>
+      <div class="Code_full"><a name="999912">{</a></div>
+      <div class="Code_full"><a name="999913">&nbsp;&nbsp;double num1;</a></div>
+      <div class="Code_full"><a name="999914">&nbsp;&nbsp;char buf[100];</a></div>
+      <div class="Code_full"><a name="999915">&nbsp;</a></div>
+      <div class="Code_full"><a name="999916">&nbsp;&nbsp;if (UCI_SUCCESS != uciGetReal64(ph, 1, &amp;num1)) {</a></div>
+      <div class="Code_full"><a name="999917">&nbsp;&nbsp;&nbsp;&nbsp;uciRaiseError(ph, "Couldn't read parameter 1 in UserFunc2");</a></div>
+      <div class="Code_full"><a name="999918">&nbsp;&nbsp;&nbsp;&nbsp;return;</a></div>
+      <div class="Code_full"><a name="999919">&nbsp;&nbsp;}</a></div>
+      <div class="Code_full"><a name="999920">&nbsp;</a></div>
+      <div class="Code_full"><a name="999921">&nbsp;&nbsp;if (sprintf(buf, "%g", num1) &lt; 0) {</a></div>
+      <div class="Code_full"><a name="999922">&nbsp;&nbsp;&nbsp;&nbsp;uciRaiseError(ph, "Error converting number to string in UserFunc2");</a></div>
+      <div class="Code_full"><a name="999923">&nbsp;&nbsp;&nbsp;&nbsp;return;</a></div>
+      <div class="Code_full"><a name="999924">&nbsp;&nbsp;}</a></div>
+      <div class="Code_full"><a name="999925">&nbsp;</a></div>
+      <div class="Code_full"><a name="999926">&nbsp;&nbsp;if (UCI_SUCCESS != uciSetCString(ph, 2, buf)) {</a></div>
+      <div class="Code_full"><a name="999927">&nbsp;&nbsp;&nbsp;&nbsp;uciRaiseError(ph, "Couldn't write parameter 2 in UserFunc2");</a></div>
+      <div class="Code_full"><a name="999928">&nbsp;&nbsp;&nbsp;&nbsp;return;</a></div>
+      <div class="Code_full"><a name="999929">&nbsp;&nbsp;}</a></div>
+      <div class="Code_full"><a name="999930">}</a></div>
+      <div class="Code_full"><a name="999932">/* --------------------------------------------------------------*/</a></div>
+      <div class="Code_full"><a name="999934">/*</a></div>
+      <div class="Code_full"><a name="999935">&nbsp;&nbsp;The "main" function for a UCI server program is very standardized.</a></div>
+      <div class="Code_full"><a name="999936">&nbsp;&nbsp;It just creates the server, registers the functions, processes calls</a></div>
+      <div class="Code_full"><a name="999937">&nbsp;&nbsp;to the functions, shuts down the server, and exits.</a></div>
+      <div class="Code_full"><a name="999938">*/</a></div>
+      <div class="Code_full"><a name="999939">&nbsp;</a></div>
+      <div class="Code_full"><a name="999940">int main(int argc, char * argv[])</a></div>
+      <div class="Code_full"><a name="999941">{</a></div>
+      <div class="Code_full"><a name="999942">&nbsp;&nbsp;int errorVal = 0;</a></div>
+      <div class="Code_full"><a name="999943">&nbsp;&nbsp;UCISERVERHANDLE sh = 0;</a></div>
+      <div class="Code_full"><a name="999944">&nbsp;</a></div>
+      <div class="Code_full"><a name="999945">&nbsp;&nbsp;/* Initialize the server here. */</a></div>
+      <div class="Code_full"><a name="999946">&nbsp;</a></div>
+      <div class="Code_full"><a name="999947">&nbsp;&nbsp;if (UCI_SUCCESS != uciCreateServer(&amp;sh, argc, argv)) {</a></div>
+      <div class="Code_full"><a name="999948">&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr, "Error: Couldn't create UCI server.\n");</a></div>
+      <div class="Code_full"><a name="999949">&nbsp;&nbsp;&nbsp;&nbsp;errorVal = 1;</a></div>
+      <div class="Code_full"><a name="999950">&nbsp;&nbsp;&nbsp;&nbsp;goto errorexit;</a></div>
+      <div class="Code_full"><a name="999951">&nbsp;&nbsp;}</a></div>
+      <div class="Code_full"><a name="999952">&nbsp;</a></div>
+      <div class="Code_full"><a name="999953">&nbsp;&nbsp;/* Register the available calls. */</a></div>
+      <div class="Code_full"><a name="999954">&nbsp;</a></div>
+      <div class="Code_full"><a name="999955">&nbsp;&nbsp;if (</a></div>
+      <div class="Code_full"><a name="999956">&nbsp;&nbsp;&nbsp;&nbsp;UCI_SUCCESS != uciRegisterFunction(sh, "Func1", UserFunc1) ||</a></div>
+      <div class="Code_full"><a name="999957">&nbsp;&nbsp;&nbsp;&nbsp;UCI_SUCCESS != uciRegisterFunction(sh, "Func2", UserFunc2)</a></div>
+      <div class="Code_full"><a name="999958">&nbsp;&nbsp;) {</a></div>
+      <div class="Code_full"><a name="999959">&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr, "Error registering functions.\n");</a></div>
+      <div class="Code_full"><a name="999960">&nbsp;&nbsp;&nbsp;&nbsp;errorVal = 1;</a></div>
+      <div class="Code_full"><a name="999961">&nbsp;&nbsp;&nbsp;&nbsp;goto errorexit;</a></div>
+      <div class="Code_full"><a name="999962">&nbsp;&nbsp;}</a></div>
+      <div class="Code_full"><a name="999963">&nbsp;</a></div>
+      <div class="Code_full"><a name="999964">&nbsp;&nbsp;/* This call sets the server in action, waiting to handle function calls. */</a></div>
+      <div class="Code_full"><a name="999965">&nbsp;</a></div>
+      <div class="Code_full"><a name="999966">&nbsp;&nbsp;if (UCI_SUCCESS != uciHandleFuncCalls(sh)) {</a></div>
+      <div class="Code_full"><a name="999967">&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr, "Error processing calls.\n");</a></div>
+      <div class="Code_full"><a name="999968">&nbsp;&nbsp;&nbsp;&nbsp;errorVal = 1;</a></div>
+      <div class="Code_full"><a name="999969">&nbsp;&nbsp;&nbsp;&nbsp;goto errorexit;</a></div>
+      <div class="Code_full"><a name="999970">&nbsp;&nbsp;}</a></div>
+      <div class="Code_full"><a name="999971">&nbsp;</a></div>
+      <div class="Code_full"><a name="999972">errorexit:</a></div>
+      <div class="Code_full"><a name="999973">&nbsp;</a></div>
+      <div class="Code_full"><a name="999974">&nbsp;&nbsp;if (sh != 0)</a></div>
+      <div class="Code_full"><a name="999975">&nbsp;&nbsp;&nbsp;&nbsp;uciShutdownServer(sh);</a></div>
+      <div class="Code_full"><a name="999976">&nbsp;</a></div>
+      <div class="Code_full"><a name="999977">&nbsp;&nbsp;return errorVal;</a></div>
+      <div class="Code_full"><a name="999978">&nbsp;</a></div>
+      <div class="Code_full"><a name="999979">}</a></div>
+      <div class="Bottom_line_full"><a name="999980">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

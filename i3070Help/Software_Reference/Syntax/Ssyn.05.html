@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>save display (DEBUG)</title>
+    <link rel="StyleSheet" href="css/Ssyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Ssyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Ssyn.01.html#">S</a> &gt; save display (DEBUG)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000271">save display (DEBUG)</a></div>
+      <div class="Syntax_title"><a name="1000272">Title: SAVE CURRENT DEBUG SETTINGS</a></div>
+      <div class="Body"><a name="1000273">The </a><span class="Code">save display</span> statement saves the current debug settings and display coding in a file. The saved data can then be recalled later so that debugging can continue with the same data (see the <span class="Code">recall display</span> statement). The saved data does not include the test‑specific data; that is regenerated when the data is recalled. </div>
+      <div class="Body"><a name="1000274">The </a><span class="Code">over</span> and <span class="Code">to</span> keywords act the same as they do for the <span class="Code">copy over/to</span> (BT-Basic) statement: <span class="Code">over</span> creates a new file, or writes over an existing one; <span class="Code">to</span> creates the file, or generates an error if the file already exists.</div>
+      <div class="Body"><a name="1000275">Use the </a><span class="Code">display dump</span> (DEBUG) statement if the screen is to be printed.</div>
+      <div class="Head_4"><a name="1000276">Syntax</a></div>
+      <div class="Code"><a name="1000277">&nbsp;&nbsp;save display over &lt;file id&gt;</a></div>
+      <div class="Code"><a name="1000278">&nbsp;&nbsp;save display to &lt;file id&gt;</a></div>
+      <div class="Code"><a name="1000279">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Head_4"><a name="1000285">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 89.99928pt">
+            <div class="Body"><a name="1000282">&lt;file id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 392.39928pt">
+            <div class="Body"><a name="1000284">The identifier of the file to which the data is sent.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000286">Example</a></div>
+      <div class="Code"><a name="1000287">&nbsp;&nbsp;debug "digital/u34"</a></div>
+      <div class="Code"><a name="1000288">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000289">&nbsp;&nbsp;save display to "sample"</a></div>
+      <div class="Code"><a name="1000290">&nbsp;&nbsp;debug end</a></div>
+      <div class="Code"><a name="1000291">&nbsp;&nbsp;! at a later time . . .</a></div>
+      <div class="Code"><a name="1000292">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000293">&nbsp;&nbsp;debug "digital/u34"</a></div>
+      <div class="Code"><a name="1000294">&nbsp;&nbsp;recall display from "sample"</a></div>
+      <div class="Head_4"><a name="1000295">General Information</a></div>
+      <div class="Body"><a name="1000296">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

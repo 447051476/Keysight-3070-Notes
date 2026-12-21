@@ -1,0 +1,20 @@
+function FileData_Pairs(x)
+{
+x.t("detector","test");
+x.t("detector\u2019s","sample-and-");
+x.t("sample-and-","hold");
+x.t("card","test");
+x.t("test","calibrates");
+x.t("test","4500");
+x.t("calibrates","detector\u2019s");
+x.t("tests","asru");
+x.t("hold","circuit");
+x.t("autoadjust","tests");
+x.t("asru","card");
+x.t("calibrate","sample-and-hold");
+x.t("diagnostics","autoadjust");
+x.t("4500","test");
+x.t("4500","calibrate");
+x.t("4500","diagnostics");
+x.t("sample-and-hold","detector");
+}

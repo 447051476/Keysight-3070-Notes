@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Resolving Fixture Overflows</title>
+    <link rel="StyleSheet" href="css/connect_check_devel.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "connect_check_devel.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Develop_other_tests.html#">Using Other Test Methodologies</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="connect_check_devel.1.html#">Developing Connect Check Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="connect_check_devel.2.html#">Connect Check Tests on Mux Systems</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="connect_check_devel.4.html#">Generate Tests and Fixture Files</a> &gt; Resolving Fixture Overflows</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3_top"><a name="1004713">Resolving Fixture Overflows</a></div>
+      <div class="Body"><a name="1004716">As shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fother\u002Fconnect_check_devel.5.html#1004719', '');" title="Resolving Fixture Overflows">Figure&nbsp;3</a></span>, the Fixture Generation Software assigns probes and wires to four locations on every fixed node, and to 5 locations on board ground for every six fixed nodes.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 54pt; white-space: nowrap">Figure 3	</div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1004719">Fixed node guarding</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1004838"><img class="Default" src="images/connect_check_devel.5.1.png" width="519" height="226" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1004840">To correct a fixture overflow, remove wires from a fixed node and assign them to another fixed node:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1004841">When a fixture overflow occurs, the Fixture Generation Software does not generate a </a><span class="Code">wirelist.o</span> file. To allow the Fixture Generation Software to generate a <span class="Code">wirelist.o</span> file with the amount of testhead resources available, edit the Connect Check source file (<span class="Code">connectcheck</span>) to remove some of the fixed nodes in the <span class="Code">guard</span> statement. In <span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fother\u002Fconnect_check_devel.5.html#1004846', '');" title="Resolving Fixture Overflows">Example&nbsp;3</a></span>, half the fixed nodes are commented.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004846">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code" style="font-size: 10.0pt; text-transform: none; vertical-align: baseline"><span style="color: #505a7a; font-family: Consolas; font-size: 10.0pt; font-style: normal; font-variant: normal; font-weight: normal; text-transform: none; vertical-align: baseline"><a name="1004847">guard "Vcc", "+5V", "+12V", "+24V", "Vdd" ! , "N1", "N2", "N3", "N4", "N5"</a></span></div>
+      <div class="Code"><a name="1004848">reference return "GND"</a></div>
+      <div class="Code"><a name="1004849">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1004850">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1004851">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Bottom_line"><a name="1004852">&nbsp;</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004853">Re-run IPG Test Consultant. Assuming that you removed enough fixed nodes, this should run successfully.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004854">To determine the brrcc’s of the fixed node guard wires, search the </a><span class="Code">wirelist</span> file as explained in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fother\u002Fpushbutton_debug.47.html#', '');" title="Move Reference Voltage Returns">Move Reference Voltage Returns</a></span>. Search for <span class="Code">ccguard</span> to find the appropriate lines; for example:</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004858">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "+5V" to 22362 ccguard</a></div>
+      <div class="Code"><a name="1004859">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Four guard wires connected to a guarded node.</a></div>
+      <div class="Code"><a name="1004861">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "+5V" to 22364 ccguard</a></div>
+      <div class="Code"><a name="1007240">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "+5V" to 22366 ccguard</a></div>
+      <div class="Code"><a name="1007241">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "+5V" to 22368 ccguard </a></div>
+      <div class="Code"><a name="1007242">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Five guard wires connected to the board ground node.</a></div>
+      <div class="Code"><a name="1004866">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "ground" to 22370 ccground</a></div>
+      <div class="Code"><a name="1004867">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "ground" to 22372 ccground</a></div>
+      <div class="Code"><a name="1004868">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "ground" to 22374 ccground</a></div>
+      <div class="Code"><a name="1004869">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "ground" to 22376 ccground</a></div>
+      <div class="Code"><a name="1004870">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "ground" to 22378 ccground</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004874">Use Fixture Consultant to remove and add the appropriate wires and GP relays.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1004876">You can remove two wires from one fixed node and add them to one of the fixed nodes that you commented out of the Connect Check source file. As shown in the example in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fother\u002Fconnect_check_devel.5.html#1004881', '');" title="Resolving Fixture Overflows">Figure&nbsp;4</a></span>, two wires were removed from +5V and assigned to <span class="Code">N1</span>.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 54pt; white-space: nowrap">Figure 4	</div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1004881">Removing wires from fixed nodes</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1005001"><img class="Default" src="images/connect_check_devel.5.2.png" width="519" height="227" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body_indented"><a name="1005003">You can remove all the guard wires from a fixed node and connect that node to another fixed node. As shown in the example in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fother\u002Fconnect_check_devel.5.html#1005008', '');" title="Resolving Fixture Overflows">Figure&nbsp;5</a></span>, node <span class="Code">N1</span> is connected to +5V with a GP relay.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 54pt; white-space: nowrap">Figure 5	</div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1005008">Connecting fixed nodes with GP relays</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1005126"><img class="Default" src="images/connect_check_devel.5.3.png" width="517" height="224" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body_indented"><a name="1005128">You can eliminate the guard wires for a node that you are sure has no effect on the Connect Check test.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1005129">Edit the </a><span class="Code">connectcheck</span> file to uncomment the appropriate nodes in the <span class="Code">guard</span> statement.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1005130">Edit the </a><span class="Code">testplan</span> to add any appropriate <span class="Code">gpconnect</span> statements. We recommend that you document these changes so that anyone performing debug or supporting production testing is aware of them.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1005131">Re-save the </a><span class="Code">connectcheck</span> and <span class="Code">testplan</span> files.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1005132">Run the Develop Board Test function of IPG Test Consultant to generate and update all necessary files.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

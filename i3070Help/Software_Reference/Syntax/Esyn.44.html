@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>events every (VCL)</title>
+    <link rel="StyleSheet" href="css/Esyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Esyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Esyn.01.html#">E</a> &gt; events every (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001125">events every (VCL)</a></div>
+      <div class="Syntax_title"><a name="1001126">Title: SET THE PERIOD OF THE REFERENCE CLOCK</a></div>
+      <div class="Body"><a name="1001127">The </a><span class="Code">events every</span> function is used in the Timing section of a VCL test to specify the period of the testhead reference clock, and to declare the resource which is to synchronize the reference clock. This function must be the first function in the Timing section, because all other timing in the test is controlled by the reference clock. </div>
+      <div class="Body"><a name="1001128">The reference clock is derived from a frequency synthesizer with a phase‑lock loop. It can be synchronized either to the test system's internal clock, or to an external clock; the external clock can be derived from the board under test, or from any other external source, routed through the fixture. The synchronizing source is selected by the </a><span class="Code">events every</span> function:</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1001129">internal</a></span> uses the frequency synthesizer phase locked to the internal clock.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1001130">pll</a></span> (phase locked) uses the frequency synthesizer phase locked to an external clock. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1001131">If </a><span class="Code">pll</span> is specified, the external clock source node must be specified in an <span class="Code">outputs reference clock</span> function, in the Declaration section of the test.</div>
+      <div class="Head_4"><a name="1001132">Syntax</a></div>
+      <div class="Code"><a name="1001133">&nbsp;&nbsp;&nbsp;events every &lt;event spacing&gt; internal </a></div>
+      <div class="Code"><a name="1001134">&nbsp;&nbsp;&nbsp;events every &lt;event spacing&gt; pll &lt;clock time&gt; period edge &lt;polarity&gt; </a></div>
+      <div class="Code"><a name="1001135">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;event spacing&gt; and &lt;clock time&gt; are &lt;numeric constants&gt;</a></div>
+      <div class="Code"><a name="1001136">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;polarity&gt; can be:&nbsp;&nbsp;&nbsp;rising </a></div>
+      <div class="Code"><a name="1001137">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;falling</a></div>
+      <div class="Head_4"><a name="1001152">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 118.79928pt">
+            <div class="Body"><a name="1001141">&lt;event spacing&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 363.59928pt">
+            <div class="Body"><a name="1001143">The time between events (i.e., the period of the reference clock) in seconds. The range is:<br />50 ns (20&nbsp;MHz) &lt;= event spacing &lt;= 6.25 us (160&nbsp;kHz)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001145">&lt;clock time&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001147">The period, in seconds, of the external clock. The two clock periods can be equal, or they can be multiples, or sub‑multiples, of powers of 2. The range of the external clock is:<br />25 ns (40&nbsp;MHz) &lt;= clock time &lt;= 6.25 us (160&nbsp;kHz)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001149">&lt;polarity&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001151">Specifies the external clock edge to which the reference clock, and the events, are to be synchronized.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="1001153">Examples</a></div>
+      <div class="Code"><a name="1001154">! Timing section of VCL test #1 </a></div>
+      <div class="Code"><a name="1001155">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;events every 200n internal&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! uses internal clock </a></div>
+      <div class="Code"><a name="1001156">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;timing set Read_Word is 14 events&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! timing set duration is 2800 ns</a></div>
+      <div class="Code"><a name="1001157">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001158">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end timing set </a></div>
+      <div class="Code"><a name="1001159">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1001160">! Timing section of VCL test #2 </a></div>
+      <div class="Code"><a name="1001161">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;events every 300n pll 150n period edge rising </a></div>
+      <div class="Code"><a name="1001162">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;timing set Read_Word is 14 events&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! timing set duration is 4200 ns</a></div>
+      <div class="Code"><a name="1001163">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .&nbsp;&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1001164">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end timing set </a></div>
+      <div class="Code"><a name="1001165">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Head_4"><a name="1001166">General Information</a></div>
+      <div class="Body"><a name="1001167">When </a><span class="Code">pll </span>is selected, the actual period is different from the calculated period if the external clock's actual period is different from that specified in the function.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

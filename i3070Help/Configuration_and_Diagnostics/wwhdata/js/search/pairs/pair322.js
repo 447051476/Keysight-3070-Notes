@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("functional","asru");
+x.t("pipe","enable/disable");
+x.t("pipe","enable");
+x.t("card","tests");
+x.t("test","verifies");
+x.t("test","2058");
+x.t("tests","format");
+x.t("verifies","pipe");
+x.t("lines","functional");
+x.t("enable/disable","format");
+x.t("fail","arcv0");
+x.t("arcv0","arcv1");
+x.t("format","chip");
+x.t("arcv1","pipe");
+x.t("arcv1","lines");
+x.t("asru","card");
+x.t("enable","disable");
+x.t("diagnostics","asru");
+x.t("disable","test");
+x.t("2058","test");
+x.t("2058","fail");
+x.t("2058","diagnostics");
+x.t("chip","test");
+x.t("chip","fail");
+}

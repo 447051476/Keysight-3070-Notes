@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("miscellaneous","hardware");
+x.t("files","config");
+x.t("files","commands");
+x.t("files","configuration");
+x.t("files","system");
+x.t("files","assigning");
+x.t("accessplus","card");
+x.t("mux","systems");
+x.t("card","resources");
+x.t("config","files");
+x.t("commands","used");
+x.t("configuration","miscellaneous");
+x.t("configuration","files");
+x.t("configuration","configuration");
+x.t("systems","configuration");
+x.t("system","configuration");
+x.t("used","config");
+x.t("assigning","accessplus");
+x.t("resources","mux");
+}

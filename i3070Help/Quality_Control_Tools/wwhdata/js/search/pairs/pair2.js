@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("statements","data");
+x.t("testplan","log");
+x.t("describes","structure");
+x.t("hierarchy","log");
+x.t("explains","datalogging");
+x.t("gathering","hierarchy");
+x.t("datalogging","testplan");
+x.t("datalogging","datalogging");
+x.t("datalogging","software");
+x.t("datalogging","section");
+x.t("datalogging","works");
+x.t("software","datalogging");
+x.t("section","explains");
+x.t("works","describes");
+x.t("works","datalogging");
+x.t("data","gathering");
+x.t("structure","datalogging");
+x.t("log","statements");
+x.t("log","levels");
+}

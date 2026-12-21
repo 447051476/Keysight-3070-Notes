@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("receiver","level");
+x.t("receiver","levels");
+x.t("3032","test");
+x.t("3032","confirm");
+x.t("3032","diagnostics");
+x.t("calculations","channels");
+x.t("pin","card");
+x.t("card","receiver");
+x.t("card","tests");
+x.t("confirmation","test");
+x.t("test","3032");
+x.t("test","verifies");
+x.t("subtests","correspond");
+x.t("tests","confirmation");
+x.t("accuracy","pin");
+x.t("verifies","accuracy");
+x.t("confirm","receiver");
+x.t("correspond","receiver");
+x.t("level","calculations");
+x.t("diagnostics","hybridplus");
+x.t("hybridplus","analogplus");
+x.t("analogplus","pin");
+x.t("levels","confirmation");
+x.t("levels","subtests");
+}

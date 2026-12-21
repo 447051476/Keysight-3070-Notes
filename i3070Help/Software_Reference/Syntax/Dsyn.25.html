@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>dim (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Dsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Dsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Dsyn.01.html#">D</a> &gt; dim (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000984">dim (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1000985">Title: DIMENSION VARIABLES</a></div>
+      <div class="Body"><a name="1000986">The </a><span class="Code">dim</span> function dimensions variables: that is, it initializes and reserves memory for them, and it declares their identifiers (names), dimensions and boundaries. Variables which must be dimensioned are:</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000987">numeric arrays</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000988">string arrays</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000989">simple string variables whose lengths are not defaulted</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1000990">(the default length for a string variable is 80 characters). No other reference can be made to any of these variables until they have appeared in a </a><span class="Code">dim</span> function.</div>
+      <div class="Body"><a name="1000991">The dim function also initializes the variables: numeric variables to zero, string variables to the null string ("").</a></div>
+      <div class="Body"><a name="1000992">Not all variables must be dimensioned by a </a><span class="Code">dim</span> function. Simple numeric variables and simple string variables are automatically initialized by the first function that references them. Simple numeric variables cannot be dimensioned by <span class="Code">dim</span>. Simple string variables do not have to be dimensioned by <span class="Code">dim</span>, but they can be; those string variables not included in <span class="Code">dim</span> automatically default to a dimensioned (maximum) length of 80 characters. If they are to be some other length (up to 2048 characters) then they must be dimensioned by <span class="Code">dim</span>.</div>
+      <div class="Body"><a name="1000993">The dimension function consists of the </a><span class="Code">dim</span> keyword followed by one or more specifications separated from each other by commas. Each specification defines an array, or a simple string variable. </div>
+      <div class="Head_4"><a name="1000994">Syntax</a></div>
+      <div class="Code"><a name="1000995">&nbsp;&nbsp;dim &lt;dim spec&gt; </a></div>
+      <div class="Code"><a name="1000996">&nbsp;&nbsp;dim &lt;dim spec&gt;,&lt;dim spec&gt; </a></div>
+      <div class="Code"><a name="1000997">&nbsp;&nbsp;dim &lt;dim spec&gt;,&lt;dim spec&gt;, . . . . &lt;dim spec&gt; </a></div>
+      <div class="Code"><a name="1000998">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;dim spec&gt; can be:&nbsp;&nbsp;&nbsp;&lt;numeric variable id&gt;(&lt;bounds&gt;) </a></div>
+      <div class="Code"><a name="1000999">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;string variable id&gt;(&lt;bounds&gt;) </a></div>
+      <div class="Code"><a name="1001000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;string variable id&gt;(&lt;bounds&gt;)[&lt;length&gt;] </a></div>
+      <div class="Code"><a name="1001001">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;string variable id&gt;[&lt;length&gt;] </a></div>
+      <div class="Code"><a name="1001002">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;numeric variable id&gt; is a &lt;label&gt; </a></div>
+      <div class="Code"><a name="1001003">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;string variable id&gt; is &lt;label&gt;$ </a></div>
+      <div class="Code"><a name="1001004">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;length&gt; is a &lt;numeric constant&gt; </a></div>
+      <div class="Code"><a name="1001005">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;bounds&gt; can be:&nbsp;&nbsp;&nbsp;&lt;bound pair&gt; </a></div>
+      <div class="Code"><a name="1001006">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;bound pair&gt;,&lt;bound pair&gt; </a></div>
+      <div class="Code"><a name="1001007">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;bound pair&gt;,&lt;bound pair&gt;, . . . . &lt;bound pair&gt; </a></div>
+      <div class="Code"><a name="1001008">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;bound pair&gt; can be:&nbsp;&nbsp;&nbsp;&lt;upper bound&gt; </a></div>
+      <div class="Code"><a name="1001009">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;lower bound&gt;:&lt;upper bound&gt; </a></div>
+      <div class="Code"><a name="1001010">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;lower/upper bound&gt; is a &lt;numeric constant&gt; </a></div>
+      <div class="Head_4_top"><a name="1001045">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.40000000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 136.8pt">
+            <div class="Body"><a name="1001013">&lt;dim spec&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 345.6pt">
+            <div class="Body"><a name="1001015">The specification for an array, or for a simple string variable.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001017">&lt;numeric variable id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001019">The identifier of a numeric array (see the definition of &lt;label&gt;). The id must be unique; that is, no other variable, simple or array, numeric or string, can exist at the same time with the same label in its id. A variable cannot be dimensioned again if it already exists. The workspace currently occupied by one variable cannot be re‑assigned to another variable until the workspace is cleared or a new program‑run starts. </a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001021">&lt;string variable id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001023">Identifier of a string array or simple string variable (see the definition of &lt;label&gt;). The information given above for numeric variables also applies to string variables. </a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001025">&lt;length&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001027">Integer value specifies the maximum number of characters a simple string, or each element in a string array. It can be:</a></div>
+            <div class="Body"><a name="1001028">1 &lt;= length &lt;= 2048 (default = 80) </a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001030">&lt;bounds&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001032">Specifies the dimensions of the array. An array can have up to 6 dimensions. </a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001034">&lt;bound pair&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001036">Defines one dimension of the array. Any one dimension can have up to (and including) 32767 elements, numbered consecutively. An array can have a maximum of 2^17 elements (131072, or approximately 4*32767). </a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001038"> &lt;lower/upper bound&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001040">Integer values determine the range of each dimension by specifying the number of its lowest‑numbered element (lower bound), and of its highest‑numbered element (upper bound). If the lower bound is omitted, it defaults to zero. These three conditions must be met: </a></div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1001041">–32767 &lt;= bound &lt;= 32767 </a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1001042">lower bound &lt;= upper bound </a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1001043">(upper bound – lower bound + 1) &lt;= 32767 </a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Body"><a name="1001044">(Note that the elements are numbered consecutively in each dimension.)</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="1001047">Examples</a></div>
+      <div class="Code"><a name="1001048">&nbsp;&nbsp;dim Nodes(1:100)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 1-dimensional numeric array with 100 elements (1-100)</a></div>
+      <div class="Code"><a name="1001049">&nbsp;&nbsp;Nodes(8) = 368.9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! assigns value to 8th element </a></div>
+      <div class="Code"><a name="1001050">&nbsp;&nbsp;dim Tests(100)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 1x101 numeric array; elements are 0 through 100</a></div>
+      <div class="Code"><a name="1001051">&nbsp;&nbsp;Tests(8) = 12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! assigns value to 9th element </a></div>
+      <div class="Code"><a name="1001052">&nbsp;&nbsp;dim Test_scores(1:5,1:20)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 5x20 numeric array — can store five test scores</a></div>
+      <div class="Code"><a name="1001053">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! for 20 students </a></div>
+      <div class="Code"><a name="1011871">&nbsp;&nbsp;dim Space(10,10,10)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 3‑dimensional numeric array — each dimension has 11 elements</a></div>
+      <div class="Code"><a name="1011873">&nbsp;&nbsp;dim A(‑3:3,1:10)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 7x10 numeric array — rows are ‑3, ‑2, ‑1, 0, 1, 2, 3. </a></div>
+      <div class="Code"><a name="1001057">&nbsp;&nbsp;dim Title$[20]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! one string variable of no more than 20 characters in length</a></div>
+      <div class="Code"><a name="1001059">&nbsp;&nbsp;dim Types_of_tests$(15)&nbsp;&nbsp;&nbsp;! 16 strings with a maximum length of 80 characters each</a></div>
+      <div class="Code"><a name="1001060">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! (the default) </a></div>
+      <div class="Code"><a name="1001061">&nbsp;&nbsp;dim Q$(1:12,1:115)[22]&nbsp;&nbsp;&nbsp;&nbsp;! 12 sets of 115 strings, each string with maximum length</a></div>
+      <div class="Code"><a name="1011932">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! of 22 characters each</a></div>
+      <div class="Code"><a name="1001063">&nbsp;&nbsp;Q$(6,38) = "Resistor‑‑passed"&nbsp;&nbsp;&nbsp;&nbsp;! assigns a string to an element in the array</a></div>
+      <div class="Code"><a name="1001064">&nbsp;&nbsp;dim Gh$(‑6:1,4,6,6)[8]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! string arrays can also have any number </a></div>
+      <div class="Code"><a name="1001065">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! of dimensions (with a maximum of six) </a></div>
+      <div class="Code"><a name="1001066">&nbsp;&nbsp;dim N(8), M(10), SA$(8)[12], Cd(10,‑10:‑5)</a></div>
+      <div class="Code"><a name="1001067">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! several declarations in one function </a></div>
+      <div class="Head_4"><a name="1001068">General Information</a></div>
+      <div class="Body"><a name="1001069">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

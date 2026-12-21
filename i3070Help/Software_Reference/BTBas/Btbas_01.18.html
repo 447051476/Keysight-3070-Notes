@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Substrings</title>
+    <link rel="StyleSheet" href="css/Btbas_01.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Btbas_01.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BT-Basic_toc.html#">BT-Basic Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_01.01.html#">Data and Variables</a> &gt; Substrings</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001948">Substrings</a></div>
+      <div class="Body"><a name="1001952">A substring is a part of a string. The substring consists of either a single character or a set of contiguous characters from within that string. The string of which a substring is a part, is referred to as the substring's parent. The parent string can be a string variable, the result of a string expression, or a string constant.</a></div>
+      <div class="Body"><a name="1001953">Here are some examples of substrings. In the first example, a substring is read from a variable, A$; the substring starts at character 9 and is 8 characters long:</a></div>
+      <div class="Code"><a name="1001954">&nbsp;&nbsp;A$ = "This is a string variable"</a></div>
+      <div class="Code"><a name="1001955">&nbsp;&nbsp;print A$[9;8]&nbsp;&nbsp;!&nbsp;prints:&nbsp;&nbsp;a string </a></div>
+      <div class="Code"><a name="1001956">&nbsp;&nbsp;print A$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! prints:&nbsp;&nbsp;This is a</a></div>
+      <div class="Code"><a name="1001957">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;string variable</a></div>
+      <div class="Body"><a name="1001958">Now a substring in the variable is changed:</a></div>
+      <div class="Code"><a name="1001959">&nbsp;&nbsp;A$[11;6] = "normal"</a></div>
+      <div class="Code"><a name="1001960">&nbsp;&nbsp;print A$&nbsp;&nbsp;&nbsp;&nbsp;! prints:&nbsp;&nbsp;This is a normal</a></div>
+      <div class="Code"><a name="1001961">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;variable</a></div>
+      <div class="Code"><a name="1001962">&nbsp;&nbsp;A$[11] = "stop"</a></div>
+      <div class="Code"><a name="1001963">&nbsp;&nbsp;print A$&nbsp;&nbsp;&nbsp;&nbsp;! prints:&nbsp;&nbsp;This is a stop</a></div>
+      <div class="Body"><a name="1001965">This example uses the substring operator ([]) to read a substring from an expression:</a></div>
+      <div class="Code"><a name="1001966">B$ = "Test" | C$ = "Record"</a></div>
+      <div class="Code"><a name="1001967">print (B$ &amp; " " &amp; C$)[4;3]&nbsp;! prints&nbsp;&nbsp;t R</a></div>
+      <div class="Body"><a name="1001968">The characters in the parent string are numbered consecutively from left to right, with the first character being number 1. If the parent string is a variable, then the number of the last (right‑hand) character is the same as the current length of that variable, or, if the variables's dimensioned length is greater than its current length, then the number of the last character is the same as the dimensioned length.</a></div>
+      <div class="Body"><a name="1001969">Substrings enable you to specify a portion of a string without having to reference all of it. Using substrings, you can read (output) any part of a parent string, or, if the parent is a variable, you can change (input to) any part of it.</a></div>
+      <div class="Body"><a name="1001970">When a substring is output, characters are read from the part of the parent which is specified by the substring, as shown in the examples above. Reading a substring does not change the parent in any way. For example, after the first substring from </a><span class="Code">A$</span> was printed (above), <span class="Code">A$</span> still contained <span class="Code">This is a string variable</span>—that is until new characters were input to <span class="Code">A$</span>. </div>
+      <div class="Body"><a name="1001971">If the parent string is a variable, you can input characters to a substring within that variable. When you do this, the contents of the parent string variable are changed. The characters are copied into the parent string's character‑positions which are specified by the substring's id, as shown in the second of the preceding examples.</a></div>
+      <div class="Body"><a name="1001972">It is also possible to change (shorten or lengthen) the current length of the parent variable, provided that its dimensioned length is not exceeded.</a></div>
+      <div class="Body"><a name="1001973">For more details, see the following:</a></div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_01.19.html#', '');" title="Substring Identifiers" name="1001976">Substring Identifiers</a></span></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_01.20.html#', '');" title="Substring Output" name="1001980">Substring Output</a></span></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_01.21.html#', '');" title="Substring Input" name="1001984">Substring Input</a></span></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_01.22.html#', '');" title="Examples of Substring Input and Output" name="1001988">Examples of Substring Input and Output</a></span></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

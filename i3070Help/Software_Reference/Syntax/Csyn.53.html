@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>cont (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Csyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Csyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Csyn.01.html#">C</a> &gt; cont (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1003200">cont (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1003201">Title: CONTINUE A PAUSED PROGRAM</a></div>
+      <div class="Body"><a name="1003202">The </a><span class="Code">cont</span> function is used to resume running a program which was paused (halted) by a <span class="Code">pause</span> function, by the Break key, or by a runtime error.</div>
+      <div class="Body"><span class="Code"><a name="1003203">cont</a></span> can be used only to continue a run on a program which was running; it cannot be used to start a run. Operations which do not change the program statements, such as assigning values to variables, and <span class="Code">goto</span> statements, can be executed while the program is paused. If the program itself is edited while it is paused, the run cannot be continued; an edited program must be run from the beginning.</div>
+      <div class="Body"><a name="1003204">At what point in the program the run resumes depends on whether or not the </a><span class="Code">cont</span> function has a line parameter:</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1003205">LINE PARAMETER INCLUDED</a></span>: The program run resumes at the beginning of the specified line. If the program paused in the main program, it must be continued in the main program. If it paused in a subprogram, it can be continued in the subprogram or in the main program.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1003206">LINE PARAMETER NOT INCLUDED</a></span>: The point at which the program resumes depends on what caused the program to halt, and on what operations were executed by the test developer while the program was halted. If the programmer changed the current position by executing, say, a <span class="Code">goto</span> function during the pause, then the run resumes at the line specified by that operation. If there were no such operations during the pause, then:</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_inner"><a name="1003207">If the pause resulted from </a><span class="Code">pause</span> or Break, execution resumes with the function following the last function to be executed before the pause occurred (does not necessarily resume at the beginning of a line).</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_inner"><a name="1003208">If the pause resulted from a runtime error, execution resumes at the beginning of the line containing the function which caused the error (see General Information below).</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4"><a name="1003209">Syntax</a></div>
+      <div class="Code"><a name="1003210">&nbsp;&nbsp;cont</a></div>
+      <div class="Code"><a name="1003211">&nbsp;&nbsp;cont &lt;line id&gt;</a></div>
+      <div class="Code"><a name="1003212">&nbsp;&nbsp;cont &lt;line number&gt;</a></div>
+      <div class="Code"><a name="1003213">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;line id&gt; is a &lt;label&gt;</a></div>
+      <div class="Code"><a name="1003214">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;line number&gt; is a &lt;numeric expression&gt;</a></div>
+      <div class="Head_4"><a name="1003224">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 115.19928pt">
+            <div class="Body"><a name="1003217">&lt;line id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 367.19928pt">
+            <div class="Body"><a name="1003219">The label at the beginning of the program line at which the program run is to continue.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003221">&lt;line number&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003223">The number of the program line at which the program run is to continue. This is assumed to be a positive, integer value.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="1003225">Examples</a></div>
+      <div class="Code"><a name="1003226">&nbsp;&nbsp;cont Test3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Resumes the program run at the line labeled "TEST3"</a></div>
+      <div class="Code"><a name="1003227">&nbsp;&nbsp;cont 46&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Resumes the program run at line 46</a></div>
+      <div class="Code"><a name="1003228">&nbsp;&nbsp;A = 45 \ print "A=" \ pause \ print A</a></div>
+      <div class="Code"><a name="1003229">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! when "cont" is executed at the keyboard, the </a></div>
+      <div class="Code"><a name="1003230">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! program prints A= 45 and continues</a></div>
+      <div class="Head_4"><a name="1003231">General Information</a></div>
+      <div class="Body"><a name="1003232">If a program is paused by a runtime error and that error requires a function on the line to be edited, the run cannot be continued at that line. Executing </a><span class="Code">cont</span> at that line causes the error to occur again, and editing the line prevents the program from being continued.</div>
+      <div class="Body"><a name="1003233">If the error can be corrected without editing the line then the run can be continued at that line.</a></div>
+      <div class="Body"><a name="1003234">Provided you have not edited any statements while the program is paused, it is always possible to </a><span class="Code">goto</span> another line, in which case the program immediately continues running at that line.</div>
+      <div class="Body"><a name="1003235">The </a><span class="Code">cont</span> function is not programmable.</div>
+      <div class="Body"><a name="1003236">A program halted by a </a><span class="Code">stop</span> function cannot be continued.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

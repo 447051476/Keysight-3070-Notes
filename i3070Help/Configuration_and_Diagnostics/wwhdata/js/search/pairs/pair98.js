@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("contact","keysight");
+x.t("9000","calibration");
+x.t("support","phone");
+x.t("support","www.keysight.com/find/contactus");
+x.t("iso","9000");
+x.t("phone","numbers");
+x.t("difficulty","performing");
+x.t("keysight","technical");
+x.t("select","country");
+x.t("www.keysight.com/find/contactus","select");
+x.t("technical","support");
+x.t("performing","calibration");
+x.t("calibration","iso");
+x.t("calibration","procedure");
+x.t("calibration","call");
+x.t("help","difficulty");
+x.t("help","calibration");
+x.t("help","call");
+x.t("procedure","contact");
+x.t("call","help");
+x.t("country","support");
+}

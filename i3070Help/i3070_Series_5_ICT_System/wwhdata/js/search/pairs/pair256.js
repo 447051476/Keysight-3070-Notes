@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("leds","hybridplus");
+x.t("indicator","leds");
+x.t("hardware","reference");
+x.t("mux","system");
+x.t("uses","status");
+x.t("pin","card");
+x.t("pin","cards");
+x.t("card","mux");
+x.t("card","uses");
+x.t("card","perform");
+x.t("status","indicator");
+x.t("status","indicators");
+x.t("perform","status");
+x.t("indicators","(leds)");
+x.t("reference","pin");
+x.t("(leds)","hardware");
+x.t("(leds)","status");
+x.t("(leds)","analogplus");
+x.t("analogplus","pin");
+x.t("analogplus","card");
+x.t("hybridplus","card");
+x.t("cards","analogplus");
+x.t("system","status");
+}

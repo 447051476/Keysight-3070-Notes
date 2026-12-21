@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>uciDescribeResult</title>
+    <link rel="StyleSheet" href="css/UCIserver_C++.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "UCIserver_C++.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Section_InstrControl.html#">Instrument Control</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="UCIserver_C++.01.html#">A UCI Instrument Server Using C/C++</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="UCIserver_C++.12.html#">UCI Library Syntax Reference</a> &gt; uciDescribeResult</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1000396">uciDescribeResult</a></div>
+      <div class="Head_4"><a name="1000397">Title: RETRIEVE A TEXT DESCRIPTION OF A UCIRESULT VALUE</a></div>
+      <div class="Body"><a name="1000398">The </a><span class="Code">uciDescribeResult( )</span> function returns a string that describes the meaning of the result value returned by any one of the other UCI calls. Each of the other UCI calls in the API library returns an integer value of type UCIRESULT. The value of the integer indicates whether or not that call was successful and, if not, the nature of the problem.</div>
+      <div class="Head_4"><a name="1000399">Syntax</a></div>
+      <div class="Code"><a name="1000400">&nbsp;&nbsp;const char * uciDescribeResult(UCIRESULT resultVal) ;</a></div>
+      <div class="Head_4"><a name="1005849">Parameter</a></div>
+      <table class="Parameters" style="text-align: left; width: 389.5092pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top; width: 85.67712pt">
+            <div class="Table_-_row"><a name="1000415">resultVal</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top; width: 303.83208pt">
+            <div class="Table_-_row"><a name="1000417">The result value that was returned by one of the other functions.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000419">Return Value</a></div>
+      <div class="Body"><a name="1000420">A string pointer that points to a string describing the meaning of the numeric resultVal input.</a></div>
+      <div class="Head_4"><a name="1000421">Example</a></div>
+      <div class="Code"><a name="1000424">&nbsp;&nbsp;#include "&lt;$AgilentICT_ROOT&gt;/standard/uciapi.h"</a></div>
+      <div class="Code"><a name="1000426">&nbsp;</a></div>
+      <div class="Code"><a name="1000427">&nbsp;&nbsp;void UserSub(UCIPARMHANDLE ph)</a></div>
+      <div class="Code"><a name="1000428">&nbsp;&nbsp;{</a></div>
+      <div class="Code"><a name="1000429">&nbsp;&nbsp;&nbsp;&nbsp;double val;</a></div>
+      <div class="Code"><a name="1000430">&nbsp;&nbsp;&nbsp;&nbsp;UCIRESULT rslt;</a></div>
+      <div class="Code"><a name="1000431">&nbsp;</a></div>
+      <div class="Code"><a name="1000432">&nbsp;&nbsp;&nbsp;&nbsp;rslt = uciGetReal64(ph, 1 , &amp;val);</a></div>
+      <div class="Code"><a name="1000433">&nbsp;&nbsp;&nbsp;&nbsp;if (rslt != UCI_SUCCESS)</a></div>
+      <div class="Code"><a name="1000434">&nbsp;&nbsp;&nbsp;&nbsp;{</a></div>
+      <div class="Code"><a name="1000435">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const char * errReason = uciDescribeResult(rslt);</a></div>
+      <div class="Code"><a name="1000436">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;uciRaiseError(ph, errReason)</a></div>
+      <div class="Code"><a name="1000437">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return;</a></div>
+      <div class="Code"><a name="1000438">&nbsp;&nbsp;&nbsp;&nbsp;}</a></div>
+      <div class="Code"><a name="1000439">&nbsp;</a></div>
+      <div class="Code"><a name="1000440">&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>User‑definable Functions</title>
+    <link rel="StyleSheet" href="css/Btbas_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Btbas_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BT-Basic_toc.html#">BT-Basic Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_03.01.html#">Branching, Looping, and Subprograms</a> &gt; User‑definable Functions</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1004971">User‑definable Functions</a></div>
+      <div class="Body"><a name="1004977">A user‑definable function is a subprogram which is defined and written by the user, but which operates just like the standard mathematical and string functions in the system (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_02.01.html#', '');" title="Operators and Functions">Operators and Functions</a></span>). For example, if a function called <span class="Code">Cube_root</span> has been defined, the following statement would print two times the cube root of 64:</div>
+      <div class="Code"><a name="1004981">&nbsp;&nbsp;&nbsp;print 2 * fnCube_root(64)&nbsp;&nbsp;&nbsp;! prints 8</a></div>
+      <div class="Body"><a name="1004982">Notice the similarity between this statement and a statement which uses one of the system functions:</a></div>
+      <div class="Code"><a name="1004983">&nbsp;&nbsp;&nbsp;print 2 * sqr(64)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! prints 16</a></div>
+      <div class="Body"><a name="1004984">In the first statement, the </a><span class="Code">fn</span> indicates that a user-definable function is being called.</div>
+      <div class="Body"><a name="1004985">Any number of user‑definable functions can be contained in the workspace. A function can invoke another function or a subroutine as part of its operation, but a function cannot be physically located in another function, or in a subroutine. All user‑definable functions required by a program must be in the workspace when the program is executed, and must be located after the main program's </a><span class="Code">end</span> statement. If the function is not defined in the program, a runtime error will result if the an attempt to call the function is made.</div>
+      <div class="Body"><a name="1004986">The following program statements are associated with the user‑definable functions.</a></div>
+      <table class="Ruled_with_title" style="text-align: left; width: 389.50991999999996pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table 4-10	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1004989">Statements associated with user-definable functions</a></div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1004993">Statement</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1004995">Description</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1004998">def</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005000">Establishes the beginning of the function, its name, and the number and type of the parameters required by its argument.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005003">fn</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005005">Invokes (starts execution of) the function and passes parameters (data) to it.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005008">global</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005010">Lists the main program parameters which can be accessed by the function without their being passed to the function. Global parameters can include variables and @&lt;name&gt;'s. If used, this statement must immediately follow the </a><span class="Code">def</span> statement. </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005013">return</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005015">Causes the function to return its final value to the calling point.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1005018">fnend</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1005020">Marks the end of the function in memory.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1005028">The function is bounded in the workspace by the </a><span class="Code">def</span> and <span class="Code">fnend</span> statements. <span class="Code">def</span> also names (identifies) the function and establishes its formal parameters; data is passed to these parameters by means of the <span class="Code">fn</span> statement which invokes the function. </div>
+      <div class="Body"><a name="1005029">The function can also have local and global parameters. Parameter passing, and the use of formal, global and local parameters, is the same for the user‑definable functions as it is for subroutines (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_03.21.html#', '');" title="Parameters of the Subroutine">Parameters of the Subroutine</a></span>). <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_03.26.html#1005037', '');" title="User‑definable Functions">Example&nbsp;4-16</a></span> shows one possible definition of the <span class="Code">Cube_root</span> function described above.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-16	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005037">Possible definition of the </a><span class="Code">Cube_root</span> function</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005038">def fnCube_root (X) </a></div>
+      <div class="Code"><a name="1005039">&nbsp;&nbsp;&nbsp;A = exp( log(X) / 3 )&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! calculates cube root of value</a></div>
+      <div class="Code"><a name="1005040">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! passed in X;</a></div>
+      <div class="Code"><a name="1005041">&nbsp;&nbsp;&nbsp;return A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;the value of the function is returned;</a></div>
+      <div class="Code"><a name="1005042">fnend&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;(X is a formal parameter; A is local).</a></div>
+      <div class="Body"><a name="1005043">The same function can be written on one line:</a></div>
+      <div class="Code"><a name="1005044">def fnCube_root (X) | return exp(log(X)/3) | fnend</a></div>
+      <div class="Bottom_line"><a name="1005045">&nbsp;</a></div>
+      <div class="Body"><a name="1005047">Like any of the standard functions in the system, the user‑definable function is invoked from an expression, as shown in the example </a><span class="Code">print</span> statement used earlier:</div>
+      <div class="Code"><a name="1005048">&nbsp;&nbsp;&nbsp;print 2 * fnCube_root(64)</a></div>
+      <div class="Body"><a name="1005049">When the function is encountered, evaluation of the expression is suspended while the function is executed. When the function's final value is returned (4 in this example), evaluation of the expression continues and the result (8) is printed.</a></div>
+      <div class="Body"><a name="1005050">A function can be either numeric or string: if numeric, it returns a number; if string, it returns a string. A string function always has a dollar sign (</a><span class="Code">$</span>) appended to its name (for example, <span class="Code">fnTitle$</span>).</div>
+      <div class="Body"><a name="1005051">Except for the global variables and any variables passed to the function when it is invoked, variables named in the function are local. Once the return has been made from the function, its local variables can no longer be accessed. Except for the actual name of the function, which must be unique, any labels used in the function are local; therefore, any given line label can appear in any number of functions (and in the main program). These line labels cannot interfere with each other since a branch (</a><span class="Code">goto</span>) in one function cannot go to a label in another function, or to a label in the main program.</div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_03.26.html#1005061', '');" title="User‑definable Functions" name="1005055">Example&nbsp;4-17</a></span> shows a user‑definable function and a program which invokes it twice, each time with a different set of data. In this example, the function's argument has more than one parameter.</div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_03.26.html#1005074', '');" title="User‑definable Functions" name="1005059">Example&nbsp;4-18</a></span> shows a user-definable function that returns a string based on an integer value passed to the function.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-17	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005061">Example of a user-definable function with more than one parameter</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005062">&nbsp;&nbsp;&nbsp;! MAIN PROGRAM</a></div>
+      <div class="Code"><a name="1005063">&nbsp;&nbsp;&nbsp;print fnPythag (3,4)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! prints&nbsp;&nbsp;5</a></div>
+      <div class="Code"><a name="1005064">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1005065">&nbsp;&nbsp;&nbsp;S1 = 12 | S2 = 9</a></div>
+      <div class="Code"><a name="1005066">&nbsp;&nbsp;&nbsp;print "Hypothenuse of triangle =&nbsp;&nbsp;"; fnPythag(S1,S2); "inches"</a></div>
+      <div class="Code"><a name="1005067">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! prints&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hypothenuse of triangle =&nbsp;&nbsp;&nbsp;15 inches</a></div>
+      <div class="Code"><a name="1005068">&nbsp;&nbsp;&nbsp;end</a></div>
+      <div class="Code"><a name="1005069">&nbsp;</a></div>
+      <div class="Code"><a name="1005070">&nbsp;&nbsp;&nbsp;! FUNCTION</a></div>
+      <div class="Code"><a name="1005071">&nbsp;&nbsp;&nbsp;def fnPythag(A,B) | return sqr(A^2 + B^2) | fnend</a></div>
+      <div class="Bottom_line"><a name="1005072">&nbsp;</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-18	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005074">Example of a user definable string function</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005075">&nbsp;&nbsp;&nbsp;! MSIN PROGRAM</a></div>
+      <div class="Code"><a name="1005076">&nbsp;&nbsp;&nbsp;for T = 1 to 3 </a></div>
+      <div class="Code"><a name="1005077">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print "TITLE:&nbsp;&nbsp;"; fnTitle$(T)&nbsp;&nbsp;&nbsp;! the appropriate title is</a></div>
+      <div class="Code"><a name="1005078">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;printed for each pass:</a></div>
+      <div class="Code"><a name="1005079">&nbsp;&nbsp;&nbsp;next T</a></div>
+      <div class="Code"><a name="1005080">&nbsp;&nbsp;&nbsp;end</a></div>
+      <div class="Code"><a name="1005081">&nbsp;</a></div>
+      <div class="Code"><a name="1005082">&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;Function</a></div>
+      <div class="Code"><a name="1005083">&nbsp;&nbsp;&nbsp;def fnTitle$(N)</a></div>
+      <div class="Code"><a name="1005084">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dim Name$(3)</a></div>
+      <div class="Code"><a name="1005085">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name$(1) = "Shorts Test"</a></div>
+      <div class="Code"><a name="1005086">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name$(2) = "Analog Tests"</a></div>
+      <div class="Code"><a name="1005087">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name$(3) = "Digital Tests"</a></div>
+      <div class="Code"><a name="1005088">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return Name$(N)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! returns appropriate title to</a></div>
+      <div class="Code"><a name="1005089">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! main program</a></div>
+      <div class="Code"><a name="1005090">&nbsp;&nbsp;&nbsp;fnend</a></div>
+      <div class="Code"><a name="1005091">&nbsp;</a></div>
+      <div class="Code"><a name="1005092">&nbsp;&nbsp;&nbsp;Output on the display when program is run:</a></div>
+      <div class="Code"><a name="1005093">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TITLE:&nbsp;&nbsp;Shorts Test</a></div>
+      <div class="Code"><a name="1005094">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1005095">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TITLE:&nbsp;&nbsp;Analog Tests</a></div>
+      <div class="Code"><a name="1005096">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1005097">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TITLE:&nbsp;&nbsp;Digital Tests</a></div>
+      <div class="Bottom_line"><a name="1005098">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

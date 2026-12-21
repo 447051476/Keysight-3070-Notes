@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Using Data Blocks for Flash Programming</title>
+    <link rel="StyleSheet" href="css/FlashProg_5data.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FlashProg_5data.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="FlashProgramming_toc.html#">Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_5data.01.html#">Data Sources for Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_5data.02.html#">Data Blocks and OBP</a> &gt; Using Data Blocks for Flash Programming</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1003190">Using Data Blocks for Flash Programming</a></div>
+      <div class="Body"><a name="1003191">Data blocks are used in flash programming to copy address and data information from an external formatted record file to a flash device. External data records such as </a><span class="Code">Hex_Record_Data</span> and <span class="Code">S_Record_Data</span> provide the formatted data that determines record type, length, offsets, and other data for flash programming.</div>
+      <div class="Body"><a name="1003192">In this example, which demonstrates using a Motorola S-Record, the data blocks are named, respectively, </a><span class="Code">S_Record_Address</span> and <span class="Code">S_Record_Data</span>. <span class="Code">S_Record_Address</span> is assigned to a group of pins named <span class="Code">Address1</span> and <span class="Code">S_Record Data</span> is assigned to a group of pins named <span class="Code">Data1</span>. The file statement specifies the formatted data record file from which to extract data and the data type to be extracted—either address or data. </div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003193">Data block example using a Motorola S-Record source file</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003194">data S_Record_Address to groups Addr</a></div>
+      <div class="Code"><a name="1003195">&nbsp;&nbsp;&nbsp;file "S_Records" 180 s record address&nbsp;&nbsp;&nbsp;! Selects address part</a></div>
+      <div class="Code"><a name="1003196">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! of "S_Records"</a></div>
+      <div class="Code"><a name="1003197">end data</a></div>
+      <div class="Code"><a name="1003198">&nbsp;</a></div>
+      <div class="Code"><a name="1003199">data S_Record_Data to groups Data</a></div>
+      <div class="Code"><a name="1003200">&nbsp;&nbsp;&nbsp;file "S_Records" 180 s record data&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Selects data part of</a></div>
+      <div class="Code"><a name="1003201">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! "S_Records"</a></div>
+      <div class="Code"><a name="1003202">end data</a></div>
+      <div class="Bottom_line"><a name="1003203">&nbsp;</a></div>
+      <div class="Body"><a name="1003204">At run time, the test reads the data from the specified file statement in each data block. Thus, the first data block, </a><span class="Code">S_Record_Address</span>, reads 180 elements or bytes of address information from the formatted Motorola S-Record file <span class="Code">S_Record_Data</span> into the data block named <span class="Code">S_Record_Address</span>. In the second data block, <span class="Code">S_Record_Data</span>, the file statement reads 180 elements of data into the data block named <span class="Code">S_Record_Data</span>.</div>
+      <div class="Body"><a name="1003205">To download a single Intel Hex file into an Address data block and a separate Data data block, the VCL syntax differs only slightly, as shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_5data.03.html#1003210', '');" title="Using Data Blocks for Flash Programming">Example&nbsp;5-2</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003210">Data block using an Intel Hexademical Record</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003211">data Hex_Record_Address to groups Addr</a></div>
+      <div class="Code"><a name="1003212">&nbsp;&nbsp;&nbsp;file "Hex_Records" 180 hex record address</a></div>
+      <div class="Code"><a name="1003213">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Selects address part of "Hex_Records"</a></div>
+      <div class="Code"><a name="1003214">end data</a></div>
+      <div class="Code"><a name="1003215">&nbsp;</a></div>
+      <div class="Code"><a name="1003216">data Hex_Record_Data to groups Data</a></div>
+      <div class="Code"><a name="1003217">&nbsp;&nbsp;&nbsp;file "Hex_Records" 180 hex record data</a></div>
+      <div class="Code"><a name="1003218">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Selects data part of "Hex_Records"</a></div>
+      <div class="Code"><a name="1003219">end data</a></div>
+      <div class="Bottom_line"><a name="1003220">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

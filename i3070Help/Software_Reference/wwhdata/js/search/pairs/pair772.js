@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("refer","description");
+x.t("description","then\\else\\end");
+x.t("simple\u2011if","structured\u2011if");
+x.t("conditional","branch");
+x.t("statement","refer");
+x.t("form","simple\u2011if");
+x.t("branch","secondary");
+x.t("secondary","keyword");
+x.t("syntax","reference");
+x.t("keyword","used");
+x.t("reference","(bt-basic)");
+x.t("title","conditional");
+x.t("structured\u2011if","statement");
+x.t("used","conjunction");
+x.t("conjunction","form");
+x.t("(bt-basic)","syntax");
+x.t("(bt-basic)","title");
+x.t("(bt-basic)","(bt-basic)");
+x.t("then\\else\\end","details");
+}

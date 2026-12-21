@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Testing Multi-Byte Devices with Data Records</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.45.html#">Tools for Testing Non-Volatile Memories</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.48.html#">Data Blocks</a> &gt; Testing Multi-Byte Devices with Data Records</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1005659">Testing Multi-Byte Devices with Data Records</a></div>
+      <div class="Body"><a name="1005661">Data blocks can also be used with multi‑byte‑wide devices, enabling you to test memory devices, and banks of devices in parallel, up to whatever width your records will allow. The number of bytes is determined by the number of pins assigned to the data bus — there will always be a whole number of bytes. For example, 16 pins results in a width of two bytes, and 28 pins results in a width of four bytes; in the latter case, the four most significant bits in the fourth byte of data from the record would be ignored. </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.50.html#1005667', '');" title="Testing Multi-Byte Devices with Data Records">Example&nbsp;3-24</a></span> shows an example of a program that reads data from a device two bytes at a time.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-24	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005667">Example of multi-byte programming</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005668">assign Data_Bus to pins 16, 15, 14, 13, 12, 11</a></div>
+      <div class="Code"><a name="1005669">assign Data_Bus to pins 10, 9, 8, 7, 6, 5, 4, 3, 2, 1</a></div>
+      <div class="Code"><a name="1005670">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1005671">data S_Record_Address to groups Address_1</a></div>
+      <div class="Code"><a name="1005672">&nbsp;&nbsp;&nbsp;file "S_records" 128 s record address</a></div>
+      <div class="Code"><a name="1005673">end data</a></div>
+      <div class="Code"><a name="1005674">&nbsp;</a></div>
+      <div class="Code"><a name="1005675">data S_Record_Data to groups Data_Bus</a></div>
+      <div class="Code"><a name="1005676">&nbsp;&nbsp;&nbsp;file "S_records" 128 s record data</a></div>
+      <div class="Code"><a name="1005677">end data</a></div>
+      <div class="Code"><a name="1005678">unit</a></div>
+      <div class="Code"><a name="1005679">&nbsp;&nbsp;&nbsp;repeat 64 times</a></div>
+      <div class="Code"><a name="1005680">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Read drive data S_Record_Address receive data S_Record_Data</a></div>
+      <div class="Code"><a name="1005681">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next S_Record_Address</a></div>
+      <div class="Code"><a name="1005682">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next S_Record_Data</a></div>
+      <div class="Code"><a name="1005683">&nbsp;&nbsp;&nbsp;end repeat</a></div>
+      <div class="Code"><a name="1005684">end unit</a></div>
+      <div class="Bottom_line"><a name="1005685">&nbsp;</a></div>
+      <div class="Body"><a name="1005686">Because there are more than 8 pins, VCL automatically assumes multi‑byte programming, in this case two bytes wide. In the Vector Execution section, each time the data is accessed, two bytes will be read, which is why the loop is repeated only 64 times. The </a><span class="Code">next</span> statements increment the data and address counters by two (that is, by the byte‑width).</div>
+      <div class="Body"><a name="1005687">The bytes are assigned to the pins in reverse order, with the least significant bit assigned to the pin on the right. In this case, the first byte read is assigned to pins 8 through 1, with the most significant bit on pin 8. Similarly, the second byte is assigned to pins 16 through 9. Notice that you can change the order that the bits will be assigned to the pins, simply by rearranging the pin order in the </a><span class="Code">assign</span> statements.</div>
+      <div class="Body"><a name="1005688">If there were, say, only 12 pins (12 through 1), then the four higher order bits in the second byte would be discarded. Starting from the right, bits 0 through 3 would be assigned to pins 9 through 12, respectively, and bits 4 through 7 would be ignored.</a></div>
+      <div class="Body"><a name="1005689">Addressing in the file must be arranged so that, in each group (byte width) of bytes that is read from the file, the first byte must have an appropriate address. That is, an address whose value is divisible by the byte‑width with no remainder —  0, or 2, or 4, or 6... in the case of 2‑byte width. Also, the addresses of the bytes in each group must be contiguous. Addresses with up to 32 bits can be accommodated.</a></div>
+      <div class="Body"><a name="1005690">With multi‑byte programming, VCL automatically sets the byte-width to fit the number of pins in the data bus, as described above. It also increments the addresses that are generated by the same value as the byte-width. If four bytes are to be read, the addressing will be incremented by four. In this case, the address of the first byte in each group of bytes must be a value that is divisible by four with no remainder (0, 4, 8...).</a></div>
+      <div class="Body"><a name="1005692">The </a><span class="Code">file</span> statement has an optional <span class="Code">step</span> parameter that can be used in the special case where you are writing to, or reading from, multiple devices in parallel but addressing them individually. As an example, suppose you have two one‑byte wide devices. In this case, your data bus is two bytes wide but you need to increment the address of each device only by one. Assuming a data bus with 16 pins, the following statement will allow the address that is driven by the test to be incremented by one for each two bytes that are read in parallel:</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-25	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005693">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005694">file "Hex_records" 128 hex record address</a></div>
+      <div class="Code"><a name="1005695">&nbsp;&nbsp;&nbsp;step 1</a></div>
+      <div class="Bottom_line"><a name="1005696">&nbsp;</a></div>
+      <div class="Body"><a name="1005697">You can have any step value provided that it is consistent with the structure of your circuit and of your data records. The byte‑width must be evenly divisible by the step value. The actual addresses that are driven to the address bus are calculated as follows:</a></div>
+      <div class="Code"><a name="1005698">&nbsp;&nbsp;(logical address * step value) / byte width</a></div>
+      <div class="Body"><a name="1005699">where, for each set of data read, the logical address is the address in the record of the first byte.</a></div>
+      <div class="Body"><a name="1005700">For the above example, where the data is two bytes wide, if the logical addresses of the data are 0, 2, 4..., the driven addresses are 0, 1, 2....</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

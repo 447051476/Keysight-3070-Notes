@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Example of a Timing Set</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.14.html#">Timing Sets (Mux Systems)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.17.html#">Defining Timing Sets</a> &gt; Example of a Timing Set</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1004393">Example of a Timing Set</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.20.html#1004402', '');" title="Example of a Timing Set" name="1004398">Example&nbsp;3-4</a></span> consists of segments from an imaginary VCL program; the example shows a timing set and its relationship to a vector. Notice that the vector definition includes the <span class="Code">use timing set</span> statement to specify which timing set is to control the timing of that vector.</div>
+      <div class="Body"><a name="1004400">The timing set defines the drive states on two bidirectional, formatted pins, assigned to a group named </a><span class="Code">Enable</span>. The vector, V9, defines the drive and receive states on two groups of nodes named <span class="Code">Data_In</span> and <span class="Code">Data_Out</span>. Notice that, except that it references the timing set by name, V9 is just the same as a standard vector. (When timing sets are used, every vector references a timing set; if one is not named in the vector, then the default timing set, described later in this chapter, is automatically assumed for that vector.)</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004402">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004403">! in the Timing section </a></div>
+      <div class="Code"><a name="1004404">&nbsp;&nbsp;&nbsp;&nbsp; . . . </a></div>
+      <div class="Code"><a name="1004405">&nbsp;&nbsp;&nbsp;&nbsp;timing set Enable_4 is 15 events &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 1st timing set</a></div>
+      <div class="Code"><a name="1004406">&nbsp;&nbsp;&nbsp;&nbsp; drive formatted Enable &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! bidirectional group</a></div>
+      <div class="Code"><a name="1004407">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! set to drive</a></div>
+      <div class="Code"><a name="1004408">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;drive vector at event 3 </a></div>
+      <div class="Code"><a name="1004409">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;receive vector at event 12 </a></div>
+      <div class="Code"><a name="1004410">&nbsp;&nbsp;&nbsp;&nbsp; at event 0 set Enable to "11" </a></div>
+      <div class="Code"><a name="1004411">&nbsp;&nbsp;&nbsp;&nbsp; at event 5 set Enable to "01" </a></div>
+      <div class="Code"><a name="1004412">&nbsp;&nbsp;&nbsp;&nbsp; at event 14 set Enable to "11" </a></div>
+      <div class="Code"><a name="1004413">&nbsp;&nbsp;&nbsp;&nbsp;end timing set </a></div>
+      <div class="Code"><a name="1004414">&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1004415">&nbsp;&nbsp;&nbsp;&nbsp;timing set Enable_5 is 10 events&nbsp;&nbsp;! 2nd timing set</a></div>
+      <div class="Code"><a name="1004416">&nbsp;&nbsp;&nbsp;&nbsp; . . . </a></div>
+      <div class="Code"><a name="1004417">&nbsp;&nbsp;! in the Vector Definition section </a></div>
+      <div class="Code"><a name="1004418">&nbsp;&nbsp;&nbsp;&nbsp; . . . </a></div>
+      <div class="Code"><a name="1004419">&nbsp;&nbsp;&nbsp;&nbsp;vector V9 </a></div>
+      <div class="Code"><a name="1004420">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use timing set Enable_4 </a></div>
+      <div class="Code"><a name="1004421">&nbsp;&nbsp;&nbsp;&nbsp; set Data_In to "10011" </a></div>
+      <div class="Code"><a name="1004422">&nbsp;&nbsp;&nbsp;&nbsp; set Data_Out to "0001" </a></div>
+      <div class="Code"><a name="1004423">&nbsp;&nbsp;&nbsp;&nbsp;end vector </a></div>
+      <div class="Code"><a name="1004424">&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1004425">&nbsp;&nbsp;&nbsp;&nbsp;vector V10</a></div>
+      <div class="Code"><a name="1004426">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use timing set Enable_5</a></div>
+      <div class="Code"><a name="1004427">&nbsp;&nbsp;&nbsp;&nbsp; . . . </a></div>
+      <div class="Code"><a name="1004428">&nbsp;&nbsp;! in the Vector Execution section </a></div>
+      <div class="Code"><a name="1004429">&nbsp;&nbsp;&nbsp;&nbsp; . . . </a></div>
+      <div class="Code"><a name="1004430">&nbsp;&nbsp;&nbsp;&nbsp;execute V9 </a></div>
+      <div class="Code"><a name="1004431">&nbsp;&nbsp;&nbsp;&nbsp;execute V10</a></div>
+      <div class="Code"><a name="1004432">&nbsp;&nbsp;&nbsp;&nbsp; . . . </a></div>
+      <div class="Bottom_line"><a name="1004433">&nbsp;</a></div>
+      <div class="Body"><a name="1004434">When the statement to execute V9 is encountered (</a><span class="Code">execute V9</span>), the timing set referenced in that vector (<span class="Code">Enable_4</span>) is executed. The timing set contains the instructions to strobe the drivers and receivers in the vector, as well as the instructions to set various states on the two formatted pins in node group <span class="Code">Enable</span>. The sequence of events in this example is shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.20.html#1004443', '');" title="Example of a Timing Set">Table&nbsp;3-3</a></span>.</div>
+      <table class="Ruled_with_title" style="text-align: left; width: 390.2292pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table 3-3	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1004443">Sequence of events in the VCL program example&nbsp;</a></div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1004448">At Event...</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1004450">This Happens...</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1004452">0</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1004454">timing set sets group </a><span class="Code">Enable</span> (2 nodes) to 11</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1004456">3</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1004458">vector sets the vector drivers, </a><span class="Code">Data_In</span>, to 10011</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1004460">5</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1004462">timing set sets </a><span class="Code">Enable</span> to 01</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1004464">12</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1004466">vector strobes the vector receivers, </a><span class="Code">Data_Out</span> - they expect to receive 0001</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1004468">14</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1004470">timing set sets </a><span class="Code">Enable</span> to 11</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1004472">(15)</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1004474">start of event 0 for the next timing set to be executed; in this case, </a><span class="Code">Enable_5</span>, because <span class="Code">V10</span> is the next vector to be executed</div>
+          </td>
+        </tr>
+      </table>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

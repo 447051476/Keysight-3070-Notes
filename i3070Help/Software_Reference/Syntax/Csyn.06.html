@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>capture-pack (VCL)</title>
+    <link rel="StyleSheet" href="css/Csyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Csyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Csyn.01.html#">C</a> &gt; capture-pack (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000431">capture-pack (VCL)</a></div>
+      <div class="Syntax_title"><a name="1000432">Title: DESIGNATE DATA TO BE CAPTURED</a></div>
+      <div class="Body"><a name="1000433">The </a><span class="Code">capture—pack</span> function is used in the Declaration section of a VCL test. It determines the following:</div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1000434">the pins (nodes) to be captured</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1000435">whether serial or parallel capture is selected</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1000436">the format of the fetched data (see the </a><span class="Code">fetch</span> function)</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1000437">The pins to be captured are listed in the function's group list. Any type of pin (drivers, receivers and bidirectional pins) can be captured. However, clock pins and formatted pins cannot be captured. If bidirectional pins are designated, both their driven and received states are captured. The executable test does not compile if any of the groups of pins to be captured contain a pin that was assigned an asterisk (*) by the development software (see the VCL </a><span class="Code">assign to</span> function).</div>
+      <div class="Body"><a name="1000438">Serial or parallel capture is designated by the number of nodes in the </a><span class="Code">capture—pack</span> group list. A single node selects serial capture; more than one node selects parallel capture. Serial and parallel capture cannot both be used in the same digital test.</div>
+      <div class="Body"><a name="1000439">The function's optional </a><span class="Code">pack</span> parameter determines the number of vectors that are packed in each group in the data fetched from the capture RAM (refer to <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.001.html#', '');" title="Vector Control Language (VCL)">Vector Control Language (VCL)</a></span> in <span class="Emphasis">Digital Testing</span>).</div>
+      <div class="Head_4"><a name="1000443">Syntax</a></div>
+      <div class="Code"><a name="1000444">&nbsp;&nbsp;capture &lt;group list&gt;</a></div>
+      <div class="Code"><a name="1000445">&nbsp;&nbsp;capture &lt;group list&gt; pack &lt;pack value&gt;</a></div>
+      <div class="Code"><a name="1000446">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the format of &lt;group list&gt; is: </a></div>
+      <div class="Code"><a name="1000447">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt; </a></div>
+      <div class="Code"><a name="1000448">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt;,&lt;group id&gt; </a></div>
+      <div class="Code"><a name="1000449">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt;,&lt;group id&gt;, . . . &lt;group id&gt; </a></div>
+      <div class="Code"><a name="1000450">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt; is a &lt;label&gt;</a></div>
+      <div class="Head_4"><a name="1000461">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 115.19928pt">
+            <div class="Body"><a name="1000453">&lt;group id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 367.19928pt">
+            <div class="Body"><a name="1000455">The identifier of a group of pins to be captured. Data is captured for all of these pins whenever capturing is turned on in the test.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000457">&lt;pack value&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000459">A value indicating the number of vectors that are packed together when the captured data is fetched. </a></div>
+            <div class="Body"><a name="1000460">If this value is omitted, it defaults to 1.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="1000462">Example</a></div>
+      <div class="Code"><a name="1000463">&nbsp;&nbsp;! selects serial capture (only one pin)</a></div>
+      <div class="Code"><a name="1000464">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign In to pins 1</a></div>
+      <div class="Code"><a name="1000465">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Out to pins 2 default "X"</a></div>
+      <div class="Code"><a name="1000466">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1000467">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inputs In</a></div>
+      <div class="Code"><a name="1000468">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;outputs Out</a></div>
+      <div class="Code"><a name="1000469">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;capture Out pack 16</a></div>
+      <div class="Code"><a name="1000470">&nbsp;&nbsp;! selects parallel capture (more than one pin)</a></div>
+      <div class="Code"><a name="1000471">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign C1 to pins 3, 5, 7 default "XXX"</a></div>
+      <div class="Code"><a name="1000472">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign C2 to pins 8, 10, 16, 22 default "XXXX"</a></div>
+      <div class="Code"><a name="1000473">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign C3 to device "U6" pins 2, 7</a></div>
+      <div class="Code"><a name="1000474">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000475">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;outputs C1, C3</a></div>
+      <div class="Code"><a name="1000476">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bidirectional C2</a></div>
+      <div class="Code"><a name="1000477">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;capture C1, C2</a></div>
+      <div class="Code"><a name="1000478">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;capture C3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! the "pack" value defaults to 1</a></div>
+      <div class="Head_4"><a name="1000479">General Information</a></div>
+      <div class="Body"><a name="1000480">The captured received pins must be set to X in all vectors that receive those pins when data is being captured. This prevents the pins from failing the test.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

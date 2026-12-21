@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>on failure / end on failure (ANALOG)</title>
+    <link rel="StyleSheet" href="css/Osyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Osyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Osyn.01.html#">O</a> &gt; on failure / end on failure (ANALOG)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000099">on failure / end on failure (ANALOG)</a></div>
+      <div class="Syntax_title"><a name="1000100">Title: ANALOG IN-CIRCUIT CONDITIONAL LOOP</a></div>
+      <div class="Body"><a name="1000101">When an analog failure occurs, the standard failure report is generated. By using the </a><span class="Code">on failure</span> function, you can add more messages to be printed or reported, or both. You can also stop the test and pass control back to the testplan by including the <span class="Code">exit test</span> function with the <span class="Code">on failure</span> loop.</div>
+      <div class="Body"><a name="1000102">Use the </a><span class="Code">print</span> (ANALOG) and <span class="Code">report</span> (ANALOG) statements to print or report messages from the <span class="Code">on failure</span> loop. The message is sent to the device specified by the <span class="Code">printer is</span> (BT-Basic) or the <span class="Code">report is</span> (BT-Basic) statements.</div>
+      <div class="Body"><a name="1000103">If your </a><span class="Code">on failure</span> function contains only one line you do not need to use the <span class="Code">end on failure</span>. If your <span class="Code">on failure</span> function requires more than one line, as in the example below, you must terminate the <span class="Code">on failure</span> loop with the <span class="Code">end on failure</span> function.</div>
+      <div class="Body"><a name="1000104">When an analog in-circuit failure occurs, the </a><span class="Code">on failure</span> loop is executed. If the <span class="Code">on failure</span> loop does not contain an <span class="Code">exit test</span> command, test block execution continues at the next line in the analog test block. If the <span class="Code">on failure</span> loop does contain an <span class="Code">exit test</span> command, the test block is exited and testplan execution continues. Testplan execution continues at the next line following the <span class="Code">test</span> (BT-Basic), function that called the failing test block.</div>
+      <div class="Body"><a name="1000105">An analog in-circuit test block can have more than one </a><span class="Code">on failure</span> function. Each successive <span class="Code">on failure</span> function cancels the previous one.</div>
+      <div class="Body"><a name="1000106">See also the </a><span class="Code">off failure</span> (ANALOG), and the <span class="Code">exit test</span> (ANALOG) function descriptions.</div>
+      <div class="Head_4"><a name="1000107">Syntax</a></div>
+      <div class="Body"><a name="1000108">The simple form:</a></div>
+      <div class="Code"><a name="1000109">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;on failure &lt;function&gt;</a></div>
+      <div class="Code"><a name="1000110">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;function&gt; can be:&nbsp;&nbsp;&nbsp;print &lt;message&gt;</a></div>
+      <div class="Code"><a name="1000111">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report &lt;message&gt;</a></div>
+      <div class="Code"><a name="1000112">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit test</a></div>
+      <div class="Code"><a name="1000113">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;message&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Body"><a name="1000114">The structured form:</a></div>
+      <div class="Code"><a name="1000115">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;on failure</a></div>
+      <div class="Code"><a name="1000116">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;function&gt;</a></div>
+      <div class="Code"><a name="1000117">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1000118">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1000119">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1000120">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;function&gt;</a></div>
+      <div class="Code"><a name="1000121">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end on failure</a></div>
+      <div class="Code"><a name="1000122">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;function&gt; can be:&nbsp;&nbsp;&nbsp;print &lt;message&gt;</a></div>
+      <div class="Code"><a name="1000123">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report &lt;message&gt;</a></div>
+      <div class="Code"><a name="1000124">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit test</a></div>
+      <div class="Code"><a name="1000125">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;message&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Head_4"><a name="1000131">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 97.19928pt">
+            <div class="Body"><a name="1000128">&lt;function&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 385.19928pt">
+            <div class="Body"><a name="1000130">For detailed descriptions of the three &lt;function&gt; parameters, refer to the function descriptions of the corresponding BT-Basic </a><span class="Code">print</span> and <span class="Code">report</span> statements, and the <span class="Code">exit test</span> (ANALOG) command.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000132">Example</a></div>
+      <div class="Body"><a name="1000133">&nbsp;&nbsp;Simple form:</a></div>
+      <div class="Code"><a name="1000134">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;on failure report "PART NUM: 1145-0054; LOCATION: D6"</a></div>
+      <div class="Code"><a name="1000135">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clear connect s to "R1-1"; i to "R1-2"</a></div>
+      <div class="Code"><a name="1000136">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resistor 2k, 1.4, 1.3, wb, ed</a></div>
+      <div class="Body"><a name="1000137">&nbsp;&nbsp;Structured form:</a></div>
+      <div class="Code"><a name="1000138">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;on failure</a></div>
+      <div class="Code"><a name="1000139">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report "PART NUM: 1145-0116: LOCATION: B9"</a></div>
+      <div class="Code"><a name="1000140">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit test</a></div>
+      <div class="Code"><a name="1000141">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end on failure</a></div>
+      <div class="Code"><a name="1000142">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clear connect s to "Pin_1"; i to "Wiper"</a></div>
+      <div class="Code"><a name="1000143">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;potentiometer "Leg_1", 5k, 13.2, 12.5, wb, ad, R</a></div>
+      <div class="Code"><a name="1000144">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clear connect s to "Wiper"; i to "Pin_3"</a></div>
+      <div class="Code"><a name="1000145">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;potentiometer "Leg_2", 10k-R, 26.3, 24.4, wb, ed</a></div>
+      <div class="Head_4"><a name="1000146">General Information</a></div>
+      <div class="Body"><a name="1000147">The </a><span class="Code">exit test</span> function is useful for test blocks that contain more than one measurement. This is the case with a potentiometer test. The result of the first measurement is used to determine the limits of the second measurement. If the first measurement fails, the second one is invalid. The <span class="Code">exit test</span> function allows you to inhibit the second measurement from being executed. This saves time and avoids an invalid error report.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

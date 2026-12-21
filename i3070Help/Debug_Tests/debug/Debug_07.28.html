@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Adding Drivers and Receivers</title>
+    <link rel="StyleSheet" href="css/Debug_07.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Debug_07.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Debug_toc.html#">Using the Engineer Test Interface</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.01.html#">Debugging Digital Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.22.html#">Debugging Tests by Changing Parameters</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.26.html#">Changing Vectors</a> &gt; Adding Drivers and Receivers</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1001110">Adding Drivers and Receivers</a></div>
+      <div class="Body"><a name="1001111">The statements in this section allow you to add a resource to a node for a VCL test which does not already have the resource assigned. However, the node must have a fixture wire connected to the resource you are trying to add. The resource is added only for the current debug session. If you decide you want to permanently add any of the resources you added in digital debug, you must assign them explicitly in the VCL test. You can use the </a><span class="Code">generate backpatch</span> statement to generate a <span class="Code">.bp</span> file which serves as a checklist when you edit the VCL test. (See <span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fdebug\u002FDebug_07.33.html#', '');" title="Save Debug Information">Save Debug Information</a></span> for an explanation of the <span class="Code">generate backpatch</span> statement.) All digital debug statements, such as the <span class="Code">display</span> statement, apply to the added resources.</div>
+      <div class="Body"><a name="1001115">The </a><span class="Code">add driver on</span> statement adds a driver to the specified node or device pin. An error occurs if the driver/receiver channel connected to the node has no driver available, or if the node has no fixture wire connected. The actual state of the driver is set to <span class="Code">Z</span>, which means the driver is <span class="Code">off</span>. You can set the actual state of the driver by using the <span class="Code">set driver state on</span> statement. Parameters for the added driver, such as timing offsets and reference levels, are derived from the debug object file. These parameters can be seen using the <span class="Code">s</span> parameter with the <span class="Code">display</span> statement. To change any of these parameters, use the debug statements described in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fdebug\u002FDebug_07.25.html#', '');" title="Adjusting Drivers &amp; Receivers">Adjusting Drivers &amp; Receivers</a></span>. </div>
+      <div class="Body"><a name="1001119">An example of when you might use this statement is to disable an upstream device. For instance,</a></div>
+      <div class="Code"><a name="1001120">&nbsp;&nbsp;&nbsp;add driver on device "CLOCK" pin "4"</a></div>
+      <div class="Body"><a name="1001121">adds a driver to pin 4 of a device named </a><span class="Code">CLOCK</span>.</div>
+      <div class="Body"><a name="1001122">Similarly, you can add a receiver to a specified node or device pin provided the node has a wire connected to a driver/receiver channel with an available receiver. The actual state of the receiver is set to </a><span class="Code">X</span>, which means the receiver is not expecting any state. To set the actual state of the receiver, use the <span class="Code">set receiver state on</span> statement. The parameters of the receiver may be changed using the statements described in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fdebug\u002FDebug_07.25.html#', '');" title="Adjusting Drivers &amp; Receivers">Adjusting Drivers &amp; Receivers</a></span>.</div>
+      <div class="Body"><a name="1001126">Suppose you need to add a receiver to an output pin which was formerly unconnected; then</a></div>
+      <div class="Code"><a name="1001127">&nbsp;&nbsp;&nbsp;add receiver on pin "8"</a></div>
+      <div class="Code"><a name="1001128">&nbsp;&nbsp;&nbsp;display pins "8"</a></div>
+      <div class="Body"><a name="1001129">adds a receiver to pin 8 of the device and displays its output signal. To look at a driver signal on a device input pin, you can add a receiver to the input pin. The signal is displayed as a bidirectional signal so the actual state of the receiver is shown. If you specify the expected value to be displayed, the expected values of the active resource is displayed. Use the </a><span class="Code">v</span> (vector drive/receive status) parameter with the <span class="Code">display pins</span> statement to determine which resource is active for each vector. See <span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fdebug\u002FDebug_07.11.html#', '');" title="Direction of Bidirectional Nodes">Direction of Bidirectional Nodes</a></span>.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

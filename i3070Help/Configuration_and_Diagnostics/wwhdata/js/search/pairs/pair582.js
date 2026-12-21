@@ -1,0 +1,19 @@
+function FileData_Pairs(x)
+{
+x.t("4302","test");
+x.t("4302","calibrate");
+x.t("4302","diagnostics");
+x.t("timing","interval");
+x.t("card","test");
+x.t("test","4302");
+x.t("test","calibrates");
+x.t("calibrates","timing");
+x.t("tests","module");
+x.t("autoadjust","tests");
+x.t("control","card");
+x.t("tic","test");
+x.t("calibrate","tic");
+x.t("interval","counter");
+x.t("diagnostics","autoadjust");
+x.t("module","control");
+}

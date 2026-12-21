@@ -1,0 +1,19 @@
+function FileData_Pairs(x)
+{
+x.t("objectives","initial");
+x.t("test","generation");
+x.t("tests","unmux");
+x.t("tests","import");
+x.t("completing","initial");
+x.t("developing","tests");
+x.t("unmux","platform");
+x.t("initial","test");
+x.t("generate","tests");
+x.t("import","scanworks");
+x.t("platform","completing");
+x.t("generation","generate");
+x.t("generation","phase");
+x.t("phase","objectives");
+x.t("phase","completing");
+x.t("phase","developing");
+}

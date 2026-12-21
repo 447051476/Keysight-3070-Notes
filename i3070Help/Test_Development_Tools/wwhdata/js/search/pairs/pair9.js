@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("mode","test");
+x.t("mode","techniques");
+x.t("access","consultant");
+x.t("features","access");
+x.t("test","techniques");
+x.t("analyze","probing");
+x.t("requirements","analysis");
+x.t("perform","analysis");
+x.t("consultant","features");
+x.t("consultant","analysis");
+x.t("techniques","access");
+x.t("techniques","analyze");
+x.t("techniques","perform");
+x.t("techniques","select");
+x.t("techniques","analysis");
+x.t("select","mode");
+x.t("select","analyze");
+x.t("board","select");
+x.t("probing","requirements");
+x.t("analysis","mode");
+x.t("analysis","board");
+}

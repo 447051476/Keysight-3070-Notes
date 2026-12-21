@@ -1,0 +1,1029 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Create Board Information</title>
+    <link rel="StyleSheet" href="css/multiple-board_tests.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "multiple-board_tests.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="multiple-board_tests.1.html#">Developing Multiple-Board Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="multiple-board_tests.3.html#">Panel Board Tests on Mux Systems</a> &gt; Create Board Information</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="999916">Create Board Information</a></div>
+      <div class="Body"><a name="999917">There needs to be one </a><span class="Code">board</span> file and one <span class="Code">board_xy</span> file for the entire panel. The <span class="Code">board</span> and <span class="Code">board_xy</span> files each contain a section of information that applies to the panel; they also contain a section of information that applies to each type of board in the panel. </div>
+      <div class="Body"><a name="999918">For example, if a panel is comprised of eight identical boards (one board type), the </a><span class="Code">board</span> and <span class="Code">board_xy</span> files include information for only one board type and the panel. If the panel is comprised of four <span class="Code">abc</span> boards and four <span class="Code">xyz</span> boards (two board types), the <span class="Code">board</span> and <span class="Code">board_xy</span> files include information for one <span class="Code">abc</span> board type, one <span class="Code">xyz</span> board type, and the panel.</div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="999919">Create board directory. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="999920">The board and fixture directory structure is the same as for a single-board test. Note that the name of the board directory becomes the </a><span class="Code">panel id</span> to be used by the datalogging software and the Fixture Generation Software. </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999921">Create board data files. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="999922">Start Board Consultant. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="999925">Board Consultant displays the flow chart shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fmulti\u002Fmultiple-board_tests.4.html#999946', '');" title="Create Board Information">Figure&nbsp;2</a></span>. The flow chart includes two additional blocks: View / Edit Panel Data and Board Type. </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="999927">Select the appropriate block from the flow chart to create the board data files.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <table class="indent" style="text-align: left; width: 389.5092pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 2pt; padding-left: 0pt; padding-right: 0pt; padding-top: 5pt; vertical-align: top; width: 28.7964pt">
+            <div class="Body"><a name="999930">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 2pt; padding-left: 0pt; padding-right: 0pt; padding-top: 5pt; vertical-align: top; width: 360.7128pt">
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="999932">Select </a><span class="k_regular">Create New Board</span> to create board data files from start without translating other data files.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="999933">Select </a><span class="k_regular">Translate CAD Data</span> to create board and X-Y data files by translating other data files.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Body_indented"><a name="1002280">If you are developing a panel test for a multiple-board-type panel, you need to run CFT separately for each board type in the panel. We recommend you specify the names of the output files for the first board type as </a><span class="Code">board</span> and <span class="Code">board_xy</span>; specify different names for the output files for subsequent board types. </div>
+            <div class="Body_indented"><a name="1002308">For example:</a></div>
+            <div class="Body_indented"><a name="1002309">- First board type: </a><span class="Code">board</span>, <span class="Code">board_xy<br /></span>- Second board type: <span class="Code">board2</span>, <span class="Code">board_xy2<br /></span>- Third board type: <span class="Code">board3</span>, <span class="Code">board_xy3</span></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 2pt; padding-left: 0pt; padding-right: 0pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="999936">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 2pt; padding-left: 0pt; padding-right: 0pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body_indented"><a name="999940">To use translated data files for a multiple-board-type test, you start the process with the files for the first board type, then, before selecting the second board type, manually merge the files for the remaining board types. For instructions see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fmulti\u002Fmultiple-board_tests.4.html#1002595', '');" title="Create Board Information">Enter board data for other board types.</a></span>.</div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="999944">Select </a><span class="k_regular">Load Existing Board</span> to resume creating board data files after running CFT.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+      </table>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 54pt; white-space: nowrap">Figure 2	</div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="999946">Board Consultant Flow Chart</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="999950"><img class="Default" src="images/bd_consul_flowchart.gif" width="198" height="375" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999952">Enter panel data. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="999954">Select </a><span class="k_regular">View / Edit Panel Data </span>to display actions for entering panel data.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="999955">Select </a><span class="k_regular">Enter Boards On Panel</span> and enter the board types and board placement.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="999956">For Dual-Well Shared Wiring, parallel-wired boards that need independent wiring on any node, must be entered as a different board type.</a></div>
+      <div class="Body_indented2"><a name="999957">If you are using translated data files to develop a multiple-board-type panel test, enter all boards in the panel even though you are starting with the </a><span class="Code">board</span> and <span class="Code">board_xy</span> files for the first board type only.</div>
+      <div class="Body_indented2"><a name="999960">See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fmulti\u002Fmultiple-board_tests.2.html#999805', '');" title="Panel Board Tests on Unmux Systems">Figure&nbsp;1</a></span> to determine board placement offsets. When determining offsets (placement) for multiple boards that are not in a panel, or for multiple panels, consider the location of the boards versus the modules to which they are assigned and the location of the vacuum ports. When placing boards for Dual-Well Shared Wiring, try to distribute the boards evenly across the pin cards so that wire lengths are the same between parallel-wired boards. Also remember that parallel-wired boards need to be on separate support plates and vacuum ports.</div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">c	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="999963">After entering the boards on the panel, select </a><span class="k_regular">UPDATE</span> to update the panel information.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="999965">You can select </a><span class="k_regular">Display Panel Graphics</span> to display the physical panel data on the screen as you enter the data. If the X-Y data for the panel has been rotated, the view on the screen does not match the actual physical position of the panel on the fixture.</div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">d	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="999966">Select </a><span class="k_regular">Enter Panel Outline</span> and enter the X-Y coordinates that define the outline of the panel. This is the same as the board outline in the single-board test case.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">e	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="999969">Select </a><span class="k_regular">Enter Panel Tooling Holes</span> and enter the X-Y coordinate locations of tooling holes in the panel (not in the individual boards). </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="999972">Specify the X-Y location of panel tooling holes relative to the panel origin.</a></div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">f	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="999975">Select </a><span class="k_regular">Enter Panel Keepout</span> and enter the areas of the panel (not areas of a board) where pins or Areas probes cannot be placed because of physical restraints. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="1002546">The panel keepout areas can be specified for the bottom or top side of the panel or both. Specify panel keepout areas as polygons defined by at least three X-Y coordinate points. Specify the X-Y coordinate points relative to the panel origin.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002548">Enter board data. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1002549">Select </a><span class="k_regular">Select Board Type</span> to specify the board type for which you want to enter data. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="999980">You need to do this even if there is only one board type in the panel.</a></div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="999982">Select </a><span class="k_regular">View / Edit Physical Board Data</span> to display actions for entering the board data.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">c	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="999985">Select </a><span class="k_regular">Enter Board Outline</span> to enter the board outline just as you would for a single-board test.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">d	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="999986">Select </a><span class="k_regular">Enter Tooling Holes</span> to enter the X-Y locations and diameters of the board tooling holes. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="999989">If a tooling hole entry applies to all boards of this type, leave the ON BOARDS field blank; otherwise, specify the board numbers of the boards to which the tooling hole entry applies.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999990">Enter board description. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="999991">Select </a><span class="k_regular">View / Edit Board Description </span>and select the appropriate action to enter the board description information for the selected board type.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="999992">If you entered different board types for parallel-wired boards because you wanted to specify independent wiring on some nodes, you need to edit those node names. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="999993">We recommend that you change the node name to identify the board. For example, if you wanted to specify independent wiring for VCC on two boards, you could append the board number to the node name:</a></div>
+      <div class="Code"><a name="999994">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"vcc_1"</a></div>
+      <div class="Code"><a name="999995">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"vcc_2"</a></div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">c	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="999996">The Fixture Generation Software might chose a different probe location for the same node on multiple boards. To force the software to use the same location on each board, declare that location </a><span class="k_regular">MANDATORY</span> for the other boards.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999997">Enter test system data. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="999998">Select </a><span class="k_regular">View / Edit Test System Data </span>to display actions for entering test system data.</div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="999999">Select </a><span class="k_regular">Board-Level Disables / Conditions</span> to enter the conditions for the currently selected board type.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000000">Select </a><span class="k_regular">IPG Global Options</span> to enter the global options that apply to all boards in the panel.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">c	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000001">Select </a><span class="k_regular">Family Options and Card Preferences</span> to enter options that apply to all boards in the panel.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">d	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000002">Select </a><span class="k_regular">Fixture Options</span> to enter fixture options for all the boards in the panel.<br />See also: <span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fmulti\u002Fmultiple-board_tests.6.html#', '');" title="Restrict Transfer Pins to a Module">Restrict Transfer Pins to a Module</a></span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">e	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000003">Select </a><span class="k_regular">GP Relay Connections</span> to enter relay connections for the currently selected board type.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">f	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000004">Select </a><span class="k_regular">Board Keepout Areas</span> to enter keepout areas for the currently selected board type.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">g	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000005">Select </a><span class="k_regular">Groups</span> to enter groupings for the currently selected board type.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">h	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000006">Select </a><span class="k_regular">Extra Probing Locations</span> to enter probing locations for the currently selected board type.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000008">Enter power node data. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1000009">Select</a><span class="k_regular"> Enter Power Node Data </span>to enter power node information; you can click the <span class="k_regular">Power</span> button to change the form to accept fixed node information.</div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1000012">If there is a DUT power supply available in the testhead for each power node on every board, enter one DUT power supply for each power node. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="1000014">This is called dedicated supplies. To enter a dedicated power supply, enter the node name and board number of the board to which you want to dedicate the specified power supply.</a></div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000015">Ensure that corresponding power supply nodes on all boards of any one type have the same voltage and current levels specified. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="1000016">For example, one board has a power supply node +5V; the voltage and current levels specified for this node must be the same as for the +5V node on all other boards of the same type. The system recognizes that each board on the panel has its own ground node.</a></div>
+      <div class="Body_indented2"><a name="1000018">DUT power supplies are not subject to module independence for Throughput Multiplier; you can use a power supply from module 1 for a board test in module 0.</a></div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">c	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000019">If there are not enough DUT power supplies available to assign dedicated supplies, you have the following options:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <table class="indent" style="text-align: left; width: 390.2292pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 2pt; padding-left: 0pt; padding-right: 0pt; padding-top: 5pt; vertical-align: top; width: 28.8pt">
+            <div class="Body"><a name="1000022">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 2pt; padding-left: 0pt; padding-right: 0pt; padding-top: 5pt; vertical-align: top; width: 361.4292pt">
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1000024">You can choose not to assign any power supplies and execute only unpowered tests. This is referred to as no supplies. Enter the power nodes as </a><span class="Code">fixed</span> nodes. For future considerations the Fixture Generation Software assigns ground wires to the pin card grounds so that power could be applied later, and powered tests executed.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1000027">You can choose to multiplex the available DUT power supplies to the power nodes. This is called multiplexed supplies. To enter a multiplexed supply for all boards of one board type, leave the Board Numbers field blank. You can specify the power supply to be used for some of the boards of one board type, or boards of different types, by entering the applicable board numbers separated by commas in the Board Numbers field.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Body_indented"><a name="1000028">The system assigns personality pins and probes but you must manually add the wiring, fixture electronics, and testplan statements to multiplex the supplies.</a></div>
+            <div class="Body_indented"><a name="1000029">If you use multiplexed supplies and want to perform simultaneous testing with Throughput Multiplier, you must multiplex both sides of the DUT power supply, the power and the ground.</a></div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1000030">You can use a combination of dedicated supplies, multiplexed supplies, and no supplies.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+      </table>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">d	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000031">Continue entering the test system data by selecting the remaining actions.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000032">Create and compile board configuration file. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1000033">Copy the standard configuration file to your board directory.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000034">To use PanelTest, Throughput Multiplier, and Dual-Well Shared Wiring, the enable statement must be included in the board configuration file.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="1000035">For example, type:</a></div>
+      <div class="Code"><a name="1000036">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;enable paneltest</a></div>
+      <div class="Code"><a name="1000037">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;enable throughput multiplier</a></div>
+      <div class="Code"><a name="1000038">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;enable dual well shared wiring</a></div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">c	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000039">To test the boards of a panel simultaneously with Throughput Multiplier, include the </a><span class="Code">boards</span> (CONFIGURATION) statement in the board configuration file.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="1000042">The presence of the </a><span class="Code">boards</span> statement instructs the test system to invoke the Throughput Multiplier software. The <span class="Code">boards</span> statement also specifies which boards are to be tested by which modules. For example:</div>
+      <div class="Code"><a name="1000043">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;boards 1 in module 0</a></div>
+      <div class="Code"><a name="1000044">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;boards 2,3 in module 1</a></div>
+      <div class="Code"><a name="1000045">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;boards 4,5,6 in module 2</a></div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">d	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000048">To specify Dual-Well Shared Wiring (as shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FIntro_test_methods.06.html#1000169', '');" title="Dual-Well Shared Wiring">Dual-Well Shared Wiring with Throughput Multiplier</a></span>), you need to include the <span class="Code">boards wired in parallel</span> (CONFIGURATION) statement in the board configuration file.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="1000050">The presence of the </a><span class="Code">boards wired in parallel</span> statement instructs the test system to invoke Dual-Well Shared Wiring. The <span class="Code">boards wired in parallel</span> statement also specifies which boards are to be wired in parallel. If Dual-Well Shared Wiring is enabled, there must be at least one <span class="Code">boards wired in parallel</span> statement. There must be consecutive board numbers across the <span class="Code">boards wired in parallel</span> statements; a board number cannot be used in more than one statement. Every board on the fixture must be included in a <span class="Code">boards wired in parallel</span> statement including independently-wired boards. </div>
+      <div class="Body_indented2"><a name="1000051">For example:</a></div>
+      <div class="Code"><a name="1000052">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;boards 1,2 wired in parallel</a></div>
+      <div class="Code"><a name="1000053">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;boards 6 wired in parallel</a></div>
+      <div class="Code"><a name="1000054">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;boards 3 to 5 wired in parallel</a></div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">e	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000056">Compile the board configuration file from the BT-Basic window. Type: </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000057">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compile "config"</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">9	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000058">Verify data and configuration. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1000059">Select the </a><span class="k_regular">Compile / Verify</span> block to display a list of testability checks. We recommend that you perform the same testability checks at this point in the process as you would for a single board fixture.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">10	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000060">Enter library data. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1000061">Select </a><span class="k_regular">View / Edit Library Data</span> to enter library data and create custom library tests as you would for a single-board fixture.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="1000062">Enter the pathnames to all applicable library directories for the entire panel; not just for the current board type.</a></div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000063">Select the </a><span class="k_regular">Compile / Verify</span> block, then select the appropriate actions to save the board files and compile the library test and safeguard files just as you would for a single-board fixture.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">11	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000065">Determine fixture/probes functionality requirements. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1002593">Determine if fixture defaults or user-modifiable probes functionality is needed and implement it.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">12	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002595">Enter board data for other board types. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1002602">Repeat </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fmulti\u002Fmultiple-board_tests.4.html#1002548', '');" title="Create Board Information">step&nbsp;4</a></span> through <span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fmulti\u002Fmultiple-board_tests.4.html#1000008', '');" title="Create Board Information">step&nbsp;7</a></span> until you have entered the data for each board type on the panel.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000076">If you ran CFT to create multiple board and X-Y data files for a multiple-board-type panel, and you are ready to select the second board type, you need to merge the remaining board and X-Y data files into the existing </a><span class="Code">oard</span> and <span class="Code">board_xy</span> files.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="1000079">Merge the information between the appropriate </a><span class="Code">board</span> and <span class="Code">end board</span> statements in the <span class="Code">board</span> and <span class="Code">board_xy</span> files. You can do this in a BT-Basic window.</div>
+      <div class="Body_indented2"><a name="1000080">Merge only the information that is specific to the board type; do not include panel information or information that is common to all boards such as, global options, device options, and library options.</a></div>
+      <div class="Body_indented2"><a name="1000084">See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FFormats\u002FDataFormats_optional_methods.03.html#', '');" title="Board and board_xy Files for Multiple-Board Tests">Board and board_xy Files for Multiple-Board Tests</a></span> for details of these files to help you merge the correct data to the correct place in the file.</div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">c	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000085">Exit the BT-Basic window to return to Board Consultant.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">d	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000086">Load the modified </a><span class="Code">board</span> and <span class="Code">board_xy</span> files by selecting the <span class="k_regular">Load Existing Board</span> block.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">13	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000088">Compile board and X-Y data files. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1000089">When the data has been entered for all board types in the panel, select the </a><span class="k_regular">Final Compile / Verify</span> block to display a new list of actions under the flow chart. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000090">Save the board files. This restores the </a><span class="Code">board</span> and <span class="Code">board_xy</span> files.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">c	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000092">Compile the </a><span class="Code">board</span> file.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">d	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000094">Compile the </a><span class="Code">board_xy</span> file.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="1000095">The compiler does not offset the coordinates from the </a><span class="Code">board_xy</span> file to make them all positive values in the <span class="Code">board_xy.o</span> file as it does for single-board tests.</div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">e	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000096">Generate the testability report just as you would for a single board test. The testability report includes information for each board type in the panel.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">f	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000097">Exit Board Consultant.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

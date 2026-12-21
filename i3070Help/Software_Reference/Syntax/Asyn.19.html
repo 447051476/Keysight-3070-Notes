@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>assign to (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Asyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Asyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Asyn.01.html#">A</a> &gt; assign to (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1005041">assign to (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1005042">Title: ASSIGN AT‑NAME TO FILE OR I/O DEVICE</a></div>
+      <div class="Body"><a name="1005043">The </a><span class="Code">assign to</span> function associates an <span class="Code">@&lt;name&gt;</span> (pronounced at‑name) with a file (or device) so that the file (or device) can be accessed serially. The I/O statements then reference the file by its <span class="Code">@&lt;name&gt;</span> instead of by its file id. When a file is referenced by its <span class="Code">@&lt;name&gt;</span>, the file remains open after each access, so that the accesses are serial. When the file is referenced by its file id, it closes after each access, so that every access starts at the beginning.</div>
+      <div class="Body"><a name="1005044">If a file is to be opened for reading, then that file must exist or an error occurs. If the file is to be opened for writing, then it is automatically created if it does not exist. However, if the new parameter is specified, then an error occurs if the file already exists.</a></div>
+      <div class="Body"><a name="1005045">The function’s </a><span class="Code">&lt;access&gt;</span> parameters determine how a file is opened. Usually, a file is opened for read‑only (read), or for write‑only (write). Then, after all I/O accesses have been made, the file is closed. However, there is a read‑and‑write option (read, write) for use with files which represent two‑way devices, such as voltmeters. These devices can be both written to, and read from, without having to be closed between the different operations.</div>
+      <div class="Body"><a name="1005046">If a disk file (i.e., not a device) is opened for read‑and‑write, then the first I/O function which accesses that file determines how the file is to be used, either for reading or for writing. Subsequent accesses must then be for the same purpose, until the file is closed.</a></div>
+      <div class="Body"><a name="1005047">The </a><span class="Code">&lt;a/n/o&gt;</span> parameter (append, new, over) applies only to writing. With over, writing starts at the beginning of the file and the existing data in the file is lost. With append, any existing data in the file is retained and the new data is written at the end of the file. In either case, if the file does not exist, it is created. If new is specified, a new file is created. An error results if the file already exists.</div>
+      <div class="Body"><a name="1005048">A file can be opened for exclusive use or for shared use. Exclusive allows only one person to access the file until it is closed, and shared allows more that one user to open the file at the same time. This could be from different workstations, or from the same workstation but opening the file with more than one </a><span class="Code">@&lt;name&gt;</span>.</div>
+      <div class="Body"><a name="1005049">Shared access allows one person to write to, and the others to read from, a file. However, it is possible for more than one person to write to the same shared file and to access it differently; e.g., one writes over and the other writes append. It is, therefore, necessary for users to ensure that their activities do not conflict and thus destroy each other's data.</a></div>
+      <div class="Body"><a name="1005050">A file is closed when its </a><span class="Code">@&lt;name&gt;</span> is assigned to another file or to an asterisk (*).</div>
+      <div class="Body"><a name="1005051">An </a><span class="Code">@&lt;name&gt;</span> is local to the environment in which it is assigned. However, an <span class="Code">@&lt;name&gt;</span> can be referenced globally in a subprogram, or it can be passed to the subprogram when it is called. This applies both to subroutines and to user‑definable functions. If the <span class="Code">@&lt;name&gt;</span> is local to a subprogram, then the file is automatically closed when an exit is made from that subprogram.</div>
+      <div class="Body"><a name="1005052">Be aware that not all I/O statements can reference an </a><span class="Code">@&lt;name&gt;</span>. Those that can are <span class="Code">control</span>, <span class="Code">enter</span> and <span class="Code">enter using</span>, <span class="Code">output</span> and <span class="Code">output using</span>, <span class="Code">status</span>, and the GPIB statements.</div>
+      <div class="Head_4_top"><a name="1005053">Syntax</a></div>
+      <div class="Code"><a name="1005054">&nbsp;&nbsp;assign @&lt;name&gt; to &lt;file id&gt;</a></div>
+      <div class="Code"><a name="1005055">&nbsp;&nbsp;assign @&lt;name&gt; to &lt;file id&gt;;&lt;access&gt; &lt;mode&gt;</a></div>
+      <div class="Code"><a name="1005056">&nbsp;&nbsp;assign @&lt;name&gt; to *</a></div>
+      <div class="Code"><a name="1005057">&nbsp;&nbsp;assign @&lt;name&gt;,&lt;error variable&gt; to &lt;file id&gt;</a></div>
+      <div class="Code"><a name="1005058">&nbsp;&nbsp;assign @&lt;name&gt;,&lt;error variable&gt; to &lt;file id&gt;;&lt;access&gt;</a></div>
+      <div class="Code"><a name="1005059">&nbsp;&nbsp;assign @&lt;name&gt;,&lt;error variable&gt; to *</a></div>
+      <div class="Code"><a name="1005060">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;name&gt; is a &lt;label&gt;</a></div>
+      <div class="Code"><a name="1005061">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1005062">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mode&gt; can be: binary</a></div>
+      <div class="Code"><a name="1005063">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;error variable&gt; is a &lt;numeric variable&gt;</a></div>
+      <div class="Code"><a name="1005064">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;access&gt; can be:</a></div>
+      <div class="Code"><a name="1005065">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;e/s&gt;</a></div>
+      <div class="Code"><a name="1005066">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a/n/o&gt;</a></div>
+      <div class="Code"><a name="1005067">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a/n/o&gt;, &lt;e/s&gt;</a></div>
+      <div class="Code"><a name="1005068">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;read,&lt;e/s&gt;</a></div>
+      <div class="Code"><a name="1005069">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;read,write,&lt;e/s&gt;</a></div>
+      <div class="Code"><a name="1005070">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;write,&lt;a/n/o&gt;,&lt;e/s&gt;</a></div>
+      <div class="Code"><a name="1005071">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;e/s&gt; can be:</a></div>
+      <div class="Code"><a name="1005072">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exclusive</a></div>
+      <div class="Code"><a name="1005073">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;shared</a></div>
+      <div class="Code"><a name="1005074">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a/n/o&gt; can be:</a></div>
+      <div class="Code"><a name="1005075">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;append</a></div>
+      <div class="Code"><a name="1005076">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new</a></div>
+      <div class="Code"><a name="1005077">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;over</a></div>
+      <div class="Code"><a name="1005078">&nbsp;</a></div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1005084"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1005086">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 385.2pt">
+            <div class="Note_text"><a name="1005088">The &lt;access&gt; parameters do not have to be in the order shown. They can be arranged in any order; see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FSyntax\u002FAsyn.19.html#1005141', '');" title="assign to (BT-Basic)">Example</a></span>.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1005093">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.40000000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 136.8pt">
+            <div class="Body"><a name="1005096">@&lt;name&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 345.6pt">
+            <div class="Body"><a name="1005098">The at‑name to be assigned to the file or device, where </a><span class="Code">&lt;name&gt;</span> is a <span class="Code">&lt;label&gt;</span>.</div>
+            <div class="Body"><a name="1005099">If the file or device is shared, any number of </a><span class="Code">@&lt;names&gt;</span> can be assigned to it. But any one <span class="Code">@&lt;name&gt;</span> cannot be assigned to more than one file or device. If the <span class="Code">@&lt;name&gt;</span> is already assigned, then the previous assignment is cancelled and the new one established.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005101">&lt;file id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005103">The identifier of the file or device to be associated with the </a><span class="Code">@&lt;name&gt;</span>. The <span class="Code">&lt;file id&gt;</span> must not already exist if new is specified.</div>
+            <div class="Body"><a name="1005104">The file opens when the </a><span class="Code">@&lt;name&gt;</span> is assigned. It remains open until closed by assigning the <span class="Code">@&lt;name&gt;</span> either to another file or to an asterisk (*). If the file is shared, it does not close to other users.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005106">*</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005108">An asterisk cancels the</a><span class="Code"> @&lt;name&gt;</span> and closes the file or device.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005110">&lt;mode&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005112">Indicates whether the data is in binary or text mode. By default the data is in text mode; </a><span class="Code">binary</span> indicates binary information.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005114">&lt;error variable&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005116">The identifier of an error variable.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005118">&lt;access&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005120">Determines how the file or device is opened. The permissible values are:</a></div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1005121">read – Subsequent I/O statements must read from the file.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1005122">write – Subsequent I/O statements must write to the file.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1005123">read, write – For devices, I/O statements can read and write. For disk files, the first I/O function to access the file determines whether read or write is selected.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Body"><a name="1005127">See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FSyntax\u002FAsyn.19.html#1005155', '');" title="assign to (BT-Basic)">General Information</a></span> for the defaults which take effect if no explicit <span class="Code">&lt;access&gt;</span> values are specified.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005129">&lt;e/s&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005131">Determines whether the file is for exclusive or shared use.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005133">&lt;a/n/o&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005135">Determines how the data is to be written. The file is created if it does not already exist. The permissible values are:</a></div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1005136">append – Adds data below any existing data in the file. If none is present, writes from the beginning of the file.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1005137">new – Creates a new file and writes from the beginning. An error occurs if the file already exists.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1005138">over – Writes from the beginning of the file and destroys any existing data.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1005141">Example</a></div>
+      <div class="Code"><a name="1005142">! Creates a new file for writing and for shared access, and includes an </a></div>
+      <div class="Code"><a name="1005143">! error variable</a></div>
+      <div class="Code"><a name="1005144">&nbsp;&nbsp;assign @Test, Err2 to "/boardtest/power_amp" ; shared, write, new</a></div>
+      <div class="Code"><a name="1005145">&nbsp;&nbsp;P$ = "/board/a346_12c/notes"</a></div>
+      <div class="Code"><a name="1005146">&nbsp;&nbsp;assign @Notes to P$; write, exclusive, append</a></div>
+      <div class="Code"><a name="1005147">&nbsp;&nbsp;output @Notes; A$, B, C&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Adds data to existing data in file</a></div>
+      <div class="Code"><a name="1005148">&nbsp;&nbsp;assign @Notes to *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Closes file</a></div>
+      <div class="Code"><a name="1005704">&nbsp;&nbsp;assign @DVM to "/dev/dvm2"; read, write, exclusive</a></div>
+      <div class="Code"><a name="1005705">&nbsp;&nbsp;assign @Tape to "/dev/tape"&nbsp;&nbsp;&nbsp;&nbsp;! Opens tape reader exclusively and for read‑and‑write</a></div>
+      <div class="Code"><a name="1005706">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp; access; uses default values (see below)</a></div>
+      <div class="Code"><a name="1005153">&nbsp;&nbsp;assign @Send,Error to "test.txt"; write, over, binary</a></div>
+      <div class="Head_4"><a name="1005155">General Information</a></div>
+      <div class="Body"><a name="1005156">If values are not specified for the &lt;access&gt; parameters, they default to the following:</a></div>
+      <div class="Code"><a name="1005157">DEFAULT OPTIONS</a></div>
+      <div class="Code"><a name="1005158">&nbsp;&nbsp;No &lt;access&gt; parameters defaults to: "read , "write" &amp; "exclusive"</a></div>
+      <div class="Code"><a name="1005159">&nbsp;&nbsp;If neither "read" nor "write" is specified :</a></div>
+      <div class="Code"><a name="1005160">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If &lt;a/n/o&gt; is specified, defaults to: "write"</a></div>
+      <div class="Code"><a name="1005161">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If &lt;a/n/o&gt; is not specified, defaults to: "read, write"</a></div>
+      <div class="Code"><a name="1005162">&nbsp;&nbsp;&lt;a/n/o&gt; not specified defaults to: "over"</a></div>
+      <div class="Code"><a name="1005163">&nbsp;&nbsp;&lt;e/s&gt; not specified defaults to: "exclusive"</a></div>
+      <div class="Body"><a name="1005164">Although any or all of the &lt;access&gt; parameters can be omitted from the function and allowed to default, we recommended that you do not do this because it makes your program harder to read and debug for someone who is unfamiliar with the default values.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

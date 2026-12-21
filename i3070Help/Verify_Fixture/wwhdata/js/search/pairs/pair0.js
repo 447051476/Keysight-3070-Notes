@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("statement","verifying");
+x.t("pins","feature");
+x.t("applies","vtep");
+x.t("unless","otherwise");
+x.t("find","pins");
+x.t("fixture","verify");
+x.t("fixture","tools");
+x.t("fixture","using");
+x.t("feature","information");
+x.t("verify","statement");
+x.t("verify","fixture");
+x.t("tools","verifying");
+x.t("information","vtep");
+x.t("probes","applies");
+x.t("probes","unless");
+x.t("probes","nanovtep");
+x.t("otherwise","specified");
+x.t("using","find");
+x.t("vtep","probes");
+x.t("verifying","fixture");
+x.t("nanovtep","probes");
+}

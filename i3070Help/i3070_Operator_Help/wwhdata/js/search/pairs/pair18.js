@@ -1,0 +1,21 @@
+function FileData_Pairs(x)
+{
+x.t("ict","system");
+x.t("user","name");
+x.t("provided","administrator");
+x.t("administrator","operator");
+x.t("interface","starts");
+x.t("name","password");
+x.t("logging","system");
+x.t("windows","user");
+x.t("i3070","series");
+x.t("inline","ict");
+x.t("system","logging");
+x.t("system","i3070");
+x.t("system","log");
+x.t("starts","automatically");
+x.t("series","inline");
+x.t("password","provided");
+x.t("operator","interface");
+x.t("log","windows");
+}

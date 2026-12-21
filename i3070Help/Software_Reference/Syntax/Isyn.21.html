@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>initialize to (VCL)</title>
+    <link rel="StyleSheet" href="css/Isyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Isyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Isyn.01.html#">I</a> &gt; initialize to (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000924">initialize to (VCL)</a></div>
+      <div class="Syntax_title"><a name="1000925">Title: COPY A DEFINED VECTOR</a></div>
+      <div class="Body"><a name="1000926">The </a><span class="Code">initialize to</span> function is a typing aid that provides you with a quick way to write the statements for a new vector which is similar to a vector which has already been defined. To define the new vector, you use the <span class="Code">initialize to</span> function to reference the similar vector; then you change those parts of the new vector which are different. If used, <span class="Code">initialize to</span> must be used only once in any vector block and it must be the first function after the <span class="Code">vector</span> function. The initializing vector must precede the new vector in the Vector Definition section of the VCL test.</div>
+      <div class="Body"><a name="1000927">The </a><span class="Code">initialize to</span> function carries with it most of the data from the initializing vector: this includes all pin states, and the direction (drive or receive) assigned to any bidirectional pins and the timing set<span class="Superscript"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FSyntax\u002FIsyn.21.html#1000936', '');" title="initialize to (VCL)">1</a></span>, if any, used by the vector. However, counters are not transferred.</div>
+      <div class="Body"><a name="1000931">Each bidirectional pin has a separate driver and receiver assigned to it. Therefore, the </a><span class="Code">initialize to</span> function carries direction and state data either for the driver or for the receiver (as determined in the initializing vector), but not for both at the same time.</div>
+      <div class="Body"><a name="1000932">To change any of the data brought from the initializing vector, type a function containing the new data, remember, within a vector block, if two statements conflict, the later function always overrides the earlier one.</a></div>
+      <div class="Body"><a name="1000933">Initialized vectors are cumulative: i.e., a vector that was itself </a><span class="Code">initialized</span> can be used to initialize another vector, and so on.</div>
+      <div class="Body"><a name="1000934">&nbsp;</a></div>
+      <div class="custom_footnote_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="custom_footnote_inner" style="width: 14.4pt; white-space: nowrap">1.	</div>
+            </td>
+            <td width="100%">
+              <div class="custom_footnote_inner"><a name="1000936">Mux systems only.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4"><a name="1000937">Syntax</a></div>
+      <div class="Code"><a name="1000938">&nbsp;&nbsp;initialize to &lt;vector id&gt; </a></div>
+      <div class="Code"><a name="1000939">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;vector id&gt; is a &lt;label&gt; </a></div>
+      <div class="Head_4"><a name="1000945">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 104.39928pt">
+            <div class="Body"><a name="1000942">&lt;vector id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 377.99928pt">
+            <div class="Body"><a name="1000944">The identifier of the initializing vector. A vector with this identifier must have been defined earlier in the same VCL test. </a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="1000946">Examples</a></div>
+      <div class="Body"><a name="1000947">In the following vector definitions, the resulting vectors are shown in the comments; the states shown in parentheses are the initial states brought from another vector.</a></div>
+      <div class="Code"><a name="1000948">&nbsp;&nbsp;! in the Declaration section</a></div>
+      <div class="Code"><a name="1000949">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . .</a></div>
+      <div class="Code"><a name="1000950">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Enable to pins 8</a></div>
+      <div class="Code"><a name="1000951">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Input to pins 2, 3, 4, 5</a></div>
+      <div class="Code"><a name="1000952">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Out1 to pins 10</a></div>
+      <div class="Code"><a name="1000953">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Out2 to pins 13</a></div>
+      <div class="Code"><a name="1000954">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . .</a></div>
+      <div class="Code"><a name="1000955">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inputs Enable, Input&nbsp;&nbsp;&nbsp;&nbsp;! drivers</a></div>
+      <div class="Code"><a name="1000956">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;outputs Out2&nbsp;&nbsp;&nbsp;&nbsp;! receiver</a></div>
+      <div class="Code"><a name="1000957">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bidirectional Out1</a></div>
+      <div class="Code"><a name="1000958">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . .</a></div>
+      <div class="Code"><a name="1000959">&nbsp;&nbsp;! in the Vector Definition section</a></div>
+      <div class="Code"><a name="1000960">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . .</a></div>
+      <div class="Code"><a name="1000961">&nbsp;&nbsp;vector&nbsp;&nbsp;Init</a></div>
+      <div class="Code"><a name="1000962">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;drive Out1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Out1 is a driver</a></div>
+      <div class="Code"><a name="1000963">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Enable&nbsp;&nbsp;&nbsp;to&nbsp;&nbsp;&nbsp;"1"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Out2 is not included; it defaults to "X"</a></div>
+      <div class="Code"><a name="1000964">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Input&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;&nbsp;&nbsp;"ZZZZ"&nbsp;&nbsp;! </a></div>
+      <div class="Code"><a name="1000965">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Out1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;&nbsp;&nbsp;"0"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! </a></div>
+      <div class="Code"><a name="1000966">&nbsp;&nbsp;end vector&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 1ZZZZ0X </a></div>
+      <div class="Code"><a name="1000967">&nbsp;&nbsp;vector&nbsp;&nbsp;E1 </a></div>
+      <div class="Code"><a name="1000968">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initialize to Init&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! ( 1ZZZZ0X ) — Out1 is a driver</a></div>
+      <div class="Code"><a name="1000969">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Input&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;&nbsp;&nbsp;&nbsp;"11ZZ" </a></div>
+      <div class="Code"><a name="1000970">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Out1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;&nbsp;&nbsp;&nbsp;"1" </a></div>
+      <div class="Code"><a name="1000971">&nbsp;&nbsp;end vector&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 111ZZ1X </a></div>
+      <div class="Code"><a name="1000972">&nbsp;&nbsp;vector&nbsp;&nbsp;E2 </a></div>
+      <div class="Code"><a name="1000973">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initialize to Init&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! ( 1ZZZZ0X ) — Out1 is a driver</a></div>
+      <div class="Code"><a name="1000974">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;receive Out1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Out1 is a receiver; it defaults to "Z"</a></div>
+      <div class="Code"><a name="1000975">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Input&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;&nbsp;&nbsp;"ZZ11" </a></div>
+      <div class="Code"><a name="1000976">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Out2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;&nbsp;&nbsp;"0" </a></div>
+      <div class="Code"><a name="1000977">&nbsp;&nbsp;end vector&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 1ZZ11Z0 </a></div>
+      <div class="Code"><a name="1000978">&nbsp;&nbsp;vector&nbsp;&nbsp;Test </a></div>
+      <div class="Code"><a name="1000979">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initialize to E1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! ( 111ZZ1X ) — Out1 is a driver</a></div>
+      <div class="Code"><a name="1000980">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Input&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;&nbsp;&nbsp;"kk11" </a></div>
+      <div class="Code"><a name="1000981">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Out2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;&nbsp;&nbsp;"0" </a></div>
+      <div class="Code"><a name="1000982">&nbsp;&nbsp;end vector&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 1kk1110 </a></div>
+      <div class="Head_4"><a name="1000983">General Information</a></div>
+      <div class="Body"><a name="1000984">Carrying states from one vector to another by the </a><span class="Code">initialize to</span> function is significantly different from using <span class="Code">keeps</span> (K) and <span class="Code">toggles</span> (T). <span class="Code">K</span> and <span class="Code">T</span> take effect at execution time and rely for their states on the vector which has just been executed. Because of this, if you are writing vectors with K’s an T's, then you have to consider the possibility of the program generators discarding a critical vector because of a topology conflict. </div>
+      <div class="Body"><a name="1000985">On the other hand, </a><span class="Code">initialize to</span> takes effect as soon as the test is compiled, so you do not have to worry about the program generators removing a vector which you used to initialize another vector. Once the test has been compiled, there is nothing in the compiled code to distinguish between vectors that were generated with the <span class="Code">initialize to</span> function and vectors in which all of the statements were typed.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

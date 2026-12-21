@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Single‑Vector Conditioning</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.083.html#">Preconditioning (Disabling and Conditioning)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.086.html#">How to Precondition Devices</a> &gt; Single‑Vector Conditioning</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1009212">Single‑Vector Conditioning</a></div>
+      <div class="Body"><a name="1009217">Upstream conditioning is similar to upstream disabling, described above. If both disabling and conditioning are turned on, the digital program generator conditions a device only when it cannot disable that device, or when disabling that device would interfere with its preconditioning some other device.</a></div>
+      <div class="Body"><a name="1009218">Conditioning implies setting the outputs of a device to known states. The intention of conditioning is to select states that least interfere with the device under test and, if possible, that can most easily be overdriven. However, the digital program generator itself does not understand that concept. It simply uses the conditioning information supplied in the library tests for the devices to be conditioned. If a device can be conditioned to either state, both can be included in the conditioning information. Then the digital program generator can select the state that is compatible with other preconditioning. But if only one state is acceptable, then only that state should be included.</a></div>
+      <div class="Body"><a name="1009219">A device or pin might need to be conditioned for several reasons. For example:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1009220">If you need to overdrive a TTL output and you are concerned about the current required, condition that output by setting it to 1 for the duration of the test—with most TTL devices, it takes less overdriving current to force a 1 to a 0 than it takes to force a 0 to a 1.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1009221">Another reason for conditioning an upstream device that is being overdriven is to desensitize its inputs to feedback signals from the outputs of the device under test. This type of signal often causes a momentary voltage change on an output of the upstream device. An overdriving signal eventually overcomes this voltage change, but perhaps not before it has caused the device under test to change states. This type of conditioning, desensitizing the inputs of an upstream device, can often be achieved easily—setting a 0 on one input of a multi‑input nand‑gate, for example.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1009222">Two statements in VCL tests are associated with conditioning:</a></div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1009225">condition with</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1009227">conditioned device</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1009228">These statements are essentially the same as the </a><span class="Code">disable with</span> and <span class="Code">disabled device</span> statements described earlier. However, <span class="Code">condition with</span> also specifies what the output states must be. For example, suppose that another device, U100, is located upstream of U58 in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.088.html#1009108', '');" title="Single‑Vector Disabling">Figure&nbsp;2-11</a></span>. U100 is a CMOS device and you wish to set an output, pin 12, to 1 to precondition it. The library test for U100 contains the following statements:</div>
+      <div class="Code"><a name="1009232">&nbsp;&nbsp;assign E_In to pins 5</a></div>
+      <div class="Code"><a name="1009233">&nbsp;&nbsp;assign E_Out to pins 12</a></div>
+      <div class="Code"><a name="1009234">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1009235">&nbsp;&nbsp;inputs E_In</a></div>
+      <div class="Code"><a name="1009236">&nbsp;&nbsp;outputs E_Out</a></div>
+      <div class="Code"><a name="1009237">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1009238">&nbsp;&nbsp;family CMOS</a></div>
+      <div class="Code"><a name="1009239">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1009240">&nbsp;&nbsp;condition E_Out to "1" with E_In to "0"</a></div>
+      <div class="Body"><a name="1009241">The last statement indicates that </a><span class="Code">E_Out</span> can be set to 1 by a 0 driven to <span class="Code">E_In</span>.</div>
+      <div class="Body"><a name="1009242">The digital program generator treats the conditioning statements the same as it treats the disabling statements. It assigns each pin to the appropriate family group and assigns all of the pins to </a><span class="Code">Disablegroup</span>—the group then contains both conditioning and disabling pins. For example, assuming the board nodes have the same names as the groups in the test for U100, the following statements might be added to those already placed in the executable test for U58, the device under test:</div>
+      <div class="Code"><a name="1009245">&nbsp;&nbsp;assign DisableFamilyCMOS to nodes "E_In"</a></div>
+      <div class="Code"><a name="1009246">&nbsp;&nbsp;family CMOS on DisableFamilyCMOS</a></div>
+      <div class="Code"><a name="1009247">&nbsp;&nbsp;inputs DisableFamilyCMOS</a></div>
+      <div class="Body"><a name="1009248">Now the assignment for </a><span class="Code">Disablegroup</span>, shown earlier, would again be changed to add the new pin and its default state, 0, as shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.089.html#1009253', '');" title="Single‑Vector Conditioning">Example&nbsp;2-32</a></span>:</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-32	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1009253">Additional node for conditioning</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1009254">assign Disablegroup to nodes "Enable1", "Enable2", "U32-6", "E_In" default "1100"</a></div>
+      <div class="Bottom_line"><a name="1009255">&nbsp;</a></div>
+      <div class="Body"><a name="1009256">The digital program generator also includes the conditioning states in </a><span class="Code">Disablevector</span>, together with the disabling states. A <span class="Code">conditioned device</span> statement, instead of a <span class="Code">disabled device</span> statement, is then generated for the conditioned pins:</div>
+      <div class="Code"><a name="1009258">&nbsp;&nbsp;conditioned device "U100" pins 12 to "1"</a></div>
+      <div class="Body"><a name="1009259">The generator also provides more detailed information, indicating which conditioning states were used, in the </a><span class="Code">ipg/details</span> file for the board test.</div>
+      <div class="Body"><a name="1009260">Even though the SAFEGUARD analysis routine ignores disabled pins, it takes the states of conditioned pins into account when determining a safe test time for the test.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

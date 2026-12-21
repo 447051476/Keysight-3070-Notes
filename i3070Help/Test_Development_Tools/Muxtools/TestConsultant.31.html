@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Preconditioning (Disabling and Conditioning)</title>
+    <link rel="StyleSheet" href="css/TestConsultant.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "TestConsultant.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Mux_system_tools_toc.html#">Development Tools on the Mux System</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="TestConsultant.01.html#">IPG Test Consultant</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="TestConsultant.13.html#">IPG: Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="TestConsultant.21.html#">How IPG Generates Tests</a> &gt; Preconditioning (Disabling and Conditioning)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3_top"><a name="1001498">Preconditioning (Disabling and Conditioning)</a></div>
+      <div class="Body"><a name="1001499">The test for a device can be effected by the surrounding devices in the circuit. IPG uses information from the </a><span class="Code">board</span> file and from the device library tests to generate tests that minimize the effects of the surrounding devices. When IPG determines that it cannot test the device by overdriving upstream devices, it uses preconditioning.</div>
+      <div class="Body"><a name="1001500">Preconditioning sets a pin or device to some specific state, and holds it there, so as to minimize the adverse effect the pin or device has on the device under test. Preconditioning applies states to one or more inputs of the device whose outputs are to be preconditioned; it uses either of two methods: disabling the output pins if possible, or conditioning the output pins if disabling is not practical.</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="k_regular"><a name="1001501">Disabling</a></span> turns outputs (including bidirectional pins) off by setting them to a high‑impedance (<span class="k_regular">Z</span>) state. Disabled pins have no effect on the device under test. Normally off, upstream disabling can be turned on or off, for all devices on the board or for individual devices, in Board Consultant. IPG always disables busable outputs or bidirectional pins connected to the outputs or bidirectional pins of the device under test if the information is provided and the circuit allows. This feature (busable disabling) is always on and cannot be turned off, regardless of the setting of other parameters in Board Consultant.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="k_regular"><a name="1001502">Conditioning</a></span> sets outputs (including bidirectional pins) to states where they have a known effect on the device under test. Normally off, conditioning can be turned on or off for individual devices in Board Consultant. Turning conditioning on also turns disabling on, even if disabling is currently turned off. IPG always tries to disable a pin or device first. If it is unsuccessful, it tries to condition the pin or device.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1001503">If IPG can not eliminate the effects of surrounding devices on part of the device under test, it comments out that part of the device test. If IPG can not eliminate the effects of surrounding devices for the entire device under test, it comments the device test in the </a><span class="Code">testorder</span> file. The test is not executed. IPG adds comments to the device test and the <span class="Code">ipg/summary</span> file to tell you which devices and pins need to be disabled. You can use this information to add disable statements, or modify the test vectors or units so that the test, or at least part of it, can be executed safely.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

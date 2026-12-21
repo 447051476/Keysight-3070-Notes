@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>User-Supplied VHDL Package Structure</title>
+    <link rel="StyleSheet" href="css/Bscan_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_02.01.html#">IEEE BSDL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_02.36.html#">User-Supplied VHDL Packages</a> &gt; User-Supplied VHDL Package Structure</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1004085">User-Supplied VHDL Package Structure</a></div>
+      <div class="Body"><a name="1004086">A user-supplied VHDL package is used to express the behavior of user-designed Boundary Register cells. It has a VHDL package section and a VHDL package body section. The VHDL package section is abbreviated compared to the Standard VHDL Package, since the definitions of BSDL are supplied in the Standard Package specified by the &lt;standard use statement&gt;. The names of the cells that are defined in the VHDL package body are given (called deferred constants).</a></div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1016969"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1016971">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1016973">When writing a User-Supplied VHDL Package, it is possible to create an error if a later construct such as a BSDL_EXTENSION is referenced that is not defined in an earlier-defined Standard Package specified in the &lt;standard use statement&gt;. To avoid such an error, a 2001 User-Supplied package should reference STD_ 1149_1_2001.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-44	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004098">User-Supplied VHDL Package Structure</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004099">&lt;user package&gt; ::= package &lt;user package name&gt; is </a></div>
+      <div class="Code"><a name="1004100">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;standard use statement&gt;</a></div>
+      <div class="Code"><a name="1004101">&nbsp;&nbsp;{ &lt;extension declaration&gt; }</a></div>
+      <div class="Code"><a name="1004102">&nbsp;&nbsp;{ &lt;deferred constant&gt; }</a></div>
+      <div class="Code"><a name="1004103">&nbsp;&nbsp;end &lt;user package name&gt; ;</a></div>
+      <div class="Code"><a name="1004104">&nbsp;&nbsp;&lt;user package name&gt; ::= &lt;VHDL identifier&gt;</a></div>
+      <div class="Code"><a name="1004105">&lt;deferred constant&gt; ::= constant &lt;cell name&gt; : CELL_INFO;</a></div>
+      <div class="Code"><a name="1004106">&lt;cell name&gt; ::= &lt;VHDL identifier&gt;</a></div>
+      <div class="Code"><a name="1004107">&nbsp;&nbsp;&lt;user package body&gt; ::= package body &lt;user package name&gt; is</a></div>
+      <div class="Code"><a name="1004108">&nbsp;&nbsp;&lt;standard use statement&gt;</a></div>
+      <div class="Code"><a name="1004109">&nbsp;&nbsp;{ &lt;cell description constant&gt; }</a></div>
+      <div class="Code"><a name="1004110">&nbsp;&nbsp;end &lt;user package name&gt; ;</a></div>
+      <div class="Bottom_line"><a name="1004111">&nbsp;</a></div>
+      <div class="Body"><a name="1004112">Note the following:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1017380">The &lt;user package name&gt; value has to be unique.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1004113">All &lt;cell name&gt; values have to be unique.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1004114">The &lt;user package name&gt; value in &lt;user package&gt; has to match the &lt;user package name&gt; value in the &lt;user package body&gt;.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

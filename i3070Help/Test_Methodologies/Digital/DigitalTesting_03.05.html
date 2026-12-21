@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Test Time</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; Test Time</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1003515">Test Time</a></div>
+      <div class="Body"><a name="1003518">The </a><span class="Code">test time</span> statement is used in the Declaration section of the test; it specifies the normal time that a VCL test is expected to run.</div>
+      <div class="Body"><a name="1003520">This statement is used as input by the SAFEGUARD safety analysis routines in determining the timeout for the test. See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_01.16.html#', '');" title="Safeguard Protection">Safeguard Protection</a></span> for more information. The statement is needed if the test runtime cannot be calculated because the test contains time‑indeterministic elements — that is, statements such as <span class="Code">pause</span>, and uncounted homing loops, whose execution time is not known (see the next heading). The test time is used by the safety routines to ensure that the test does not run too long if a failure occurs — during a homing loop for example.</div>
+      <div class="Body"><a name="1003526">When a test is compiled, the safety routines calculate two times: the time that the test will normally run, and a maximum safe time that the test can run (safe implies that overdriven upstream devices will not be damaged). The normal time (plus an additional safety factor) becomes the timeout for the test. However, if the normal runtime is longer than the safe runtime, then the test is inhibited from running (unless </a><span class="Code">safeguard none</span> is specified at run time).</div>
+      <div class="Body"><a name="1003527">If the test contains any time-indeterministic statements, the safety routines make the following assumptions when calculating the normal run time: that pauses and waits will not occur; that uncounted homing loops will exit at the first </a><span class="Code">exit if pass</span> statement, and that, in a mixed test, the analog test will not run. If the <span class="Code">test time</span> statement is not included in this type of test, the test will be inhibited from running.</div>
+      <div class="Body"><a name="1003528">When the </a><span class="Code">test time</span> statement is included, the safety analysis routines accept the specified time as the timeout value. However, if the specified test time is longer than the safe time for overdriving upstream devices, then the test will be safety‑inhibited in the normal way.</div>
+      <div class="Body"><a name="1003529">The calculated time appears in the compiler listing, so if you do not know what the test time value should be, compile the test without a </a><span class="Code">test time</span> statement. Then use the calculated value shown in the list to decide what the proper <span class="Code">test time</span> value should be, and recompile the test using that new value. Alternatively, you can use the appropriate debug routine to learn the test time from a known good board.</div>
+      <div class="Body"><a name="1003530">The </a><span class="Code">test time</span> statement applies only to the VCL test in which it is used; it has no effect on any other tests. VCL tests which do not have time‑indeterministic statements do not require a <span class="Code">test time</span> statement.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+function FileData_Pairs(x)
+{
+x.t("launching","spd");
+x.t("tap","controller");
+x.t("state","diagram");
+x.t("spd","launching");
+x.t("spd","macros");
+x.t("spd","boundary-scan");
+x.t("spd","using");
+x.t("testing","scan");
+x.t("controller","state");
+x.t("macros","using");
+x.t("scan","port");
+x.t("boundary-scan","testing");
+x.t("port","driver");
+x.t("using","tap");
+x.t("using","spd");
+x.t("driver","using");
+}

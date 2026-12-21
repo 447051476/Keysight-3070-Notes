@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Statements in the Library Test</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.083.html#">Preconditioning (Disabling and Conditioning)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.091.html#">Multi‑Vector Preconditioning</a> &gt; Statements in the Library Test</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3_top"><a name="1009295">Statements in the Library Test</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.092.html#1009301', '');" title="Statements in the Library Test" name="1009298">Figure&nbsp;2-12</a></span> shows an example of an ASIC device that is disabled by turning pin 4 off—that is, by setting it to its high‑impedance state. The sequence of states required to do this is shown in the figure. Input <span class="Code">Test</span> is asserted and released while input <span class="Code">Reset</span> is asserted. <span class="Code">Reset</span> is then released. Notice that, after this sequence, the disabled state can be maintained only by holding <span class="Code">Reset</span> at 0 and continuously clocking <span class="Code">Clk</span>.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-12	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1009301">A multi-vector disabling sequence</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1009696"><img class="Default" src="images/DigitalTesting_02.092.1.png" width="519" height="381" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1009698">The following statements appear in the Declaration section of the library test for the ASIC to set up the disabling pins and assign them to a PCF set.</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-33	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1009699">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1009700">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1009701">&nbsp;&nbsp;assign Test to pins 1</a></div>
+      <div class="Code"><a name="1009702">&nbsp;&nbsp;assign Clk to pins 2</a></div>
+      <div class="Code"><a name="1009703">&nbsp;&nbsp;assign Reset to pins 3</a></div>
+      <div class="Code"><a name="1009704">&nbsp;&nbsp;assign Out to pins 4</a></div>
+      <div class="Code"><a name="1009705">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1009706">&nbsp;&nbsp;inputs Clk, Test, Reset</a></div>
+      <div class="Code"><a name="1009707">&nbsp;&nbsp;outputs Out</a></div>
+      <div class="Code"><a name="1009708">&nbsp;&nbsp;family TTL</a></div>
+      <div class="Code"><a name="1009709">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1009710">&nbsp;&nbsp;pcf order ASIC_Disable is Test, Clk, Reset</a></div>
+      <div class="Bottom_line"><a name="1009711">&nbsp;</a></div>
+      <div class="Body"><a name="1009713">The </a><span class="Code">unit disable method</span> is then located in the Vector Execution section of the library test.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-34	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1009714">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1009715">&nbsp;&nbsp;unit disable method "Disable Out"</a></div>
+      <div class="Code"><a name="1009716">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;disable Out with Reset hold "0"</a></div>
+      <div class="Code"><a name="1009717">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;disable Out with Clk hold "T"</a></div>
+      <div class="Code"><a name="1009718">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;disable Out with Test</a></div>
+      <div class="Code"><a name="1009719">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf</a></div>
+      <div class="Code"><a name="1009720">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use pcf order ASIC_Disable</a></div>
+      <div class="Code"><a name="1009721">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"000"</a></div>
+      <div class="Code"><a name="1009722">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"010"</a></div>
+      <div class="Code"><a name="1009723">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"000"</a></div>
+      <div class="Code"><a name="1009724">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"001"</a></div>
+      <div class="Code"><a name="1009725">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"011"</a></div>
+      <div class="Code"><a name="1009726">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"001"</a></div>
+      <div class="Code"><a name="1009727">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"101"</a></div>
+      <div class="Code"><a name="1009728">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"111"</a></div>
+      <div class="Code"><a name="1009729">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"101"</a></div>
+      <div class="Code"><a name="1009730">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"001"</a></div>
+      <div class="Code"><a name="1009731">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"011"</a></div>
+      <div class="Code"><a name="1009732">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"001"</a></div>
+      <div class="Code"><a name="1009733">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"000"</a></div>
+      <div class="Code"><a name="1009734">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end pcf</a></div>
+      <div class="Code"><a name="1009735">&nbsp;&nbsp;end unit</a></div>
+      <div class="Code"><a name="1009736">&nbsp;&nbsp;unit "First test unit"</a></div>
+      <div class="Code"><a name="1009737">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Bottom_line"><a name="1009738">&nbsp;</a></div>
+      <div class="Body"><a name="1009740">The unit in this example contains three </a><span class="Code">disable with</span> statements and PCF vectors to do the disabling.  With single‑vector disables, each <span class="Code">disable with</span> statement is a single, separate, disabling solution.  But with multi‑vector disables, all of the <span class="Code">disable with</span> statements in any one unit combine to form one solution.  In this unit, three pins are required to disable <span class="Code">Out</span>: they are <span class="Code">Reset</span>, <span class="Code">Clk</span> and <span class="Code">Test</span>.  These are referred to as use‑pins.  The <span class="Code">hold</span> parameter in two of the <span class="Code">disable with</span> statements specifies the hold‑pins: that is, pins that must be held to some state for the duration of the test to maintain the device in its disabled stated.  In this case, after the disable, <span class="Code">Reset</span> is held at 0 and <span class="Code">Clk</span> is clocked (toggled) to maintain the disabling.</div>
+      <div class="Body"><a name="1009743">The PCF vectors in the example unit correspond to the states shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.092.html#1009301', '');" title="Statements in the Library Test">Figure&nbsp;2-12</a></span>.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

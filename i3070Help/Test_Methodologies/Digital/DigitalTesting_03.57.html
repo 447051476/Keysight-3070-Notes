@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Creating a X-Tree Part Description Library (PDL)</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.53.html#">X-Tree Testing</a> &gt; Creating a X-Tree Part Description Library (PDL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1005933">Creating a X-Tree Part Description Library (PDL)</a></div>
+      <div class="Body"><a name="1005934">The X-Tree library files contain no disabling information and the pin usage assignments are only valid when the X-Tree device is in the test mode. For proper test generation results, there also needs to be a way to reference the actual pin assignments and disabling information for the X-Tree device when the device is not in test mode. This can be accomplished using the Part Description Editor to create a Part Description Library (PDL) to define the X-Tree device. The PDL can also be used to define multiple testability structures or chains within a device.</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.57.html#1005940', '');" title="Creating a X-Tree Part Description Library (PDL)" name="1005937">Example&nbsp;3-29</a></span> shows how the PDL for a X-Tree device with 2 testability structures or chains could be defined. For the full setup library, XXXXXba, all of the pins on the device are defined. Each chain of the device has a source file, XXXXXba_chain1 and XXXXXba_chain2, and the pins tested in each chain are only defined for that chain. </div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-29	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005940">Example of a part description library for an X-Tree test with two chains</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005941">!XXXXXBA Part Library</a></div>
+      <div class="Code"><a name="1005942">!Total Chains: 2</a></div>
+      <div class="Code"><a name="1005943">&nbsp;</a></div>
+      <div class="Code"><a name="1005944">pin library "XXXXXba", nt, pn"XXXXXba"</a></div>
+      <div class="Code"><a name="1005945">pin library "XXXXXba_chain1", pn"XXXXXba_chain1"</a></div>
+      <div class="Code"><a name="1005946">pin library "XXXXXba_chain2", pn"XXXXXba_chain2"</a></div>
+      <div class="Code"><a name="1005947">&nbsp;</a></div>
+      <div class="Code"><a name="1005948">external pins 1</a></div>
+      <div class="Code"><a name="1005949">&nbsp;&nbsp;&nbsp;device "XXXXXba" pins 1</a></div>
+      <div class="Code"><a name="1005950">&nbsp;&nbsp;&nbsp;device "XXXXXba_chain1" pins 1</a></div>
+      <div class="Code"><a name="1005951">&nbsp;</a></div>
+      <div class="Code"><a name="1005952">external pins 2</a></div>
+      <div class="Code"><a name="1005953">&nbsp;&nbsp;&nbsp;device "XXXXXba" pins 2</a></div>
+      <div class="Code"><a name="1005954">&nbsp;&nbsp;&nbsp;device "XXXXXba_chain1" pins 2</a></div>
+      <div class="Code"><a name="1005955">&nbsp;</a></div>
+      <div class="Code"><a name="1005956">external pins 3</a></div>
+      <div class="Code"><a name="1005957">&nbsp;&nbsp;&nbsp;device "XXXXXba" pins 3</a></div>
+      <div class="Code"><a name="1005958">&nbsp;&nbsp;&nbsp;device "XXXXXba_chain1" pins 3</a></div>
+      <div class="Code"><a name="1005959">&nbsp;</a></div>
+      <div class="Code"><a name="1005960">external pins 4</a></div>
+      <div class="Code"><a name="1005961">&nbsp;&nbsp;&nbsp;device "XXXXXba" pins 4</a></div>
+      <div class="Code"><a name="1005962">&nbsp;&nbsp;&nbsp;device "XXXXXba_chain1" pins 4</a></div>
+      <div class="Code"><a name="1005963">&nbsp;</a></div>
+      <div class="Code"><a name="1005964">external pins 5</a></div>
+      <div class="Code"><a name="1005965">&nbsp;&nbsp;&nbsp;device "XXXXXba" pins 5</a></div>
+      <div class="Code"><a name="1005966">&nbsp;&nbsp;&nbsp;device "XXXXXba_chain2" pins 5</a></div>
+      <div class="Code"><a name="1005967">&nbsp;</a></div>
+      <div class="Code"><a name="1005968">external pins 6</a></div>
+      <div class="Code"><a name="1005969">&nbsp;&nbsp;&nbsp;device "XXXXXba" pins 6</a></div>
+      <div class="Code"><a name="1005970">&nbsp;&nbsp;&nbsp;device "XXXXXba_chain2" pins 6</a></div>
+      <div class="Code"><a name="1005971">&nbsp;</a></div>
+      <div class="Code"><a name="1005972">external pins 7</a></div>
+      <div class="Code"><a name="1005973">&nbsp;&nbsp;&nbsp;device "XXXXXba" pins 7</a></div>
+      <div class="Code"><a name="1005974">&nbsp;&nbsp;&nbsp;device "XXXXXba_chain2" pins 7</a></div>
+      <div class="Code"><a name="1005975">&nbsp;</a></div>
+      <div class="Code"><a name="1005976">external pins 8</a></div>
+      <div class="Code"><a name="1005977">&nbsp;&nbsp;&nbsp;device "XXXXXba" pins 8</a></div>
+      <div class="Code"><a name="1005978">&nbsp;&nbsp;&nbsp;device "XXXXXba_chain2" pins 8</a></div>
+      <div class="Code"><a name="1005979">&nbsp;</a></div>
+      <div class="Code"><a name="1005980">external pins 9</a></div>
+      <div class="Code"><a name="1005981">&nbsp;&nbsp;&nbsp;device "XXXXXba" pins 9</a></div>
+      <div class="Code"><a name="1005982">&nbsp;&nbsp;&nbsp;device "XXXXXba_chain1" pins 9</a></div>
+      <div class="Code"><a name="1005983">&nbsp;&nbsp;&nbsp;device "XXXXXba_chain2" pins 9</a></div>
+      <div class="Code"><a name="1005984">&nbsp;</a></div>
+      <div class="Code"><a name="1005985">external pins 10</a></div>
+      <div class="Code"><a name="1005986">&nbsp;&nbsp;&nbsp;device "XXXXXba" pins 10</a></div>
+      <div class="Code"><a name="1005987">&nbsp;&nbsp;&nbsp;device "XXXXXba_chain1" pins 10</a></div>
+      <div class="Code"><a name="1005988">&nbsp;&nbsp;&nbsp;device "XXXXXba_chain2" pins 10</a></div>
+      <div class="Bottom_line"><a name="1005989">&nbsp;</a></div>
+      <div class="Body"><a name="1005990">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

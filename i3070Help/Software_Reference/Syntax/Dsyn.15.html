@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>default device (VCL)</title>
+    <link rel="StyleSheet" href="css/Dsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Dsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Dsyn.01.html#">D</a> &gt; default device (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000558">default device (VCL)</a></div>
+      <div class="Syntax_title"><a name="1000559">Title: DEFAULT DEVICE NAME</a></div>
+      <div class="Body"><a name="1000560">The </a><span class="Code">default device</span> function appears in the Declaration section of the test to identify the reference designator (e.g., U46) of the device to be tested. The function is used only in executable tests.</div>
+      <div class="Body"><a name="1000561">A test can have more than one </a><span class="Code">default device</span> function. Each one applies to the <span class="Code">assign to</span> statements which follow it. If an executable test does not have a <span class="Code">default device</span> function, then each <span class="Code">assign to</span> function in that test must completely identify each pin: that is, it must use the <span class="Code">device &lt;designator&gt;</span>, <span class="Code">nodes</span> or <span class="Code">relays</span> formats.</div>
+      <div class="Head_4"><a name="1000562">Syntax</a></div>
+      <div class="Code"><a name="1000563">&nbsp;&nbsp;default device &lt;designator&gt; </a></div>
+      <div class="Code"><a name="1000564">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;designator&gt; is a &lt;string constant&gt; </a></div>
+      <div class="Head_4"><a name="1000570">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 111.59928pt">
+            <div class="Body"><a name="1000567">&lt;designator&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 370.79928pt">
+            <div class="Body"><a name="1000569">The reference designator of the device to be tested. The string can contain up to 48 printable characters, but with no spaces. The designator must be different from all other reference designators in the board test.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000571">Examples</a></div>
+      <div class="Code"><a name="1000572">&nbsp;&nbsp;default device "U46" </a></div>
+      <div class="Code"><a name="1000573">&nbsp;&nbsp;default device "RAM_Circ" </a></div>
+      <div class="Head_4"><a name="1000574">General Information</a></div>
+      <div class="Body"><a name="1000577">The i3070 In-Circuit Test Software inserts the </a><span class="Code">default device</span> function into the test, using the device designator entered when creating the board information. It also uses the same name in the <span class="Code">test digital</span> (BT-Basic) function in the testplan, and for the file in which the test is stored (e.g., the test for U46 is stored in <span class="Code">digital/u46</span>).</div>
+      <div class="Body"><a name="1000579">The device designator is required only by the compiler, to cross‑map device pins to actual nodes on the PC board. Therefore, it is possible to use one designator in the test, but use a different designator to execute the test. If you edit the test, then for readability, we suggest that you use the same names; however, the system does not require you to do so.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

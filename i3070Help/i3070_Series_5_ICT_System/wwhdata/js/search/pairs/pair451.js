@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("table","analogplus");
+x.t("description","f701");
+x.t("parts","fuses");
+x.t("pin","card");
+x.t("2110-0713","f702");
+x.t("2110-0713","12vr");
+x.t("relay","power");
+x.t("card","fuses");
+x.t("fuses","table");
+x.t("fuses","parts");
+x.t("fuses","pin");
+x.t("fuses","designator");
+x.t("fuses","analogplus");
+x.t("f701","10a");
+x.t("f702","10a");
+x.t("designator","rating");
+x.t("part","number");
+x.t("10a","2110-0713");
+x.t("rating","part");
+x.t("number","description");
+x.t("power","figure");
+x.t("figure","analogplus");
+x.t("12vr","relay");
+x.t("analogplus","pin");
+}

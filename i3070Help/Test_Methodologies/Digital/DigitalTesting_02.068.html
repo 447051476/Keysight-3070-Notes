@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Formatting Captured Data (Serial)</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.041.html#">Vector Execution Section</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.062.html#">Data Capture</a> &gt; Formatting Captured Data (Serial)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1006805">Formatting Captured Data (Serial)</a></div>
+      <div class="Body"><a name="1006808">When data is fetched from the capture RAM it is formatted and saved in an array.</a></div>
+      <div class="Body"><a name="1006809">With serial capture, only one state is captured from each vector. The way the captured data is formatted in the </a><span class="Code">fetch</span> variables is determined by the <span class="Code">pack</span> option to the <span class="Code">capture—pack</span> statement. This option determines the number of vectors that are packed into each element of the <span class="Code">fetch</span> variable. Each element in a variable can contain a maximum of 32 bits (vectors). If the <span class="Code">pack</span> option is greater than 32, then, as the group of packed bits fills each element, it overflows into the next element. If the <span class="Code">pack</span> option is omitted, it defaults to 1, so that just one bit is loaded into each element of the variable.</div>
+      <div class="Body"><a name="1006810">The </a><span class="Code">fetch</span> statement first initializes the variable to all 0's before loading the captured data. The bits (vectors) are then loaded in the order they were captured. The data is loaded into the right (least significant bit) of each element and shifted left as it is loaded.</div>
+      <div class="Body"><a name="1006811">Packing is simplest when the </a><span class="Code">pack</span> option is 32 or less. Each group of bits requires just one element and overflow does not occur. The following example, which has a <span class="Code">pack</span> value of 4, illustrates this case. The digital test contains the following statements:</div>
+      <div class="Code"><a name="1006812">&nbsp;&nbsp;test digital; A(*)</a></div>
+      <div class="Code"><a name="1006813">&nbsp;&nbsp;assign Capture_pin to pins 25 default "X"</a></div>
+      <div class="Code"><a name="1006814">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1006815">&nbsp;&nbsp;capture Capture_pin pack 4</a></div>
+      <div class="Code"><a name="1006816">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1006817">&nbsp;&nbsp;capture</a></div>
+      <div class="Code"><a name="1006818">&nbsp;&nbsp;! capture eleven vectors (V1 through V11)</a></div>
+      <div class="Code"><a name="1006819">&nbsp;&nbsp;end capture</a></div>
+      <div class="Code"><a name="1006820">&nbsp;&nbsp;fetch A(*)</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.068.html#1006826', '');" title="Formatting Captured Data (Serial)" name="1006823">Figure&nbsp;2-4</a></span> shows the results of the fetch. Each group contains the bits from four vectors. Because the bits are loaded from the right, the vectors are stored, from left to right, in the order they were captured. In this example, eleven vectors were captured; therefore, the last group contains fewer than four vectors. Whenever the last group contains fewer vectors than the other groups, the software loads one or more extra zeros to make the last group the same length as the other groups. This enables you to write a simpler BT-Basic routine to process the groups of bits.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1006826">Serial capture—packed with 32 bits or less</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1007027"><img class="Default" src="images/DigitalTesting_02.068.1.png" width="469" height="294" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1007029">Because no group was loaded into element A(4), that element contains all zeros. If the array had been too small to contain all of the bits, then, once the array was filled, the remaining bits would have been discarded.</a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1007031">Serial capture—packed with more than 32 bits</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1007287"><img class="Default" src="images/DigitalTesting_02.068.2.png" width="519" height="318" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.068.html#1007031', '');" title="Formatting Captured Data (Serial)" name="1007291">Figure&nbsp;2-5</a></span> shows how the serial bits are packed when there are more than 32 bits in each group. In this example, the <span class="Code">pack</span> value is 40 and 46 vectors are captured. Because the group has more than 32 bits, the group overflows into the next element. The last group has only 6 bits so it occupies only one element. Again, zeros are loaded into the partially filled elements so that each element contains the same number of bits. As before, any unused elements in the array contain all 0s.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

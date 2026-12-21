@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("ieee","bsdl");
+x.t("describes","bsdl");
+x.t("descriptions","section");
+x.t("descriptions","boundary-scan");
+x.t("descriptions","bsdl");
+x.t("statement","descriptions");
+x.t("statement","syntax");
+x.t("testing","ieee");
+x.t("parameters","provides");
+x.t("provides","examples");
+x.t("quick","reference");
+x.t("syntax","parameters");
+x.t("section","describes");
+x.t("reference","bsdl");
+x.t("boundary-scan","testing");
+x.t("examples","statements");
+x.t("bsdl","statement");
+x.t("bsdl","quick");
+x.t("bsdl","bsdl");
+}

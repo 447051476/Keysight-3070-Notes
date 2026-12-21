@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Serializing the Boards (optional)</title>
+    <link rel="StyleSheet" href="css/Datalogging.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Datalogging.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Datalogging.01.html#">Datalogging</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Datalogging.13.html#">Using Datalogging</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Datalogging.17.html#">Things To Do Before Testing Boards</a> &gt; Serializing the Boards (optional)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1000462">Serializing the Boards (optional)</a></div>
+      <div class="Body"><a name="1000465">If you give each board a unique serial number, then it can be uniquely identified by its board type and serial number. Although serialized boards are not a necessity, we recommend that you do so. Some of Pushbutton Q‑STATS's reports are more meaningful when boards are uniquely identified; for example, serial numbers are required if a Yield Report is to show that a single board has been tested repeatedly.</a></div>
+      <div class="Body"><a name="1000466">Each individual board must have a unique serial number so it can be identified by its board type and serial number. Any combination of twenty‑eight printable characters or less can be used, with the following exceptions:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000467">The dollar sign (</a><span class="Code">$</span>) or slash (<span class="Code">/</span>) must not be used in any name. This restriction applies to all inputs read by the repair program: board type, board serial number (name), component designator, operator identification, comments, etc.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000468">Each board serial number must be unique. It must not duplicate the number of any other board.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1000469">If you are serializing boards, you must edit the </a><span class="Code">testmain</span> and set the value of variable <span class="Code">Serializing</span> in subroutine <span class="Code">Set_Custom_Options</span> to <span class="Code">True</span>.</div>
+      <div class="Body"><a name="1000470">If serializing is enabled, the </a><span class="Code">testmain</span> asks the operator to input the serial number for each board. If the testplan is being run for debugging purposes, a null input (just a Return) is acceptable. A bar code reader can speed up input and prevent typing errors when entering serial numbers.</div>
+      <div class="Head_4_top"><a name="1000472">Merged and Non‑Merged Serial Numbers</a></div>
+      <div class="Body"><a name="1000475">If desired, the board type can be included in the serial number. If part of the serial number specifies the board type, entry of the board type is redundant; the serial number alone is sufficient. Serial numbers containing the board type are referred to as </a><span class="Code">merged</span>, while the others are <span class="Code">non‑merged</span>.</div>
+      <div class="Body"><a name="1000476">For example, suppose your board type is </a><span class="Code">VPC</span> and your individual board serial number is <span class="Code">123</span>. It would take two passes of a bar code reader to enter the board information:</div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1000477">Enter the board type: </a><span class="Code">VPC</span></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000478">Enter the serial number: </a><span class="Code">123</span></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1000479">If the board type and serial number were merged, you could make the entry in a single pass:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1000480">Enter: </a><span class="Code">VPC123</span></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1000481">You must decide whether or not to merge board types with serial numbers. The pros and cons are:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000482">Merged serial numbers are more convenient to enter than non‑merged. And having a separate board type and serial number may take up more space on your circuit board than a merged serial number does.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000483">But, if the serial number is merged, your possible serial number choices to identify individual boards are fewer. Recall that a serial number can be up to twenty‑eight characters. If the board type is ten characters long, then you have only eighteen characters left (28 - 10 = 18) to uniquely identify a board.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1000484">If, on the other hand, you had entered the board type and serial number separately (non‑merged) you would have the entire twenty‑eight character serial number available to identify individual boards.</a></div>
+      <div class="Body"><a name="1000485">Whether you merge or not will depend on your specific needs. If your serial number and board type combined add up to greater than twenty‑eight characters, you have two choices:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000486">Enter your board type and serial number separately (non‑merged)</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000487">Rethink your overall board type/serial number strategy and modify it so that both combined require twenty‑eight characters or less. Then you can merge.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1000488">If you merge the board type and serial number, the combination of the two must be thought of as a unit—not as the board type part of the serial number and the serial number part of the serial number. Once merged, the two become a single entity: the merged serial number.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>The Uncounted Homing Loop</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.041.html#">Vector Execution Section</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.048.html#">Homing Loops</a> &gt; The Uncounted Homing Loop</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3_top"><a name="1005961">The Uncounted Homing Loop</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.049.html#1005974', '');" title="The Uncounted Homing Loop" name="1005964">Example&nbsp;2-16</a></span> is an example of an uncounted homing loop. This example repetitively uses two vectors to home the D‑type flip-flop shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.048.html#1005915', '');" title="Homing Loops">Figure&nbsp;2-1</a></span>: <span class="Code">Zero_logic</span> to reset the clock, and <span class="Code">Home_D</span> to clock the device and monitor the resulting output. When the output, Q, is 0, the exit is made from the loop.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-16	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005974">Uncounted Homingloop example</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005975">! in the Vector Definition Section </a></div>
+      <div class="Code"><a name="1005976">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1005977">&nbsp;&nbsp;&nbsp;vector Zero_clock </a></div>
+      <div class="Code"><a name="1005978">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Clk to "0"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! reset clock</a></div>
+      <div class="Code"><a name="1005979">&nbsp;&nbsp;&nbsp;end vector </a></div>
+      <div class="Code"><a name="1005980">&nbsp;&nbsp;&nbsp;vector Home_D </a></div>
+      <div class="Code"><a name="1005981">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Clk to "1"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! clock device</a></div>
+      <div class="Code"><a name="1005982">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Q to "0"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! monitor device output</a></div>
+      <div class="Code"><a name="1005983">&nbsp;&nbsp;&nbsp;end vector </a></div>
+      <div class="Code"><a name="1005984">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1005985">&nbsp;&nbsp;&nbsp;! in the Vector Execution Section </a></div>
+      <div class="Code"><a name="1005986">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1005987">&nbsp;&nbsp;&nbsp;homingloop</a></div>
+      <div class="Code"><a name="1005988">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Zero_clock </a></div>
+      <div class="Code"><a name="1005989">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Home_D&nbsp;&nbsp;exit if pass&nbsp;&nbsp;&nbsp;! exit if Q=0, repeat loop</a></div>
+      <div class="Code"><a name="1005990">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! if Q=1</a></div>
+      <div class="Code"><a name="1005991">&nbsp;&nbsp;&nbsp;end homingloop </a></div>
+      <div class="Code"><a name="1005992">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Bottom_line"><a name="1005993">&nbsp;</a></div>
+      <div class="Body"><a name="1005994">If the response from the device matches the expected response for that vector (in the example, Q=0), the device passes and the exit is made from the loop. If the device response does not match the expected response, the device fails and the exit is not made. The program continues to execute the statements in the loop.</a></div>
+      <div class="Body"><a name="1005995">When the exit is made, the statement immediately following the loop is executed. However, before the actual exit can occur, the no‑op (no operation) vectors in the pipe must be executed (For more information about these vector, refer to </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.44.html#', '');" title="The Pipe">The Pipe</a></span>). </div>
+      <div class="Body"><a name="1006002">The pass/fail information from executing the exit vector is the condition which determines whether to exit the loop (pass), or to continue looping (fail). The exit vector does not necessarily have to be in the last statement in the loop. </a></div>
+      <div class="Body"><a name="1006003">Homing loops can be included in a digital subroutine, but cannot themselves call a subroutine, or contain another homing loop.</a></div>
+      <div class="Body"><a name="1006004">The uncounted homing loop is time‑undeterministic—that is, the SAFEGUARD safety analysis routines cannot determine how long it might run. Because of this, tests using uncounted homing loops need a </a><span class="Code">test time</span> statement (see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.05.html#', '');" title="Test Time">Test Time</a></span>) If the device fails to home for some reason (for example, the device is faulty), the loop executes continuously until the test times out. If you do not use a <span class="Code">test time</span> statement, then you must run the test with <span class="Code">safeguard none</span> specified.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

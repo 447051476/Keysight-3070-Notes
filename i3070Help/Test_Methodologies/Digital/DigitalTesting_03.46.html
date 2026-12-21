@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Dynamic Pin Assignment</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.45.html#">Tools for Testing Non-Volatile Memories</a> &gt; Dynamic Pin Assignment</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1005380">Dynamic Pin Assignment</a></div>
+      <div class="Body"><a name="1005382">This feature is used to enhance throughput in tests that use dynamic data; that is, in tests that use the variables and data blocks, and the segmented tests, described in this section. The feature results in faster first‑run and mature runtimes, and reduces the testhead’s use of its controller and memory.</a></div>
+      <div class="Body"><a name="1005383">Pins that are to drive and receive dynamic data have data downloaded to them while the test is running. In the case of a segmented test, data must be downloaded several times while the test is running. The dynamic pin assignment optimally groups the system resources that drive and receive these pins, enabling data to be downloaded faster.</a></div>
+      <div class="Body"><a name="1005385">The </a><span class="Code">dynamic</span> statement is used one or more times in the Declaration section of the VCL test to specify the pin groups that are to be declared as dynamic. The groups must have already been assigned. The statements in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.46.html#1005390', '');" title="Dynamic Pin Assignment">Example&nbsp;3-17</a></span> assign group names and declare the groups as dynamic.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-17	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005390">Example of dynamic pin assignment</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005391">&nbsp;&nbsp;&nbsp;assign Address_bus to pins 3, 29, 28, 4, 25, 23, 26, 27</a></div>
+      <div class="Code"><a name="1005392">&nbsp;&nbsp;&nbsp;assign Data_bus to pins 21,20,19,18, 17, 15, 14, 13</a></div>
+      <div class="Code"><a name="1005393">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1005394">&nbsp;&nbsp;&nbsp;inputs Address_bus</a></div>
+      <div class="Code"><a name="1005395">&nbsp;&nbsp;&nbsp;bidirectional Data_bus</a></div>
+      <div class="Code"><a name="1005396">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1005397">&nbsp;&nbsp;&nbsp;dynamic Address_bus, Data_bus</a></div>
+      <div class="Bottom_line"><a name="1005398">&nbsp;</a></div>
+      <div class="Body"><a name="1005399">The Module Pin Assignment software (MPA) will identify the pins in these groups as dynamic in the </a><span class="Code">wirelist</span> file. There is nothing special about dynamic resources except that MPA selects resources from pin cards that are as close together as possible in the testhead, thus minimizing the number of individual cards that must be accessed during the data downloads.</div>
+      <div class="Body"><a name="1005401">If you do not declare any </a><span class="Code">dynamic</span> groups in the test, MPA will assign normal resources to these groups. However, the compiler will recognize, from other information in the test, that the test uses dynamic data and will issue a warning that no dynamic groups have been assigned. In this case, we recommend that you add the appropriate <span class="Code">dynamic</span> (VCL) statements and recompile the test, before running MPA.</div>
+      <div class="Body"><a name="1005402">If you add </a><span class="Code">dynamic</span> statements to a test that has an existing <span class="Code">wirelist</span> file, MPA will not assign dynamic pins to nodes that already have (other) resources assigned to them. This protects your existing fixture. However, if you have added new pins and defined them as <span class="Code">dynamic</span> — as a result of an ECO (Engineering Change Order), for example — MPA will assign dynamic resources to those pins.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

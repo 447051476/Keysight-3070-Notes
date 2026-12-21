@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Simplifying Data Entry</title>
+    <link rel="StyleSheet" href="css/PartDescriptionLanguage.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "PartDescriptionLanguage.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="PartDescriptionLanguage.01.html#">Part Description Language</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="PartDescriptionLanguage.07.html#">How Child Devices Inherit Traits From Parent Devices</a> &gt; Simplifying Data Entry</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1000074">Simplifying Data Entry</a></div>
+      <div class="Body"><a name="1000075">Creating a part description library for each part you use can greatly reduce the amount of data you must manually enter in the test development software. For example, suppose your company uses 500 different resistors to build its circuit boards. Each of these resistors has characteristics such as its nominal value, its plus and minus tolerances, and whether it is fixed or variable.</a></div>
+      <div class="Body"><a name="1000079">Suppose one of these resistors is type R789. Each time you use a type R789 resistor on a board, you must re-enter its characteristics: nominal value, fixed or variable, tolerances. If you use the same type R789 resistor 50 times on a single board (as a pull-up resistor, perhaps), you must describe its characteristics 50 times.</a></div>
+      <div class="Body"><a name="1000080">Because a part description library contains the same information you enter to describe devices, it provides a shortcut you can use to keep from manually entering all this redundant information. Instead of repeatedly describing resistor R789, you can create a single part description library and then simply refer to it by name when needed.</a></div>
+      <div class="Body"><a name="1000081">Suppose resistor type R789 is denoted as </a><span class="Code">r1</span> on a board to be tested. The library entry for <span class="Code">r1/R789</span> in the <span class="Code">board</span> file might look like this:</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 10	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1000082">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000083">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Excerpt from </a><span class="Code">board</span> file</div>
+      <div class="Code"><a name="1000084">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1000085">&nbsp;&nbsp;&nbsp;PIN LIBRARY</a></div>
+      <div class="Code"><a name="1000086">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r1&nbsp;&nbsp;PN"R789"</a></div>
+      <div class="Code"><a name="1000087">&nbsp;&nbsp;&nbsp;CONNECTIONS</a></div>
+      <div class="Code"><a name="1000088">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NODE_A</a></div>
+      <div class="Code"><a name="1000089">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r1.1;</a></div>
+      <div class="Code"><a name="1000090">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NODE_B</a></div>
+      <div class="Code"><a name="1000091">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r1.2;</a></div>
+      <div class="Bottom_line"><a name="1000092">&nbsp;</a></div>
+      <div class="Body"><a name="1000093">Initially, you might think the PDL file for the example should look like this:</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 11	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1000094">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000095">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Excerpt from part description library</a></div>
+      <div class="Code"><a name="1000096">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1000097">&nbsp;&nbsp;&nbsp;resistor "r1", 10, 5, 5, f</a></div>
+      <div class="Code"><a name="1000098">&nbsp;&nbsp;&nbsp;external pins 1</a></div>
+      <div class="Code"><a name="1000099">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device "r1" pins 1</a></div>
+      <div class="Code"><a name="1000100">&nbsp;&nbsp;&nbsp;external pins 2</a></div>
+      <div class="Code"><a name="1000101">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device "r1" pins 2</a></div>
+      <div class="Bottom_line"><a name="1000102">&nbsp;</a></div>
+      <div class="Body"><a name="1000103">But describing resistor r1 this way causes a problem. A failing test will identify the cause of the failure as </a><span class="Code">r1%r1</span>; that is, this file describes a child device within a parent device, which does not match the real case of a single device with no internal devices.</div>
+      <div class="Body"><a name="1000104">To prevent this anomaly, enter an asterisk (*) instead of a device designator. The asterisk associates an alias or alternate name with this occurrence of the child device. This lets this instance of the aliased child device inherit the name of the parent device from the </a><span class="Code">board</span> file. The corrected file now looks like this:</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 12	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1000105">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000106">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Excerpt from part description library</a></div>
+      <div class="Code"><a name="1000107">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1000108">&nbsp;&nbsp;&nbsp;resistor *, 10, 5, 5, f</a></div>
+      <div class="Code"><a name="1000109">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Notice the asterisk as a device designator</a></div>
+      <div class="Code"><a name="1000110">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! throughout this example.</a></div>
+      <div class="Code"><a name="1000111">&nbsp;&nbsp;&nbsp;external pins 1</a></div>
+      <div class="Code"><a name="1000112">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device * pins 1</a></div>
+      <div class="Code"><a name="1000113">&nbsp;&nbsp;&nbsp;external pins 2</a></div>
+      <div class="Code"><a name="1000114">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device * pins 2</a></div>
+      <div class="Bottom_line"><a name="1000115">&nbsp;</a></div>
+      <div class="Body"><a name="1000116">If this library device fails, the cause will be accurately identified as </a><span class="Code">r1</span>.</div>
+      <div class="Body"><a name="1000117">Although this simple example showed a resistor, you can use this method to reduce the amount of data entered for other devices. The more complex the device, the more effort you can save by creating a part description library for it.</a></div>
+      <div class="Body"><a name="1000118">You probably will not want to create part description libraries for all devices, especially those that are described elsewhere. For example, the description of a voltage regulator IC probably belongs in an analog functional library test, and not here.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

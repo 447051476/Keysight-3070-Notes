@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>SAFEGUARD Files</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_01.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_01.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_01.01.html#">Digital Theory and Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_01.16.html#">Safeguard Protection</a> &gt; SAFEGUARD Files</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1004018">SAFEGUARD Files</a></div>
+      <div class="Body"><a name="1004024">The SAFEGUARD files contain the safety data used by the compiler to calculate safe test times for digital tests, to inhibit digital tests, and to determine the appropriate delays to place between digital tests. The SAFEGUARD data consists of package‑dependent parameters that describe the susceptibility of a particular package and device class to damage from overdriving.</a></div>
+      <div class="Body"><a name="1004025">Each of the library directories that contain in‑circuit, digital device tests has a SAFEGUARD source file, called </a><span class="Code">safeguard</span>, together with its compiled object file (<span class="Code">safeguard.o</span>). This file must contain the SAFEGUARD data for every device test in that directory. The test generators look for that data for each device; if the data for any device is not there, then the <span class="Code">board</span> file is not compiled.</div>
+      <div class="Body"><a name="1004028">The SAFEGUARD file also applies to the digital part of a mixed test.</a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 1-4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1004030">Locating a SAFEGUARD file in a library directory</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1004057"><img class="Default" src="images/DigitalTesting_01.21.1.png" width="512" height="154" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_01.21.html#1004030', '');" title="SAFEGUARD Files" name="1004061">Figure&nbsp;1-4</a></span> shows a custom library directory, <span class="Code">my_lib</span>, with a SAFEGUARD file <span class="Code">safeguard</span> (the object files have been omitted, to simplify the figure). The library contains two in‑circuit digital tests (<span class="Code">test_1</span> and <span class="Code">test_2</span>), and a mixed test (<span class="Code">ram</span>) with a digital part and an analog part. File <span class="Code">safeguard</span> contains the following entries for the two in‑circuit tests and the digital part of the mixed test:</div>
+      <div class="Code"><a name="1004063">&nbsp;&nbsp;&nbsp;use parameters "default" for "test_1"</a></div>
+      <div class="Code"><a name="1004064">&nbsp;&nbsp;&nbsp;use parameters "default" for "test_2"</a></div>
+      <div class="Code"><a name="1004065">&nbsp;&nbsp;&nbsp;use parameters "default" for "ram"</a></div>
+      <div class="Body"><a name="1004066">These statements associate the default SAFEGUARD parameters with the three tests (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_01.22.html#', '');" title="An Example Safeguard File">An Example Safeguard File</a></span>). Notice that the in‑circuit tests are referenced by their file names, but the mixed test is referenced by its directory name, <span class="Code">ram</span>. </div>
+      <div class="Body"><a name="1004071">The data gathered for all of the devices in the board test are placed in a file by the program generators and saved as </a><span class="Code">safeguard</span> under the board test directory. The compiled version of this file (<span class="Code">safeguard.o</span>) is used by the safety analysis routines to calculate the timeout and cooldown delays for each test.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Sample Configuration</title>
+    <link rel="StyleSheet" href="css/Balanced_ports.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Balanced_ports.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Balanced_ports.1.html#">Balanced Ports and GP Relays (Utility&nbsp;Card)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Balanced_ports.3.html#">Configuring Balanced Ports</a> &gt; Sample Configuration</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1010328">Sample Configuration</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FUtility\u002FBalanced_ports.4.html#1010334', '');" title="Sample Configuration" name="1010331">Example&nbsp;1</a></span> shows the configuration of external instruments connected via the balanced ports on the Utility Card. Note that <span class="Code">dvm</span>, <span class="Code">dvm2</span>, <span class="Code">VXI</span>, and <span class="Code">VXI1</span> are the external instrument names, not node names, and they will not appear in the wirelist file.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1010334">Balanced port configuration in board config file</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1010335">module 2</a></div>
+      <div class="Code"><a name="1010336">cards 1 asru c revision</a></div>
+      <div class="Code"><a name="1010337">cards 2 to 5 hybrid high accuracy double density 32&nbsp;&nbsp;! Hybrid32 cards</a></div>
+      <div class="Code"><a name="1010338">cards 6 control xtp</a></div>
+      <div class="Code"><a name="1010339">cards 7 to 9 hybrid high accuracy double density 32&nbsp;&nbsp;! Hybrid32 cards</a></div>
+      <div class="Code"><a name="1010340">cards 10 utility with vtep mux&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Utility Card</a></div>
+      <div class="Code"><a name="1010341">ports ext1, ext2</a></div>
+      <div class="Code"><a name="1010342">&nbsp;</a></div>
+      <div class="Code"><a name="1010343">balanced ports bp3 to bp4 on card 10</a></div>
+      <div class="Code"><a name="1010344">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! or balanced ports bp3, bp4 on card 10</a></div>
+      <div class="Code"><a name="1010345">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Makes the logical connection of bp&lt;x&gt; to an instrument name. User can</a></div>
+      <div class="Code"><a name="1010346">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! then connect a node name to an instrument name in an analog test.</a></div>
+      <div class="Code"><a name="1010347">connect "dvm" balanced to bp3</a></div>
+      <div class="Code"><a name="1010348">connect "VXI" balanced to bp4</a></div>
+      <div class="Code"><a name="1010349">&nbsp;</a></div>
+      <div class="Code"><a name="1010350">end module</a></div>
+      <div class="Code"><a name="1010351">&nbsp;</a></div>
+      <div class="Code"><a name="1010352">module 3</a></div>
+      <div class="Code"><a name="1010353">cards 1 asru c revision</a></div>
+      <div class="Code"><a name="1010354">cards 2 to 5 hybrid high accuracy double density 32&nbsp;&nbsp;&nbsp;! Hybrid32 cards</a></div>
+      <div class="Code"><a name="1010355">cards 6 control xtp</a></div>
+      <div class="Code"><a name="1010356">cards 7 to 10 hybrid high accuracy double density 32&nbsp;&nbsp;! Hybrid32 cards</a></div>
+      <div class="Code"><a name="1010357">cards 11 utility with vtep mux&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Utility Card</a></div>
+      <div class="Code"><a name="1010358">supplies 1 to 4</a></div>
+      <div class="Code"><a name="1010359">ports ext1, ext2</a></div>
+      <div class="Code"><a name="1010360">&nbsp;</a></div>
+      <div class="Code"><a name="1010361">balanced ports bp1 to bp2 on card 11</a></div>
+      <div class="Code"><a name="1010362">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! or balanced ports bp1, bp2 on card 11</a></div>
+      <div class="Code"><a name="1010363">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Makes the logical connection of bp&lt;x&gt; to an instrument name. User can</a></div>
+      <div class="Code"><a name="1010364">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! then connect a node name to an instrument name in an analog test.</a></div>
+      <div class="Code"><a name="1010365">connect </a><span class="Code">"</span>dvm2" balanced to bp1&nbsp;&nbsp;</div>
+      <div class="Code"><a name="1010366">connect "VXI2" balanced to bp2</a></div>
+      <div class="Code"><a name="1010367">&nbsp;</a></div>
+      <div class="Code"><a name="1010368">end module</a></div>
+      <div class="Bottom_line"><a name="1010369">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

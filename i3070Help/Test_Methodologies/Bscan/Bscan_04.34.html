@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Understanding the Contents of the BSDL File</title>
+    <link rel="StyleSheet" href="css/Bscan_04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.01.html#">Testing Boundary-Scan Device Chains</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.28.html#">Generating Tests for Boundary-Scan Chains</a> &gt; Understanding the Contents of the BSDL File</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1020584">Understanding the Contents of the BSDL File</a></div>
+      <div class="Body"><a name="1020587">Because the Boundary-Scan Description Language (BSDL) file is used to create thousands of test vectors automatically, it is very important to make sure that each BSDL file is complete and accurate before working with scan chains. Accuracy in this description is very important for correct fault diagnosis and minimal debug time.</a></div>
+      <div class="Body"><a name="1020588">Extra effort in this phase can save many hours, or even days, of debug in later phases. In the early implementations of boundary-scan, many things are unknown. A few crucial questions that must be answered include:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1020589">Does the device meet the IEEE standard?</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1020590">Is the TAP controller standard-compliant?</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1020591">Does the BSDL description correctly describe the silicon?</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1020592">Note that if the BSDL description is technically correct, but does not exactly match the silicon implementation, then false faults will be reported, and more time will be spent in debug.</a></div>
+      <div class="Body"><a name="1020593">Other unknowns include, but are not limited to:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1020594">Does the person who writes the BSDL have correct information?</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1020595">Have any typographical errors been introduced?</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1020596">The description of the boundary-scan characteristics of a device is contained in the BSDL file for the device. If the BSDL descriptions of all of the devices in a chain are correct, and the topological descriptions of the circuit interconnections are correct, few things can negatively affect an automatically-generated test.</a></div>
+      <div class="Body"><a name="1020597">The construction of the boundary-scan chain is extracted from the board topology and the BSDL file for a device. That description is used to determine such things as:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1020598">The locations in the overall TDI-TDO chain that correspond to the expected data for each cell connected to each pin on each device. This tells the test generation and analysis routines where to find the bits representing each node.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1020599">Which cells in the boundary-scan chain are control cells, and what outputs or bidirectional pins they control. This data is used to disable pins that might interfere with the test.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1020600">What the expected IDCODES for each device should be. The IDCODES are verified during the TAP integrity test.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1020601">What each cell in the Instruction Register captures when clocked in the CAPTURE-IR state. The expected capture information is verified for each device during the test.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1020602">What are the problems that might be encountered if an inaccurate BSDL file were provided for a device? Consider </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.34.html#1020619', '');" title="Understanding the Contents of the BSDL File">Figure&nbsp;4-31</a></span>, an example of how interconnect tests are executed.</div>
+      <div class="Body"><a name="1020606">Each of the interconnections between the two devices terminates at a Boundary Register cell (either a driver or receiver). The test information placed on the interconnections is shifted in through TDI. The results of the test are shifted out from TDO and captured. The captured data is subsequently examined. </a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.34.html#1020619', '');" title="Understanding the Contents of the BSDL File" name="1020610">Figure&nbsp;4-31</a></span> shows an extra internal cell that could be missed in the BSDL file. If this were the case, the Boundary Register description for the device would be incorrect, and data would be placed into or extracted from the wrong positions in the chain. Not only would the information be wrong for the device described, but if the length of the Boundary Register was incorrect, every device in the chain between the wrongly described device and TDI would be offset by the inaccuracy. </div>
+      <div class="Body"><a name="1020612">This would be catastrophic for the GO/NOGO test, and for the failure analysis. Every pin on every device in the inaccurate area would fail because the cells being examined would not be the ones containing the expected data. Misrepresented registers can result in garbled signatures.</a></div>
+      <div class="Body"><a name="1020613">Now, consider the effects of failing to accurately describe the control cells for a device. </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.34.html#1020619', '');" title="Understanding the Contents of the BSDL File">Figure&nbsp;4-31</a></span> shows two output control cells for one device. If this device needed to be disabled, and the control information were inaccurate, then the disable would not occur. The effect would be that those nodes connected to the non-disabled pins would fail with a variety of incorrect diagnoses.</div>
+      <div class="Body"><a name="1020617">For these and other reasons, we strongly recommend that the BSDL descriptions of each device be thoroughly verified against the silicon itself; once for each new device type.</a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 4-31	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1020619">Inaccurate BSDL descriptions cause testing problems</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1022053"><img class="Default" src="images/Bscan_04.34.1.png" width="519" height="445" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Transfers (Other)</title>
+    <link rel="StyleSheet" href="css/DataFormats_fixture.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DataFormats_fixture.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DataFormats_toc.html#">Data Formats</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DataFormats_fixture.01.html#">The Fixture Files</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DataFormats_fixture.05.html#">Fixture File Syntax</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DataFormats_fixture.22.html#">Board Description Block</a> &gt; Transfers (Other)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1011620">Transfers (Other)</a></div>
+      <div class="Body"><a name="1011621">The </a><span class="Code">TRANSFERS</span> keyword, when used in conjunction with the <span class="Code">OTHER</span> keyword in a board description block, marks the beginning of a list of transfer probes that are not associated with any node. They are kept with this board because that is where they were created, but they could be used for any other board on the fixture. VTEP/TestJet and ConnectCheck transfer pins are included in this section. </div>
+      <div class="Body"><a name="1011622">When manually adding transfer pins, do not assign pin numbers that are already used for probes or other transfer pins. If you do, you will get a compilation error such as those below.</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1011627">Compilation errors</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1011628">A transfer probe was defined previously. Each transfer probe should appear in the FDF source once in a TRANSFERS statement. It may appear in WIRES statements as often as necessary. (ERROR FDF29)</a></div>
+      <div class="Code"><a name="1011629">&nbsp;</a></div>
+      <div class="Code"><a name="1011630">Transfer probe conflicts with a personality pin. The board has been placed in such a position that a transfer probe interferes with a personality pin directly below it. This wastes both resources. Perhaps you should run Board Place again. (WARNING FDF2)</a></div>
+      <div class="Bottom_line"><a name="1011631">&nbsp;</a></div>
+      <div class="Body"><a name="1011632">To avoid these errors, assign numbers at T10000 and above (numbers up to 1 million are available). </a></div>
+      <div class="Head_4_top"><a name="1018975">Syntax</a></div>
+      <div class="Code"><a name="1018976">TRANSFERS</a></div>
+      <div class="Code"><a name="1018977">&nbsp;&nbsp;&nbsp;&lt;probe_id&gt; &lt;transfer_info&gt;;</a></div>
+      <div class="Code"><a name="1018978">&nbsp;&nbsp;&nbsp;&lt;probe_id&gt; &lt;transfer_info&gt;;</a></div>
+      <div class="Code"><a name="1018979">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1018980">&nbsp;&nbsp;&nbsp;&lt;probe_id&gt; &lt;transfer_info&gt;;</a></div>
+      <div class="Code"><span class="Code"><a name="1018981">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;probe_id&gt; </a></span>is a &lt;string expression&gt;</div>
+      <div class="Code"><a name="1018982">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;transfer_info&gt; can be:</a><span class="Code">&nbsp;&nbsp;&nbsp;&lt;x_coord&gt;,&lt;y_coord&gt;</span></div>
+      <div class="Code"><a name="1018983">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;x_coord&gt;,&lt;y_coord&gt; &lt;probe_type&gt;</a></div>
+      <div class="Code"><a name="1018984">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;x_coord&gt;, &lt;y_coord&gt; are &lt;numeric constants&gt;</a></div>
+      <div class="Code"><a name="1018985">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;probe_type&gt; can be:&nbsp;&nbsp;&nbsp;DRILLED</a></div>
+      <div class="Code"><a name="1018986">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SOCKETED</a></div>
+      <div class="Head_4"><a name="1018987">Example</a></div>
+      <div class="Code"><a name="1018988">&nbsp;&nbsp;&nbsp;TRANSFERS</a></div>
+      <div class="Code"><a name="1018989">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;T57 10780, 34920 SOCKETED;</a></div>
+      <div class="Code"><a name="1018990">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;90880, 65840;</a></div>
+      <div class="Code"><a name="1019040">&nbsp;</a></div>
+      <table class="Ruled_with_title" style="text-align: left; width: 388.79927999999995pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table 5-18	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1011642">TRANSFERS options&nbsp;</a></div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1011647">Option</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1011649">Description</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1011651">&lt;transfer_id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1011653">Probes and transfer pins are automatically numbered in the same sequence, using numbers from 1 to N where N is the total number of probes and transfer pins in the fixture. The probe_id for a regular probe will by prefixed by a </a><span class="k_regular_cond">P</span>; the probe_id for a transfer pin will be prefixed by a <span class="k_regular_cond">T</span>. </div>
+            <div class="Table_-_row"><a name="1014456">Probes are always assigned numbers before transfer pins are assigned numbers. For example, the test system will assign probes numbers P1 - P100, and transfer pins T101 - T150. </a><span class="Emphasis">When you assign transfer pin numbers manually, we recommend you start at T10000 </span>so that you are sure to assign a number that is not yet used.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1011655">&lt;x_coord&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1011657">X_coordinate, in tenth mils, of the node with respect to the board origin.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1011659">&lt;y_coord&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1011661">Y_coordinate, in tenth mils, of the node with respect to the board origin.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1011663">&lt;probe_type&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1011665">Whether or not a probe is installed. </a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1011667">DRILLED</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1011669">Implies that only a hole exists at that location.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1011671">SOCKETED</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1011673">Implies that a regular transfer probe is installed.</a></div>
+          </td>
+        </tr>
+      </table>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

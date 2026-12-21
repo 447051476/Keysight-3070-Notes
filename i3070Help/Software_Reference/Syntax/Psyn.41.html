@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>probe report (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Psyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Psyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Psyn.01.html#">P</a> &gt; probe report (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001753">probe report (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1001754">Title: ENABLE WORST PROBE DATA GENERATION</a></div>
+      <div class="Body"><a name="1001755">The </a><span class="Code">probe report</span> statement directs the system to start or stop generating failure data for probes associated with shorts/opens, analog in-circuit, and TestJet test failures. The generated failure data is used to construct the content for the Worst Probe Report display area in the localized operator interface. </div>
+      <div class="Body"><a name="1001756">The information displayed includes the fixture probe number and the number of times the probe was listed in the probe failure data file. This information provides the ability to easily identify non-optimal probes or probing locations that may be responsible for failing tests.</a></div>
+      <div class="Body"><a name="1001759">In earlier releases of the i3070 In-Circuit Test Software (prior to release 07.00p), an initial </a><span class="Code">probe report on</span> statement  precedes the <span class="Code">load board</span> statement in order to properly enable the generation of failure data for worst probe reporting. This instructs the <span class="Code">load board</span> statement to load fixture object information along with the board object database information into memory. </div>
+      <div class="Body"><a name="1001761">From release 07.00p, the  </a><span class="Code">probe report on</span> statement is inserted after the  <span class="Code">load board</span> statement by testmain. This is to enhance worst probe reporting whenever the testplan is restarted. </div>
+      <div class="Head_4"><a name="1001762">Syntax</a></div>
+      <div class="Code"><a name="1001763">&nbsp;&nbsp;&nbsp;probe report on </a></div>
+      <div class="Code"><a name="1001764">&nbsp;&nbsp;&nbsp;probe report off</a></div>
+      <div class="Head_4"><a name="1001765">Parameters</a></div>
+      <div class="Body"><a name="1001766">(none)</a></div>
+      <div class="Head_4"><a name="1001767">Examples</a></div>
+      <div class="Code"><a name="1001768">&nbsp;&nbsp;&nbsp;if nrun = 1 then</a></div>
+      <div class="Code"><a name="1001769">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print First_Run$</a></div>
+      <div class="Code"><a name="1001770">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;probe report on&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Enable generation of probe failure data and </a></div>
+      <div class="Code"><a name="1001771">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;load board&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! loading of fixture object information </a></div>
+      <div class="Code"><a name="1001772">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1001773">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1001774">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test "analog/r201"</a></div>
+      <div class="Code"><a name="1001775">&nbsp;&nbsp;&nbsp;probe report off&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Disable generation of probe failure data</a></div>
+      <div class="Code"><a name="1001776">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test "analog/r202"</a></div>
+      <div class="Code"><a name="1001777">&nbsp;&nbsp;&nbsp;probe report on &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Enable generation of probe failure data</a></div>
+      <div class="Code"><a name="1001778">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1001779">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Head_4"><a name="1001780">General Information</a></div>
+      <div class="Body"><a name="1001781">When the </a><span class="Code">probe report on</span> statement is issued prior to the <span class="Code">load board</span> statement, the <span class="Code">load board</span> statement will automatically create the file <span class="Code">WorstProbeReport/probe_report.txt</span> in the board test directory as the storage location for probe failure data. </div>
+      <div class="Body"><a name="1001782">The probe failure data generated by the use of the </a><span class="Code">probe report</span> statement is not included in and does not change the format of the standard log records generated by the test system for use by Pushbutton Q-STATS.</div>
+      <div class="Body"><a name="1001783">Refer to </a><span class="Emphasis">Release to Production</span> for details on enabling the Worst Probe Report display.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

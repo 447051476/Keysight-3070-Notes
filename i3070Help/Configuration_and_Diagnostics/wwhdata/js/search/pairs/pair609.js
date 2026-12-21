@@ -1,0 +1,19 @@
+function FileData_Pairs(x)
+{
+x.t("current","test");
+x.t("card","test");
+x.t("moa","input");
+x.t("bias","current");
+x.t("test","calibrates");
+x.t("test","4504");
+x.t("calibrates","moa");
+x.t("tests","asru");
+x.t("input","bias");
+x.t("autoadjust","tests");
+x.t("asru","card");
+x.t("calibrate","moa");
+x.t("diagnostics","autoadjust");
+x.t("4504","test");
+x.t("4504","calibrate");
+x.t("4504","diagnostics");
+}

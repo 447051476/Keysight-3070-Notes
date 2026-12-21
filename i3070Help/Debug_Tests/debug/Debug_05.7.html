@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Additional NPM Debug Considerations</title>
+    <link rel="StyleSheet" href="css/Debug_05.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Debug_05.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Debug_toc.html#">Using the Engineer Test Interface</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_05.1.html#">Debugging VTEP or TestJet Tests</a> &gt; Additional NPM Debug Considerations</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000234">Additional NPM Debug Considerations</a></div>
+      <div class="Body"><a name="1000235">Always use AutoDebug to debug the </a><span class="Code">testjet_gx</span> file on a known good board.  Remember that VTEP measurements are made for signal pins first. If these pass, then NPM is executed for the power, ground and fixed pins as defined in the connector model and mapfile.</div>
+      <div class="Body"><a name="1000236">To remove individual power, grounds, or fixed pins from NPM execution, change the mapfile entry for that pin to </a><span class="Code">nc</span>. In <span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fdebug\u002FDebug_05.7.html#1000243', '');" title="Additional NPM Debug Considerations">Example&nbsp;5-1</a></span>, <span class="Code">pin A2</span> will be removed from NPM execution.</div>
+      <div class="Body"><a name="1000240">No recompiling of the </a><span class="Code">testjet_gx</span> file is needed.</div>
+      <div class="Body"><a name="1000241">To remove NPM execution for an entire connector, remove the model name entry from the part number filed in the board file, recompile board and recompile </a><span class="Code">testjet_gx</span>.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1000243">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1000244">device "j602"</a></div>
+      <div class="Code_full"><a name="1000245">model"C:/Agilent_ICT/library/supplemental/connectors/models/pci_express_16x"</a></div>
+      <div class="Code_full"><a name="1000246">&nbsp;</a></div>
+      <div class="Code_full"><a name="1000247">&nbsp;&nbsp;!-------------------------------------------</a></div>
+      <div class="Code_full"><a name="1000248">&nbsp;&nbsp;! Model&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Board</a></div>
+      <div class="Code_full"><a name="1000249">&nbsp;&nbsp;! Pin&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Pin&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pintype&nbsp;&nbsp;&nbsp;&nbsp; Tied?</a></div>
+      <div class="Code_full"><a name="1000250">&nbsp;&nbsp;! Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (1,2,4...)</a></div>
+      <div class="Code_full"><a name="1000251">&nbsp;&nbsp;!-------------------------------------------</a></div>
+      <div class="Code_full"><a name="1000252">&nbsp;&nbsp;&nbsp;&nbsp;A1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; signal&nbsp;&nbsp;&nbsp;&nbsp;A5, A6, A7, A8, A11, A15</a></div>
+      <div class="Code_full"><a name="1000253">&nbsp;&nbsp;!&nbsp;&nbsp;A2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; fixed</a></div>
+      <div class="Code_full"><a name="1000254">&nbsp;&nbsp;&nbsp;&nbsp; A2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; nc</a></div>
+      <div class="Bottom_line_full"><a name="1000255">&nbsp;</a></div>
+      <div class="Body"><a name="1000256">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

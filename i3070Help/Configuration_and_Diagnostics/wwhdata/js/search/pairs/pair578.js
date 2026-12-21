@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("down","fixture");
+x.t("down","autoadjust");
+x.t("pulls","fixture");
+x.t("finds","fixture");
+x.t("during","autoadjust");
+x.t("test","pulls");
+x.t("test","4495");
+x.t("test","4496");
+x.t("tests","system");
+x.t("fixture","down");
+x.t("fixture","during");
+x.t("fixture","test");
+x.t("autoadjust","test");
+x.t("autoadjust","tests");
+x.t("autoadjust","finished");
+x.t("pull","down");
+x.t("4495","finds");
+x.t("4496","test");
+x.t("4496","pull");
+x.t("4496","diagnostics");
+x.t("diagnostics","autoadjust");
+x.t("system","test");
+}

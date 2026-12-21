@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Troubleshooting</title>
+    <link rel="StyleSheet" href="css/board_test_grader.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "board_test_grader.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="board_test_grader.01.html#">Using Board Test Grader, Test Coverage, and Coverage Analyst</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="board_test_grader.03.html#">Board Test Grader</a> &gt; Troubleshooting</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1001843">Troubleshooting</a></div>
+      <div class="Body"><a name="1001844">Board Test Grader requires that all test subroutines found in your original testplan (including preshorts, shorts, analog tests, digital tests, and analog functional tests) meet the following requirements. If the requirements are not met, Board Test Grader might not function properly. (In </a><span class="Code">testplan.bdg</span>, the commands that might cause the following problems are flagged with comments. If necessary, modify <span class="Code">testplan.bdg</span> to allow the tests to be graded.) </div>
+      <div class="Body"><a name="1001845">If you are having problems running Board Test Grader, make sure your test environment meets the following requirements. </a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="k_regular"><a name="1001846">Subroutines may not depend upon other subroutines. <br /></a></span>No subroutines (except Characterize and Setup_Power_Supplies) can depend on setups in other subroutines. For example, closing a GP relay in preshorts and expecting it to be closed in analog tests is not allowed. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="k_regular"><a name="1001847">Subroutines must be re-executable. <br /></a></span>The subroutines are run multiple times. A subroutine must be structured so it can run independently of all other subroutines. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="k_regular"><a name="1001848">Individual tests must be re-executable. <br /></a></span>Each test is run multiple times. A test must be structured so it can run independently of all other tests and subroutines. For example, setting up an external instrument before a specific test might prevent the test from running multiple times. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1001849">If you have problems with Board Test Grader because of the these requirements, consider rewriting your original testplan to meet these requirements.</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="k_regular"><a name="1001850">The files must be in the appropriate format and location. <br /></a></span>Board Test Grader operates on the assumption that the original testplan and other board directory files are present and are of standard Keysight format. If this is not the case, Board Test Grader may not function properly. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="k_regular"><a name="1011784">Wait statements might be necessary.<br /></a></span>If the vacuum release time is greater than approximately 2 seconds, consider adding wait statements in <span class="Code">testplan.bdg</span>. This allows the fixture to completely finish before the next test begins. The wait can be added to the individual test subroutines in <span class="Code">testplan</span> or to the <span class="Code">Vacuum_Cycle</span> subroutine in <span class="Code">testplan.bdg</span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1011785">The following example shows a testplan in an inappropriate format.</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1001860">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1001861">sub Digital_Tests</a></div>
+      <div class="Code"><a name="1001862">&nbsp;&nbsp;test "U1"</a></div>
+      <div class="Code"><a name="1001863">&nbsp;&nbsp;gpconnect "Node1" to "Node2"</a></div>
+      <div class="Code"><a name="1001864">&nbsp;&nbsp;test "U2"</a></div>
+      <div class="Code"><a name="1001865">subend</a></div>
+      <div class="Code"><a name="1001866">&nbsp;</a></div>
+      <div class="Code"><a name="1001867">sub Analog_Functional_Tests</a></div>
+      <div class="Code"><a name="1001868">&nbsp;&nbsp;test "U3"</a></div>
+      <div class="Code"><a name="1001870">&nbsp;&nbsp;test "1_second_monostable"</a></div>
+      <div class="Code"><a name="1001871">subend</a></div>
+      <div class="Bottom_line"><a name="1001872">&nbsp;</a></div>
+      <div class="Body"><a name="1001873">This testplan has a number of problems:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1001874">Digital_Tests</a></span> cannot be executed multiple times. The first time U1 runs with the GP relay open, the second time with the relay closed. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001875">The subroutine </a><span class="Code">Analog_Functional_Tests</span> depends on Digital_Tests (closing the relay). </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1001878">The changes in the following example make the testplan gradable:</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1001881">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1001882">sub Digital_Tests</a></div>
+      <div class="Code"><a name="1001883">&nbsp;&nbsp;&nbsp;&nbsp;gpdisconnect "Node1" from "Node2"</a></div>
+      <div class="Code"><a name="1001884">&nbsp;&nbsp;&nbsp;&nbsp;test "U1"</a></div>
+      <div class="Code"><a name="1001885">&nbsp;&nbsp;&nbsp;&nbsp;gpconnect "Node1" to "Node2"</a></div>
+      <div class="Code"><a name="1001886">&nbsp;&nbsp;&nbsp;&nbsp;test "U2"</a></div>
+      <div class="Code"><a name="1001887">subend</a></div>
+      <div class="Code"><a name="1001888">&nbsp;</a></div>
+      <div class="Code"><a name="1001889">sub Analog_Functional_Tests</a></div>
+      <div class="Code"><a name="1001890">&nbsp;&nbsp;&nbsp;&nbsp;gpconnect "Node1" to "Node2"</a></div>
+      <div class="Code"><a name="1001891">&nbsp;&nbsp;&nbsp;&nbsp;test "U3"</a></div>
+      <div class="Code"><a name="1001892">subend</a></div>
+      <div class="Bottom_line"><a name="1001893">&nbsp;</a></div>
+      <div class="Body"><a name="1001894">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

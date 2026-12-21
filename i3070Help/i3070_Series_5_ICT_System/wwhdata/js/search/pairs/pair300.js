@@ -1,0 +1,19 @@
+function FileData_Pairs(x)
+{
+x.t("ultra","series");
+x.t("beginning","replacement");
+x.t("overview","replacement");
+x.t("procedures","power");
+x.t("testhead","turned");
+x.t("maintenance","replacement");
+x.t("i327x","ultra");
+x.t("power","testhead");
+x.t("replacement","procedures");
+x.t("replacement","i327x");
+x.t("replacement","replacement");
+x.t("replacement","procedure");
+x.t("procedure","beginning");
+x.t("series","overview");
+x.t("series","maintenance");
+x.t("series","replacement");
+}

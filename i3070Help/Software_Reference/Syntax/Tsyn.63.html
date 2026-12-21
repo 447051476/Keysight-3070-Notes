@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>trigger (ANALOG)</title>
+    <link rel="StyleSheet" href="css/Tsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Tsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Tsyn.01.html#">T</a> &gt; trigger (ANALOG)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1002214">trigger (ANALOG)</a></div>
+      <div class="Syntax_title"><a name="1002215">Title: SET UP AN ANALOG TEST TRIGGER</a></div>
+      <div class="Body"><a name="1002216">The </a><span class="Code">trigger</span> statement controls the triggering for analog functional tests.</div>
+      <div class="Body"><a name="1002217">Triggers to, and from, external instruments use the functional ports on the testhead:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002218">The </a><span class="Code">trigger &lt;instrument name&gt;</span> statement sends a trigger to the specified instrument.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002219">The </a><span class="Code">trigger &lt;instrument name&gt; from analog</span> statement specifies which instrument is to be triggered. The trigger is sent by the <span class="Code">initiate trigger</span> (analog) statement.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002220">The </a><span class="Code">trigger analog from &lt;instrument name&gt;</span> statement prepares the test to receive a trigger from the specified instrument. The trigger is armed with the <span class="Code">arm</span> statement. The <span class="Code">wait for trigger</span> statement instructs the test to wait up to the specified number of seconds for the trigger to occur before executing the next statement.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1002221">Triggers from the device under test use the rcva bus:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002222">The </a><span class="Code">trigger analog from rcva</span> statement prepares the test to receive a trigger (falling edge) from the device under test. There must be a <span class="Code">connect</span> statement to connect the specified node to the rcva bus. The trigger is armed with the <span class="Code">arm</span> statement, and the <span class="Code">wait for trigger</span> statement instructs the test to wait up to the specified number of seconds for the trigger to occur before executing the next statement. This statement resets any detectors that use the rcva bus for their input.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4"><a name="1002223">Syntax</a></div>
+      <div class="Code"><a name="1002224">&nbsp;&nbsp;trigger &lt;instrument name&gt;</a></div>
+      <div class="Code"><a name="1002225">&nbsp;&nbsp;trigger &lt;instrument name&gt; from analog</a></div>
+      <div class="Code"><a name="1002226">&nbsp;&nbsp;trigger &lt;instrument name&gt; from digital</a></div>
+      <div class="Code"><a name="1002227">&nbsp;&nbsp;trigger analog from rcva</a></div>
+      <div class="Code"><a name="1002228">&nbsp;&nbsp;trigger analog from &lt;instrument name&gt;</a></div>
+      <div class="Code"><a name="1002229">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;instrument name&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Head_4"><a name="1002235">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.40000000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 136.8pt">
+            <div class="Body"><a name="1002232">&lt;instrument name&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 345.6pt">
+            <div class="Body"><a name="1002234">The designator of the external instrument.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="1002236">Example</a></div>
+      <div class="Body"><a name="1002237">This test measures the voltage on node out when node Trig goes low: <br />&nbsp;&nbsp;1.&nbsp;&nbsp;connect rcva to node Trig.<br />&nbsp;&nbsp;2.&nbsp;&nbsp;connect i and l to the signal you want to measure.<br />&nbsp;&nbsp;3.&nbsp;&nbsp;set up the detector.<br />&nbsp;&nbsp;4.&nbsp;&nbsp;instruct the test to trigger from rcva.<br />&nbsp;&nbsp;5.&nbsp;&nbsp;arm the trigger.<br />&nbsp;&nbsp;6.&nbsp;&nbsp;instruct the system to wait up to 5 seconds for rcva (node Trig) to go low.<br />&nbsp;&nbsp;7.&nbsp;&nbsp;when rcva does go low, execute the measurement.</a></div>
+      <div class="Code"><a name="1002238">&nbsp;&nbsp;test powered analog</a></div>
+      <div class="Code"><a name="1002239">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connect reva to "Trig"</a></div>
+      <div class="Code"><a name="1002240">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connect i to "out"</a></div>
+      <div class="Code"><a name="1002241">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connect l to "GND"</a></div>
+      <div class="Code"><a name="1002242">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;detector dcv, expect 5.05</a></div>
+      <div class="Code"><a name="1002243">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trigger analog from rcva</a></div>
+      <div class="Code"><a name="1002244">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;arm trigger</a></div>
+      <div class="Code"><a name="1002245">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait for trigger 5</a></div>
+      <div class="Code"><a name="1002246">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;measure 5.05, 5</a></div>
+      <div class="Code"><a name="1002247">&nbsp;&nbsp;end test</a></div>
+      <div class="Body"><a name="1002248">This test waits for a trigger from an external instrument named </a><span class="Code">dcsource</span>. Upon receiving the trigger, the test sends a trigger to the external instrument <span class="Code">dvm</span>.</div>
+      <div class="Code"><a name="1002249">&nbsp;&nbsp;test powered analog; Result</a></div>
+      <div class="Code"><a name="1002250">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;source none</a></div>
+      <div class="Code"><a name="1002251">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;detector none</a></div>
+      <div class="Code"><a name="1002252">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clear connect "dcsource" to "node_1"; "dvm" to "node_2"</a></div>
+      <div class="Code"><a name="1002253">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trigger analog from "dcsource"</a></div>
+      <div class="Code"><a name="1002254">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;arm trigger</a></div>
+      <div class="Code"><a name="1002255">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pause&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Return to BT-Basic to program the external instruments.</a></div>
+      <div class="Code"><a name="1002256">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait for trigger 5</a></div>
+      <div class="Code"><a name="1002257">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trigger "dvm"</a></div>
+      <div class="Code"><a name="1002258">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pause&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Return to BT-Basic to read the result from the DVM.</a></div>
+      <div class="Code"><a name="1002259">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report analog 5.05, 5, Result</a></div>
+      <div class="Code"><a name="1002260">&nbsp;&nbsp;end test</a></div>
+      <div class="Head_4"><a name="1002261">General Information</a></div>
+      <div class="Body"><a name="1002262">Any external instrumentation must be declared in the board configuration file.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

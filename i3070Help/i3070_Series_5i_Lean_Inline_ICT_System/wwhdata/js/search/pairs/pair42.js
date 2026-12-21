@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("lubrication","procedures");
+x.t("shown","below");
+x.t("apply","small");
+x.t("press","assembly");
+x.t("nut","ballscrew");
+x.t("nut","grease");
+x.t("nut","service");
+x.t("procedures","press");
+x.t("small","amount");
+x.t("ballscrew","nut");
+x.t("ballscrew","ballscrew");
+x.t("maintenance","lubrication");
+x.t("maintenance","maintenance");
+x.t("gun","apply");
+x.t("amount","grease");
+x.t("grease","shown");
+x.t("grease","gun");
+x.t("service","maintenance");
+x.t("assembly","ballscrew");
+}

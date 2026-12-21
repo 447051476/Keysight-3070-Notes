@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("hardware","four-module");
+x.t("four-module","testhead");
+x.t("four-module","semaphore");
+x.t("checks","high-speed");
+x.t("card","tests");
+x.t("link","test");
+x.t("link","semaphore");
+x.t("test","checks");
+x.t("test","test");
+x.t("test","1299");
+x.t("tests","high-speed");
+x.t("control","card");
+x.t("1299","four-module");
+x.t("1299","test");
+x.t("1299","diagnostics");
+x.t("semaphore","hardware");
+x.t("semaphore","test");
+x.t("diagnostics","module");
+x.t("module","control");
+x.t("high-speed","link");
+}

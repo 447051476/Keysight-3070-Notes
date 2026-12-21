@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Learning CRCs &amp; Testing with CRCs</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.041.html#">Vector Execution Section</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.057.html#">Compression and Cyclic Redundancy Checks</a> &gt; Learning CRCs &amp; Testing with CRCs</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1006193">Learning CRCs &amp; Testing with CRCs</a></div>
+      <div class="Body"><a name="1006196">As explained in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.059.html#', '');" title="Compressing Individual Vectors">Compressing Individual Vectors</a></span> and <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.060.html#', '');" title="Compression Blocks">Compression Blocks</a></span>, you identify the pins to be compressed in either of two ways: by adding the secondary keyword <span class="Code">compress</span> to individual vector execution statements, or by enclosing a group of execution statements in a compression block. The outputs from any execution statement can be compressed. This includes the outputs from the <span class="Code">execute</span>, <span class="Code">count</span> and <span class="Code">preset counter</span> statements. Make sure that the outputs you want compressed are given known states in the vectors (see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.061.html#', '');" title="Identifying Pins to be Compressed">Identifying Pins to be Compressed</a></span>).</div>
+      <div class="Body"><a name="1006204">To learn the CRCs, run the test on a known good device with the learn flag set. Use the </a><span class="Code">learn</span> statement before running the test:</div>
+      <div class="Code"><a name="1006207">&nbsp;&nbsp;&nbsp;learn on</a></div>
+      <div class="Code"><a name="1006208">&nbsp;&nbsp;&nbsp;test "U12"</a></div>
+      <div class="Code"><a name="1006209">&nbsp;&nbsp;&nbsp;learn off</a></div>
+      <div class="Body"><a name="1006211">The system automatically learns the CRCs and stores them with the object code for the executable VCL test. When the test is subsequently run with learn off, the system automatically compares the received and learned CRCs and returns an appropriate pass or fail signal. If the CRCs need to be changed for some reason—the device changes, or a new set of vectors is defined—then you can relearn the CRCs at any time. Just run the test with the learn flag on; the new CRCs then replace the old CRCs in the object file.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

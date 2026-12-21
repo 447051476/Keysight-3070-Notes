@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>enter using (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Esyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Esyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Esyn.01.html#">E</a> &gt; enter using (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000928">enter using (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1000929">Title: ENTER IMAGED DATA</a></div>
+      <div class="Body"><a name="1000930">The </a><span class="Code">enter using</span> function enables sequential input of data from files and devices, using imaged format. For free‑field formatting of the data, refer to the <span class="Code">enter</span> function.</div>
+      <div class="Body"><a name="1000931">The input device or file is specified in the function's </a><span class="Code">&lt;data source&gt;</span> parameter. A device is assumed to be a part of the file system. The file or device can be addressed either by its <span class="Code">&lt;file id&gt;</span> or by an <span class="Code">@&lt;name&gt;</span> associated with that <span class="Code">&lt;file id&gt;</span> by an <span class="Code">assign to</span> function. If <span class="Code">&lt;file id&gt;</span> is used, the file or device opens for the access and then closes when the access is completed. If an <span class="Code">@&lt;name&gt;</span> is used, the file or device is opened when the <span class="Code">@&lt;name&gt;</span> is first assigned and remains open so that each access to the file or device can start where the previous access stopped.</div>
+      <div class="Body"><a name="1000932">The specifications which format and interpret the input data are referenced by means of the function's </a><span class="Code">&lt;image data&gt;</span> parameter. This parameter can itself contain the formatting specifications, or it can reference an <span class="Code">image</span> function which contains the specifications. The variable list contains the identifiers of the variables where the input data are to be stored.</div>
+      <div class="Body"><a name="1000933">The input data are assigned, in order, to the variables listed in the function. The input data, as formatted by the image specifications, must correspond, item for item, to the types—numeric or string—of the listed variables, and there must be sufficient data to fill all of the listed variables.</a></div>
+      <div class="Body"><a name="1000934">The </a><span class="Code">enter using</span> function accesses data sequentially, starting at the first record. Only one record is read, unless the <span class="Code">image</span> <span class="Code">&lt;line spec&gt;</span> (/) is used to enable record boundaries to be crossed. If all of the listed variables have been filled before the end of the current record has been reached, then the data continues to be read until an EOR (End Of Record) is read. However, this data is discarded. If the input is from an GPIB device, and the inhibit‑EOL spec (#) is included in the image specifications, reading terminates as soon as all the listed variables are filled.</div>
+      <div class="Body"><a name="1000935">As the data is read, the system tracks its current </a><span class="Code">read</span> position by moving a pointer through the data. Assuming that the file or device was not closed, the next access to that data starts at the current position of the pointer; that is, at the beginning of the next record. If you wish to skip the pointer over one or more records, you can do so by omitting the variable list from the <span class="Code">enter using</span> function. One record is skipped, unless the <span class="Code">image</span> specification <span class="Code">&lt;line spec&gt;</span> (/) is used to skip more than one record. To return the pointer to the beginning of the first record, close the file or device and then reopen it.</div>
+      <div class="Body"><a name="1000936">The input data must comply with the following rules, any violation of which causes an execution error:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1000937">Each item of data must be the same type (numeric or string) as the variable to which it is to be assigned.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000938">Numbers must contain only valid characters, in the proper order.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000939">An input string cannot be longer than the dimensioned length of the variable to which it is assigned. After the input, the actual length of the variable is the same as the length of the string assigned to it. (The standard rules for assigning a string to a substring apply.)</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000940">Delimiters (commas, etc.) in the input are ignored. The image specifications determine the start and end of each data item.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000941">Input data can cross record boundaries, but an individual item cannot.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000942">Sufficient data must be input to fill the variables in the variable list. After that, data continues to be read until an EOL (End Of Line) is encountered, unless a </a><span class="Code">suppress EOL</span> (#) is contained in the image specifications.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4"><a name="1000943">Syntax</a></div>
+      <div class="Code"><a name="1000944">&nbsp;&nbsp;enter &lt;data source&gt; using &lt;image data&gt;</a></div>
+      <div class="Code"><a name="1000945">&nbsp;&nbsp;enter &lt;data source&gt; using &lt;image data&gt;;&lt;variable list&gt;</a></div>
+      <div class="Code"><a name="1000946">&nbsp;&nbsp;enter &lt;data source&gt;,,&lt;error variable&gt; using &lt;image data&gt;</a></div>
+      <div class="Code"><a name="1000947">&nbsp;&nbsp;enter &lt;data source&gt;,,&lt;error variable&gt; using &lt;image data&gt;;&lt;variable list&gt;</a></div>
+      <div class="Code"><a name="1000948">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;data source&gt; can be:&nbsp;&nbsp;&nbsp;&lt;name&gt;</a></div>
+      <div class="Code"><a name="1000949">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt;</a></div>
+      <div class="Code"><a name="1000950">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;name&gt; is a &lt;label&gt;</a></div>
+      <div class="Code"><a name="1000951">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1000952">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;image data&gt; can be:&nbsp;&nbsp;&nbsp;&lt;image id&gt;</a></div>
+      <div class="Code"><a name="1000953">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;image specifications&gt;</a></div>
+      <div class="Code"><a name="1000954">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;image id&gt; is a &lt;label&gt;</a></div>
+      <div class="Code"><a name="1000955">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;image specifications&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1000956">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;error variable&gt; is a &lt;numeric variable&gt;</a></div>
+      <div class="Code"><a name="1000957">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Note the double comma preceding &lt;error variable&gt;]</a></div>
+      <div class="Code"><a name="1000958">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;variable list&gt; can be:&nbsp;&nbsp;&nbsp;&lt;variable&gt;</a></div>
+      <div class="Code"><a name="1000959">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;variable&gt;,&lt;variable&gt;</a></div>
+      <div class="Code"><a name="1000960">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;variable&gt;,&lt;variable&gt;, . . . &lt;variable&gt;</a></div>
+      <div class="Code"><a name="1000961">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;variable&gt; can be numeric or string</a></div>
+      <div class="Code"><a name="1000962">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Use &lt;array id&gt;(*) to specify a complete array]</a></div>
+      <div class="Head_4"><a name="1000963">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.40000000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 136.8pt">
+            <div class="Body"><a name="1000966">&lt;data source&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 345.6pt">
+            <div class="Body"><a name="1000968">The source of the data to be input, which can be either a file or a device. If a &lt;file id&gt; is specified, the file or device is opened to access the data and then closed, regardless of whether or not the input operation was successful. If an </a><span class="Code">@&lt;name&gt;</span> is specified, the file or device remains open for further access. If used, the <span class="Code">@&lt;name&gt;</span> must have previously been assigned.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000970">&lt;image id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000972">The identifier of the </a><span class="Code">image</span> function containing the specifications to be used to format the input data.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000974">&lt;image specifications&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000976">The list of specifications to be used to format the input data. Refer to the </a><span class="Code">image</span> function for a complete description of the specifications.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000978">&lt;error variable&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000980">The identifier of an error variable.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000982">&lt;variable list&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000984">A list of the names of the variables to which the input data are to be assigned. Any type of variable, including substrings, can appear in the list. If a complete array is specified, sufficient data must be supplied to fill all elements in that array.</a></div>
+            <div class="Body"><a name="1000985">If the variable list is omitted, the </a><span class="Code">read pointer</span> advances one or more records, as determined by the image specifications. The data skipped during the advance is ignored.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="1000987">Examples</a></div>
+      <div class="Body"><a name="1000988">These examples show different ways of writing the </a><span class="Code">enter using</span> function. See the <span class="Code">image</span> function for examples showing how the image specifications format the input data.</div>
+      <div class="Code"><a name="1000990">&nbsp;&nbsp;enter "/dev/8" using L1; A,B,C&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! file id and image reference</a></div>
+      <div class="Code"><a name="1000991">&nbsp;&nbsp;L1: image dd.dd, sd.de, z.d&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! image function</a></div>
+      <div class="Code"><a name="1000992">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1000993">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;B&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;C </a></div>
+      <div class="Code"><a name="1000994">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! input =&nbsp;&nbsp;&nbsp;‑1.42+4.234&nbsp;&nbsp;2.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;‑1.42&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4.234&nbsp;&nbsp;2.1</a></div>
+      <div class="Code"><a name="1000995">&nbsp;&nbsp;assign @Tape to "/dev/8"</a></div>
+      <div class="Code"><a name="1000996">&nbsp;&nbsp;enter @Tape using L1; A,B,C&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! @&lt;name&gt; &amp; image reference</a></div>
+      <div class="Code"><a name="1000997">&nbsp;&nbsp;enter @Tape using "dd.dd, sd.de, z.d"; A,B,C</a></div>
+      <div class="Code"><a name="1000998">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! "image" specifications in a string expression</a></div>
+      <div class="Code"><a name="1000999">&nbsp;&nbsp;Form$ = "dd.dd, sd.de, z.d"</a></div>
+      <div class="Code"><a name="1001000">&nbsp;&nbsp;enter @Tape using Form$; A,B,C</a></div>
+      <div class="Code"><a name="1001001">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Same as preceding example</a></div>
+      <div class="Code"><a name="1001002">&nbsp;&nbsp;Input$ = "/dev/8"</a></div>
+      <div class="Code"><a name="1001003">&nbsp;&nbsp;enter Input$ using Form$; A,B,C</a></div>
+      <div class="Code"><a name="1001004">&nbsp;&nbsp;enter @Tape,,Failure using Form$; A,B,C&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Error variable</a></div>
+      <div class="Code"><a name="1001005">&nbsp;&nbsp;L2: image 12a, 30(ddd), 30(sd.ddde)</a></div>
+      <div class="Code"><a name="1001006">&nbsp;&nbsp;enter @Tape using L2; Board$, Tests(*), R_values(*)</a></div>
+      <div class="Code"><a name="1001007">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Input to arrays</a></div>
+      <div class="Head_4"><a name="1001008">General Information</a></div>
+      <div class="Body"><a name="1001009">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

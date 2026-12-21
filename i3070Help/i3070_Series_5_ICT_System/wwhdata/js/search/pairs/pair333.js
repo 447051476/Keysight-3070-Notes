@@ -1,0 +1,21 @@
+function FileData_Pairs(x)
+{
+x.t("leds","lit");
+x.t("mpu","mpu");
+x.t("mpu","voltage");
+x.t("mpu","module");
+x.t("card","leds");
+x.t("check","module");
+x.t("voltage","incorrect");
+x.t("control","card");
+x.t("troubleshooting","mpu");
+x.t("troubleshooting","power");
+x.t("power","subsystem");
+x.t("lit","mpu");
+x.t("subsystem","troubleshooting");
+x.t("boot","check");
+x.t("boot","troubleshooting");
+x.t("boot","module");
+x.t("module","control");
+x.t("module","boot");
+}

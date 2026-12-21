@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("table","5-12");
+x.t("description","e9988-67901");
+x.t("ict","system");
+x.t("parts","list");
+x.t("pin","verification");
+x.t("verification","fixture");
+x.t("list","pin");
+x.t("part","number");
+x.t("fixture","table");
+x.t("fixture","pin");
+x.t("fixture","i3070");
+x.t("fixture","service");
+x.t("number","description");
+x.t("maintenance","parts");
+x.t("5-12","part");
+x.t("i3070","series");
+x.t("inline","ict");
+x.t("e9988-67901","pin");
+x.t("service","maintenance");
+x.t("series","inline");
+}

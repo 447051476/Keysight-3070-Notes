@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>How AutoDebug Works</title>
+    <link rel="StyleSheet" href="css/Debug_04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Debug_04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Debug_toc.html#">Using the Engineer Test Interface</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_04.01.html#">AutoDebug and Auto Optimizer for Analog Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_04.02.html#">AutoDebug</a> &gt; How AutoDebug Works</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="999861">How AutoDebug Works</a></div>
+      <div class="Body"><a name="999863">The AutoDebug software uses rules in the automatic debugging and fine-tuning of tests. A rule defines a number of actions to be taken in debugging a test, and one or more rules are grouped together in a rule set for a device type.</a></div>
+      <div class="Body"><a name="999864">A comprehensive rule set containing predefined rules is provided for each device type. You can use the Rule Editor to modify the predefined rule sets, or create additional rule sets and rules to suit your needs. For each device, one rule set is selected as the active rule set. </a></div>
+      <div class="Body"><a name="999865">During debugging, AutoDebug uses the rules in the active rule set to identify the test options for the device. The rules are applied one at a time until the test passes. When the test passes, stability testing is performed (if specified). The parameters for a successfully debugged test are then updated and shown on the screen.</a></div>
+      <div class="Body"><a name="999866">If AutoDebug is unable to pass the test, the test parameters that achieve the closest possible results are used. </a></div>
+      <div class="Body"><a name="999867">A simple example can be used to illustrate the debugging process. Suppose AutoDebug is run on the following test, which failed due to an incorrect re option:</a></div>
+      <div class="Code"><a name="999868">resistor 10k, 1.4, 1.4, </a><span class="Bold">re2</span>, wb, ed, en</div>
+      <div class="Body"><a name="999869">Applying the default rule for </a><span class="Code">re</span> causes AutoDebug to step through the <span class="Code">re</span> options, starting with the options closest to the existing value. That is, <span class="Code">re1</span> and <span class="Code">re3</span> are applied and tested before proceeding to <span class="Code">re4</span> and <span class="Code">re5</span>.</div>
+      <div class="Body"><a name="999870">As </a><span class="Code">re5</span> is the first option that enables the test to pass, AutoDebug stops debugging and updates the test with the new value:</div>
+      <div class="Code"><a name="999871">resistor 10k, 1.4, 1.4, </a><span class="Bold">re5</span>, wb, ed, en</div>
+      <div class="Body"><a name="999872">All changes made by AutoDebug are highlighted on the screen for the engineer to review before saving them to the test source files.</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="999873">For successfully debugged tests, the </a><span class="k_regular">Save Testsource</span> option is automatically selected. The word <span class="k_regular">AutoDebug</span> in the Save Testsource column indicates the source of the changes.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="999874">When AutoDebug fails to achieve the required results, the test is modified to achieve the closest possible values. In such cases, note that the </a><span class="k_regular">Save Testsource</span> option is not selected. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="999875">You should manually debug and modify the tests where necessary, and select the the </a><span class="k_regular">Save Testsource</span> option for those changes you want to save to the test source files.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("checks","functionality");
+x.t("card","tests");
+x.t("testing","power");
+x.t("test","checks");
+x.t("test","2830");
+x.t("pmc","channels");
+x.t("channels","asru");
+x.t("functionality","three");
+x.t("tests","asru-n");
+x.t("three","pmc");
+x.t("revision","card");
+x.t("asru","card");
+x.t("asru","revision");
+x.t("power","monitoring");
+x.t("circuit","(pmc)");
+x.t("diagnostics","asru");
+x.t("2830","testing");
+x.t("2830","test");
+x.t("2830","diagnostics");
+x.t("monitoring","circuit");
+x.t("(pmc)","test");
+x.t("asru-n","test");
+}

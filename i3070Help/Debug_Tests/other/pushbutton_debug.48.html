@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Add Reference Voltage Returns To Devices On Board Ground Node</title>
+    <link rel="StyleSheet" href="css/pushbutton_debug.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "pushbutton_debug.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="pushbutton_debug.01.html#">Using Pushbutton Debug</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="pushbutton_debug.43.html#">Debugging Connect Check Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="pushbutton_debug.44.html#">Debug a Known Good Board</a> &gt; Add Reference Voltage Returns To Devices On Board Ground Node</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3_top"><a name="1002152">Add Reference Voltage Returns To Devices On Board Ground Node</a></div>
+      <div class="Body"><a name="1002155">Refer to these steps and </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fother\u002Fpushbutton_debug.48.html#1002193', '');" title="Add Reference Voltage Returns To Devices On Board Ground Node">Figure&nbsp;17</a></span>.</div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1002157">Determine the device pins to which you need to add a reference voltage return. Remember, you can add a return for individual devices or groups of devices. In the example, the return we add to U5 could be used for other devices nearby that are also tested with Connect Check.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002158">Modify the </a><span class="Code">connectcheck</span> file to add the appropriate <span class="Code">reference return</span> override statements using a fictitious node name. Be sure that only one reference return is used at any time. For example:</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002159">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;guard "Vcc", "+5V"</a></div>
+      <div class="Code"><a name="1002160">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reference return "GND"</a></div>
+      <div class="Code"><a name="1002161">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;learn threshold 1000</a></div>
+      <div class="Code"><a name="1002162">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test limit multiplier 0.33</a></div>
+      <div class="Code"><a name="1002163">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;response voltage 0.9</a></div>
+      <div class="Code"><a name="1002164">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stimulus voltage 1.2</a></div>
+      <div class="Code"><a name="1002165">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device "u5"</a></div>
+      <div class="Code"><a name="1002166">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reference return "GND_U5"</a></div>
+      <div class="Code"><a name="1002167">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Override reference return for U5.</a></div>
+      <div class="Code"><a name="1002168">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test pin 1</a></div>
+      <div class="Code"><a name="1002169">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stimulus pin 9, 1839</a></div>
+      <div class="Code"><a name="1002170">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stimulus pin 5, 1568</a></div>
+      <div class="Code"><a name="1002171">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stimulus pin 10, 1382</a></div>
+      <div class="Code"><a name="1002172">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stimulus pin 3, 1283</a></div>
+      <div class="Code"><a name="1002173">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stimulus pin 6, 1189</a></div>
+      <div class="Code"><a name="1002174">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stimulus pin 13, 1009</a></div>
+      <div class="Code"><a name="1002175">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end test</a></div>
+      <div class="Code"><a name="1002176">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1002177">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1002178">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1015452">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end device</a></div>
+      <div class="Code"><a name="1015453">&nbsp;</a></div>
+      <div class="Body_indented"><a name="1015454">Be sure to add the </a><span class="Code">reference return</span> override statement to all affected tests. For example, if U5 and U4 are to use the reference voltage return added to U5, include the same <span class="Code">reference return</span> override statements (same fictitious node name) in those tests also.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002181">Re‑save and compile the </a><span class="Code">connectcheck</span> file to generate a requirements file (<span class="Code">connectcheck.r</span>). For example:</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002182">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resave "connectcheck"</a></div>
+      <div class="Code"><a name="1002183">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compile "connectcheck"</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002184">Run Module Pin Assignment on the </a><span class="Code">connectcheck</span> file. For example:</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002185">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;module pin assignment on "connectcheck"</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002186">Compile the test again to generate an object file (</a><span class="Code">connectcheck.o</span>). For example:</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002187">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compile "connectcheck"</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002188">Use Fixture Consultant to add the necessary probes and wires. Connect Check requires that device pins are used for the reference voltage return exclusively; if a device pin is already wired, relocate the wire to another location on the board ground node.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002189">Modify the fixture as necessary.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002190">Debug the test as needed.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 54pt; white-space: nowrap">Figure 17	</div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1002193">Adding a reference voltage return on the board ground node</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1002281"><img class="Default" src="images/pushbutton_debug.48.1.png" width="515" height="253" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body_indented"><a name="1002283">When Connect Check tests U5, it closes the proper relay to connect U5 (instead of U6) to the mux+ref card.</a></div>
+      <div class="Body_indented"><a name="1002284">Document this modification carefully for anyone making future changes to the test and fixture.</a></div>
+      <div class="Head_4"><a name="1002286">Re‑save and Compile Test Source File</a></div>
+      <div class="Body"><a name="1002288">Each time you change the test source, you need to re‑save and compile the test.</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1002289">To re‑save the test, select </a><span class="k_regular">Save </span>from the <span class="k_regular">File</span> menu.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002290">To compile the test, select </a><span class="k_regular">Compile</span> from the <span class="k_regular">Debug</span> menu.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002291">Enter the compile statement with the appropriate options. Changes that do not require learning will not require any compile options. Changes that require learning will require the appropriate </a><span class="Code">clear values</span> or <span class="Code">clear stimulus</span> options.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1002294">For the syntax of the compile statement, see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FSyntax\u002FCsyn.36.html#', '');" title="compile Syntax for Connect Check">compile Syntax for Connect Check</a></span>.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

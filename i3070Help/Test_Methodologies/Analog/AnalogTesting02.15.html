@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Source Voltage Error and Solution</title>
+    <link rel="StyleSheet" href="css/AnalogTesting02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting02.01.html#">Analog In-Circuit Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting02.14.html#">Solving In-Circuit Measurement Problems</a> &gt; Source Voltage Error and Solution</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1002772">Source Voltage Error and Solution</a></div>
+      <div class="Body"><a name="1002773">When measuring a component on the board under test, the stimulus voltage is applied to the component through the series resistance of relay contacts, system cabling, and fixture wiring. All of these resistances result in voltage drops that prevent the full value of the stimulus voltage from being applied to the component under test. </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting02.14.html#1002523', '');" title="Solving In-Circuit Measurement Problems">Figure&nbsp;2-8</a></span> is a simplified schematic diagram illustrating these impedances.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-9	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1002779">Bus impedances and thermal offsets cause measurement errors</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1002860"><img class="Default" src="images/AnalogTesting02.15.1.png" width="513" height="149" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1002865">In </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting02.15.html#1002779', '');" title="Source Voltage Error and Solution">Figure&nbsp;2-9</a></span>, resistors R<span class="Subscript">S</span> and R<span class="Subscript">I</span> represent the impedances of the S and the I bus, respectively. The voltage drops across these resistances subtract from V<span class="Subscript">S</span> and the remaining voltage is applied across the component under test. This smaller source voltage, V<span class="Subscript">applied</span>, across the device under test, results in less feedback current, I, through the feedback resistor, R<span class="Subscript">ref</span>. With less feedback current, the output voltage, V<span class="Subscript">moa</span>, is also smaller than expected. This causes the measured value of the component under test to be higher than its actual value.</div>
+      <div class="Body"><a name="1002867">Source voltage error can be reduced by sensing the source with the A bus. Sensing the source also requires enhancement (</a><span class="Code">en</span>). When the A bus is connected and the measurement options <span class="Code">sa</span> and <span class="Code">en</span> are specified, the value of the source is measured at the device under test. The measured value, instead of the default value, is used in the formula that determines the value of the device under test. This compensates for the voltage drop across the S bus, for thermal offsets created by the system relays, and for DC offsets in an AC measurement.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1002868">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002869">clear connect s to "R1-1"; a to "R1-1"; i to "R1-2"</a></div>
+      <div class="Code"><a name="1002870">resistor 2k, 1.4, 1.4, wb, sa, en</a></div>
+      <div class="Bottom_line"><a name="1002871">&nbsp;</a></div>
+      <div class="Body"><a name="1002872">Note that the use of the </a><span class="Code">sa</span> option alone does not improve the accuracy of the measurement. The <span class="Code">sa</span> option must be accompanied by the enhancement option, <span class="Code">en</span>.</div>
+      <div class="Body"><a name="1002874">Source voltage error correction can also be improved by sensing the I bus with the B&nbsp;bus. The B bus connection, shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting02.15.html#1002885', '');" title="Source Voltage Error and Solution">Figure&nbsp;2-10</a></span>, moves the virtual ground of the MOA to the component under test. This places the impedance of the I bus in series with the reference resistor, R<span class="Subscript">ref</span>. The inverting (‑) input to the MOA can no longer sense the voltage drop across the I bus. To incorporate the B bus in an in‑circuit test, it must be included in the <span class="Code">clear connect</span> or <span class="Code">connect</span> statement and the option <span class="Code">sb</span> must be specified in the options field of the analog in‑circuit test statement.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1002879">Option </a><span class="Code">sb</span></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002880">&nbsp;&nbsp;clear connect s to "R1-1"; a to "R1-1"; i to "R1-2"; b to "R1-2"</a></div>
+      <div class="Code"><a name="1002881">&nbsp;&nbsp;resistor 2k, 1.4, 1.4, wb, sa, sb, en</a></div>
+      <div class="Bottom_line"><a name="1002882">&nbsp;</a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-10	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1002885">Use of the B Bus (sb) reduces source voltage error</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1003008"><img class="Default" src="images/AnalogTesting02.15.2.png" width="512" height="167" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

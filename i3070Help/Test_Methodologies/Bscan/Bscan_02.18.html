@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Grouped Port Identification</title>
+    <link rel="StyleSheet" href="css/Bscan_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_02.01.html#">IEEE BSDL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_02.10.html#">Components of a BSDL Description</a> &gt; Grouped Port Identification</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1002740">Grouped Port Identification</a></div>
+      <div class="Body"><a name="1002741">The optional &lt;grouped port identification&gt; is used to identify system I/O signals that have the special characteristic of using more than one pin to carry a bit of data and for which the allowed states of the pins are restricted. Typically, these are differential pairs of signals, operating either in the voltage or current domains. </a></div>
+      <div class="Body"><a name="1002742">With differential pairs where one signal is always the complement of the other (a state restriction), there is a Plus pin and a Minus pin. A differential pair may need to be treated as an analog circuit with a single boundary-register cell providing or receiving data. However, due to the prevalence of differential signaling and the fact that digital data is indeed being transmitted, it is desirable to accomplish boundary-scan interconnect testing on each pin of a differential signal pair. The grouped port identification is used to describe such a situation to test generation software.</a></div>
+      <div class="Body"><a name="1002743">Ports must have a &lt;group port identification&gt; when the state restrictions apply during boundary-scan operation. If the ports are restricted during normal system operation but not during boundary-scan operation, then the &lt;grouped port identification&gt; is not needed. Grouped port identification uses the following form:</a></div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-15	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1002744">Grouped Port Identification Syntax</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1009629">&lt;grouped port identification&gt; ::=</a></div>
+      <div class="Code_full"><a name="1009630">&nbsp;&nbsp;&nbsp;&nbsp;attribute PORT_GROUPING of &lt;component name&gt; : entity is &lt;group table string&gt;;</a></div>
+      <div class="Code_full"><a name="1002747">&nbsp;&nbsp;&lt;group table string&gt; ::= " &lt;group table&gt; "</a></div>
+      <div class="Code_full"><a name="1002748">&nbsp;&nbsp;&lt;group table&gt; ::= &lt;twin group entry&gt; {, &lt;twin group entry&gt; }</a></div>
+      <div class="Code_full"><a name="1002749">&nbsp;&nbsp;&lt;twin group entry&gt; ::= &lt;twin group type&gt; ( &lt;twin group list&gt; )</a></div>
+      <div class="Code_full"><a name="1002750">&nbsp;&nbsp;&lt;twin group type&gt; ::= DIFFERENTIAL_VOLTAGE | DIFFERENTIAL_CURRENT</a></div>
+      <div class="Code_full"><a name="1002751">&nbsp;&nbsp;&lt;twin group list&gt; ::= &lt;twin group&gt; {, &lt;twin group&gt;}</a></div>
+      <div class="Code_full"><a name="1002752">&nbsp;&nbsp;&lt;twin group&gt; ::= ( &lt;representative port&gt;, &lt;associated port&gt; )</a></div>
+      <div class="Code_full"><a name="1002753">&nbsp;&nbsp;&lt;representative port&gt; ::= &lt;port ID&gt;</a></div>
+      <div class="Code_full"><a name="1002754">&nbsp;&nbsp;&lt;associated port&gt; ::= &lt;port ID&gt;</a></div>
+      <div class="Bottom_line_full"><a name="1002755">&nbsp;</a></div>
+      <div class="Body"><a name="1002756">The &lt;representative port&gt; pin is to be treated as the positive ( + ) pin of a differential pair. The &lt;associated port&gt; is the negative ( - ) pin of a differential pair.</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_02.18.html#1002762', '');" title="Grouped Port Identification" name="1002759">Example&nbsp;2-16</a></span> includes a &lt;boundary-scan register description&gt; to illustrate certain semantic relationships.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-16	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1002762">Grouped Port Identification Example</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1002763">entity diff is</a></div>
+      <div class="Code_full"><a name="1002764">&nbsp;&nbsp;generic(Physical_Pin_Map:string := "Pack";</a></div>
+      <div class="Code_full"><a name="1002765">&nbsp;</a></div>
+      <div class="Code_full"><a name="1002766">&nbsp;&nbsp;&nbsp;&nbsp;port (CLK:in bit;</a></div>
+      <div class="Code_full"><a name="1002767">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;D_Pos:in bit_vector(1 to 4);</a></div>
+      <div class="Code_full"><a name="1002768">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;D_Neg:in bit_vector(1 to 4);</a></div>
+      <div class="Code_full"><a name="1002769">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Q_Pos:out bit_vector(1 to 4);</a></div>
+      <div class="Code_full"><a name="1002770">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Q_Neg:out bit_vector(1 to 4);</a></div>
+      <div class="Code_full"><a name="1002771">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GND, VCC:Linkage bit; OC_NEG:in bit; TDO:out bit;</a></div>
+      <div class="Code_full"><a name="1002772">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TMS, TDI, TCK:in bit);</a></div>
+      <div class="Code_full"><a name="1002773">&nbsp;</a></div>
+      <div class="Code_full"><a name="1002774">&nbsp;&nbsp;&nbsp;&nbsp;use STD_1149_1_2001.all;&nbsp;&nbsp;-- Get Std 1149.1-2001 attributes/definitions</a></div>
+      <div class="Code_full"><a name="1002775">&nbsp;</a></div>
+      <div class="Code_full"><a name="1002776">&nbsp;&nbsp;&nbsp;&nbsp;attribute PIN_MAP of diff : entity is PHYSICAL_PIN_MAP;</a></div>
+      <div class="Code_full"><a name="1002777">&nbsp;</a></div>
+      <div class="Code_full"><a name="1002778">&nbsp;&nbsp;&nbsp;&nbsp;constant PACK:PIN_MAP_STRING:"CLK:1, " &amp;</a></div>
+      <div class="Code_full"><a name="1002779">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Q_Pos:(2,3,4,5), " &amp;</a></div>
+      <div class="Code_full"><a name="1002780">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Q_Neg:(23,22,21,20)," &amp;</a></div>
+      <div class="Code_full"><a name="1002781">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"D_Pos:(23,22,21,20)," &amp;</a></div>
+      <div class="Code_full"><a name="1002782">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"D_Neg:(19,17,16,15)," &amp;</a></div>
+      <div class="Code_full"><a name="1002783">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"GND:6, VCC:18, OC_NEG:24, TDO:11, TMS:12, TCK:13, TDI:14";</a></div>
+      <div class="Code_full"><a name="1002784">&nbsp;</a></div>
+      <div class="Code_full"><a name="1002785">&nbsp;&nbsp;&nbsp;&nbsp;attribute PORT_GROUPING of diff : entity is</a></div>
+      <div class="Code_full"><a name="1002786">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Differential_Voltage ( (Q_Pos(1), Q_Neg(1)), " &amp;&nbsp;&nbsp;-- voltage signals</a></div>
+      <div class="Code_full"><a name="1002787">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "(Q_Pos(2), Q_Neg(2)), " &amp;</a></div>
+      <div class="Code_full"><a name="1002788">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "(Q_Pos(3), Q_Neg(3)), " &amp;</a></div>
+      <div class="Code_full"><a name="1002789">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "(Q_Pos(4), Q_Neg(4)))," &amp;</a></div>
+      <div class="Code_full"><a name="1002790">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Differential_Current ( (D_Pos(1), D_Neg(1)), " &amp;&nbsp;&nbsp;-- current signals</a></div>
+      <div class="Code_full"><a name="1002791">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "(D_Pos(2), D_Neg(2)), " &amp;</a></div>
+      <div class="Code_full"><a name="1002792">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "(D_Pos(3), D_Neg(3)), " &amp;</a></div>
+      <div class="Code_full"><a name="1002793">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "(D_Pos(4), D_Neg(4))) " ;</a></div>
+      <div class="Code_full"><a name="1002794">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(...some BSDL deleted...)</a></div>
+      <div class="Code_full"><a name="1002795">&nbsp;&nbsp;&nbsp;&nbsp;attribute BOUNDARY_REGISTER of diff : entity is</a></div>
+      <div class="Code_full"><a name="1002796">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- num&nbsp;&nbsp;cell&nbsp;&nbsp;port&nbsp;&nbsp;function&nbsp;&nbsp;safe&nbsp;&nbsp;[ccell disval rslt]</a></div>
+      <div class="Code_full"><a name="1002797">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"9&nbsp;&nbsp;&nbsp;&nbsp;(BC_1,&nbsp;&nbsp;&nbsp;CLK,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;input,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X)," &amp;</a></div>
+      <div class="Code_full"><a name="1002798">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"8&nbsp;&nbsp;&nbsp;&nbsp;(BC_1,&nbsp;&nbsp;&nbsp;OC_NEG,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;input,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X)," &amp;&nbsp;&nbsp;&nbsp;-- Merged Input/Control</a></div>
+      <div class="Code_full"><a name="1002799">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"8&nbsp;&nbsp;&nbsp;&nbsp;(BC_1,&nbsp;&nbsp;&nbsp;*,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CONTROL)," &amp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- Merged Input/Control</a></div>
+      <div class="Code_full"><a name="1002800">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"7&nbsp;&nbsp;&nbsp;&nbsp;(BC_1,&nbsp;&nbsp;&nbsp;D_Pos(1),&nbsp;&nbsp;&nbsp;input,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X)," &amp;</a></div>
+      <div class="Code_full"><a name="1002801">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"6&nbsp;&nbsp;&nbsp;&nbsp;(BC_1,&nbsp;&nbsp;&nbsp;D_Pos(2),&nbsp;&nbsp;&nbsp;input,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X)," &amp;</a></div>
+      <div class="Code_full"><a name="1002802">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"5&nbsp;&nbsp;&nbsp;&nbsp;(BC_1,&nbsp;&nbsp;&nbsp;D_Pos(3),&nbsp;&nbsp;&nbsp;input,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X)," &amp;</a></div>
+      <div class="Code_full"><a name="1002803">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"4&nbsp;&nbsp;&nbsp;&nbsp;(BC_1,&nbsp;&nbsp;&nbsp;D_Pos(4),&nbsp;&nbsp;&nbsp;input,)&nbsp;&nbsp;&nbsp;&nbsp;X)." &amp;</a></div>
+      <div class="Code_full"><a name="1002804">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"3&nbsp;&nbsp;&nbsp;&nbsp;(BC_1,&nbsp;&nbsp;&nbsp;Q_Pos(1),&nbsp;&nbsp;&nbsp;output3,&nbsp;&nbsp;&nbsp;X,&nbsp;&nbsp;8,&nbsp;&nbsp;1,&nbsp;&nbsp;Z)," &amp;</a></div>
+      <div class="Code_full"><a name="1002805">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"2&nbsp;&nbsp;&nbsp;&nbsp;(BC_1,&nbsp;&nbsp;&nbsp;Q_Pos(2),&nbsp;&nbsp;&nbsp;output3,&nbsp;&nbsp;&nbsp;X,&nbsp;&nbsp;8,&nbsp;&nbsp;1,&nbsp;&nbsp;Z)," &amp;</a></div>
+      <div class="Code_full"><a name="1002806">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"1&nbsp;&nbsp;&nbsp;&nbsp;(BC_1,&nbsp;&nbsp;&nbsp;Q_Pos(3),&nbsp;&nbsp;&nbsp;output3,&nbsp;&nbsp;&nbsp;X,&nbsp;&nbsp;8,&nbsp;&nbsp;1,&nbsp;&nbsp;Z)," &amp;</a></div>
+      <div class="Code_full"><a name="1002807">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"0&nbsp;&nbsp;&nbsp;&nbsp;(BC_1,&nbsp;&nbsp;&nbsp;Q_Pos(4),&nbsp;&nbsp;&nbsp;output3,&nbsp;&nbsp;&nbsp;X,&nbsp;&nbsp;8,&nbsp;&nbsp;1,&nbsp;&nbsp;Z)";</a></div>
+      <div class="Code_full"><a name="1002808">&nbsp;&nbsp;&nbsp;&nbsp;end diff:</a></div>
+      <div class="Bottom_line_full"><a name="1002809">&nbsp;</a></div>
+      <div class="Body"><a name="1002810">This BSDL description describes four pairs of voltage differential pins and four pairs of current differential pins. Any &lt;port ID&gt; used in a &lt;grouped port identification&gt; must have been declared in the &lt;logical port description&gt; statement and name a signal of a non-linkage type.</a></div>
+      <div class="Body"><a name="1002811">Note the following:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002812">If a &lt;port ID&gt; is a &lt;subscripted port name&gt;, the &lt;subscript&gt; has to lie within the range specified for the relevant port’s bit_vector.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002813">Any &lt;port ID&gt; appearing as a &lt;representative port&gt; has to also appear as a &lt;port ID&gt; in a &lt;cell spec&gt; in the subsequent &lt;boundary-scan register description&gt;.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002814">Any &lt;port ID&gt; appearing as an &lt;associated port&gt; must not appear as a &lt;port ID&gt; in a &lt;cell spec&gt; in the subsequent &lt;boundary-scan register description&gt;.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002815">The two ports listed in a &lt;twin group&gt; have to have the same pin type.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002816">Any &lt;port ID&gt; appearing in a &lt;twin group&gt; must be a &lt;subscripted port name&gt;, or a &lt;port name&gt; defined in a &lt;logical port description&gt; statement with corresponding &lt;port dimension&gt; equal to bit.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1002817">Copyright © 2001 IEEE All rights reserved.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>How Specific Devices are Addressed</title>
+    <link rel="StyleSheet" href="css/Using_GPIB.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Using_GPIB.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Section_InstrControl.html#">Instrument Control</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Using_GPIB.01.html#">Using the GP Interface Bus</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Using_GPIB.04.html#">Addressing the Bus and Bus Devices</a> &gt; How Specific Devices are Addressed</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="999967">How Specific Devices are Addressed</a></div>
+      <div class="Body"><a name="999968">The syntax of an GPIB bus address, shown below, includes two levels of bus addressing: the complete bus, and an individual device on the bus. Be aware that not all GPIB statements can address both levels.</a></div>
+      <div class="Head_4"><a name="999969">Syntax</a></div>
+      <div class="Code"><a name="999970">&lt;GPIB&gt;</a></div>
+      <div class="Code"><a name="999971">&lt;GPIB device&gt;</a></div>
+      <div class="Code"><a name="999972">&nbsp;&nbsp;&nbsp;&lt;GPIB&gt; and &lt;GPIB device&gt; can be:</a></div>
+      <div class="Code"><a name="999973">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt;</a></div>
+      <div class="Code"><a name="999974">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@&lt;name&gt;</a></div>
+      <div class="Code"><a name="999975">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="999976">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;name&gt; is a &lt;label&gt;</a></div>
+      <div class="Head_4"><a name="999977">Parameters</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="Code"><a name="999978">&lt;GPIB&gt;</a></span> addresses an entire bus. The file name is <span class="Code">$AgilentICT_ROOT/dev/hpibx</span>, where <span class="Code">x</span> is the number of the bus.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="Code"><a name="999982">&lt;GPIB device&gt;</a></span> is the file name to address a specific device on a bus. When a device is addressed, the following sequence of commands is sent on the bus:</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="999983">Unlisten the GPIB.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="999984">Address system controller to listen or talk.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="999985">Address device to talk or listen.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="999986">&nbsp;</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="999987">Example of addressing specific devices</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="999988">&nbsp;&nbsp;&nbsp;clear btgetenv$("AgilentICT_ROOT") &amp; "/dev/hpib7"</a></div>
+      <div class="Code"><a name="999989">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Clears GPIB bus #1</a></div>
+      <div class="Code"><a name="999990">&nbsp;&nbsp;&nbsp;msi btgetenv$("AgilentICT_ROOT") &amp; "/dev"</a></div>
+      <div class="Code"><a name="999991">&nbsp;&nbsp;&nbsp;assign @DVM to "dvm1"&nbsp;&nbsp;&nbsp;&nbsp;! Assigns @&lt;name&gt; to DVM on bus #1</a></div>
+      <div class="Code"><a name="999992">&nbsp;&nbsp;&nbsp;remote @DVM</a></div>
+      <div class="Code"><a name="999993">&nbsp;&nbsp;&nbsp;trigger @DVM | enter @DVM; Voltage</a></div>
+      <div class="Bottom_line"><a name="999994">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

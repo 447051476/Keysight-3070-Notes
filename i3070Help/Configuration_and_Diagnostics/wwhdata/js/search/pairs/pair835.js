@@ -1,0 +1,19 @@
+function FileData_Pairs(x)
+{
+x.t("refer","test");
+x.t("pin","card");
+x.t("card","tests");
+x.t("test","14021");
+x.t("test","14041");
+x.t("relays","refer");
+x.t("relays","test");
+x.t("tests","relays");
+x.t("14021","14041");
+x.t("14041","test");
+x.t("14041","diagnostics");
+x.t("14041","submux");
+x.t("diagnostics","hybrid-144");
+x.t("non-multiplexed","pin");
+x.t("submux","relays");
+x.t("hybrid-144","non-multiplexed");
+}

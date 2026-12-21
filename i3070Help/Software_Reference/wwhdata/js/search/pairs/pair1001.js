@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("intended","entered");
+x.t("cross","checked");
+x.t("bcf","uses");
+x.t("uses","cross");
+x.t("formats","board");
+x.t("crosschecked","i3070");
+x.t("file","board");
+x.t("file","structure");
+x.t("list","record");
+x.t("test","software");
+x.t("entered","manually");
+x.t("record","devices");
+x.t("software","intended");
+x.t("board","file");
+x.t("data","formats");
+x.t("i3070","in-circuit");
+x.t("in-circuit","test");
+x.t("structure","cross");
+x.t("checked","devices");
+x.t("devices","cross");
+x.t("devices","bcf");
+x.t("devices","crosschecked");
+x.t("devices","list");
+x.t("devices","data");
+}

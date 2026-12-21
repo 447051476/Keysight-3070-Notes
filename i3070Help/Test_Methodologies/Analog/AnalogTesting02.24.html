@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Failure and Parallel-Device Reporting</title>
+    <link rel="StyleSheet" href="css/AnalogTesting02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting02.01.html#">Analog In-Circuit Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting02.20.html#">Analog Test Blocks</a> &gt; Failure and Parallel-Device Reporting</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1004063">Failure and Parallel-Device Reporting</a></div>
+      <div class="Body"><a name="1004066">You can specify a failure message from within the test block with the </a><span class="Code">on failure</span> loop. If your <span class="Code">on failure</span> statement is on one line, you do not need the <span class="Code">end on failure</span>; if your<span class="Code"> on failure</span> statement requires more than one line, you must use the <span class="Code">end on failure</span> statement. The i3070 In-Circuit Test Software places the contents of the failure message field into a <span class="Code">report</span> statement in the analog test block. The software also adds a <span class="Code">parallel devices</span> report, if the device under test has devices in parallel. </div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-16	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004073">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1004074">Test block with failure report:</a></div>
+      <div class="Code"><a name="1004075">on failure report "PART NUM:1145-0916;LOCATION:L2"</a></div>
+      <div class="Code"><a name="1004076">clear connect s to "R1-1"; i to "R1-2"</a></div>
+      <div class="Code"><a name="1004077">resistor 10K, 1.4, 1.4, re5, wb</a></div>
+      <div class="Body"><a name="1004078">Test block with failure and parallel devices report:</a></div>
+      <div class="Code"><a name="1004079">on failure</a></div>
+      <div class="Code"><a name="1004080">&nbsp;&nbsp;report "PART NUM: 1145-0916; LOCATION: L2"</a></div>
+      <div class="Code"><a name="1004081">&nbsp;&nbsp;report parallel devices</a></div>
+      <div class="Code"><a name="1004082">end on failure</a></div>
+      <div class="Code"><a name="1004083">clear connect s to "R1-1"; i to "R1-2"</a></div>
+      <div class="Code"><a name="1004084">resistor 10K, 1.4, 1.4, re5, wb</a></div>
+      <div class="Bottom_line"><a name="1004085">&nbsp;</a></div>
+      <div class="Body"><a name="1004086">Notice that the one-line </a><span class="Code">on failure</span> statement does not use the <span class="Code">end on failure</span> statement. You can have one or more <span class="Code">print</span> and <span class="Code">report</span> statements, each one cancels the previous one. This is also true for <span class="Code">on failure</span> loops.</div>
+      <div class="Head_4"><a name="1004087">Exiting the Test on a Failure</a></div>
+      <div class="Body"><a name="1004088">Sometimes a test block contains more than one measurement, and each one depends on the results of the one before it. In this case, if the first measurement fails, all following measurements also fail. You can use the </a><span class="Code">exit test</span> statement to exit the test block after the first measurement that fails. This avoids executing all following measurements. Consider <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting02.24.html#1004094', '');" title="Failure and Parallel-Device Reporting">Example&nbsp;2-17</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-17	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004094">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004095">&nbsp;&nbsp;&nbsp;&nbsp;on failure</a></div>
+      <div class="Code"><a name="1004096">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report "Device failed."</a></div>
+      <div class="Code"><a name="1004097">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit test</a></div>
+      <div class="Code"><a name="1004098">&nbsp;&nbsp;&nbsp;&nbsp;end on failure</a></div>
+      <div class="Code"><a name="1004099">clear connect s to "Node_1"; i to "Node_2"</a></div>
+      <div class="Code"><a name="1004100">resistor "Div_1", 5k, 13.2, 12.5, wb, R</a></div>
+      <div class="Code"><a name="1004101">clear connect s to "Node_2"; i to "Node_3"</a></div>
+      <div class="Code"><a name="1004102">resistor "Div_2", 10k-R, 26.3, 24.4, wb, ed</a></div>
+      <div class="Bottom_line"><a name="1004103">&nbsp;</a></div>
+      <div class="Body"><a name="1004104">The second measurement uses the value of R from the first measurement. If the first measurement fails, the second one also fails. In this example the test exits after the first failure. Use the </a><span class="Code">off failure</span> statement to disable an <span class="Code">on failure</span> loop.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

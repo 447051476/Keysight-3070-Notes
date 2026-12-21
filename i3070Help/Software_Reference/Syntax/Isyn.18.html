@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>include (SAFEGUARD)</title>
+    <link rel="StyleSheet" href="css/Isyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Isyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Isyn.01.html#">I</a> &gt; include (SAFEGUARD)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000698">include (SAFEGUARD)</a></div>
+      <div class="Syntax_title"><a name="1000699">Title: INCLUDE STATEMENTS FROM ANOTHER FILE WHILE COMPILING</a></div>
+      <div class="Body"><a name="1000700">The </a><span class="Code">include</span> function is used in a SAFEGUARD file to reference another file. The function instructs the compiler to read the code from that other file and treat it as if it were a part of the original file.</div>
+      <div class="Body"><a name="1000701">A file can contain any number of </a><span class="Code">include</span> statements. <span class="Code">include</span> files can be nested up to 9 deep.</div>
+      <div class="Head_4"><a name="1000702">Syntax</a></div>
+      <div class="Code"><a name="1000703">&nbsp;&nbsp;include &lt;file id&gt; </a></div>
+      <div class="Code"><a name="1000704">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt; is a &lt;string constant&gt; </a></div>
+      <div class="Head_4"><a name="1000713">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 93.59928pt">
+            <div class="Body"><a name="1000707">&lt;file id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 388.79928pt">
+            <div class="Body"><a name="1000709">The identifier of the SAFEGUARD file to be included. (Except for file ids that start at the root,) the include assumes that the file id is specified with respect to the current directory. If it then cannot find the file, the include assumes that the file id is specified with respect to directory </a><span class="Code">$AgilentICT_ROOT/standard/safeguard</span> (that directory contains all of the parameter files for the standard libraries).</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000714">Examples</a></div>
+      <div class="Code"><a name="1000715">&nbsp;&nbsp;! Safeguard file for custom library "my_lib"</a></div>
+      <div class="Code"><a name="1000716">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;parameters "my devices"</a></div>
+      <div class="Code"><a name="1000717">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;package ceramic</a></div>
+      <div class="Code"><a name="1000718">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end parameters</a></div>
+      <div class="Code"><a name="1000719">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;include "my_parameters"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! in directory "my_lib"</a></div>
+      <div class="Code"><a name="1000720">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;include "standard_ttl"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! in directory "</a><span class="Code">$AgilentICT_ROOT</span>/standard/safeguard"</div>
+      <div class="Code"><a name="1000724">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use parameters "my devices" for "my_74wb99"</a></div>
+      <div class="Code"><a name="1000725">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use parameters "standard_ttl" for "my_counter"</a></div>
+      <div class="Code"><a name="1000726">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use parameters "my_parameters" for "my_adder"</a></div>
+      <div class="Head_4"><a name="1000727">General Information</a></div>
+      <div class="Body"><a name="1000728">The safeguard files in the standard libraries </a><span class="Code">include</span> all of their parameter blocks from files in directory <span class="Code">$AgilentICT_ROOT/standard/safeguard</span>. If you wish, you can <span class="Code">include</span> the same blocks in your custom libraries, as shown in the example above.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

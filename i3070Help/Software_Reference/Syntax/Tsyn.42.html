@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>timeout (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Tsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Tsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Tsyn.01.html#">T</a> &gt; timeout (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001329">timeout (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1001330">Title: DEVICE TIMEOUT</a></div>
+      <div class="Body"><a name="1001331">The </a><span class="Code">timeout</span> statement sets a timeout for the specified device (which must be associated with an @&lt;name&gt; by an <span class="Code">assign to</span> statement). Note that this does not affect the timeout of digital tests.</div>
+      <div class="Body"><a name="1001332">The effect of this statement is to set the maximum time limit for a peripheral device to respond after receiving a command from a system controller. For example, consider the following situation:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001333">The system controller instructs the ASRU Card to take a measurement and return the results via a </a><span class="Code">measure</span> statement.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001334">Due to an optional </a><span class="Code">wait</span> parameter included in an associated <span class="Code">detector</span> statement, the measurement takes longer than the timeout value currently specified for the ASRU Card’s GPIB bus.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1001335">In the above situation an GPIB timeout error would occur. The problem can be corrected by increasing the timeout to a value large enough to allow the measurement to complete.</a></div>
+      <div class="Body"><a name="1001336">Once a timeout value is set for a device or bus, it remains in effect until another </a><span class="Code">timeout</span> statement is executed for that bus or device. Timeouts are independent of logging out.</div>
+      <div class="Head_4"><a name="1001337">Syntax</a></div>
+      <div class="Code"><a name="1001338">&nbsp;&nbsp;timeout @&lt;name&gt;,&lt;seconds&gt;</a></div>
+      <div class="Code"><a name="1001339">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;name&gt; is a &lt;label&gt;</a></div>
+      <div class="Code"><a name="1001340">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;seconds&gt; is a &lt;numeric expression&gt;</a></div>
+      <div class="Head_4"><a name="1001351">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 100.79928pt">
+            <div class="Body"><a name="1001343">@&lt;name&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 381.59928pt">
+            <div class="Body"><a name="1001345">A label that is associated with a device file identifier using the </a><span class="Code">assign to</span> statement. The @&lt;name&gt; can be associated with any device in the <span class="Code">/dev</span> directory.</div>
+            <div class="Body"><a name="1001346">When a timeout is set for either an GPIB bus or an GPIB device, that timeout is inclusive for the bus and all devices on that bus.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001348">&lt;seconds&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001350">The timeout in seconds, which must be in the range 0.01 seconds to 2000&nbsp;seconds.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001352">Example</a></div>
+      <div class="Body"><a name="1001353">Shortcut Method:</a></div>
+      <div class="Code"><a name="1001354">&nbsp;&nbsp;assign @Auto to "/dev/hpib1"</a></div>
+      <div class="Code"><a name="1001355">&nbsp;&nbsp;timeout @Auto, 1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Sets a 1 second timeout</a></div>
+      <div class="Code"><a name="1001356">&nbsp;&nbsp;Time = 150m | timeout @Auto, Time</a></div>
+      <div class="Body"><a name="1001357">Absolute Path Method:</a></div>
+      <div class="Code"><a name="1001360">&nbsp;&nbsp;Bus$ = btgetenv$("AgilentICT_ROOT")</a></div>
+      <div class="Code"><a name="1001362">&nbsp;&nbsp;assign @Auto to Bus$&amp;"/dev/hpib1"</a></div>
+      <div class="Code"><a name="1001363">&nbsp;&nbsp;timeout @Auto, 1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Sets a 1 second timeout</a></div>
+      <div class="Code"><a name="1001364">&nbsp;&nbsp;Time = 150m | timeout @Auto, Time</a></div>
+      <div class="Head_4"><a name="1001365">General Information</a></div>
+      <div class="Body"><a name="1001366">Default time-outs are automatically set when a device or bus is installed in the </a><span class="Code">/dev</span> directory. <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FSyntax\u002FTsyn.42.html#1001373', '');" title="timeout (BT-Basic)">Table&nbsp;T-1</a></span> lists the default timeout values for all devices and buses in the <span class="Code">/dev</span> directory that are affected by the <span class="Code">timeout</span> statement.</div>
+      <table class="Ruled_with_title" style="text-align: left; width: 270pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table T-1	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1001373">Default timeout</a></div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1001377">Device Type</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1001379">Default Timeout Value</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1001381">testhead</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1001383">4 seconds</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1001385">all other types</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1001387">5 seconds</a></div>
+          </td>
+        </tr>
+      </table>
+      <table class="Note" style="text-align: left; width: 467.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: none; border-bottom-style: none; border-bottom-width: 0.0pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1001394"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="border-bottom-color: none; border-bottom-style: none; border-bottom-width: 0.0pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1001396">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 385.19856pt">
+            <div class="Note_text"><a name="1001398">These examples assume the dev file </a><span class="Code">hpib1</span> contains the SICL interface name <span class="Code">hpib7</span>.</div>
+          </td>
+        </tr>
+      </table>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

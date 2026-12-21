@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Debug and Dynamic Vectors</title>
+    <link rel="StyleSheet" href="css/FlashProg_8validate.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FlashProg_8validate.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="FlashProgramming_toc.html#">Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_8validate.01.html#">Validating Tests for Production</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_8validate.04.html#">Using Generated Flash Tests to Set Up OBP</a> &gt; Debug and Dynamic Vectors</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1003861">Debug and Dynamic Vectors</a></div>
+      <div class="Body"><a name="1003862">Do not use debug on fully expanded tests, unless absolutely necessary. However, if it is necessary to evaluate a failure high in data memory, there are new listing features available. The compiler list option now generates the starting and ending vector for each segment. The compiler pads the end of the debugable version of the test with extra NOP or P vectors to avoid confusing displays at the end of segments. These extra vectors are not included in the compiler list information.</a></div>
+      <div class="Body"><a name="1003863">In the rare case when segmented tests require debugging, the graphics display may not always be accurate. The vector content will be as expected, but the count will be off by a number of vectors and the source code will not track properly. It is easier to find a recognizable address and data, then count from that known point to evaluate the problem.</a></div>
+      <div class="Body"><a name="1003864">If errors are encountered with the program test, debugging may be required. Generally, it is easier and most effective to debug non-segmented tests. The multiple vectors that make up the expanded dynamic vector can readily be seen in debug. The order of the vector build-up is determined by the order of the drive statements in the execution statement. The control lines, however, will always be asserted in the last vector. </a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_8validate.25.html#1003873', '');" title="Debug and Dynamic Vectors" name="1003867">Figure&nbsp;8-8</a></span> and <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_8validate.25.html#1003880', '');" title="Debug and Dynamic Vectors">Figure&nbsp;8-9</a></span> show a Flash70 test and a Flash test, respectively. Observe the 4 vectors that make up the dynamic vector on the Flash70 test. First the high order address pins change, second the lower 9 address pins change, followed by the high order data, and finally the low order data and control lines (not shown).</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 8-8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1003873">Debug display of a Flash70 test</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1003877"><img class="Default" src="images/DA.GIF" width="474" height="237" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 8-9	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1003880">Debug display of a standard flash test</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1003884"><img class="Default" src="images/Dnoal.gif" width="474" height="237" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1003886">Debug can be a useful tool for Flash70 tests, but be aware of some anomalies. The debugger was developed for standard digital tests. With the special timing of the dynamic vectors, modifications to timing within debug are of limited value. If the vector cycle is changed, all vectors, including those making up the dynamic vector will be changed. Some of the timing within the dynamic vector will adjust to an indeterminate state. If the timing is changed, the only way to return to the original state is by updating the debug session. Modifications of timing do have some limited value, but they need to be followed up by direct modifications and recompilation of the original test. If debug modifications of the vector cycle or receive delay result in a working test, there are two possibilities. Perhaps the vector cycle of the ordinary vectors is too short or perhaps the dynamic vectors do not create a valid data cycle. Try modifying the vector cycle in the test and recompiling. Re-execute the test. If the test continues to fail, try turning off the dynamic vectors. Recompile and execute. This process may help you find the cause of the failure.</a></div>
+      <div class="Body"><a name="1003887">In addition, not all of these new flash compiler features are supported in debug. For example, when debug is attempted within a segmented test and the test runs out of data, it will use the end of data setting to program until a segment is completed. Any unnecessary segments are not executed in the BT-Basic execution statement. However, in the debugger, all segments are executed even when no data is available. Do not expect segmented tests to stop segment execution once the end of data is reached. All other aspects of the test execute as expected. The </a><span class="Code">end of data address</span> continues to be executed until all repeats are completed. When the test is working properly, recompile the final test without the debug option. This results in the fastest possible test. For instance, Throughput Multiplier tests will not operate in parallel when compiled in debug.</div>
+      <div class="Body"><a name="1003888">An artifact of the single failure message of the flash functionality is that the </a><span class="Code">display next failure</span> will result in a pass test. The failing vectors will be shown in the debug display window. Paging through the window can show subsequent failures. </div>
+      <div class="Head_4"><a name="1003889">Test Programs Fine on One Tester, but Fails Intermittently on Another (Transportability)</a></div>
+      <div class="Body"><a name="1003892">Transportability of the i3070 ICT system is high. Generally, all working tests and test plans may be moved across the room, or across the world, with little change in behavior. Occasionally, however, a test will behave differently on different systems. For digital tests, this would most likely be due to the behavior of other digital devices on the board. The main difference between various hybrid cards available in the system is the leakage current supplied during a “z” state. Older hybrid cards have more leakage current, so have the greatest impact on the board under test. Later hybrid cards have lower leakage current. If a test depends on the behavior of other devices on the board, the transportability of the digital test will most often be affected. It is unacceptable to write a digital test in such a way that it depends on the behavior of another part. All connected parts should be disabled or inactive. </a></div>
+      <div class="Body"><a name="1003894">This requirement applies to normal digital test strategies, not just flash technology. </a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

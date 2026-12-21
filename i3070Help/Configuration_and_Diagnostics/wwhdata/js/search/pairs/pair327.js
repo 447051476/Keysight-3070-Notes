@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("detector","test");
+x.t("detector","noise");
+x.t("integration","time");
+x.t("time","subtests");
+x.t("card","tests");
+x.t("check","range");
+x.t("test","2062");
+x.t("range","long");
+x.t("subtests","check");
+x.t("tests","detector");
+x.t("2062","detector");
+x.t("2062","test");
+x.t("2062","diagnostics");
+x.t("dethi","detlo");
+x.t("long","integration");
+x.t("noise","dethi");
+x.t("asru","card");
+x.t("readings","taken");
+x.t("taken","range");
+x.t("diagnostics","asru");
+x.t("detlo","grounded");
+x.t("grounded","readings");
+}

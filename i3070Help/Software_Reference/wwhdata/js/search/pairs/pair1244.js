@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("hardware","connect");
+x.t("testplan","control");
+x.t("user","functions");
+x.t("bt-basic","additional");
+x.t("test","environment");
+x.t("modifying","testplan");
+x.t("controlling","instruments");
+x.t("instruments","controlling");
+x.t("instruments","calling");
+x.t("instruments","board");
+x.t("instruments","instrument");
+x.t("functions","bt-basic");
+x.t("control","controlling");
+x.t("control","instruments");
+x.t("calling","user");
+x.t("environment","hardware");
+x.t("board","test");
+x.t("additional","information");
+x.t("instrument","control");
+x.t("instrument","server");
+x.t("connect","instruments");
+x.t("server","modifying");
+}

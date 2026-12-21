@@ -1,0 +1,20 @@
+function FileData_Pairs(x)
+{
+x.t("within","wirelist");
+x.t("statement","terminates");
+x.t("formats","wirelist");
+x.t("block","within");
+x.t("file","wirelist");
+x.t("test","block");
+x.t("device","statement");
+x.t("device","block");
+x.t("device","end");
+x.t("device","data");
+x.t("syntax","end");
+x.t("end","device");
+x.t("terminates","device");
+x.t("data","formats");
+x.t("wirelist","file");
+x.t("wirelist","test");
+x.t("wirelist","syntax");
+}

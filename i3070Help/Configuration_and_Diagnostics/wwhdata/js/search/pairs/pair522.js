@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("pin","card");
+x.t("card","tests");
+x.t("card","driver");
+x.t("double-density","card");
+x.t("test","test");
+x.t("test","3600");
+x.t("test","3601");
+x.t("tests","driver");
+x.t("overvoltage","test");
+x.t("3600","series");
+x.t("3601","double-density");
+x.t("3601","test");
+x.t("3601","diagnostics");
+x.t("diagnostics","hybridplus");
+x.t("hybridplus","analogplus");
+x.t("analogplus","pin");
+x.t("series","double-density");
+x.t("driver","test");
+x.t("driver","overvoltage");
+}

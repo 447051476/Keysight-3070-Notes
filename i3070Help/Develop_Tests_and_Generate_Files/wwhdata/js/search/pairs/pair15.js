@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("objectives","configuration");
+x.t("start","board");
+x.t("tests","unmux");
+x.t("completing","configuration");
+x.t("target","configuration");
+x.t("fixture","configuration");
+x.t("developing","tests");
+x.t("unmux","platform");
+x.t("configuration","fixture");
+x.t("configuration","board");
+x.t("configuration","phase");
+x.t("board","configuration");
+x.t("board","development");
+x.t("platform","completing");
+x.t("phase","objectives");
+x.t("phase","start");
+x.t("phase","completing");
+x.t("phase","developing");
+x.t("development","target");
+}

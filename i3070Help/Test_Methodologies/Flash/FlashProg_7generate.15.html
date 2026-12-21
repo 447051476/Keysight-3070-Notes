@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Modifying the Testplan</title>
+    <link rel="StyleSheet" href="css/FlashProg_7generate.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FlashProg_7generate.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="FlashProgramming_toc.html#">Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_7generate.01.html#">Generating Flash Digital Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_7generate.11.html#">Steps to Developing Flash Digital Tests </a> &gt; Modifying the Testplan</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1003783">Modifying the Testplan</a></div>
+      <div class="Body"><a name="1003784">The software generates the testplan file. The testplan is comprised of a testmain that controls the testing of the board, and subroutines that contain the statements to execute the device tests.</a></div>
+      <div class="Body"><a name="1003785">Although the testplan contains the flash subroutines necessary to run the proper sequence of test steps, you must modify the testplan slightly for flash programming. </a></div>
+      <div class="Body"><a name="1003786">Specifically, flash programming should be the last step in your in-circuit testing process. It is important to comment out flash-specific commands in the digital test, then be sure the steps run as part of the flash subroutine.</a></div>
+      <div class="Head_4"><a name="1003787">Testplan with no power supply changes needed</a></div>
+      <div class="Body"><a name="1003788">For a standard testplan, with no power supply changes needed for erasing or programming the device, perform the following tasks.</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1003789">In </a><span class="Code">sub Set_Custom_Options</span> set the following: </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003790">&nbsp;&nbsp;&nbsp;Programming = Flash </a></div>
+      <div class="Code"><a name="1003791">&nbsp;&nbsp;&nbsp;! Choose {Flash, No_program}</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003792">In </a><span class="Code">sub Test_Sections</span> for each device to be programmed, add the following:</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003793">&nbsp;&nbsp;&nbsp;call Program_Flash ("uxx")</a></div>
+      <div class="Body_indented"><a name="1003794">where </a><span class="Code">uxx</span> is the name of the device to program</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003795">In </a><span class="Code">sub Digital_Tests</span>, comment the following tests related to Flash: <span class="Code">*id</span>, <span class="Code">*crc</span>, <span class="Code">*blank</span>, <span class="Code">*program</span>, and <span class="Code">*verify</span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4"><a name="1003796">Testplan requiring power supply changes</a></div>
+      <div class="Body"><a name="1003797">For a testplan in which power supply changes are needed for erasing or programming the device, perform the following additional tasks. (The id test can be run during digital testing.)</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1003798">In </a><span class="Code">sub Set_Custom_Options</span> set: </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003799">&nbsp;&nbsp;&nbsp;Programming = Flash </a></div>
+      <div class="Code"><a name="1003800">&nbsp;&nbsp;&nbsp;! Choose {Flash, No_program}</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003801">In </a><span class="Code">sub Test_Sections</span> for each device to be programmed add:</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003802">&nbsp;&nbsp;&nbsp;call Program_Flash ("uxx")</a></div>
+      <div class="Body_indented"><a name="1003803">where </a><span class="Code">uxx</span> is the name of the device to program</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003804">In </a><span class="Code">sub Digital_Tests</span>, comment the following tests related to Flash: <span class="Code">*id</span>, <span class="Code">*crc</span>, <span class="Code">*blank</span>, <span class="Code">*program</span>, and <span class="Code">*verify</span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003805">Create </a><span class="Code">sub Setup_Power_Supplies_Program</span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003806">In </a><span class="Code">sub Program_Flash</span>, uncomment the call to setup the power supplies:</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003807">&nbsp;&nbsp;&nbsp;call Setup_Power_Supplies_Program</a></div>
+      <div class="Code"><a name="1003808">&nbsp;&nbsp;&nbsp;! Add any necessary programming voltages</a></div>
+      <div class="Code"><a name="1003809">&nbsp;&nbsp;&nbsp;! to a new subroutine, then cleanup.</a></div>
+      <div class="Code"><a name="1003810">&nbsp;</a></div>
+      <div class="Code"><a name="1003811">&nbsp;&nbsp;&nbsp;call Setup_Power_Supplies</a></div>
+      <div class="Code"><a name="1003812">&nbsp;&nbsp;&nbsp;! Return to normal voltages.</a></div>
+      <div class="Code"><a name="1003813">&nbsp;&nbsp;&nbsp;if dutfailed </a></div>
+      <div class="Code"><a name="1003814">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print "Power supplies limited"</a></div>
+      <div class="Code"><a name="1003815">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call Cleanup_Flash</a></div>
+      <div class="Code"><a name="1003816">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;subexit</a></div>
+      <div class="Code"><a name="1003817">&nbsp;&nbsp;&nbsp;end if</a></div>
+      <div class="Code"><a name="1003818">&nbsp;</a></div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1003824"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1003826">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1003828">Specific instructions for this can vary from part to part. Be sure to read the instructions, which are described within the BT-Basic </a><span class="Code">testmain</span> or <span class="Code">testplan</span> above the <span class="Code">sub Program_Flash</span>. </div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1003830">Other Testplan Considerations</a></div>
+      <div class="Body"><a name="1003831">Some of the following board considerations must also be addressed in the testplan and testmain file:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003832">Cycle power between digital test and flash to put volatile FPGA back to three-state mode.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003833">All programmable logic, other than the flash should be programmed after the flash so that the devices will be three-stated during flash programming time.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003834">Power supply setup should have an additional copy that increases the V</a><span class="Subscript">PP</span> power supply.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003835">Non-blank status results in the erasure of all parts on the same write out execution (rework boards reprogram) unless the user modifies this operation.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003836">Make sure the cluster is in the board at onset if parallel programming is an option.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

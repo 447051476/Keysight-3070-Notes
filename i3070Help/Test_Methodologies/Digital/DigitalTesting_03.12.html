@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>DUT Clock</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.06.html#">System Clocks</a> &gt; DUT Clock</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1003871">DUT Clock</a></div>
+      <div class="Body"><a name="1003874">The DUT clock signal is used to send a continuous stream of clock pulses to the board under test. As shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.12.html#1003895', '');" title="DUT Clock">Figure&nbsp;3-5</a></span>, the DUT clock is a square wave derived from an internal clock in the testhead. If you require a DUT clock signal to be sent to the board under test, and, at the same time, you can use an external clock to synchronize the reference clock, then you need only one module in the testhead — at least, for clocking purposes. If, however, you need the DUT clock signal but intend to synchronize the reference clock to an internal clock, then there must be at least two modules in the testhead.</div>
+      <div class="Body"><a name="1003878">The DUT clock is independent of other timing in the test. It starts running when the VCL test starts and continues to run throughout the entire test, including during a pause (the </a><span class="Code">pause</span> statement). A clock to the board under test can be used for various purposes, such as simulating a clock line from the system in which the board under test is to be finally installed.</div>
+      <div class="Body"><a name="1003879">Two statements are associated with the definition of a DUT clock: </a></div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1003881">dut clock period</a></span> (Timing)</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1003882">inputs formatted clock</a></span> (Declaration)</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1003883">Because there is no Timing section in a vector cycle/receive delay test, the </a><span class="Code">dut clock period</span> statement can be placed in the Declaration section.</div>
+      <div class="Body"><a name="1003884">The </a><span class="Code">inputs formatted clock</span> statement is used only if a DUT clock is required. The statement declares which pin to the device or board under test will be driven by a DUT clock. A VCL test can have only one DUT clock. The example shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.12.html#1003895', '');" title="DUT Clock">Figure&nbsp;3-5</a></span> specifies that pin 14 of the device under test is to be driven by the DUT clock.</div>
+      <div class="Code"><a name="1003888">&nbsp;&nbsp;assign Free_Clock to pins 14</a></div>
+      <div class="Code"><a name="1003889">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1003890">&nbsp;&nbsp;inputs formatted clock Free_Clock</a></div>
+      <div class="Body"><a name="1003891">The </a><span class="Code">dut clock period</span> statement specifies the period of the clock. Once established, the clock period remains the same throughout the test. The following example establishes a clock with a period of 50&nbsp;ns (20&nbsp;MHz):</div>
+      <div class="Code"><a name="1003893">&nbsp;&nbsp;dut clock period 50n</a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 3-5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1003895">Using the DUT clock</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1003934"><img class="Default" src="images/DigitalTesting_03.12.1.png" width="460" height="275" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1003938">For UnMux systems:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003942">If the period of the DUT clock is specified as 500&nbsp;ns or greater (equal to or less than 2 MHz), then the clock will automatically be routed to one of the drivers on a pin card.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003943">If the specified period is less than 500&nbsp;ns (greater than 2&nbsp;MHz), then the clock is routed to pin 16 on the ControlXTP Card. This pin cannot be used for overdriving. It has a fixed TTL level matched to drive into 100 ohms. Statements which define the characteristics of driver and receiver pins (e.g. </a><span class="Code">set ref</span>) do not affect the DUT clock pin (16) on the Module Control Card.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1003946">For Mux systems:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003950">If the period of the DUT clock is specified as 50&nbsp;ns or greater (equal to or less than 20 MHz), then the clock will automatically be routed to one of the drivers on a pin card. If a pin which is capable of overdriving is required, then the pin will automatically be selected from a pin card which can overdrive (such as a HybridPlus Card). If the pin does not need to overdrive, then the pin will be selected from which ever type of pin card is most convenient at that time.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003951">If the specified period is less than 50&nbsp;ns (greater than 20&nbsp;MHz), then the clock is routed to pin 16 on the ControlXTP Card. This pin cannot be used for overdriving. It has a fixed TTL level matched to drive into 100 ohms. Statements which define the characteristics of driver and receiver pins (e.g. </a><span class="Code">set ref</span>) do not affect the DUT clock pin (16) on the Module Control Card.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1003952">When you use an external clock there is a delay before the test starts, to allow the reference clock time to lock to the external clock. After the delay, the drivers are enabled and the test‑timeout timer starts. But if the test uses a DUT clock which is derived from a pin card (that is, not from pin 16 on the Module Control Card), then the drivers have to be enabled immediately, to start the DUT clock. This means that the test‑timeout timer starts before the reference clock is locked to the external clock. Because the SAFEGUARD safety routines cannot predict what the delay time will be, you should use a </a><span class="Code">test time</span> statement to set the timeout; otherwise the test might timeout before it is completed.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

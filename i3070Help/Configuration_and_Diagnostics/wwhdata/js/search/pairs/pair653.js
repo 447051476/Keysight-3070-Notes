@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("table","disk");
+x.t("table","diagnostics");
+x.t("upload","test");
+x.t("upload","asru");
+x.t("download","upload");
+x.t("partial","asru");
+x.t("card","autoadjust");
+x.t("test","loads");
+x.t("test","4508");
+x.t("tests","download");
+x.t("loads","partial");
+x.t("disk","diagnostics");
+x.t("autoadjust","table");
+x.t("autoadjust","tests");
+x.t("asru","card");
+x.t("diagnostics","access");
+x.t("diagnostics","test");
+x.t("diagnostics","autoadjust");
+x.t("4508","upload");
+x.t("4508","test");
+x.t("4508","diagnostics");
+}

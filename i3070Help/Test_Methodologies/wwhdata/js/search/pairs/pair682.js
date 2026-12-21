@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("current","mspd");
+x.t("shows","status");
+x.t("new","window");
+x.t("chain","current");
+x.t("status","status");
+x.t("status","device");
+x.t("status","boundary-scan");
+x.t("status","macro");
+x.t("testing","multichip");
+x.t("window","shows");
+x.t("session","progress");
+x.t("macros","status");
+x.t("device","chain");
+x.t("multichip","scan");
+x.t("scan","port");
+x.t("opens","new");
+x.t("mspd","session");
+x.t("mspd","macros");
+x.t("mspd","using");
+x.t("boundary-scan","testing");
+x.t("macro","opens");
+x.t("port","driver");
+x.t("using","mspd");
+x.t("driver","using");
+}

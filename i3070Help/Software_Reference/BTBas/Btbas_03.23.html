@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Global Parameters</title>
+    <link rel="StyleSheet" href="css/Btbas_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Btbas_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BT-Basic_toc.html#">BT-Basic Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_03.01.html#">Branching, Looping, and Subprograms</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_03.18.html#">Subroutines</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_03.21.html#">Parameters of the Subroutine</a> &gt; Global Parameters</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1004906">Global Parameters</a></div>
+      <div class="Body"><a name="1004909">Global parameters are variables and @&lt;name&gt;'s which exist in the main program but which can be accessed directly by the subroutine. These parameters must be declared global in each subroutine that is to use them; the global statement(s) must immediately follow the </a><span class="Code">sub</span> statement.</div>
+      <div class="Body"><a name="1004910">Array variables, and any simple variables which must be dimensioned, must be dimensioned in the main program before they can be declared global in a subroutine. However, simple numeric variables and simple string variables, can be declared in a </a><span class="Code">global</span> statement in a subroutine even if they do not exist in the main program. When that <span class="Code">global</span> statement is executed, those variables will then exist in the main program environment and will remain in existence after the exit from the subroutine.</div>
+      <div class="Body"><a name="1004911">Global parameters are most useful if the same variables, or @&lt;name&gt;'s, are to be used by several subroutines, and the subroutines are to be called many times from many different places in the program. Having the parameters named in the subroutines, saves you from having to name them in every </a><span class="Code">call</span> statement. Global parameters can also be used if you need to pass more than 31 parameters to a subroutine. Since a call cannot pass more than 31 parameters, you can arrange the subroutine so that the extra parameters are global.</div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_03.23.html#1004917', '');" title="Global Parameters" name="1004915">Example&nbsp;4-14</a></span> shows a subroutine using a global variable, A; B is a local variable.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-14	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004917">Subrouting which uses a global variable</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004918">&nbsp;&nbsp;&nbsp;! Main Program: </a></div>
+      <div class="Code"><a name="1004919">&nbsp;&nbsp;&nbsp;A = 64&nbsp;&nbsp;| call Half_Sqrt </a></div>
+      <div class="Code"><a name="1004920">&nbsp;&nbsp;&nbsp;print&nbsp;&nbsp;A; B&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! prints&nbsp;&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;0</a></div>
+      <div class="Code"><a name="1004921">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1004922">&nbsp;&nbsp;&nbsp;end</a></div>
+      <div class="Code"><a name="1004923">&nbsp;</a></div>
+      <div class="Code"><a name="1004924">&nbsp;&nbsp;&nbsp;sub Half_Sqrt </a></div>
+      <div class="Code"><a name="1004925">&nbsp;&nbsp;&nbsp;global A </a></div>
+      <div class="Code"><a name="1004926">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A = sqr(A)/2&nbsp;&nbsp;|&nbsp;&nbsp;B = sqr(64)/2 </a></div>
+      <div class="Code"><a name="1004927">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print A; B&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! prints&nbsp;&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;4</a></div>
+      <div class="Code"><a name="1004928">&nbsp;&nbsp;&nbsp;subend</a></div>
+      <div class="Bottom_line"><a name="1004929">&nbsp;</a></div>
+      <div class="Body"><a name="1004930">The </a><span class="Code">call</span> statement executes the subroutine, <span class="Code">Half_Sqrt</span>. Since A is global, it can be accessed directly by the subroutine; after the exit, A retains its new value in the main program. Since variable B is local to the subroutine, the main program cannot access it; instead it initializes its own variable B, and assigns to it a value of zero.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

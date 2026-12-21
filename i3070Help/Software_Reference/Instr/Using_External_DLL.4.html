@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Creating the Wrapper DLL</title>
+    <link rel="StyleSheet" href="css/Using_External_DLL.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Using_External_DLL.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Section_InstrControl.html#">Instrument Control</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Using_External_DLL.1.html#">External DLL Programming</a> &gt; Creating the Wrapper DLL</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1002743">Creating the Wrapper DLL</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FUsing_External_DLL.4.html#1003628', '');" title="Creating the Wrapper DLL" name="1003496">Example&nbsp;1</a></span> provides a skeleton structure of a wrapper DLL. Be sure to follow C/C++ coding structure and API syntax as described earlier.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1003628">Sample source code for wrapper DLL</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1003971">// Header files to include</a></div>
+      <div class="Code_full"><a name="1003972">#include &lt;stdio.h&gt;</a></div>
+      <div class="Code_full"><a name="1003516">#include &lt;stdlib.h&gt;</a></div>
+      <div class="Code_full"><a name="1003984">&nbsp;</a></div>
+      <div class="Code_full"><a name="1003991">// Definition of enum EXT_DLL_Result</a></div>
+      <div class="Code_full"><a name="1004020">enum EXT_DLL_Result {</a></div>
+      <div class="Code_full"><a name="1004021">&nbsp;&nbsp;&nbsp;&nbsp;EXT_DLL_Result_Error = -1,</a></div>
+      <div class="Code_full"><a name="1004022">&nbsp;&nbsp;&nbsp;&nbsp;EXT_DLL_Result_OK&nbsp;&nbsp;&nbsp;&nbsp;= 0</a></div>
+      <div class="Code_full"><a name="1004012">};</a></div>
+      <div class="Code_full"><a name="1003956">&nbsp;</a></div>
+      <div class="Code_full"><a name="1004036">// Export declaration section for function BTBasic_DLL_Call. This function will be</a></div>
+      <div class="Code_full"><a name="1004062">// called by BT-Basic. </a></div>
+      <div class="Code_full"><a name="1004043">&nbsp;</a></div>
+      <div class="Code_full"><a name="1004090">#ifdef __cplusplus</a></div>
+      <div class="Code_full"><a name="1004091">extern "C" {&nbsp;&nbsp;// only need to export C interface if</a></div>
+      <div class="Code_full"><a name="1004092">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// used by C++ source code</a></div>
+      <div class="Code_full"><a name="1004093">#endif</a></div>
+      <div class="Code_full"><a name="1004094">&nbsp;</a></div>
+      <div class="Code_full"><a name="1004095">#define DllExport&nbsp;&nbsp; __declspec( dllexport ) </a></div>
+      <div class="Code_full"><a name="1004096">&nbsp;</a></div>
+      <div class="Code_full"><a name="1004097">DllExport EXT_DLL_Result BTBasic_DLL_Call(char * functionName, char * parameters,&nbsp;&nbsp;char * returnString, int * returnValue );</a></div>
+      <div class="Code_full"><a name="1004098">&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1004099">#ifdef __cplusplus</a></div>
+      <div class="Code_full"><a name="1004100">}</a></div>
+      <div class="Code_full"><a name="1004071">#endif</a></div>
+      <div class="Code_full"><a name="1004125">&nbsp;</a></div>
+      <div class="Code_full"><a name="1004132">// Definitions of APIs exported from 3rd party DLL.</a></div>
+      <div class="Code_full"><a name="1004165">typedef void (* LP_LOAD_TEST_DATA)(char*,char*);</a></div>
+      <div class="Code_full"><a name="1004157">typedef void (* LP_UPDATE_TEST_RESULT)(char*,char*,char*);</a></div>
+      <div class="Code_full"><a name="1004082">&nbsp;</a></div>
+      <div class="Code_full"><a name="1003963">/////////////////////////////////////////////////////////////////////////</a></div>
+      <div class="Code_full"><a name="1003517">// Function:&nbsp;&nbsp;&nbsp;&nbsp;BTBasic_DLL_Call</a></div>
+      <div class="Code_full"><a name="1003838">// Description: </a></div>
+      <div class="Code_full"><a name="1003901">//&nbsp;&nbsp; Takes call from BT-Basic and parse the function name and parameter passed in,</a></div>
+      <div class="Code_full"><a name="1003902">//&nbsp;&nbsp; calls the corresponding functions of DLL library </a></div>
+      <div class="Code_full"><a name="1003903">//&nbsp;&nbsp; and returns the function result to BT-Basic.</a></div>
+      <div class="Code_full"><a name="1003522">// Return: </a></div>
+      <div class="Code_full"><a name="1003523">//&nbsp;&nbsp; Function result. If there is no error, the return value will be EXT_DLL_Result_OK.</a></div>
+      <div class="Code_full"><a name="1003524">//&nbsp;&nbsp; Otherwise the return value will be EXT_DLL_Result_Error.</a></div>
+      <div class="Code_full"><a name="1003526">// Parameters:</a></div>
+      <div class="Code_full"><a name="1003527">//&nbsp;&nbsp; functionName - function name specified in dllcall command</a></div>
+      <div class="Code_full"><a name="1003528">//&nbsp;&nbsp; parameters&nbsp;&nbsp; - parameters specified in dllcall command</a></div>
+      <div class="Code_full"><a name="1003529">//&nbsp;&nbsp; returnString - char pointer points to the return sting buffer</a></div>
+      <div class="Code_full"><a name="1003530">//&nbsp;&nbsp; returnValue&nbsp;&nbsp;- integer pointer points to the return value buffer</a></div>
+      <div class="Code_full"><a name="1003531">/////////////////////////////////////////////////////////////////////////</a></div>
+      <div class="Code_full"><a name="1003638">&nbsp;</a></div>
+      <div class="Code_full"><a name="1003532">DllExport EXT_DLL_Result BTBasic_DLL_Call(char * functionName, char * parameters,</a></div>
+      <div class="Code_full"><a name="1003657">char * returnString, int * returnValue )</a></div>
+      <div class="Code_full"><a name="1003533">{</a></div>
+      <div class="Code_full"><a name="1003534">&nbsp;&nbsp;HMODULE hinstDLL;</a></div>
+      <div class="Code_full"><a name="1003535">&nbsp;&nbsp;LP_LOAD_TEST_DATA func_ptr1;</a></div>
+      <div class="Code_full"><a name="1003536">&nbsp;&nbsp;LP_UPDATE_TEST_RESULT func_ptr2;</a></div>
+      <div class="Code_full"><a name="1003537">&nbsp;</a></div>
+      <div class="Code_full"><a name="1003538">&nbsp;&nbsp;//compare the function name check if the function name string equals "LoadTestData"</a></div>
+      <div class="Code_full"><a name="1003540">&nbsp;&nbsp;//If the entered BT-Basic command is 'dllcall DllHandle, "LoadTestData", Str$; "0001"'</a></div>
+      <div class="Code_full"><a name="1003542">&nbsp;&nbsp;if (strcmp(functionName, "LoadTestData") == 0)</a></div>
+      <div class="Code_full"><a name="1003543">&nbsp;&nbsp;{</a></div>
+      <div class="Code_full"><a name="1003544">&nbsp;&nbsp;&nbsp;&nbsp; //loads the 3rd party DLL into address space. "TestDataMgr" is the DLL file name</a></div>
+      <div class="Code_full"><a name="1003689">&nbsp;&nbsp;&nbsp;&nbsp; hinstDLL = LoadLibrary(_T("TestDataMgr"));</a></div>
+      <div class="Code_full"><a name="1003690">&nbsp;</a></div>
+      <div class="Code_full"><a name="1003691">&nbsp;&nbsp;&nbsp;&nbsp; if(hinstDLL != NULL)</a></div>
+      <div class="Code_full"><a name="1003549">&nbsp;&nbsp;&nbsp;&nbsp; {</a></div>
+      <div class="Code_full"><a name="1003550">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; //gets the address of the function "LoadTestData"</a></div>
+      <div class="Code_full"><a name="1003551">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; func_ptr1 = (LP_LOAD_TEST_DATA)GetProcAddress(hinstDLL, functionName);</a></div>
+      <div class="Code_full"><a name="1003552">&nbsp;</a></div>
+      <div class="Code_full"><a name="1003553">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if(func_ptr1 != NULL)</a></div>
+      <div class="Code_full"><a name="1003554">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {</a></div>
+      <div class="Code_full"><a name="1003555">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; //calls the LoadTestData() function</a></div>
+      <div class="Code_full"><a name="1003556">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (func_ptr1)(parameters, returnString);		 </a></div>
+      <div class="Code_full"><a name="1003557">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FreeLibrary(hinstDLL);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//frees the loaded DLL</a></div>
+      <div class="Code_full"><a name="1003558">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return EXT_DLL_Result_OK;</a></div>
+      <div class="Code_full"><a name="1003559">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }</a></div>
+      <div class="Code_full"><a name="1003560">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return EXT_DLL_Result_Error;</a></div>
+      <div class="Code_full"><a name="1003561">&nbsp;&nbsp;&nbsp;&nbsp;}</a></div>
+      <div class="Code_full"><a name="1003745">&nbsp;&nbsp;}</a></div>
+      <div class="Code_full"><a name="1003746">&nbsp;&nbsp;//If the entered BT-Basic command is 'dllcall DllHandle, "UpdateTestResult"; </a></div>
+      <div class="Code_full"><a name="1003747">&nbsp;&nbsp;//"0001, Pass"'</a></div>
+      <div class="Code_full"><a name="1003565">&nbsp;&nbsp;else if (strcmp(functionName, "UpdateTestResult") == 0)</a></div>
+      <div class="Code_full"><a name="1003566">&nbsp;&nbsp;{</a></div>
+      <div class="Code_full"><a name="1003567">&nbsp;&nbsp;&nbsp;&nbsp;char* fields[5];</a></div>
+      <div class="Code_full"><a name="1003568">&nbsp;&nbsp;&nbsp;&nbsp;char str[100] = "";</a></div>
+      <div class="Code_full"><a name="1003569">&nbsp;&nbsp;&nbsp;&nbsp;int num = 0;</a></div>
+      <div class="Code_full"><a name="1003570">&nbsp;</a></div>
+      <div class="Code_full"><a name="1003571">// Scans through the parameters "0001, Pass" and stores "0001" and "Pass"</a></div>
+      <div class="Code_full"><a name="1003572">// in a char array</a></div>
+      <div class="Code_full"><a name="1003573">&nbsp;&nbsp;&nbsp;&nbsp;sprintf_s(str, "%s", parameters);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; //copy the parameter to str</a></div>
+      <div class="Code_full"><a name="1003574">&nbsp;&nbsp;&nbsp;&nbsp;char delims[] = ", ";&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; //delimiter characters</a></div>
+      <div class="Code_full"><a name="1003575">&nbsp;&nbsp;&nbsp;&nbsp;char *token, *next_token; </a></div>
+      <div class="Code_full"><a name="1003576">&nbsp;&nbsp;&nbsp;&nbsp;token=strtok_s(str, delims, &amp;next_token); //find the token in str</a></div>
+      <div class="Code_full"><a name="1003577">&nbsp;&nbsp;&nbsp;&nbsp;while( token != NULL )&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//if token is found</a></div>
+      <div class="Code_full"><a name="1003578">&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp; </a></div>
+      <div class="Code_full"><a name="1003579">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fields[num]=token;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; //store found token into array fields</a></div>
+      <div class="Code_full"><a name="1003580">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;num++;</a></div>
+      <div class="Code_full"><a name="1003581">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;token=strtok_s(NULL, delims, &amp;next_token); //find next token</a></div>
+      <div class="Code_full"><a name="1003582">&nbsp;&nbsp;&nbsp;&nbsp;} </a></div>
+      <div class="Code_full"><a name="1003583">&nbsp;</a></div>
+      <div class="Code_full"><a name="1003584">&nbsp;&nbsp;&nbsp;&nbsp;//loads the 3rd party DLL into address space</a></div>
+      <div class="Code_full"><a name="1003585">&nbsp;&nbsp;&nbsp;&nbsp;hinstDLL = LoadLibrary(_T("TestDataMgr"));&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1003586">&nbsp;&nbsp;&nbsp;&nbsp;if(hinstDLL != NULL)</a></div>
+      <div class="Code_full"><a name="1003587">&nbsp;&nbsp;&nbsp;&nbsp;{</a></div>
+      <div class="Code_full"><a name="1003588">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//gets the address of the function "UpdateTestResult"</a></div>
+      <div class="Code_full"><a name="1003589">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;func_ptr2 = (LP_UPDATE_TEST_RESULT)GetProcAddress(hinstDLL, functionName);</a></div>
+      <div class="Code_full"><a name="1003590">&nbsp;</a></div>
+      <div class="Code_full"><a name="1003591">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if(func_ptr2 != NULL)</a></div>
+      <div class="Code_full"><a name="1003592">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</a></div>
+      <div class="Code_full"><a name="1003593">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//calls the UpdateTestResult() function</a></div>
+      <div class="Code_full"><a name="1003594">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(func_ptr2)(fields[0], fields[1], returnString);&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1003595">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FreeLibrary(hinstDLL);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; //frees the loaded DLL</a></div>
+      <div class="Code_full"><a name="1003596">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return EXT_DLL_Result_OK;</a></div>
+      <div class="Code_full"><a name="1003597">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</a></div>
+      <div class="Code_full"><a name="1003598">&nbsp;&nbsp;&nbsp;&nbsp;}</a></div>
+      <div class="Code_full"><a name="1003599">&nbsp;&nbsp;&nbsp;&nbsp;return EXT_DLL_Result_Error;</a></div>
+      <div class="Code_full"><a name="1003600">&nbsp;&nbsp;}</a></div>
+      <div class="Code_full"><a name="1003601">&nbsp;&nbsp;else</a></div>
+      <div class="Code_full"><a name="1003602">&nbsp;&nbsp;{</a></div>
+      <div class="Code_full"><a name="1003603">&nbsp;&nbsp;&nbsp;&nbsp;return EXT_DLL_Result_Error;</a></div>
+      <div class="Code_full"><a name="1003604">&nbsp;&nbsp;}</a></div>
+      <div class="Code_full"><a name="1003605">&nbsp;&nbsp;return EXT_DLL_Result_OK;</a></div>
+      <div class="Code_full"><a name="1003504">}</a></div>
+      <div class="Bottom_line_full"><a name="1003647">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

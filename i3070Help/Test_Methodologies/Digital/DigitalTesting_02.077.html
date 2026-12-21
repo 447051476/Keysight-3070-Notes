@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Mixed Tests</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.074.html#">General Test Topics</a> &gt; Mixed Tests</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1008503">Mixed Tests</a></div>
+      <div class="Body"><a name="1008507">A mixed test consists of a digital test with an analog test. The source code for the different tests are saved in separate files under the mixed test directory. All of the tests are then combined into one object file when the mixed test is compiled.</a></div>
+      <div class="Body"><a name="1008508">The analog and digital parts of a mixed test are structured like any other analog or digital test, except for the addition of statements that pass control between them. The </a><span class="Code">continue digital</span> statement is used in the analog test to pass control to the digital test; similarly <span class="Code">continue analog</span> is used in the digital test to pass control to the analog test (see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.073.html#1008407', '');" title="Test Control Statements">Executing Analog Tests</a></span>). Control can also be passed to an analog test from a controllerloop in the digital test (see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.056.html#', '');" title="Controller Loops">Controller Loops</a></span>).</div>
+      <div class="Body"><a name="1008515">Like other tests, mixed tests should be saved in a library so that the digital program generator can generate the executable version of the test. However, because each mixed test has separate source files for the analog and digital parts, you must save the library test under its own directory, as shown below. With a mixed test, the analog test must be saved in a file named </a><span class="Code">analog</span>, and the digital test in a file named <span class="Code">digital</span>.</div>
+      <div class="Body"><a name="1008518">The statements in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.077.html#1008521', '');" title="Mixed Tests">Example&nbsp;2-27</a></span> create a directory and files for the library version of a mixed test named <span class="Code">adc</span>; this test has an analog and a digital part. If required, a <span class="Code">safeguard</span> file for the digital test (not shown in the example) should be included in directory <span class="Code">adc</span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-27	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1008521">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1008522">msi "my_lib"</a></div>
+      <div class="Code"><a name="1008523">&nbsp;&nbsp;&nbsp;create dir "adc"</a></div>
+      <div class="Code"><a name="1008524">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1008525">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! write code for analog test</a></div>
+      <div class="Code"><a name="1008526">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1008527">&nbsp;&nbsp;&nbsp;save "adc/analog"</a></div>
+      <div class="Code"><a name="1008528">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1008529">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! write code for digital test</a></div>
+      <div class="Code"><a name="1008530">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1008531">&nbsp;&nbsp;&nbsp;save "adc/digital"</a></div>
+      <div class="Code"><a name="1008532">&nbsp;&nbsp;&nbsp;compile "adc"; library&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! generates "analog.o" and</a></div>
+      <div class="Code"><a name="1008533">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! "digital.o" files</a></div>
+      <div class="Code"><a name="1008534">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Bottom_line"><a name="1008535">&nbsp;</a></div>
+      <div class="Body"><a name="1008537">Notice that the </a><span class="Code">compile</span> statement references the directory (<span class="Code">adc</span>) and not the individual files.</div>
+      <div class="Body"><a name="1008538">When the executable version of the mixed test is generated, the digital program generator create a directory with the same name as the test's library directory (in this case </a><span class="Code">adc</span>) under directory <span class="Code">mixed</span> (located under the board test directory). The executable versions of the analog and digital source files are then placed, respectively, in files:</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1008539">mixed/adc/analog</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1008540">mixed/adc/digital</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1008543">When this test is compiled (compile </a><span class="Code">mixed/adc</span>), the compiler does not generate separate <span class="Code">.o</span> files, instead it generates an object file named <span class="Code">mixed/adc/test.o</span>. (The <span class="Code">test</span> and <span class="Code">debug</span> statements also reference the test by its directory name.)</div>
+      <div class="Body"><a name="1008544">Mixed tests are time-undeterministic; therefore, the digital part of the test must contain a </a><span class="Code">test time</span> statement, or the test is inhibited by the SAFEGUARD safety analysis routines.</div>
+      <div class="Body"><a name="1008547">Mixed tests are described in more detail in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.01.html#', '');" title="Analog Functional and Mixed Testing">Analog Functional and Mixed Testing</a></span> in <span class="Emphasis">Analog Testing</span>.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

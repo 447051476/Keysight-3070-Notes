@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Storing Large Sets of Vectors</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.074.html#">General Test Topics</a> &gt; Storing Large Sets of Vectors</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1008627">Storing Large Sets of Vectors</a></div>
+      <div class="Body"><a name="1008632">Because vectors are stored and executed algorithmically in the test system, a single VCL test can execute hundreds of thousands of vectors even though the test does not actually contain that many vectors. When the VCL test is compiled, the compiler algorithmically compresses the vectors into bit‑patterns containing keeps and toggles. When the test runs, the compressed bit‑patterns are used to automatically generate many different vectors. In addition, there are program constructs, such as loops and subroutines, which enable individual vectors, and sequences of vectors, to be executed any number of times and in any order. </a></div>
+      <div class="Body"><a name="1008633">The following material is a brief and simplified explanation of how large numbers of vectors can be saved when the RAM in which they are saved is only 8K deep. The purpose of this explanation is not to enable you to predict how a pattern set is saved, but to assure you, in a qualitative way, that very large vector sets can indeed be processed by the test system.</a></div>
+      <table class="Note" style="text-align: left; width: 375.1092pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1008639"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1008641">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 292.3092pt">
+            <div class="Note_text"><a name="1008643">The term compression used here has no connection with the compression associated with CRCs (described earlier in this chapter).</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1008645">When a VCL test is to be run, the test is first loaded into the testhead and the vector processor then runs the test. The vectors are loaded into the 8K‑deep RAM‑behind‑the‑pins on the pin cards and the instructions to execute the vectors are loaded into a directory RAM. At this point, the complete test consists of just those two sets of data.</a></div>
+      <div class="Body"><a name="1008649">The instructions in the directory RAM tell the vector processing unit which vectors to execute and the order in which they are to be executed. The instructions include loops and jumps, and instructions to execute groups of vectors; this enables individual vectors, and sequences of vectors, to be executed more than once and in any order.</a></div>
+      <div class="Body"><a name="1008650">When the VCL test is compiled, the compiler looks at the vectors in the order they are to be executed, and not in the order they are defined in the test. As shown in the example sequence below, the first vector to be executed is saved as an absolute vector. That is, the vector consists of a pattern of 1s and 0s. All other vectors are then saved as relative vectors consisting of keeps and toggles. (Some other vectors are saved in absolute form, but they can be ignored for the purposes of this simplified explanation.) When the first vector is saved, the compiler also saves an </a><span class="Code">execute Vector&nbsp;#1</span> as the first execution instruction for the directory RAM.</div>
+      <div class="Body"><a name="1008657">The compiler now converts the second vector to be executed to a pattern of K's (keeps) and T's (toggles) based on the states in the first vector. This pattern is then saved with the first vector and an </a><span class="Code">execute Vector&nbsp;#2</span> is saved in the instructions. </div>
+      <div class="Body"><a name="1008658">Next, the compiler converts the third vector to be executed into K's and T's, but this time based on Vector&nbsp;#2. Again the instruction to execute this vector is generated. The compiler then continues to generate the keep/toggle patterns, together with the execution instructions, for the remaining vectors. The vectors are converted in the order in which they are to be executed, and with each vector based on the previous vector to be executed.</a></div>
+      <div class="Body"><a name="1008659">If this were the complete algorithm then the 8K‑deep RAM would be full once 8K vectors had been converted. However, as it generates the relative vectors, the compiler saves space by storing only the unique vector patterns. In the example below, the keep/toggle pattern for the fourth vector is the same as the pattern for the second vector. In this case, the compiler does not save the same pattern again. Instead, it saves another execute Vector&nbsp;#2 as the fourth instruction for the sequence RAM. </a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.081.html#1008665', '');" title="Storing Large Sets of Vectors" name="1008662">Example&nbsp;2-29</a></span> is a simple example showing a set of six vectors and the way in which they, and the execution instructions, would be saved. Note that the vectors are shown in the order in which they are to be executed, and not in the order in which they were defined in the test.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-29	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1008665">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1008666">Vector set&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converted to&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;saved as&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;with execution instructions</a></div>
+      <div class="Code"><a name="1008667">&nbsp;&nbsp;1 0 1 1 0 0&nbsp;&nbsp;&nbsp;&nbsp;1 0 1 1 0 0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.&nbsp;&nbsp;&nbsp;1 0 1 1 0 0&nbsp;&nbsp;&nbsp;&nbsp;execute Vector #1</a></div>
+      <div class="Code"><a name="1008668">&nbsp;&nbsp;0 1 1 1 1 1&nbsp;&nbsp;&nbsp;&nbsp;T T K K T T&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.&nbsp;&nbsp;&nbsp;T T K K T T&nbsp;&nbsp;&nbsp;&nbsp;execute Vector #2</a></div>
+      <div class="Code"><a name="1008669">&nbsp;&nbsp;1 1 1 0 0 0&nbsp;&nbsp;&nbsp;&nbsp;T K K T T T&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.&nbsp;&nbsp;&nbsp;T K K T T T&nbsp;&nbsp;&nbsp;&nbsp;execute Vector #3</a></div>
+      <div class="Code"><a name="1008670">&nbsp;&nbsp;0 0 1 0 1 1&nbsp;&nbsp;&nbsp;&nbsp;T T K K T T&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4.&nbsp;&nbsp;&nbsp;K T T T K T&nbsp;&nbsp;&nbsp;&nbsp;execute Vector #2</a></div>
+      <div class="Code"><a name="1008671">&nbsp;&nbsp;0 1 0 1 1 0&nbsp;&nbsp;&nbsp;&nbsp;K T T T K T&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vector #4</a></div>
+      <div class="Code"><a name="1008672">&nbsp;&nbsp;1 0 0 1 0 1&nbsp;&nbsp;&nbsp;&nbsp;T T K K T T&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vector #2</a></div>
+      <div class="Bottom_line"><a name="1008673">&nbsp;</a></div>
+      <div class="Body"><a name="1008676">In the example, the keep/toggle patterns for the second, fourth and sixth vectors are the same; that pattern is saved only once but it results in three unique absolute vectors being generated. The essence of the compression algorithm is that it saves unique relative vectors and not unique absolute vectors. With this set, six vectors are saved as four vectors, which gives a compression ratio of 3:2. If the unique absolute vectors had been saved, there would have been no compression.</a></div>
+      <div class="Body"><a name="1008677">The compression ratio of 3:2 achieved with the simple example is not very good and is not representative of the ratios achieved with larger and more complex pattern sets. Normally, very much higher ratios are achieved. It is not practical to try to predict how much a particular pattern set is compressed. This depends on such things as the number of states that change from vector to vector, and even the order in which they change. Some sequences compress much more easily than others. Usually, the more algorithmic the pattern set, the more it compresses. Long counting sequences, for example, compress to very few relative vectors—even though every absolute vector in the sequence is unique.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

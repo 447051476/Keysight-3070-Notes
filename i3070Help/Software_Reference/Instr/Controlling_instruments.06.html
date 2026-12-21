@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Running the Instrument Server</title>
+    <link rel="StyleSheet" href="css/Controlling_instruments.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Controlling_instruments.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Section_InstrControl.html#">Instrument Control</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Controlling_instruments.01.html#">Controlling Instruments</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Controlling_instruments.05.html#">Modifying the Testplan to Control Instruments</a> &gt; Running the Instrument Server</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="999913">Running the Instrument Server</a></div>
+      <div class="Body"><a name="999914">To enable the testplan to access the functions, you then programmatically run an instrument server in the background by executing the appropriate </a><span class="Code">rinit</span> statement in your testplan. </div>
+      <div class="Body"><a name="999917">For the Universal C Interface (UCI) server, it would look like </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FControlling_instruments.06.html#999931', '');" title="Running the Instrument Server">Example&nbsp;1</a></span>.</div>
+      <table class="Note" style="text-align: left; width: 375.8292pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="999924"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="999926">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 293.0292pt">
+            <div class="Note_text"><a name="999928">You must have a C/C++ software development package installed on your system to develop a UCI server.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="999931">Using rinit to start the server</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="999932">rinit "C_Server";program btgetenv$("AgilentICT_Root") &amp;"/boards/my_board/workfile.uci", servicetype "UCI"</a></div>
+      <div class="Bottom_line"><a name="999933">&nbsp;</a></div>
+      <div class="Body"><a name="999934">This statement starts the appropriate instrument server and indicates the name of the file (</a><span class="Code">workfile.uci</span>) that contains the functions required by the test. This enables the testplan to execute <span class="Code">rcall</span> statements to call those functions. Note that this does not provide any editing or modification capabilities for your measurement functions. The functions should be created and tested <span class="Code">off-line</span> first, using the instrument server, before being used with BT-Basic.</div>
+      <div class="Body"><a name="999935">The name that you give to the server (</a><span class="Code">C_Server</span> in the preceding example) is arbitrary; therefore, you can use different names to have different servers or multiple versions of the same server open at the same time.</div>
+      <table class="Note" style="text-align: left; width: 375.1092pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="999941"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="999943">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 292.3092pt">
+            <div class="Note_text"><a name="999945">If the server’s name is omitted from an </a><span class="Code">rcall</span> statement, the current server is assumed — the current server is whichever server is active and was started or accessed most recently.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="999947">Because </a><span class="Code">rinit</span> should be executed only once each time the testplan is run, we recommend executing it by calling a subroutine from the <span class="Code">if nrun = 1 then | end&nbsp;if</span> section of your testplan, as shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FControlling_instruments.06.html#999952', '');" title="Running the Instrument Server">Example&nbsp;2</a></span>.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="999952">Using rinit only once in the BT-Basic program</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="999953">! Near the beginning of the testplan:</a></div>
+      <div class="Code_full"><a name="999954">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="999955">if nrun = 1 then</a></div>
+      <div class="Code_full"><a name="999956">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="999957">&nbsp;&nbsp;&nbsp;call Initialize_IServer&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Start instrument server.</a></div>
+      <div class="Code_full"><a name="999958">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="999959">end if</a></div>
+      <div class="Code_full"><a name="999960">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="999961">! Main body of the testplan:</a></div>
+      <div class="Code_full"><a name="999962">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="999963">! With subroutines near the end of the testplan:</a></div>
+      <div class="Code_full"><a name="999964">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="999965">sub Initialize_IServer</a></div>
+      <div class="Code_full"><a name="999966">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Use the appropriate type of "rinit" for the </a></div>
+      <div class="Code_full"><a name="999967">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! instrument server your are using.</a></div>
+      <div class="Code_full"><a name="999968">&nbsp;&nbsp;&nbsp;rinit "C_Server"; program btgetenv$("AgilentICT_ROOT") &amp; "/boards/my_board/workfile.uci", servicetype "UCI"</a></div>
+      <div class="Code_full"><a name="999969">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Enables testplan to access instrument server functions.</a></div>
+      <div class="Code_full"><a name="999970">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="999971">subend</a></div>
+      <div class="Code_full"><a name="999972">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Bottom_line_full"><a name="999973">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

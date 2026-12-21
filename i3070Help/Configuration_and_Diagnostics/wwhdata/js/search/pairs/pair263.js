@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("card","tests");
+x.t("link","test");
+x.t("test","verifies");
+x.t("test","1283");
+x.t("operation","hpsync");
+x.t("subtests","numbered");
+x.t("tests","high-speed");
+x.t("hpsync","lines");
+x.t("verifies","operation");
+x.t("lines","test");
+x.t("lines","ten");
+x.t("ten","subtests");
+x.t("control","card");
+x.t("diagnostics","module");
+x.t("module","control");
+x.t("high-speed","link");
+x.t("1283","test");
+x.t("1283","hpsync");
+x.t("1283","diagnostics");
+}

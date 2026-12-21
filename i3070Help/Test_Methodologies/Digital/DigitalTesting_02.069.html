@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Formatting Capture Data (Parallel)</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.041.html#">Vector Execution Section</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.062.html#">Data Capture</a> &gt; Formatting Capture Data (Parallel)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1007296">Formatting Capture Data (Parallel)</a></div>
+      <div class="Body"><a name="1007299">As stated earlier, the parallel capture RAM is 128 bits deep and is, effectively, as wide as the number of nodes to be captured in the test. Because of the RAM's depth, data for up to 128 vectors can be captured as a block. If more than 128 vectors are to be captured, then a </a><span class="Code">fetch</span> must be executed at least after every group of 128 vectors has been captured.</div>
+      <div class="Body"><a name="1007300">With parallel data more than one bit is captured for each vector. The way the captured data is formatted in the </a><span class="Code">fetch</span> variables depends partly on the number of bits captured for each vector, and partly on the value of the <span class="Code">pack</span> option. The <span class="Code">pack</span> option represents the number of vectors that are packed in each group. In most cases, with parallel capture, you specify a <span class="Code">pack</span> value of 1, or omit the <span class="Code">pack</span> option, in which case it defaults to 1. The next two examples illustrate how the data are packed using a <span class="Code">pack</span> value of 1 (that is, with a single vector in each group).</div>
+      <div class="Body"><a name="1007304">In </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.069.html#1007307', '');" title="Formatting Capture Data (Parallel)">Example&nbsp;2-24</a></span>, data is captured from thirty pins. The pins are numbered from 1 to 30 and are assigned to the capture group in ascending numerical order.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-24	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1007307">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1007308">test digital; E(*)</a></div>
+      <div class="Code"><a name="1007309">&nbsp;&nbsp;&nbsp;assign Capture_pins to pins 1, 2, 3, . . . 28, 29, 30</a></div>
+      <div class="Code"><a name="1007310">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! defaults to "X" for all pins</a></div>
+      <div class="Code"><a name="1007311">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1007312">&nbsp;&nbsp;&nbsp;outputs Capture_pins</a></div>
+      <div class="Code"><a name="1007313">&nbsp;&nbsp;&nbsp;capture Capture_pins&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! pack‑value defaults to 1</a></div>
+      <div class="Code"><a name="1007314">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1007315">&nbsp;&nbsp;&nbsp;capture</a></div>
+      <div class="Code"><a name="1007316">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! execute vectors</a></div>
+      <div class="Code"><a name="1007317">&nbsp;&nbsp;&nbsp;end capture</a></div>
+      <div class="Code"><a name="1007318">&nbsp;&nbsp;&nbsp;fetch E(*)</a></div>
+      <div class="Bottom_line"><a name="1007319">&nbsp;</a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1007322">Parallel capture—packed with single vectors</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1007536"><img class="Default" src="images/DigitalTesting_02.069.1.png" width="514" height="250" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.069.html#1007322', '');" title="Formatting Capture Data (Parallel)" name="1007540">Figure&nbsp;2-6</a></span> shows the results of fetching the data. The <span class="Code">fetch</span> statement first initializes the variable to all zeros and then loads the bits for each vector. The bits are loaded into each element from the right and are shifted left. In this example, only one element is required for each vector. In each element, the bits, from left to right, are in the same order as the pins. In the figure, the bits are labelled P1 through P30, to indicate that they correspond to pins 1 through 30 in the test. Because all groups of bits are the same length, the software does not have to add extra zeros.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1007544">Parallel capture—packed with single vectors and overflow</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1007724"><img class="Default" src="images/DigitalTesting_02.069.2.png" width="502" height="207" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.069.html#1007544', '');" title="Formatting Capture Data (Parallel)" name="1007729">Figure&nbsp;2-7</a></span> shows how the vectors are packed if more than 32 states are captured for each vector, so that overflow occurs. Just one vector is shown because all vectors would be packed in the same way. This vector has 90 pin‑states, shown in the figure as P1 through P90, and requires three elements of the array. Again, the bits are shifted in from the right. Because the last of the three elements is not completely filled by the vector states, 0s are shifted in from the right until the element is completely filled.</div>
+      <div class="Body"><a name="1007731">As indicated above, most parallel data are packed with </a><span class="Code">pack</span> value of 1 (that is, with a single vector in each group). A pack value greater than one complicates the way the data is packed. The next two examples illustrate how the vectors are packed with more than one vector in each group.</div>
+      <div class="Body"><a name="1007733">There are two differences between packing with single vectors and with multiple vectors in each group. With multiple vectors (a </a><span class="Code">pack</span> value greater than 1):</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1007734">Within each element, the vectors are packed, in the order they are executed, from right to left—the bits in each vector are in the same order as the order for single vectors, left to right.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1007735">If an element contains fewer bits than the preceding element, the software does not add extra zeros to make up the difference. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1007737">Parallel capture—packed with multiple vectors</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1007924"><img class="Default" src="images/DigitalTesting_02.069.3.png" width="504" height="289" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1007926">The first example shows how the bits are packed when each group can be saved in just one element (32 bits or less). The test captures the data from five vectors and from three nodes. The </a><span class="Code">pack</span> value is 2, which means that each group of bits contains the data captured from two vectors.</div>
+      <div class="Code"><a name="1007927">&nbsp;&nbsp;test digital; S1(*)</a></div>
+      <div class="Code"><a name="1007928">&nbsp;&nbsp;assign C_Out to pins 4, 5, 6 default "XXX"</a></div>
+      <div class="Code"><a name="1007929">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1007930">&nbsp;&nbsp;outputs C_Out</a></div>
+      <div class="Code"><a name="1007931">&nbsp;&nbsp;capture C_Out pack 2</a></div>
+      <div class="Code"><a name="1007932">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1007933">&nbsp;&nbsp;capture</a></div>
+      <div class="Code"><a name="1007934">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! execute V1 through V5</a></div>
+      <div class="Code"><a name="1007935">&nbsp;&nbsp;end capture</a></div>
+      <div class="Code"><a name="1007936">&nbsp;&nbsp;fetch S1(*)</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.069.html#1007737', '');" title="Formatting Capture Data (Parallel)" name="1007939">Figure&nbsp;2-8</a></span> shows how data are packed. As before, zeros are initially loaded into the array. </div>
+      <div class="Body"><a name="1007941">Notice that the vector numbers are counted from the right, but the bits are counted from the left. Also, notice that no zeros are added after vector 5 has been loaded.</a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-9	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1007943">Parallel capture paced with multiple vectors and overflow</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1008317"><img class="Default" src="images/DigitalTesting_02.069.4.png" width="519" height="345" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.069.html#1007943', '');" title="Formatting Capture Data (Parallel)" name="1008321">Figure&nbsp;2-9</a></span> shows how parallel data is packed when more than 32 bits are to be loaded for each group of vectors.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

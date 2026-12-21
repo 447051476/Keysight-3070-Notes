@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Check connections to all used pins of a device</title>
+    <link rel="StyleSheet" href="css/release_to_production.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "release_to_production.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="release_to_production.01.html#">Release to Production</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="release_to_production.18.html#">Support Production Testing</a> &gt; Check connections to all used pins of a device</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1000783">Check connections to all used pins of a device</a></div>
+      <div class="Body"><a name="1000784">The </a><span class="Code">probe</span> function can be used during production testing to check the connections to any failing device. If a device was not soldered well or if the board under test has marginal probing areas, such as vias on a dense SMT device, use the <span class="Code">probe</span> function to check connections to this device, if it fails. This determines if it is truly a bad part or if one or more pins did not make contact during testing.</div>
+      <div class="Body"><a name="1000785">The </a><span class="Code">probe</span> function has two forms: <span class="Code">probe &lt;device&gt;</span> and <span class="Code">probe failures</span>.</div>
+      <div class="Head_4"><a name="1000786">Using probe &lt;device&gt;</a></div>
+      <div class="Body"><a name="1000788">The </a><span class="Code">probe</span> function checks the connections to all used pins of the specified device. It checks devices that have up to 650 pins. The <span class="Code">probe</span> function displays the pins of the device on the screen. The display indicates the pins that are used with an * (asterisk), and the pins that are not used with a . (period). </div>
+      <div class="Body"><a name="1000789">To use the probe function, type </a><span class="Code">probe "&lt;device&gt;"</span> such as:</div>
+      <div class="Code"><a name="1000790">&nbsp;&nbsp;&nbsp;probe "U14"</a></div>
+      <div class="Body"><a name="1000791">As you probe each pin with the guided probe, the * changes to a </a><span class="Code">p</span>. After you remove the guided probe the <span class="Code">p</span> changes to a <span class="Code">T</span>. If no contact is detected to a used pin, the * remains on the screen. <span class="CrossRef"><a href="javascript:WWHClickedPopup('Release_to_Production', '..\u002FRelease_to_Production\u002Frelease_to_production.19.html#1000798', '');" title="Check connections to all used pins of a device">Example&nbsp;15</a></span> demonstrates this.</div>
+      <div class="Body"><a name="1000795">This process does not require the use of the foot switch. You can probe the pins in any order and repeat any that you want. Probe the devices carefully so that you do not damage any device leads, especially on SMT devices.</a></div>
+      <div class="Body"><a name="1000796">The </a><span class="Code">probe</span> function applies 0.1 volt through a 10&nbsp;ohm resistor to the point you touch with the guided probe. It uses a 10 ohm threshold to determine a short.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 15	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1000798">Probe report of a 28-pin device with 5 unused pins</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1000799">Before probing the screen looks like this:</a></div>
+      <div class="Code_full"><a name="1000800">&nbsp;&nbsp;Probing Device: U14</a></div>
+      <div class="Code_full"><a name="1000801">&nbsp;&nbsp;Pins&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 1111111112 2222222223 3333333334 4444444445&nbsp;&nbsp; T Tested</a></div>
+      <div class="Code_full"><a name="1000802">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1234567890 1234567890 1234567890 1234567890 1234567890&nbsp;&nbsp; p Probe</a></div>
+      <div class="Code_full"><a name="1000803">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;------------------------------------------------------&nbsp;&nbsp; * Untested</a></div>
+      <div class="Code_full"><a name="1000804">&nbsp;&nbsp;0 + ********** ****.***** **....**.. .......... ..........&nbsp;&nbsp; . Unused</a></div>
+      <div class="Body"><a name="1000805">As each pin is probed the </a><span class="Code">*</span> changes to a <span class="Code">p</span>:</div>
+      <div class="Code_full"><a name="1000806">&nbsp;&nbsp;Probing Device: U14.7, "CLOCK"</a></div>
+      <div class="Code_full"><a name="1000807">&nbsp;&nbsp;Pins&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 1111111112 2222222223 3333333334 4444444445&nbsp;&nbsp; T Tested</a></div>
+      <div class="Code_full"><a name="1000808">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1234567890 1234567890 1234567890 1234567890 1234567890&nbsp;&nbsp; p Probe</a></div>
+      <div class="Code_full"><a name="1000809">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;------------------------------------------------------&nbsp;&nbsp; * Untested</a></div>
+      <div class="Code_full"><a name="1000810">&nbsp;&nbsp;0 + TTTTTTp*** ****.***** **....**.. .......... ..........&nbsp;&nbsp; . Unused</a></div>
+      <div class="Code_full"><a name="1000811">After each pin is probed the </a><span class="Code">p</span> changes to <span class="Code">T</span>. No connection was found for pin 10:</div>
+      <div class="Code_full"><a name="1000812">&nbsp;&nbsp;Probing Device: U14.28, "VCC"</a></div>
+      <div class="Code_full"><a name="1000813">&nbsp;&nbsp;Pins&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 1111111112 2222222223 3333333334 4444444445&nbsp;&nbsp; T Tested</a></div>
+      <div class="Code_full"><a name="1000814">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1234567890 1234567890 1234567890 1234567890 1234567890&nbsp;&nbsp; p Probe</a></div>
+      <div class="Code_full"><a name="1000815">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;------------------------------------------------------&nbsp;&nbsp; * Untested</a></div>
+      <div class="Code_full"><a name="1000816">&nbsp;&nbsp;0 + TTTTTTTTT* TTTT.TTTTT TT....TT.. .......... ..........&nbsp;&nbsp; . Unused</a></div>
+      <div class="Bottom_line_full"><a name="1000817">&nbsp;</a></div>
+      <div class="Body"><a name="1000818">Many times, more than one pin of a device is connected to the same node. When you probe any of these pins a "</a><span class="Code">p</span>" appears for all pins that are on that node. The report lists the lowest numbered pin. Note that since the threshold is 10 ohms, any impedance less than 10 ohms looks like a connection.</div>
+      <div class="Body"><a name="1000819">For devices with more than 50 pins the display is repeated. The 0 + in the last row increases by 50 each time. This indicates how much to add to the pin number. For the first display, add 0 to the pin number. In a second display you would add 50 to the pin number. </a></div>
+      <div class="Body"><a name="1000822">In </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Release_to_Production', '..\u002FRelease_to_Production\u002Frelease_to_production.19.html#1000825', '');" title="Check connections to all used pins of a device">Example&nbsp;16</a></span>, the first row displays pins 1 through 50, and the second row displays pins 51 through 100 (50 plus the pin number). Since this is a 75 pin device the display indicates that pins 76 through 100 are not used. In this example, pins 1 through 18 have been tested with no contact being found for pin 15. Pin 19 is being probed, and the rest have not been tested yet.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 16	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1000825">A probe report for a 75 pin device</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000826">Probing Device: U14.5, "CLOCK"</a></div>
+      <div class="Code"><a name="1000827">&nbsp;&nbsp;Pins&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 1111111112 2222222223 3333333334 4444444445&nbsp;&nbsp; T Tested</a></div>
+      <div class="Code"><a name="1000828">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1234567890 1234567890 1234567890 1234567890 1234567890&nbsp;&nbsp; p Probe</a></div>
+      <div class="Code"><a name="1000829">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;------------------------------------------------------&nbsp;&nbsp; * Untested</a></div>
+      <div class="Code"><a name="1000830">&nbsp;&nbsp;  0 + TTTTTTTTTT TTTT.TTTp* **....**.. ********** *****.****&nbsp;&nbsp; . Unused</a></div>
+      <div class="Code"><a name="1000831">&nbsp;  50 + ********** *....***** **..*..... .......... ..........</a></div>
+      <div class="Bottom_line"><a name="1000832">&nbsp;</a></div>
+      <div class="Head_4"><a name="1000833">Using probe failures</a></div>
+      <div class="Body"><a name="1000834">The </a><span class="Code">probe failures</span> function invokes the probe function on devices which failed during testing. This determines if a failed device is defective, or if it was not contacting the fixture properly. </div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1000835">Add the following line to the testplan before the device or devices you wish to check:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000836">&nbsp;&nbsp;&nbsp;save failures on</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000837">Add the following line to the testplan after the device or devices you wish to check:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000838">&nbsp;&nbsp;&nbsp;save failures off</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000839">Add the following line at the end of the subroutine to initiate probing of the devices that failed while </a><span class="Code">save failures</span> was on:</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000840">&nbsp;&nbsp;&nbsp;probe failures</a></div>
+      <div class="Head_4"><a name="1000841">Softkeys for the probe function</a></div>
+      <table class="Ruled_with_title" style="text-align: left; width: 388.78992000000005pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 50.4pt; white-space: nowrap">
+                    <span class="k_regular">Table 8	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1000852">Softkeys definitions for the </a><span class="Code">probe</span> function&nbsp;</div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1000859">Softkey</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1000861">Command</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1000863">Description</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1000865">F2</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000867">Abort Device</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000869">Stop the probe function for the displayed device.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1000871">F3</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000873">Re-try Device</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000875">Re-probe the displayed device.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1000877">F4</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000879">Next Device</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000881">Move to the next failed device. This softkey is used only with the </a><span class="Code">probe failures</span> statement.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1000883">F5</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000885">Hardcopy Printer</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000887">Copy the screen to the </a><span class="Code">printer is</span> device.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1000889">F6</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000891">Report Untested</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000893">List the untested pins on the </a><span class="Code">report is</span> device.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1000895">F8</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000897">Quit Probe</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000899">End the probe function.</a></div>
+          </td>
+        </tr>
+      </table>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

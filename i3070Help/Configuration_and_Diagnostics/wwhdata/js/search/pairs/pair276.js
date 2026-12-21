@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("trigger","test");
+x.t("relay","k1807");
+x.t("card","tests");
+x.t("1313","test");
+x.t("1313","ztcal");
+x.t("1313","diagnostics");
+x.t("test","1313");
+x.t("test","verifies");
+x.t("functionality","relay");
+x.t("tests","event");
+x.t("verifies","functionality");
+x.t("ztcal","relay");
+x.t("ztcal","input");
+x.t("input","event");
+x.t("control","card");
+x.t("k1807","test");
+x.t("k1807","ztcal");
+x.t("event","trigger");
+x.t("diagnostics","module");
+x.t("module","control");
+}

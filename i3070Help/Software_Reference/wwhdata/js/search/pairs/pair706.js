@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("switches","user-defined");
+x.t("refer","softkeys");
+x.t("description","statement");
+x.t("statement","switches");
+x.t("default","softkey");
+x.t("softkey","definitions");
+x.t("syntax","reference");
+x.t("select","default");
+x.t("user-defined","softkeys");
+x.t("reference","softkeys");
+x.t("title","select");
+x.t("system","default");
+x.t("softkeys","statement");
+x.t("softkeys","system");
+x.t("softkeys","(bt-basic)");
+x.t("definitions","refer");
+x.t("definitions","softkeys");
+x.t("(bt-basic)","description");
+x.t("(bt-basic)","syntax");
+x.t("(bt-basic)","title");
+x.t("(bt-basic)","softkeys");
+}

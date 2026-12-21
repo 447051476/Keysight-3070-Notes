@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Device Groups</title>
+    <link rel="StyleSheet" href="css/External_devices.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "External_devices.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="External_devices.01.html#">External Devices (Utility Card)</a> &gt; Device Groups</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1010757">Device Groups</a></div>
+      <div class="Body"><a name="1010758">To use more than one external device simultaneously, define a device group in the board config file, and issue commands to the group name instead of the device names. A device group can contain 1 to 12 devices.</a></div>
+      <div class="Body"><a name="1010759">Only one DLL can be loaded at a time; all the devices in the group must be controllable by the same DLL. The DLL must have the ability to control multiple devices simultaneously. </a></div>
+      <div class="Body"><a name="1010760">Individual controls on an external device that is part of a device group are not allowed.</a></div>
+      <div class="Body"><a name="1010761">The syntax for defining groups is given below. (On the UnMux platform, use the </a><span class="k_regular">Configuration</span> &gt; <span class="k_regular">Target Configuration</span> &gt; <span class="k_regular">Assignments</span> task to define device groups.)</div>
+      <div class="Head_4"><a name="1010762">Syntax</a></div>
+      <div class="Code"><a name="1010763">group "&lt;device_group_name&gt;" is "&lt;device_name&gt;", "&lt;device_name&gt;", ...</a></div>
+      <div class="Code"><a name="1010764">&nbsp;&nbsp;&nbsp;device_group_name is a string (max 32 characters)</a></div>
+      <div class="Head_4"><a name="1010765">Example</a></div>
+      <div class="Code"><a name="1010766">group "ICgroup" is "IC2", "IC4"</a></div>
+      <div class="Code"><a name="1010767">&nbsp;</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1010768">Device group statements in board config</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1010769">module 3</a></div>
+      <div class="Code"><a name="1010770">&nbsp;&nbsp;&nbsp;...&nbsp;</a></div>
+      <div class="Code"><a name="1010771">&nbsp;&nbsp;&nbsp;cards&nbsp;11&nbsp;utility</a></div>
+      <div class="Code"><a name="1010772">&nbsp;&nbsp;&nbsp;external&nbsp;devices&nbsp;xd1&nbsp;to&nbsp;xd3&nbsp;on&nbsp;card&nbsp;11</a></div>
+      <div class="Code"><a name="1010773">&nbsp;&nbsp;&nbsp;connect&nbsp;"IC1"&nbsp;external&nbsp;to&nbsp;xd2&nbsp;to&nbsp;xd3&nbsp;library&nbsp;"ic_a.dll"</a></div>
+      <div class="Code"><a name="1010774">&nbsp;&nbsp;&nbsp;connect&nbsp;"IC2"&nbsp;external&nbsp;to&nbsp;xd1&nbsp;library&nbsp;"ic_b.dll"</a></div>
+      <div class="Code"><a name="1010775">&nbsp;&nbsp;&nbsp;...</a></div>
+      <div class="Code"><a name="1010776">end&nbsp;module</a></div>
+      <div class="Code"><a name="1010777">module&nbsp;2</a></div>
+      <div class="Code"><a name="1010778">&nbsp;&nbsp;&nbsp;...&nbsp;</a></div>
+      <div class="Code"><a name="1010779">&nbsp;&nbsp;&nbsp;cards&nbsp;11&nbsp;utility</a></div>
+      <div class="Code"><a name="1010780">&nbsp;&nbsp;&nbsp;external&nbsp;devices&nbsp;xd4&nbsp;to&nbsp;xd6&nbsp;on&nbsp;card&nbsp;11</a></div>
+      <div class="Code"><a name="1010781">&nbsp;&nbsp;&nbsp;connect&nbsp;"IC3"&nbsp;external&nbsp;to&nbsp;xd5&nbsp;to&nbsp;xd6&nbsp;library&nbsp;"ic_a.dll"</a></div>
+      <div class="Code"><a name="1010782">&nbsp;&nbsp;&nbsp;connect&nbsp;"IC4"&nbsp;external&nbsp;to&nbsp;xd4&nbsp;library&nbsp;"ic_b.dll"</a></div>
+      <div class="Code"><a name="1010783">&nbsp;&nbsp;&nbsp;...</a></div>
+      <div class="Code"><a name="1010784">end&nbsp;module</a></div>
+      <div class="Code"><a name="1010785">&nbsp;</a></div>
+      <div class="Code"><a name="1010786">group&nbsp;"ICgroupA"&nbsp;is&nbsp;"IC2",&nbsp;"IC4"</a></div>
+      <div class="Code"><a name="1010787">group&nbsp;"ICgroupB"&nbsp;is&nbsp;"IC1",&nbsp;"IC3"</a></div>
+      <div class="Bottom_line"><a name="1010788">&nbsp;</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1010790">Device group statements in testplan</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1010791">xdload "ICgroupA"</a></div>
+      <div class="Code"><a name="1010792">xdconnect "ICgroupA"</a></div>
+      <div class="Code"><a name="1010793">xdcall "ICgroupA", "run"; "13"</a></div>
+      <div class="Code"><a name="1010794">xddisconnect "ICgroupA"</a></div>
+      <div class="Code"><a name="1010795">xdunload "ICgroupA"</a></div>
+      <div class="Code"><a name="1010796">xdload "ICgroupB"</a></div>
+      <div class="Code"><a name="1010797">xdconnect "ICgroupB"</a></div>
+      <div class="Code"><a name="1010798">xdcall "ICgroupB", "run"</a></div>
+      <div class="Bottom_line"><a name="1010799">&nbsp;</a></div>
+      <div class="Body"><a name="1010802">As shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FUtility\u002FExternal_devices.13.html#1010790', '');" title="Device Groups">Example&nbsp;7</a></span>, the devices in a device group (ICgroupA) must be controlled by the same DLL (ic_a.dll).</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

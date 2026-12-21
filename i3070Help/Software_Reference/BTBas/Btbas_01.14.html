@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Dimensioning an Array</title>
+    <link rel="StyleSheet" href="css/Btbas_01.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Btbas_01.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BT-Basic_toc.html#">BT-Basic Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_01.01.html#">Data and Variables</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_01.13.html#">Arrays</a> &gt; Dimensioning an Array</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1001838">Dimensioning an Array</a></div>
+      <div class="Body"><a name="1001842">Each array must be dimensioned before any of its elements can be accessed. The </a><span class="Code">dim</span> (dimension) statement is used to reserve space in the workspace for arrays and to initialize their elements; numeric elements are initially set to zero, and string elements to the null string (""). Once an array (or simple variable) is dimensioned, it cannot again be dimensioned until the system workspace is cleared, or until a program is run, or if it is local to a subroutine the array is dimensioned each time the subroutine is called.</div>
+      <div class="Body"><a name="1001843">An array can have up to, and including, six dimensions; each dimension can have up to, and including, 32767 elements. However, the maximum number of elements an array can have is 131072 (i.e., 2^17, or approximately 4 times 32767).</a></div>
+      <div class="Body"><a name="1001848">The elements in each dimension are numbered consecutively, in ascending order; an element number can be in the range ‑32767, 0, 32767. When an array is dimensioned, the lower and upper bounds of each dimension are established. The lower bound is the lowest numbered element in that dimension, and the upper bound is the highest numbered element. For example, dim Scores(1:5,1:20) dimensions a 5 by 20 rectangular array; that is, the array has 100 elements. In each dimension, the lower bound is 1; the upper bounds are 5 and 20 respectively. The 9th element in row 3 is identified as Scores(3,9). </a></div>
+      <div class="Body"><a name="1001849">If the lower bound is not specified in the </a><span class="Code">dim</span> statement, it defaults to zero:</div>
+      <div class="Code"><a name="1001850">&nbsp;&nbsp;&nbsp;dim Long_Box(5, 20)</a></div>
+      <div class="Body"><a name="1001851">This statement also dimensions a rectangular array—but in this case a 6 by 21 array, because both lower bounds default to zero. This array has 126 elements. The same array could have been dimensioned as:</a></div>
+      <div class="Code"><a name="1001852">&nbsp;&nbsp;&nbsp;dim Long_Box(0:5,0:20)</a></div>
+      <div class="Body"><a name="1001853">All elements in a string array have the same dimensioned (maximum) length. The length is established by the </a><span class="Code">dim</span> statement. For example:</div>
+      <div class="Code"><a name="1001854">&nbsp;&nbsp;&nbsp;dim Tasks$(1:10,1:10)[45]</a></div>
+      <div class="Body"><a name="1001855">dimensions an array with 100 strings, each of which can contain from zero to 45 characters. If the string length is not specified, it defaults to 80 characters for each element. Strings cannot be dimensioned longer than 2048 characters. </a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_01.14.html#1001861', '');" title="Dimensioning an Array" name="1001858">Example&nbsp;2-8</a></span> shows examples of statements to dimension different sizes of arrays.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1001861">Examples of statements to dimension arrays</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1001862">&nbsp;&nbsp;dim W(1:10 , 10)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! a 10 by 11 numeric array named "W";</a></div>
+      <div class="Code"><a name="1001863">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 2nd dimension is the same as 0:10</a></div>
+      <div class="Code"><a name="1001864">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! (i.e., it has 11 elements) </a></div>
+      <div class="Code"><a name="1001865">&nbsp;&nbsp;dim Q$(9,9,9)[128]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! a 10 by 10 by 10 string array, each</a></div>
+      <div class="Code"><a name="1001866">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! string has a dimensioned length of</a></div>
+      <div class="Code"><a name="1001867">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 128 characters. The array contains</a></div>
+      <div class="Code"><a name="1001868">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 1000 elements (strings).</a></div>
+      <div class="Code"><a name="1001869">&nbsp;&nbsp;dim Neg(‑99:‑30,‑20:40)&nbsp;&nbsp;! a 70 by 61 numeric array</a></div>
+      <div class="Bottom_line"><a name="1001870">&nbsp;</a></div>
+      <div class="Body"><a name="1001871">Refer to the description of the </a><span class="Code">dim</span> statement in <span class="Emphasis">Syntax Reference</span> for the syntax required to dimension an array.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

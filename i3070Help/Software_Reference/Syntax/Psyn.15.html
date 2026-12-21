@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>pcf order is (VCL)</title>
+    <link rel="StyleSheet" href="css/Psyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Psyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Psyn.01.html#">P</a> &gt; pcf order is (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000367">pcf order is (VCL)</a></div>
+      <div class="Syntax_title"><a name="1000368">Title: MAP NODES TO PCF VECTORS </a></div>
+      <div class="Body"><a name="1000369">The </a><span class="Code">pcf order is</span> function is used in the Declaration section of a VCL test to define sets of PCF pins and to assign groups of pins to those sets. A set of PCF pins determines the order in which the nodes on the board under test, or the device pins, will be mapped to the bits in PCF test patterns (vectors) loaded from CAD systems.</div>
+      <div class="Body"><a name="1000370">Because the different sets of PCF pins do not all have to be the same length, test vectors of different lengths can be downloaded. However, the vectors to be used with any one set of PCF pins must all have the same length—which is the same as the length of that set of PCF pins.</a></div>
+      <div class="Body"><a name="1000371">The order in which the bits in the vectors are assigned to pins (or nodes) is determined, first, by the order that the groups appear in the </a><span class="Code">pcf order is</span> statements, and second, by the order of the nodes within those groups (as assigned by the <span class="Code">assign to</span> statements).</div>
+      <div class="Body"><a name="1000372">If the VCL test uses PCF vectors, then at least one set of PCF pins must be defined. The sets can be given names for identification purposes. A </a><span class="Code">use pcf order</span> function is then used in the vector blocks to associate the vectors with a specific set of PCF pins.</div>
+      <div class="Body"><a name="1000373">One, and only one, of the sets of PCF pins must be the default set; this set is automatically used by any set of PCF vectors which does not have a </a><span class="Code">use pcf order</span> function. The default set can be defined either by using the optional <span class="Code">default</span> keyword, or by not naming that set, as shown in the syntax and examples.</div>
+      <div class="Body"><a name="1000374">If more than one </a><span class="Code">pcf order is</span> function specifies the same name, then those statements are cumulative; that is, they assign groups of pins to the same set of PCF pins, in the order the statements appear in the test. If any one of the cumulative statements includes the <span class="Code">default</span> keyword, then the specified set becomes the default set and all of its pins are included in the default set. (For readability, we recommend that you use the <span class="Code">default</span> keyword in all statements which define the default set.)</div>
+      <div class="Body"><a name="1000375">The same pin cannot be included in more than one pin group in the same set of PCF pins.</a></div>
+      <div class="Body"><a name="1000376">Sets of PCF pins cannot contain formatted pins, the DUT clock, power pins or nondigital pins.</a></div>
+      <div class="Body"><a name="1000377">PCF can be incorporated both in library tests and in executable tests. Not all pins in the test necessarily have to be included in the sets of PCF pins. Ordinary vectors can also reference the PCF pins.</a></div>
+      <div class="Head_4"><a name="1000378">Syntax</a></div>
+      <div class="Code"><a name="1000379">pcf order is &lt;group list&gt;</a></div>
+      <div class="Code"><a name="1000380">pcf order &lt;name&gt; is &lt;group list&gt;</a></div>
+      <div class="Code"><a name="1000381">pcf order default is &lt;group list&gt;</a></div>
+      <div class="Code"><a name="1000382">pcf order default &lt;name&gt; is &lt;group list&gt;</a></div>
+      <div class="Code"><a name="1000383">&nbsp;&nbsp;&lt;group list&gt; can be:&nbsp;&nbsp;&nbsp;&lt;group id&gt; </a></div>
+      <div class="Code"><a name="1000384">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt;,&lt;group id&gt; </a></div>
+      <div class="Code"><a name="1000385">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt;,&lt;group id&gt;, . . . &lt;group id&gt; </a></div>
+      <div class="Code"><a name="1000386">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt; is a &lt;label&gt; </a></div>
+      <div class="Code"><a name="1000387">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;name&gt; is a &lt;label&gt;</a></div>
+      <div class="Head_4"><a name="1000397">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 111.59928pt">
+            <div class="Body"><a name="1000390">&lt;group list&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 370.79928pt">
+            <div class="Body"><a name="1000392">The identifiers of the groups of pins to be included in the set of PCF pins. </a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000394">&lt;name&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000396">The identifier of the set of PCF pins.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000398">Example</a></div>
+      <div class="Code"><a name="1000399">&nbsp;&nbsp;! in the Declaration section </a></div>
+      <div class="Code"><a name="1000400">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1000401">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! pins 4 through 11 are assigned to "Address"</a></div>
+      <div class="Code"><a name="1000402">&nbsp;&nbsp;assign Address to nodes "U2-4","U2-5","U2-6",U2-7","U2-8"</a></div>
+      <div class="Code"><a name="1000403">&nbsp;&nbsp;assign Address to nodes "U2-9","U2-10","U2-11"</a></div>
+      <div class="Code"><a name="1000404">&nbsp;&nbsp;assign CS to nodes "U2-22", "U2-24"</a></div>
+      <div class="Code"><a name="1000405">&nbsp;&nbsp;assign RDY to nodes "U2-3"</a></div>
+      <div class="Code"><a name="1000406">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! pins 15 through 21 are assigned to "Data"</a></div>
+      <div class="Code"><a name="1000407">&nbsp;&nbsp;assign Data to nodes "U2-15","U2-16","U2-17","U2-18","U2-19"</a></div>
+      <div class="Code"><a name="1000408">&nbsp;&nbsp;assign Data to nodes "U2-20","U2-21"</a></div>
+      <div class="Code"><a name="1000409">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1000410">&nbsp;&nbsp;inputs RDY, Address </a></div>
+      <div class="Code"><a name="1000411">&nbsp;&nbsp;outputs CS </a></div>
+      <div class="Code"><a name="1000412">&nbsp;&nbsp;bidirectional Data</a></div>
+      <div class="Code"><a name="1000413">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1000414">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! define the default set of PCF pins</a></div>
+      <div class="Code"><a name="1000415">&nbsp;&nbsp;pcf order is RDY, Address, Data&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! the pcf pins are now in ascending order</a></div>
+      <div class="Code"><a name="1000416">&nbsp;&nbsp;pcf order is CS</a></div>
+      <div class="Code"><a name="1000417">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1000418">&nbsp;&nbsp;!!!&nbsp;&nbsp;random example statements</a></div>
+      <div class="Code"><a name="1000419">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! this set is named "G1"</a></div>
+      <div class="Code"><a name="1000420">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf order G1 is A, B, C</a></div>
+      <div class="Code"><a name="1000421">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! order of groups in set "G2" is D E F J K G H I</a></div>
+      <div class="Code"><a name="1000422">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf order G2 is D, E</a></div>
+      <div class="Code"><a name="1000423">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf order G2 is F, J, K</a></div>
+      <div class="Code"><a name="1000424">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf order G2 is G, H, I</a></div>
+      <div class="Code"><a name="1000425">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! set "G3" is a default group</a></div>
+      <div class="Code"><a name="1000426">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf order G3 is AA, BB, CC</a></div>
+      <div class="Code"><a name="1000427">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf order default G3 is DD</a></div>
+      <div class="Code"><a name="1000428">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf order G3 is EE, FF</a></div>
+      <div class="Code"><a name="1000429">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! set definitions can be mixed</a></div>
+      <div class="Code"><a name="1000430">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! "One" is XX YY ZZ</a></div>
+      <div class="Code"><a name="1000431">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! "Two" is HH II JJ KK</a></div>
+      <div class="Code"><a name="1000432">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf order One is XX, YY</a></div>
+      <div class="Code"><a name="1000433">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf order Two is HH</a></div>
+      <div class="Code"><a name="1000434">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf order One is ZZ</a></div>
+      <div class="Code"><a name="1000435">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf order Two is II, JJ, KK</a></div>
+      <div class="Head_4"><a name="1000436">General Information</a></div>
+      <div class="Body"><a name="1000437">When a PCF vector is executed, as occurs when an ordinary vector is executed, pins not specifically driven or received by that vector go to their default states.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>wait for trigger (ANALOG)</title>
+    <link rel="StyleSheet" href="css/Wsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Wsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Wsyn.01.html#">W</a> &gt; wait for trigger (ANALOG)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000578">wait for trigger (ANALOG)</a></div>
+      <div class="Syntax_title"><a name="1000579">Title: WAIT FOR TRIGGER</a></div>
+      <div class="Body"><a name="1000580">You can use the </a><span class="Code">wait for trigger</span> function to establish timing in your test. For example, you can specify that the test make a measurement when a defined event or condition occurs.</div>
+      <div class="Body"><a name="1000581">The </a><span class="Code">wait for trigger</span> function causes the test to wait the specified number of seconds for the previously defined condition to occur before executing the next function. The <span class="Code">wait for trigger</span> function requires previous <span class="Code">trigger</span> and <span class="Code">arm trigger</span> statements.</div>
+      <div class="Head_4"><a name="1000582">Syntax</a></div>
+      <div class="Code"><a name="1000583">&nbsp;&nbsp;wait for trigger &lt;time&gt;</a></div>
+      <div class="Code"><a name="1000584">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;time&gt; is a &lt;numeric expression&gt;</a></div>
+      <div class="Head_4"><a name="1000590">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 431.99928pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 86.39928pt">
+            <div class="Body"><a name="1000587">&lt;time&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 345.6pt">
+            <div class="Body"><a name="1000589">The number of seconds to wait for a trigger.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000591">Example</a></div>
+      <div class="Code"><a name="1000592">&nbsp;&nbsp;! Measure the voltage on node "out" when node "Trig" goes low:</a></div>
+      <div class="Code"><a name="1000593">&nbsp;&nbsp;! &nbsp;&nbsp;1. connect rcva to node "Trig".</a></div>
+      <div class="Code"><a name="1000594">&nbsp;&nbsp;! &nbsp;&nbsp;2. connect i and l to the signal you want to measure.</a></div>
+      <div class="Code"><a name="1000595">&nbsp;&nbsp;! &nbsp;&nbsp;3. set up the detector.</a></div>
+      <div class="Code"><a name="1000596">&nbsp;&nbsp;! &nbsp;&nbsp;4. instruct the test to trigger from rcva.</a></div>
+      <div class="Code"><a name="1000597">&nbsp;&nbsp;! &nbsp;&nbsp;5. arm the trigger.</a></div>
+      <div class="Code"><a name="1000598">&nbsp;&nbsp;! &nbsp;&nbsp;6. instruct the system to wait up to 5 s for rcva (node "Trig") to go low.</a></div>
+      <div class="Code"><a name="1000599">&nbsp;&nbsp;! &nbsp;&nbsp;7. when rcva does go low, execute the measurment.</a></div>
+      <div class="Code"><a name="1000600">&nbsp;&nbsp;test powered analog</a></div>
+      <div class="Code"><a name="1000601">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connect reva to "Trig"</a></div>
+      <div class="Code"><a name="1000602">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connect i to "out"</a></div>
+      <div class="Code"><a name="1000603">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connect l to "GND"</a></div>
+      <div class="Code"><a name="1000604">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;detector dcv, expect 5.05</a></div>
+      <div class="Code"><a name="1000605">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trigger analog from rcva</a></div>
+      <div class="Code"><a name="1000606">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;arm trigger</a></div>
+      <div class="Code"><a name="1000607">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait for trigger 5</a></div>
+      <div class="Code"><a name="1000608">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;measure 5.05, 5</a></div>
+      <div class="Code"><a name="1000609">&nbsp;&nbsp;end test</a></div>
+      <div class="Head_4"><a name="1000610">General Information</a></div>
+      <div class="Body"><a name="1000611">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

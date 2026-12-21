@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("table","system");
+x.t("description","system");
+x.t("parts","fuses");
+x.t("2110-0713","vdc");
+x.t("card","10a");
+x.t("card","fuse");
+x.t("fuses","system");
+x.t("designator","rating");
+x.t("part","number");
+x.t("10a","2110-0713");
+x.t("10a","2110-0946");
+x.t("rating","part");
+x.t("vdc","i-system");
+x.t("vdc","figure");
+x.t("number","description");
+x.t("i-system","card");
+x.t("figure","system");
+x.t("2110-0946","vdc");
+x.t("system","card");
+x.t("fuse","table");
+x.t("fuse","parts");
+x.t("fuse","designator");
+x.t("fuse","system");
+}

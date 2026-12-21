@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("flash","programming");
+x.t("describes","program");
+x.t("objectives","chapter");
+x.t("program","plds");
+x.t("best","practices");
+x.t("practices","programming");
+x.t("requirements","pld");
+x.t("test","system");
+x.t("test","development");
+x.t("plds","objectives");
+x.t("plds","i3070");
+x.t("chapter","describes");
+x.t("in-system","programming");
+x.t("programming","flash");
+x.t("programming","requirements");
+x.t("programming","plds");
+x.t("programming","pld");
+x.t("pld","test");
+x.t("pld","in-system");
+x.t("pld","programming");
+x.t("i3070","in-circuit");
+x.t("in-circuit","test");
+x.t("development","best");
+}

@@ -1,0 +1,42 @@
+function  WWHBookData_Files(P)
+{
+P.fA("i3070 Operator Help","opguide_toc.html");
+P.fA("i3070 Series 5 ICT System","s5op/i3070series5_OperatorGuide.01.html");
+P.fA("i3070 Series\u00a05 In-Circuit Test System","s5op/i3070series5_OperatorGuide.02.html");
+P.fA("Safety Information","s5op/i3070series5_OperatorGuide.03.html");
+P.fA("The Emergency Shutdown (or Emergency Off, EMO) Switch","s5op/i3070series5_OperatorGuide.04.html");
+P.fA("Operator Instructions","s5op/i3070series5_OperatorGuide.05.html");
+P.fA("Logging on to the test station","s5op/i3070series5_OperatorGuide.06.html");
+P.fA("Running the Confirmation program","s5op/i3070series5_OperatorGuide.07.html");
+P.fA("Running a board test","s5op/i3070series5_OperatorGuide.08.html");
+P.fA("Stopping the testplan","s5op/i3070series5_OperatorGuide.09.html");
+P.fA("Changing the test fixture","s5op/i3070series5_OperatorGuide.10.html");
+P.fA("Rotating the testhead","s5op/i3070series5_OperatorGuide.11.html");
+P.fA("Adjusting the monitor and keyboard position","s5op/i3070series5_OperatorGuide.12.html");
+P.fA("Best Practices","s5op/i3070series5_OperatorGuide.13.html");
+P.fA("i3070 Series 5i Inline ICT System","s5inline/i3070series5i_OperatorGuide.01.html");
+P.fA("Safety Information","s5inline/i3070series5i_OperatorGuide.02.html");
+P.fA("Emergency Stop","s5inline/i3070series5i_OperatorGuide.03.html");
+P.fA("Overview of the i3070 Inline System","s5inline/i3070series5i_OperatorGuide.04.html");
+P.fA("Logging In to the System","s5inline/i3070series5i_OperatorGuide.05.html");
+P.fA("Logging Off","s5inline/i3070series5i_OperatorGuide.06.html");
+P.fA("Production Testing","s5inline/i3070series5i_OperatorGuide.07.html");
+P.fA("Stopping the testplan","s5inline/i3070series5i_OperatorGuide.08.html");
+P.fA("Tower Light Indication","s5inline/i3070series5i_OperatorGuide.09.html");
+P.fA("Optional DUT Access","s5inline/i3070series5i_OperatorGuide.10.html");
+P.fA("The Operator Interface","interface/OperatorInterface.01.html");
+P.fA("Introduction","interface/OperatorInterface.02.html");
+P.fA("Functions on the Menus","interface/OperatorInterface.03.html");
+P.fA("File Menu","interface/OperatorInterface.04.html");
+P.fA("View Menu","interface/OperatorInterface.05.html");
+P.fA("Actions Menu","interface/OperatorInterface.06.html");
+P.fA("ICT Browser","interface/OperatorInterface.07.html");
+P.fA("Changing the Display Settings","interface/OperatorInterface.08.html");
+P.fA("Browse or Search for Features","interface/OperatorInterface.09.html");
+P.fA("Viewing Highlighted Devices","interface/OperatorInterface.10.html");
+P.fA("Finding Pins on the Board","interface/OperatorInterface.11.html");
+P.fA("i3070 4-Module Inline In-Circuit Test System","4mod/4-mod_OperatorGuide.1.html");
+P.fA("Overview of the System","4mod/4-mod_OperatorGuide.2.html");
+P.fA("Production Testing","4mod/4-mod_OperatorGuide.3.html");
+P.fA("Stopping the testplan","4mod/4-mod_OperatorGuide.4.html");
+}

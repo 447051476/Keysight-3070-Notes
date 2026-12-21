@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Using Auxconnect Source on the System Card to Power the CET Signal Conditioner Card</title>
+    <link rel="StyleSheet" href="css/build_fixtures_06.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "build_fixtures_06.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BuildingFixtures_toc.html#">Building Board Test Fixtures</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="build_fixtures_06.01.html#">Installing Fixture Components: CET&nbsp;Signal Conditioner Card</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="build_fixtures_06.05.html#">Powering the CET Signal Conditioner Card</a> &gt; Using Auxconnect Source on the System Card to Power the CET Signal Conditioner Card</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1003947">Using Auxconnect Source on the System Card to Power the CET Signal Conditioner Card</a></div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1003953"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1003955">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1003957">This option requires the USB Interface Kit for Cover-Extend Technology. </a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1003959">In the Testplan</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fbbtf\u002Fbuild_fixtures_06.08.html#1003965', '');" title="Using Auxconnect Source on the System Card to Power the CET Signal Conditioner Card" name="1003962">Example&nbsp;6-2</a></span> shows a sample <span class="Code">Setup_Power_supplies</span> subroutine in a testplan using auxconnect 5 to power up the CET signal conditioner card.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 6-2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003965">Using auxconnect 5 to power the CET signal conditioner card</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003966">sub Setup_Power_Supplies (Status_Code, Message$)</a></div>
+      <div class="Code"><a name="1003967">global Status</a></div>
+      <div class="Code"><a name="1003968">global Pslimit</a></div>
+      <div class="Code"><a name="1003969">&nbsp;</a></div>
+      <div class="Code"><a name="1003970">auxconnect 5 ! Turn on power on CET signal conditioner&nbsp;&nbsp; </a></div>
+      <div class="Code"><a name="1003971">&nbsp;</a></div>
+      <div class="Code"><a name="1003972">if Message$ &lt;&gt; "" then&nbsp;&nbsp;print tab(5);Message$</a></div>
+      <div class="Code"><a name="1003973">&nbsp;&nbsp; Status = Status_Code</a></div>
+      <div class="Code"><a name="1003974">&nbsp;&nbsp; cps</a></div>
+      <div class="Code"><a name="1003975">&nbsp;&nbsp; </a></div>
+      <div class="Code"><a name="1003976">&nbsp;&nbsp; sps 1,3.30,1.00;optimize</a></div>
+      <div class="Code"><a name="1003977">&nbsp;&nbsp; sps 2,3.30,1.00;optimize</a></div>
+      <div class="Code"><a name="1003978">&nbsp;&nbsp; sps 3,12.00,1.00;optimize </a></div>
+      <div class="Code"><a name="1003979">&nbsp;&nbsp; Pslimit = pslimit</a></div>
+      <div class="Code"><a name="1003980">&nbsp;&nbsp; pass device</a></div>
+      <div class="Code"><a name="1003981">&nbsp;&nbsp; if Pslimit then</a></div>
+      <div class="Code"><a name="1003982">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dps</a></div>
+      <div class="Code"><a name="1003983">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fail device</a></div>
+      <div class="Code"><a name="1003984">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I = 1</a></div>
+      <div class="Code"><a name="1003985">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for Pscount = 1 to 3</a></div>
+      <div class="Code"><a name="1003986">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if binand (Pslimit,I) then</a></div>
+      <div class="Code"><a name="1003987">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report "Power Supply Number "</a></div>
+      <div class="Code"><a name="1003988">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report Pscount</a></div>
+      <div class="Code"><a name="1003989">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report "In Current Limit"</a></div>
+      <div class="Code"><a name="1003990">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; end if</a></div>
+      <div class="Code"><a name="1003991">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I = 2*I</a></div>
+      <div class="Code"><a name="1003992">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Pscount</a></div>
+      <div class="Code"><a name="1003993">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report "________________________________________"</a></div>
+      <div class="Code"><a name="1003994">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report "Check for backwards"</a></div>
+      <div class="Code"><a name="1003995">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report "IC's or Capacitors."</a></div>
+      <div class="Code"><a name="1003996">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report "________________________________________"</a></div>
+      <div class="Code"><a name="1003997">&nbsp;&nbsp; end if</a></div>
+      <div class="Code"><a name="1003998">subend</a></div>
+      <div class="Bottom_line"><a name="1003999">&nbsp;</a></div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1004005"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1004007">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><span class="Code"><a name="1004009">auxdisconnect</a></span> must be included in the testplan to turn off CET signal conditioner card power  before <span class="Code">faoff</span> or an unpowered command. </div>
+            <div class="Note_text"><a name="1004010">For example:<br /></a><span class="Code">&nbsp;&nbsp;auxdisconnect 5</span> <br /><span class="Code">&nbsp;&nbsp;faoff</span> </div>
+            <div class="Note_text"><a name="1004011">Failing to disconnect power on the CET signal conditioner card will result in an error message (unexpected system short to ground).</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1004013">BT-Basic (verify Commands)</a></div>
+      <div class="Code"><a name="1004014">&nbsp;&nbsp;&nbsp;&nbsp;faon| auxconnect 5 | wait 500m| verify all cet mux cards</a></div>
+      <div class="Body"><span class="Code"><a name="1004015">auxdisconnect 5</a></span> must be executed to turn off CET signal conditioner card power before <span class="Code">faoff</span> or an unpowered command. </div>
+      <div class="Body"><a name="1004016">For example: <br /></a><span class="Code">&nbsp;&nbsp;auxdisconnect 5</span> &nbsp;| &nbsp;<span class="Code">faoff</span> </div>
+      <div class="Body"><a name="1004017">Failing to disconnect power on the CET signal conditioner card will result in an error message (unexpected system short to ground).</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

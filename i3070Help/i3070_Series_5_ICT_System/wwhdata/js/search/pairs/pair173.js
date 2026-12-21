@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("miscellaneous","functions");
+x.t("hardware","reference");
+x.t("mpu","enable");
+x.t("card","miscellaneous");
+x.t("shutdown","(emo)");
+x.t("functions","miscellaneous");
+x.t("functions","hardware");
+x.t("functions","emergency");
+x.t("vdc","control");
+x.t("control","mpu");
+x.t("control","safety");
+x.t("emergency","shutdown");
+x.t("reference","cards");
+x.t("enable","module");
+x.t("safety","disable");
+x.t("non-pin","cards");
+x.t("(emo)","vdc");
+x.t("module","blower");
+x.t("blower","control");
+x.t("cards","non-pin");
+x.t("cards","system");
+x.t("system","card");
+}

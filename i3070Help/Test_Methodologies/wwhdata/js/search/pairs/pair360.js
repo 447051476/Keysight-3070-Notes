@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("fault","spectrum");
+x.t("meet","board");
+x.t("needs","boundary-scan");
+x.t("background","applications");
+x.t("describes","implemented");
+x.t("implemented","meet");
+x.t("introduction","boundary-scan");
+x.t("manufacturing","fault");
+x.t("testing","introduction");
+x.t("test","needs");
+x.t("solve","problems");
+x.t("introduces","applications");
+x.t("problems","manufacturing");
+x.t("section","introduces");
+x.t("boundary-scan","background");
+x.t("boundary-scan","testing");
+x.t("boundary-scan","solve");
+x.t("boundary-scan","boundary-scan");
+x.t("boundary-scan","practical");
+x.t("board","test");
+x.t("applications","describes");
+x.t("applications","section");
+x.t("applications","boundary-scan");
+x.t("practical","applications");
+}

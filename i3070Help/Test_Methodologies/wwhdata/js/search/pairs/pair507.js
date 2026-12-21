@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("vcl","source");
+x.t("source","code");
+x.t("sample","vcl");
+x.t("getting","source");
+x.t("spd","getting");
+x.t("spd","features");
+x.t("spd","test");
+x.t("testing","scan");
+x.t("overview","spd");
+x.t("features","using");
+x.t("test","sample");
+x.t("test","development");
+x.t("scan","port");
+x.t("code","file");
+x.t("code","board");
+x.t("boundary-scan","testing");
+x.t("board","test");
+x.t("port","driver");
+x.t("using","spd");
+x.t("development","spd");
+x.t("driver","overview");
+x.t("driver","scan");
+x.t("driver","boundary-scan");
+}

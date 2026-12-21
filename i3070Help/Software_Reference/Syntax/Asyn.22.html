@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>at event wait for (VCL)</title>
+    <link rel="StyleSheet" href="css/Asyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Asyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Asyn.01.html#">A</a> &gt; at event wait for (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1005366">at event wait for (VCL)</a></div>
+      <div class="Syntax_title"><a name="1005367">Title: SOFTWARE WAIT IN A TIMING SET</a></div>
+      <div class="Body"><a name="1005370">(Mux systems only)</a></div>
+      <div class="Body"><a name="1005372">The </a><span class="Code">at event wait for</span> function can be used in a timing set to execute a software wait. A software wait cannot be used in a VCL test that uses hardware waits. The wait suspend tests execution and waits for the specified trigger. During the wait, the states of all drivers are held, except the DUT clock driver, if there is one, which continues to run. When the triggering states are received, the test resumes.</div>
+      <div class="Body"><a name="1005373">Any group of formatted receivers can be specified as the group to trigger termination of the wait (non‑formatted groups cannot be used).</a></div>
+      <div class="Body"><a name="1005374">Execution of the test resumes twenty-six events after the sample which detects that the trigger conditions are true. If the triggering conditions are already met when the wait starts, the wait lasts for twenty‑six event spaces.</a></div>
+      <div class="Body"><a name="1005375">A timing set can have only one wait. If required, each timing set can use a different formatted group as its trigger.</a></div>
+      <div class="Body"><a name="1005376">Any activities scheduled to occur at the same event as the wait occurs at the end of the wait. If any of those activities has an offset (positive or negative), the offset is applied with respect to the end of the wait.</a></div>
+      <div class="Head_4"><a name="1005377">Syntax</a></div>
+      <div class="Code"><a name="1005378">&nbsp;&nbsp;&nbsp;at event &lt;event#&gt; wait for &lt;group id&gt; to &lt;states&gt; </a></div>
+      <div class="Code"><a name="1005379">&nbsp;&nbsp;&nbsp;at event &lt;event#&gt; offset &lt;time&gt; wait for &lt;group id&gt; to &lt;states&gt; </a></div>
+      <div class="Code"><a name="1005380">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;event#&gt; is an &lt;integer constant&gt; </a></div>
+      <div class="Code"><a name="1005381">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt; is a &lt;label&gt; </a></div>
+      <div class="Code"><a name="1005382">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;states&gt; is a &lt;string constant&gt; </a></div>
+      <div class="Code"><a name="1005383">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;time&gt; is a &lt;numeric constant&gt;</a></div>
+      <div class="Head_4"><a name="1005402">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.40000000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 136.8pt">
+            <div class="Body"><a name="1005386">&lt;event#&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 345.6pt">
+            <div class="Body"><a name="1005388">The number of the event at which the wait is to start. The wait can start on any event in the timing set, except the last event.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005390">&lt;group id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005392">The identifier of the formatted pin group which is to trigger the end of the wait. </a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005394">&lt;states&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005396">The states that terminate the wait. The states are subject to the current format for the group. Only absolute (1, 0) states are allowed.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005398">&lt;time&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005400">The offset, in seconds, applied to the receive strobe on the group of formatted pins which are to trigger the end of the wait. (The offset does not affect the start of the wait itself.) The offset value can range from ‑30&nbsp;ns to 100&nbsp;ns. A value cannot be used if it would place two transitions (state changes) on the same pin closer than 50&nbsp;ns, or if the transition would then occur in the next vector.</a></div>
+            <div class="Body"><a name="1005401">Because the offset is applied to the group of triggering pins, the offset applies to all activities on those pins throughout the VCL test.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1005403">Examples</a></div>
+      <div class="Code"><a name="1005404">!&nbsp;&nbsp;the wait starts at event 7;</a></div>
+      <div class="Code"><a name="1005405">!&nbsp;&nbsp;when the trigger is acknowledged (Trigger to "111"), the test resumes</a></div>
+      <div class="Code"><a name="1005406">!&nbsp;&nbsp;26 event spaces later, again at event 7; ACK is set to "01" at that time.</a></div>
+      <div class="Code"><a name="1005407">!&nbsp;&nbsp;The receivers are strobed at the next event (8).</a></div>
+      <div class="Code"><a name="1005408">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1005409">&nbsp;&nbsp;&nbsp;timing set T1 is 10 events </a></div>
+      <div class="Code"><a name="1005410">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;at event 0 set CS1 to "1" </a></div>
+      <div class="Code"><a name="1005411">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;at event 7 set ACK to "01" </a></div>
+      <div class="Code"><a name="1005412">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;drive vector at event 2</a></div>
+      <div class="Code"><a name="1005413">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;receive vector at event 8</a></div>
+      <div class="Code"><a name="1005414">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;at event 7 wait for Trigger to "111"</a></div>
+      <div class="Code"><a name="1005415">&nbsp;&nbsp;&nbsp;end timing set </a></div>
+      <div class="Code"><a name="1005416">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Head_4"><a name="1005417">General Information</a></div>
+      <div class="Body"><a name="1005418">If waits are used in a VCL test, there should be a </a><span class="Code">test time</span> function in the Declaration section of that test because the SAFEGUARD safety analysis routines cannot know how long a wait lasts.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

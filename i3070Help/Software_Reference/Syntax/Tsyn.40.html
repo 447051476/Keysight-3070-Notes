@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>tied (VCL)</title>
+    <link rel="StyleSheet" href="css/Tsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Tsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Tsyn.01.html#">T</a> &gt; tied (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001280">tied (VCL)</a></div>
+      <div class="Syntax_title"><a name="1001281">Title: TIED DEVICE PINS </a></div>
+      <div class="Body"><a name="1001282">The </a><span class="Code">tied</span> statement is used in a digital unit to help the program generators to resolve topology conflicts. The statement identifies pins that are assumed to be tied (connected together) for that unit. If those device pins are not tied on the PC board (as input to the i3070 In-Circuit Test Software), then the program generators discard that unit from the executable version of the test. (This is the only case where the program generators will reject a unit from a test for a combinatorial device.)</div>
+      <div class="Body"><a name="1001286">Any </a><span class="Code">tied</span> statements must follow immediately after the <span class="Code">unit</span> statement; they apply only to the unit in which they appear. The <span class="Code">tied</span> statements in any one unit are independent of each other; that is, the pins in one <span class="Code">tied</span> statement are not tied to the pins in any other <span class="Code">tied</span> statement. But, in any one <span class="Code">tied</span> statement, all of the pins (regardless of the number of groups in that function) are assumed to be connected to each other.</div>
+      <div class="Body"><a name="1001287">Any vectors executed on a group of pins which are tied together must comply with the following rules:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001288">if the vector contains a counter, none of the pins assigned to the counter can be tied; </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001289">inputs (drivers) in the group must all be set to the same state; </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001290">outputs (receivers) in the group must all be set to the same state; </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001291">if the tied pins contain driven and received pins, then either the driven or the received pins must be </a><span class="Code">off</span>; </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001292">if the tied pins contain any fixed outputs (receivers which are not bidirectional), then none of that group of tied pins can be driven (i.e., set to </a><span class="Code">drive</span> and <span class="Code">on</span>); </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001293">a group of power pins cannot be tied; </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001294">a group of non‑digital pins cannot be tied. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4"><a name="1001295">Syntax</a></div>
+      <div class="Code"><a name="1001296">&nbsp;&nbsp;tied &lt;group id&gt; </a></div>
+      <div class="Code"><a name="1001297">&nbsp;&nbsp;tied &lt;group id&gt;,&lt;group id&gt; </a></div>
+      <div class="Code"><a name="1001298">&nbsp;&nbsp;tied &lt;group id&gt;,&lt;group id&gt;, . . . . &lt;group id&gt; </a></div>
+      <div class="Code"><a name="1001299">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt; is a &lt;label&gt; </a></div>
+      <div class="Head_4"><a name="1001305">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 449.99928pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 104.39928pt">
+            <div class="Body"><a name="1001302">&lt;group id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 345.6pt">
+            <div class="Body"><a name="1001304">The identifier of a group of pins which are tied. </a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001306">Example</a></div>
+      <div class="Code"><a name="1001307">&nbsp;&nbsp;unit "element‑inputs tied" </a></div>
+      <div class="Code"><a name="1001308">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tied Data_1, Data_2 </a></div>
+      <div class="Code"><a name="1001309">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tied Clocks&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Clocks is not tied to Data_1 and Data_2</a></div>
+      <div class="Code"><a name="1001310">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001311">&nbsp;&nbsp;end unit </a></div>
+      <div class="Head_4"><a name="1001312">General Information</a></div>
+      <div class="Body"><a name="1001313">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

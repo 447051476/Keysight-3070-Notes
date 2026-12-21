@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Test Routines for LED Test Box</title>
+    <link rel="StyleSheet" href="css/LED_Test_development.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "LED_Test_development.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="LED_Test_toc.html#">i3070 LED Test</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="LED_Test_development.01.html#">LED Test Development</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="LED_Test_development.12.html#">Sample LED Test Routines</a> &gt; Test Routines for LED Test Box</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1000288">Test Routines for LED Test Box</a></div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 1-5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1000292">Sample Learn Routine (LED Test Box)</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1004752">!======================================================== </a></div>
+      <div class="Code_full"><a name="1005051">! LED Tests: Learning -&gt; For debug purposes </a></div>
+      <div class="Code_full"><a name="1005058">!======================================================== </a></div>
+      <div class="Code_full"><a name="1005065">! Simple testplan for debug purposes </a></div>
+      <div class="Code_full"><a name="1005072"> &nbsp;load board </a></div>
+      <div class="Code_full"><a name="1005079"> &nbsp;vacuum well a is 2,3 </a></div>
+      <div class="Code_full"><a name="1005086"> &nbsp;faon </a></div>
+      <div class="Code_full"><a name="1005093"> &nbsp;powered </a></div>
+      <div class="Code_full"><a name="1005100">! cps&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1005107">! sps ! Added power-up routine </a></div>
+      <div class="Code_full"><a name="1004774"> </a></div>
+      <div class="Code_full"><a name="1005121"> &nbsp;buffered reporting off </a></div>
+      <div class="Code_full"><a name="1005128"> &nbsp;report is "Failures_" &amp;datetime$ &amp;".txt" </a></div>
+      <div class="Code_full"><a name="1005135">&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1005936">! For Learning LEDs in their groups (most common mode)</a></div>
+      <div class="Code_full"><a name="1005937"> &nbsp;call Learning_LED_Grp&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1005946">&nbsp;</a></div>
+      <div class="Code_full"><a name="1005163">! For Learning all LEDs at once </a></div>
+      <div class="Code_full"><a name="1005170">! call Learning_LED_All </a></div>
+      <div class="Code_full"><a name="1004792"> </a></div>
+      <div class="Code_full"><a name="1005184">&nbsp; report is * </a></div>
+      <div class="Code_full"><a name="1004796"> </a></div>
+      <div class="Code_full"><a name="1005198"> &nbsp;unpowered </a></div>
+      <div class="Code_full"><a name="1005205"> &nbsp;faoff </a></div>
+      <div class="Code_full"><a name="1005212">end&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1004804"> </a></div>
+      <div class="Code_full"><a name="1005226">!======================================================== </a></div>
+      <div class="Code_full"><a name="1005233">! LED Tests: Learning -&gt; save before "sub Setup_Power_Supplies"</a></div>
+      <div class="Code_full"><a name="1005240">!======================================================== </a></div>
+      <div class="Code_full"><a name="1005247">! Edit the statements for your configuration </a></div>
+      <div class="Code_full"><a name="1005254">!-------------------------------------------------------- </a></div>
+      <div class="Code_full"><a name="1005268">!For Learning LEDs in their groups (most common method)&nbsp;&nbsp; </a></div>
+      <div class="Code_full"><a name="1005275">sub&nbsp;&nbsp;Learning_LED_Grp </a></div>
+      <div class="Code_full"><a name="1005282">global Rtn$, Output_All </a></div>
+      <div class="Code_full"><a name="1004824"> </a></div>
+      <div class="Code_full"><a name="1005296">&nbsp;&nbsp;print tab(5);"- Learning LEDs in Parallel" </a></div>
+      <div class="Code_full"><a name="1004828"> </a></div>
+      <div class="Code_full"><a name="1005310">&nbsp;! Set variables </a></div>
+      <div class="Code_full"><a name="1005317">&nbsp;&nbsp; DLL$ = "led_test.dll"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! DLL Name (change if needed) </a></div>
+      <div class="Code_full"><a name="1005324">&nbsp;&nbsp; IP$&nbsp;&nbsp;= "10.3.112.45"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! IP Address (def = 10.3.112.45) </a></div>
+      <div class="Code_full"><a name="1005331">&nbsp;&nbsp; DT$&nbsp;&nbsp;= datetime$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! datetime stamp</a></div>
+      <div class="Code_full"><a name="1005338">&nbsp;&nbsp; </a></div>
+      <div class="Code_full"><a name="1005345">&nbsp;&nbsp;! DLL initialization&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1005352">&nbsp;&nbsp; Handle = 989&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Reset Handle </a></div>
+      <div class="Code_full"><a name="1005359">&nbsp;&nbsp; ! print tab(7);"Load handle: " &amp; DLL$ </a></div>
+      <div class="Code_full"><a name="1005366">&nbsp;&nbsp; dllload DLL$, Handle </a></div>
+      <div class="Code_full"><a name="1005373">&nbsp;&nbsp; dllcall Handle, "sg_dll_init"; IP$ </a></div>
+      <div class="Code_full"><a name="1005380">&nbsp;&nbsp; dllcall Handle, "sg_connect_all" </a></div>
+      <div class="Code_full"><a name="1005387">&nbsp;&nbsp; dllcall Handle, "sg_power_on_all" </a></div>
+      <div class="Code_full"><a name="1005394">&nbsp;&nbsp; dllcall Handle, "sg_self_test" </a></div>
+      <div class="Code_full"><a name="1005401">&nbsp;&nbsp; !dllcall Handle, "sg_dll_ver" </a></div>
+      <div class="Code_full"><a name="1005408">&nbsp;&nbsp; dllcall Handle, "sg_set_amode"; "-1 1"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Acq Mode: set peak mode for all mux </a></div>
+      <div class="Code_full"><a name="1005415">&nbsp;&nbsp; dllcall Handle, "sg_set_multimode"; "0"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Multi-mode: default = 0</a></div>
+      <div class="Code_full"><a name="1004862"> </a></div>
+      <div class="Code_full"><a name="1005429">&nbsp;&nbsp;! Learning LEDs in Groups </a></div>
+      <div class="Code_full"><a name="1005436">&nbsp;&nbsp;! Setup LED, load LED config file =&gt;Grp 1 ======== </a></div>
+      <div class="Code_full"><a name="1005443">&nbsp;&nbsp; &nbsp;safeguard none </a></div>
+      <div class="Code_full"><a name="1005450">&nbsp;&nbsp;!&nbsp;print tab(7);"sg_load_cfg" </a></div>
+      <div class="Code_full"><a name="1005457">&nbsp;&nbsp; &nbsp;dllcall Handle, "sg_load_cfg", Rtn$; "1 led_cfg_all.txt" </a></div>
+      <div class="Code_full"><a name="1005464">&nbsp;&nbsp;!&nbsp;Turn on LEDs (change where needed). Assume using digital test.</a></div>
+      <div class="Code_full"><a name="1005471">&nbsp;&nbsp;!&nbsp;Keep sg_trigger close to LED turn on test.</a></div>
+      <div class="Code_full"><a name="1005478">&nbsp;&nbsp; &nbsp;print tab(7);"digital/led_dig_grp01" </a></div>
+      <div class="Code_full"><a name="1005485">&nbsp;&nbsp; &nbsp;dllcall Handle, "sg_trigger"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Take readings</a></div>
+      <div class="Code_full"><a name="1005492">&nbsp;&nbsp; &nbsp;test "digital/led_dig_grp01"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Digital drivers to turn on LEDs</a></div>
+      <div class="Code_full"><a name="1005499">&nbsp;&nbsp;!&nbsp;Test LEDs in Grp 1. (Keep sg_learn close to LED turn on)&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1005506">&nbsp;&nbsp; &nbsp;dllcall Handle, "sg_learn", Rtn$; "1"&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1005513">&nbsp;&nbsp; &nbsp;dllcall Handle, "sg_update_cfg", Rtn$; "1 led_cfg_all.txt" </a></div>
+      <div class="Code_full"><a name="1005520">&nbsp;&nbsp;&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1005527">&nbsp;&nbsp;!&nbsp;DLL shut down</a></div>
+      <div class="Code_full"><a name="1005534">&nbsp;&nbsp;! print tab(7);"sg_stop_meas" </a></div>
+      <div class="Code_full"><a name="1005541">&nbsp;&nbsp; &nbsp;dllcall Handle, "sg_stop_meas" </a></div>
+      <div class="Code_full"><a name="1005548">&nbsp;&nbsp; &nbsp;dllcall Handle, "sg_power_off_all" </a></div>
+      <div class="Code_full"><a name="1005555">&nbsp;&nbsp; &nbsp;dllcall Handle, "sg_disconnect_all" </a></div>
+      <div class="Code_full"><a name="1005562">&nbsp;&nbsp; &nbsp;dllcall Handle, "sg_free_dll"; IP$ </a></div>
+      <div class="Code_full"><a name="1005569">&nbsp;&nbsp; &nbsp;dllunload Handle </a></div>
+      <div class="Code_full"><a name="1005583">subend </a></div>
+      <div class="Code_full"><a name="1005597">!-------------------------------------------------------- </a></div>
+      <div class="Code_full"><a name="1005604">! For learning all LEDs at once&nbsp;&nbsp; </a></div>
+      <div class="Code_full"><a name="1005611">&nbsp;&nbsp;sub&nbsp;&nbsp;Learning_LED_All </a></div>
+      <div class="Code_full"><a name="1005618">&nbsp;&nbsp;global Rtn$, Output_All </a></div>
+      <div class="Code_full"><a name="1004920"> </a></div>
+      <div class="Code_full"><a name="1005632">&nbsp;&nbsp;print tab(5);"- Learning LEDs in Parallel" </a></div>
+      <div class="Code_full"><a name="1005639">&nbsp;&nbsp;!&nbsp;Set variables </a></div>
+      <div class="Code_full"><a name="1005646">&nbsp;&nbsp; DLL$ = "led_test.dll"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! DLL Name (change if needed) </a></div>
+      <div class="Code_full"><a name="1005653">&nbsp;&nbsp; IP$&nbsp;&nbsp;= "10.3.112.45"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! IP Address (def = 10.3.112.45) </a></div>
+      <div class="Code_full"><a name="1005660">&nbsp;&nbsp; DT$&nbsp;&nbsp;= datetime$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! datetime stamp</a></div>
+      <div class="Code_full"><a name="1005667">&nbsp;&nbsp; </a></div>
+      <div class="Code_full"><a name="1005674">&nbsp;&nbsp;! DLL initialization</a></div>
+      <div class="Code_full"><a name="1005681">&nbsp;&nbsp; Handle = 989&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Reset Handle </a></div>
+      <div class="Code_full"><a name="1005688">&nbsp;&nbsp; ! print tab(7);"Load handle: " &amp; DLL$ </a></div>
+      <div class="Code_full"><a name="1005695">&nbsp;&nbsp; dllload DLL$, Handle </a></div>
+      <div class="Code_full"><a name="1005702">&nbsp;&nbsp; dllcall Handle, "sg_dll_init"; IP$ </a></div>
+      <div class="Code_full"><a name="1005709">&nbsp;&nbsp; dllcall Handle, "sg_connect_all" </a></div>
+      <div class="Code_full"><a name="1005716">&nbsp;&nbsp; dllcall Handle, "sg_power_on_all" </a></div>
+      <div class="Code_full"><a name="1005723">&nbsp;&nbsp; dllcall Handle, "sg_self_test" </a></div>
+      <div class="Code_full"><a name="1005730">&nbsp;&nbsp; !dllcall Handle, "sg_dll_ver" </a></div>
+      <div class="Code_full"><a name="1005737">&nbsp;&nbsp; dllcall Handle, "sg_set_amode"; "-1 1"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Acq Mode: set peak mode for all mux </a></div>
+      <div class="Code_full"><a name="1005744">&nbsp;&nbsp; dllcall Handle, "sg_set_multimode"; "0" &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Multi-mode: default = 0</a></div>
+      <div class="Code_full"><a name="1004956">&nbsp;</a></div>
+      <div class="Code_full"><a name="1005758">! Testing All LEDs (Backup "led_cfg_all.txt". Change all Groups to "1") </a></div>
+      <div class="Code_full"><a name="1005765">&nbsp;&nbsp;! Setup LED, load LED config file =&gt; All ======== </a></div>
+      <div class="Code_full"><a name="1005772">&nbsp;&nbsp; safeguard none </a></div>
+      <div class="Code_full"><a name="1005779">&nbsp;&nbsp; ! print tab(7);"sg_load_cfg" </a></div>
+      <div class="Code_full"><a name="1005786">&nbsp;&nbsp; dllcall Handle, "sg_load_cfg", Rtn$; "1 led_cfg_all.txt" </a></div>
+      <div class="Code_full"><a name="1005793">&nbsp;&nbsp;! Turn on LEDs (change where needed). Assume using digital test.</a></div>
+      <div class="Code_full"><a name="1005800">&nbsp;&nbsp;! Keep sg_trigger close to LED turn on test.&nbsp;&nbsp; </a></div>
+      <div class="Code_full"><a name="1005807">&nbsp;&nbsp; print tab(7);"digital/led_all_dig" </a></div>
+      <div class="Code_full"><a name="1005814">&nbsp;&nbsp; dllcall Handle, "sg_trigger"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Take readings</a></div>
+      <div class="Code_full"><a name="1005821">&nbsp;&nbsp; test "digital/led_all_dig"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Digital drivers to turn on LEDs</a></div>
+      <div class="Code_full"><a name="1005828">&nbsp;&nbsp;! Test LEDs. (Keep sg_learn close to LED turn on) </a></div>
+      <div class="Code_full"><a name="1005835">&nbsp;&nbsp; ! wait 1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Wait for LEDs to stabilize </a></div>
+      <div class="Code_full"><a name="1005842">&nbsp;&nbsp; dllcall Handle, "sg_learn", Rtn$; "1"&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1005849">&nbsp;&nbsp; dllcall Handle, "sg_update_cfg", Rtn$; "1 led_cfg_all.txt" </a></div>
+      <div class="Code_full"><a name="1005856">&nbsp;&nbsp;&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1005863">&nbsp;&nbsp;! DLL shut down </a></div>
+      <div class="Code_full"><a name="1005870">&nbsp;&nbsp; ! print tab(7);"sg_stop_meas" </a></div>
+      <div class="Code_full"><a name="1005877">&nbsp;&nbsp; dllcall Handle, "sg_stop_meas" </a></div>
+      <div class="Code_full"><a name="1005884">&nbsp;&nbsp; dllcall Handle, "sg_power_off_all" </a></div>
+      <div class="Code_full"><a name="1005891">&nbsp;&nbsp; dllcall Handle, "sg_disconnect_all" </a></div>
+      <div class="Code_full"><a name="1005898">&nbsp;&nbsp; dllcall Handle, "sg_free_dll"; IP$ </a></div>
+      <div class="Code_full"><a name="1005905">&nbsp;&nbsp; dllunload Handle </a></div>
+      <div class="Code_full"><a name="1005919">subend</a></div>
+      <div class="Bottom_line_full"><a name="1000320">&nbsp;</a></div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 1-6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1000323">Sample Production Test Routine (LED Test Box)</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1006052">!=New====================================================</a></div>
+      <div class="Code_full"><a name="1007096">! LED Calls -&gt; save in "sub Test_Sections"&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1007103">!========================================================</a></div>
+      <div class="Code_full"><a name="1007110">! Sample testplan </a></div>
+      <div class="Code_full"><a name="1007117"> &nbsp;load board </a></div>
+      <div class="Code_full"><a name="1007124"> &nbsp;vacuum well a is 2,3 </a></div>
+      <div class="Code_full"><a name="1007131"> &nbsp;faon </a></div>
+      <div class="Code_full"><a name="1007138"> &nbsp;powered </a></div>
+      <div class="Code_full"><a name="1007145"> &nbsp;!cps </a></div>
+      <div class="Code_full"><a name="1007152"> &nbsp;!sps </a></div>
+      <div class="Code_full"><a name="1006074">&nbsp;</a></div>
+      <div class="Code_full"><a name="1007166">sub&nbsp;Test_Sections </a></div>
+      <div class="Code_full"><a name="1007173">! Subroutine calls for implementing LED tests&nbsp;&nbsp;(Choose one)</a></div>
+      <div class="Code_full"><a name="1007187">! Place the following statements after turning on power to the board (prefered)</a></div>
+      <div class="Code_full"><a name="1009982">&nbsp;</a></div>
+      <div class="Code_full"><a name="1007194">! For testing LEDs in their groups (most common mode)</a></div>
+      <div class="Code_full"><a name="1007201"> call Testing_LED_Grp&nbsp;&nbsp;(Failed_In_Analog, Mode$ &amp; "Testing LEDs in Parallel")</a></div>
+      <div class="Code_full"><a name="1007215">&nbsp;</a></div>
+      <div class="Code_full"><a name="1009989">! For testing all LEDs at once </a></div>
+      <div class="Code_full"><a name="1007222"> call Testing_LED_All&nbsp;&nbsp;&nbsp;&nbsp;(Failed_In_Analog, Mode$ &amp; "Testing LEDs in Parallel")</a></div>
+      <div class="Code_full"><a name="1007229">&nbsp;</a></div>
+      <div class="Code_full"><a name="1010079">subend</a></div>
+      <div class="Code_full"><a name="1006096"> </a></div>
+      <div class="Code_full"><a name="1007243">!========================================================</a></div>
+      <div class="Code_full"><a name="1007250">! LED Tests -&gt; save before "sub Setup_Power_Supplies"</a></div>
+      <div class="Code_full"><a name="1007257">!========================================================</a></div>
+      <div class="Code_full"><a name="1007264">! Call these subroutines from sub Test_Sections</a></div>
+      <div class="Code_full"><a name="1007271">! Edit the statements for your configuration</a></div>
+      <div class="Code_full"><a name="1007285">!--------------------------------------------------------</a></div>
+      <div class="Code_full"><a name="1007292">! For testing LEDs in their groups (most common method)</a></div>
+      <div class="Code_full"><a name="1007299">sub&nbsp;&nbsp;Testing_LED_Grp&nbsp;&nbsp;&nbsp;&nbsp;(Status_Code, Message$)</a></div>
+      <div class="Code_full"><a name="1007306">global Status </a></div>
+      <div class="Code_full"><a name="1007313">global Rtn$, Output_All&nbsp;</a></div>
+      <div class="Code_full"><a name="1007320">dim Results$(1:256)[240] </a></div>
+      <div class="Code_full"><a name="1007334">&nbsp;&nbsp;if Message$ &lt;&gt; "" then print tab(5); Message$ </a></div>
+      <div class="Code_full"><a name="1007341">&nbsp;&nbsp;Status = Status_Code </a></div>
+      <div class="Code_full"><a name="1007355">&nbsp;&nbsp;! Set variables</a></div>
+      <div class="Code_full"><a name="1007362">&nbsp;&nbsp; DLL$ = "led_test.dll"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! DLL Name (change if needed) </a></div>
+      <div class="Code_full"><a name="1007369">&nbsp;&nbsp; IP$&nbsp;&nbsp;= "10.3.112.45"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! IP Address (def = 10.3.112.45) </a></div>
+      <div class="Code_full"><a name="1007376">&nbsp;&nbsp; DT$&nbsp;&nbsp;= datetime$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! datetime stamp</a></div>
+      <div class="Code_full"><a name="1007383">&nbsp;&nbsp; Results$(1)&nbsp;&nbsp;= "led_res_grp01_"&amp;DT$&amp;".txt" </a></div>
+      <div class="Code_full"><a name="1007390">&nbsp;&nbsp;&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1007397">&nbsp;&nbsp;! DLL initialization&nbsp;</a></div>
+      <div class="Code_full"><a name="1007404">&nbsp;&nbsp; Handle = 989&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Reset Handle </a></div>
+      <div class="Code_full"><a name="1007411">&nbsp;&nbsp; ! print tab(7);"Load handle: " &amp; DLL$ </a></div>
+      <div class="Code_full"><a name="1007418">&nbsp;&nbsp; dllload DLL$, Handle </a></div>
+      <div class="Code_full"><a name="1007425">&nbsp;&nbsp; dllcall Handle, "sg_dll_init"; IP$ </a></div>
+      <div class="Code_full"><a name="1007432">&nbsp;&nbsp; dllcall Handle, "sg_connect_all" </a></div>
+      <div class="Code_full"><a name="1007439">&nbsp;&nbsp; dllcall Handle, "sg_power_on_all" </a></div>
+      <div class="Code_full"><a name="1007446">&nbsp;&nbsp; dllcall Handle, "sg_self_test" </a></div>
+      <div class="Code_full"><a name="1007453">&nbsp;&nbsp; !dllcall Handle, "sg_dll_ver" </a></div>
+      <div class="Code_full"><a name="1007460">&nbsp;&nbsp; dllcall Handle, "sg_set_amode"; "-1 1"&nbsp;&nbsp; ! Acq Mode: set peak mode for all mux </a></div>
+      <div class="Code_full"><a name="1007467">&nbsp;&nbsp; dllcall Handle, "sg_set_multimode"; "0"&nbsp;&nbsp;! Multi-mode: default = 0</a></div>
+      <div class="Code_full"><a name="1007474">&nbsp;</a></div>
+      <div class="Code_full"><a name="1007481">&nbsp;&nbsp;! Testing LEDs in Groups&nbsp;</a></div>
+      <div class="Code_full"><a name="1007488">&nbsp;&nbsp;! Setup LED, load LED config file =&gt;Grp 1 ========</a></div>
+      <div class="Code_full"><a name="1007495">&nbsp;&nbsp; safeguard none</a></div>
+      <div class="Code_full"><a name="1007502">&nbsp;&nbsp; ! print tab(7);"sg_load_cfg" </a></div>
+      <div class="Code_full"><a name="1007509">&nbsp;&nbsp; dllcall Handle, "sg_load_cfg", Rtn$; "1 led_cfg_all.txt" </a></div>
+      <div class="Code_full"><a name="1007516">&nbsp;&nbsp;! Turn on LEDs (change where needed). Assume using digital test.</a></div>
+      <div class="Code_full"><a name="1007523">&nbsp;&nbsp;! Keep sg_trigger close to LED turn on test.&nbsp;&nbsp; </a></div>
+      <div class="Code_full"><a name="1007530">&nbsp;&nbsp; print tab(7);"digital/led_dig_grp01" </a></div>
+      <div class="Code_full"><a name="1007537">&nbsp;&nbsp; dllcall Handle, "sg_trigger"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Take readings </a></div>
+      <div class="Code_full"><a name="1006184">&nbsp;</a></div>
+      <div class="Code_full"><a name="1007551">&nbsp;&nbsp; test "digital/led_dig_grp01"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Digital drivers to turn on LEDs</a></div>
+      <div class="Code_full"><a name="1007558">&nbsp;&nbsp;! Test LEDs in Grp 1. (Keep sg_evaluate close to LED turn on.)&nbsp;</a></div>
+      <div class="Code_full"><a name="1007565">&nbsp;&nbsp; </a><span style="font-size: 9.5pt">dllcall Handle, "sg_evaluate", Rtn$; "1 led_res_grp01_"&amp;DT$&amp;".txt "&amp;"led_err_grp01_"&amp;DT$&amp;".txt"</span></div>
+      <div class="Code_full"><a name="1007572">&nbsp;</a></div>
+      <div class="Code_full"><a name="1007579">&nbsp;&nbsp;! DLL shut down</a></div>
+      <div class="Code_full"><a name="1007586">&nbsp;&nbsp; ! print tab(7);"sg_stop_meas" </a></div>
+      <div class="Code_full"><a name="1007593">&nbsp;&nbsp; dllcall Handle, "sg_stop_meas" </a></div>
+      <div class="Code_full"><a name="1007600">&nbsp;&nbsp; dllcall Handle, "sg_power_off_all" </a></div>
+      <div class="Code_full"><a name="1007607">&nbsp;&nbsp; dllcall Handle, "sg_disconnect_all" </a></div>
+      <div class="Code_full"><a name="1007614">&nbsp;&nbsp; dllcall Handle, "sg_free_dll"; IP$ </a></div>
+      <div class="Code_full"><a name="1007621">&nbsp;&nbsp; dllunload Handle </a></div>
+      <div class="Code_full"><a name="1006208"> </a></div>
+      <div class="Code_full"><a name="1007635">&nbsp;&nbsp;! Output results to dummy tests for all groups&nbsp;</a></div>
+      <div class="Code_full"><a name="1007642">&nbsp;&nbsp; call Get_LED_Results ("led_cfg_all.txt", Results$(*), 1, 1) </a></div>
+      <div class="Code_full"><a name="1007649">&nbsp;&nbsp;&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1007656">subend</a></div>
+      <div class="Code_full"><a name="1006218"> </a></div>
+      <div class="Code_full"><a name="1007670">!--------------------------------------------------------</a></div>
+      <div class="Code_full"><a name="1007677">! For testing LEDs all at once</a></div>
+      <div class="Code_full"><a name="1007684">sub&nbsp;&nbsp;Testing_LED_All&nbsp;&nbsp;&nbsp;&nbsp;(Status_Code, Message$)</a></div>
+      <div class="Code_full"><a name="1007691">global Status </a></div>
+      <div class="Code_full"><a name="1007698">global Rtn$, Output_All </a></div>
+      <div class="Code_full"><a name="1007705">dim Results$(1:256)[240] </a></div>
+      <div class="Code_full"><a name="1006232"> </a></div>
+      <div class="Code_full"><a name="1007719">&nbsp;&nbsp;if Message$ &lt;&gt; "" then print tab(5); Message$ </a></div>
+      <div class="Code_full"><a name="1007726">&nbsp;&nbsp;Status = Status_Code </a></div>
+      <div class="Code_full"><a name="1006238"> </a></div>
+      <div class="Code_full"><a name="1007740">&nbsp;&nbsp;! Set variables</a></div>
+      <div class="Code_full"><a name="1007747">&nbsp;&nbsp; DLL$ = "led_test.dll"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! DLL Name (change if needed) </a></div>
+      <div class="Code_full"><a name="1007754">&nbsp;&nbsp; IP$&nbsp;&nbsp;= "10.3.112.45"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! IP Address (def = 10.3.112.45) </a></div>
+      <div class="Code_full"><a name="1007761">&nbsp;&nbsp; DT$&nbsp;&nbsp;= datetime$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! datetime stamp</a></div>
+      <div class="Code_full"><a name="1007768">&nbsp;&nbsp; RF&nbsp;&nbsp; = 0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Results file counter</a></div>
+      <div class="Code_full"><a name="1007775">&nbsp;&nbsp; Results$(1)&nbsp;&nbsp; = "led_res_all_"&amp;DT$&amp;".txt" </a></div>
+      <div class="Code_full"><a name="1007782">&nbsp;&nbsp; </a></div>
+      <div class="Code_full"><a name="1007789">&nbsp;&nbsp;! DLL initialization&nbsp;</a></div>
+      <div class="Code_full"><a name="1007796">&nbsp;&nbsp; Handle = 989&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Reset Handle </a></div>
+      <div class="Code_full"><a name="1007803">&nbsp;&nbsp; ! print tab(7);"Load handle: " &amp; DLL$ </a></div>
+      <div class="Code_full"><a name="1007810">&nbsp;&nbsp; dllload DLL$, Handle </a></div>
+      <div class="Code_full"><a name="1007817">&nbsp;&nbsp; dllcall Handle, "sg_dll_init"; IP$ </a></div>
+      <div class="Code_full"><a name="1007824">&nbsp;&nbsp; dllcall Handle, "sg_connect_all" </a></div>
+      <div class="Code_full"><a name="1007831">&nbsp;&nbsp; dllcall Handle, "sg_power_on_all" </a></div>
+      <div class="Code_full"><a name="1007838">&nbsp;&nbsp; dllcall Handle, "sg_self_test" </a></div>
+      <div class="Code_full"><a name="1007845">&nbsp;&nbsp; !dllcall Handle, "sg_dll_ver" </a></div>
+      <div class="Code_full"><a name="1007852">&nbsp;&nbsp; dllcall Handle, "sg_set_amode"; "-1 1"&nbsp;&nbsp; ! Acq Mode: set peak mode for all mux </a></div>
+      <div class="Code_full"><a name="1007859">&nbsp;&nbsp; dllcall Handle, "sg_set_multimode"; "0"&nbsp;&nbsp;! Multi-mode: default = 0</a></div>
+      <div class="Code_full"><a name="1006276"> </a></div>
+      <div class="Code_full"><a name="1007873">&nbsp;&nbsp;! Testing All LEDs (edit "led_cfg_all.txt". Change all Groups to "1") </a></div>
+      <div class="Code_full"><a name="1007880">&nbsp;&nbsp;! Setup LED, load LED config file -&gt;ALL, Grp=1 ======== </a></div>
+      <div class="Code_full"><a name="1007887">&nbsp;&nbsp; safeguard none </a></div>
+      <div class="Code_full"><a name="1007894">&nbsp;&nbsp; ! print tab(7);"sg_load_cfg" </a></div>
+      <div class="Code_full"><a name="1007901">&nbsp;&nbsp; dllcall Handle, "sg_load_cfg", Rtn$; "1 led_cfg_all.txt" </a></div>
+      <div class="Code_full"><a name="1007908">&nbsp;&nbsp;! Turn on LEDs (change where needed). Assume using digital test.</a></div>
+      <div class="Code_full"><a name="1007915">&nbsp;&nbsp;! Keep sg_trigger close to LED turn on test.&nbsp;&nbsp; </a></div>
+      <div class="Code_full"><a name="1007922">&nbsp;&nbsp; print tab(7);"digital/led_all_dig" </a></div>
+      <div class="Code_full"><a name="1007929">&nbsp;&nbsp; dllcall Handle, "sg_trigger"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Take readings</a></div>
+      <div class="Code_full"><a name="1007936">&nbsp;&nbsp; test "digital/led_all_dig"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Digital drivers to turn on LEDs </a></div>
+      <div class="Code_full"><a name="1007943">&nbsp;&nbsp;! Test ALL LEDs. (Keep sg_evaluate close to LED turn on.)</a></div>
+      <div class="Code_full"><a name="1007950">&nbsp;&nbsp; </a><span style="font-size: 9.5pt">dllcall Handle, "sg_evaluate", Rtn$; "1 "&amp;led_res_all_"&amp;DT$&amp;".txt "&amp;"led_err_all_"&amp;DT$&amp;".txt"</span></div>
+      <div class="Code_full"><a name="1006302"> </a></div>
+      <div class="Code_full"><a name="1007964">&nbsp;&nbsp;! DLL shut down </a></div>
+      <div class="Code_full"><a name="1007971">&nbsp;&nbsp; !print tab(7);"sg_stop_meas" </a></div>
+      <div class="Code_full"><a name="1007978">&nbsp;&nbsp; dllcall Handle, "sg_stop_meas" </a></div>
+      <div class="Code_full"><a name="1007985">&nbsp;&nbsp; dllcall Handle, "sg_power_off_all" </a></div>
+      <div class="Code_full"><a name="1007992">&nbsp;&nbsp; dllcall Handle, "sg_disconnect_all" </a></div>
+      <div class="Code_full"><a name="1007999">&nbsp;&nbsp; dllcall Handle, "sg_free_dll"; IP$ </a></div>
+      <div class="Code_full"><a name="1008006">&nbsp;&nbsp; dllunload Handle </a></div>
+      <div class="Code_full"><a name="1006318"> </a></div>
+      <div class="Code_full"><a name="1008020">&nbsp;&nbsp;! Output results to dummy tests for all groups&nbsp;</a></div>
+      <div class="Code_full"><a name="1008048">&nbsp;&nbsp;! Rtn$ = "FFF...F" =&gt; PASS, else FAIL </a></div>
+      <div class="Code_full"><a name="1008055">&nbsp;&nbsp; LEDAll_PASS = 1 </a></div>
+      <div class="Code_full"><a name="1008062">&nbsp;&nbsp; for LCnt = 1 to len(Rtn$) </a></div>
+      <div class="Code_full"><a name="1008069">&nbsp;&nbsp;&nbsp;&nbsp;if upc$(Rtn$[LCnt;1]) &lt;&gt; "F" then </a></div>
+      <div class="Code_full"><a name="1008076">&nbsp;&nbsp;&nbsp;&nbsp; LEDAll_PASS = 0 </a></div>
+      <div class="Code_full"><a name="1008083">&nbsp;&nbsp;&nbsp;&nbsp; goto Send_LED_All_Results </a></div>
+      <div class="Code_full"><a name="1008090">&nbsp;&nbsp;&nbsp;&nbsp;end if </a></div>
+      <div class="Code_full"><a name="1008097">&nbsp;&nbsp; next LCnt&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1008104">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </a></div>
+      <div class="Code_full"><a name="1008111">Send_LED_All_Results: </a></div>
+      <div class="Code_full"><a name="1008118">&nbsp;&nbsp; if LEDAll_PASS then </a></div>
+      <div class="Code_full"><a name="1008125">&nbsp;&nbsp;&nbsp;&nbsp;test "analog/led_all"; 1,2,0&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1008132">&nbsp;&nbsp; else&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1008139">&nbsp;&nbsp;&nbsp;&nbsp;test "analog/led_all"; 3,2,0&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1008146">&nbsp;&nbsp; end if </a></div>
+      <div class="Code_full"><a name="1008153">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </a></div>
+      <div class="Code_full"><a name="1008160">subend </a></div>
+      <div class="Bottom_line_full"><a name="1008167">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

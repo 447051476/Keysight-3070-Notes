@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>subtest/end subtest (ANALOG)</title>
+    <link rel="StyleSheet" href="css/Ssyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Ssyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Ssyn.01.html#">S</a> &gt; subtest/end subtest (ANALOG)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1003249">subtest/end subtest (ANALOG)</a></div>
+      <div class="Syntax_title"><a name="1003250">Title: MARK THE BEGINNING OF AN ANALOG SUBTEST</a></div>
+      <div class="Body"><a name="1003251">The </a><span class="Code">subtest</span> statement marks the beginning of an analog subtest and specifies the name of the subtest.</div>
+      <div class="Body"><a name="1003252">Subtests are used in tests that require multiple measurements that, when taken together, determine a final test value. Subtests are also used when a connection must be maintained across two or more measurements.</a></div>
+      <div class="Body"><a name="1003253">Each subtest must have a unique subtest id. Every </a><span class="Code">subtest</span> statement must have a corresponding <span class="Code">end subtest</span> statement. See the syntax description of the <span class="Code">end subtest</span> statement.</div>
+      <div class="Head_4"><a name="1003254">Syntax</a></div>
+      <div class="Code"><a name="1003255">&nbsp;&nbsp;subtest &lt;subtest id&gt;</a></div>
+      <div class="Code"><a name="1003256">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;subtest&gt; is a &lt;string constant&gt;</a></div>
+      <div class="Head_4"><a name="1003257">Parameters</a></div>
+      <div class="Body"><a name="1003258">(none)</a></div>
+      <div class="Head_4"><a name="1003259">Example</a></div>
+      <div class="Code"><a name="1003260">&nbsp;&nbsp;test powered analog</a></div>
+      <div class="Code"><a name="1003261">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clear connect s to "node_1"</a></div>
+      <div class="Code"><a name="1003262">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;source sine, amplitude 6, frequency 100, icompliance 1, offset 2</a></div>
+      <div class="Code"><a name="1003263">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initiate source</a></div>
+      <div class="Code"><a name="1003264">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test "part1"</a></div>
+      <div class="Code"><a name="1003265">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test "part2"</a></div>
+      <div class="Code"><a name="1003266">&nbsp;&nbsp;end test</a></div>
+      <div class="Code"><a name="1003267">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;subtest "part1"</a></div>
+      <div class="Code"><a name="1003268">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;global First_Result</a></div>
+      <div class="Code"><a name="1003269">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connect i to "node_2"; l to "node_3"</a></div>
+      <div class="Code"><a name="1003270">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;detector dcv, expect 2</a></div>
+      <div class="Code"><a name="1003271">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initiate detector</a></div>
+      <div class="Code"><a name="1003272">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fetch First_Result</a></div>
+      <div class="Code"><a name="1003273">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report analog 2.1, 1.9, First_Result</a></div>
+      <div class="Code"><a name="1003274">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end subtest</a></div>
+      <div class="Code"><a name="1003275">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;subtest "part2"</a></div>
+      <div class="Code"><a name="1003276">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;global First_Result</a></div>
+      <div class="Code"><a name="1003277">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connect i to "node_4"; l to "GND"</a></div>
+      <div class="Code"><a name="1003278">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;detector dcv, expect 8</a></div>
+      <div class="Code"><a name="1003279">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initiate detector</a></div>
+      <div class="Code"><a name="1003280">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fetch Second_Result</a></div>
+      <div class="Code"><a name="1003281">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report analog 5.1, 4.9, (First_Result + Second_Result) / 2</a></div>
+      <div class="Code"><a name="1003282">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end subtest</a></div>
+      <div class="Head_4"><a name="1003283">General Information</a></div>
+      <div class="Body"><a name="1003284">Subtests can use local and global variables.</a></div>
+      <div class="Body"><a name="1003285">Test level connections cannot be redefined in any of the subtests. Any connections made in a subtest are automatically disconnected at the end of the subtest.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

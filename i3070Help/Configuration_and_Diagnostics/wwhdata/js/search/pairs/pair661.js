@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("accessplus","pin");
+x.t("pin","card");
+x.t("card","tests");
+x.t("disconnect","relays");
+x.t("test","6025");
+x.t("test","x-bus");
+x.t("relays","test");
+x.t("relays","tested");
+x.t("7-4","t6025");
+x.t("tests","bus");
+x.t("bus","test");
+x.t("bus","bus");
+x.t("figure","7-4");
+x.t("diagnostics","accessplus");
+x.t("tested","figure");
+x.t("t6025","relays");
+x.t("6025","test");
+x.t("6025","diagnostics");
+x.t("6025","x-bus");
+x.t("x-bus","disconnect");
+}

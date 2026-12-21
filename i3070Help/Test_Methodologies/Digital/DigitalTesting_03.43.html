@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>PCF Patterns Must Meet Testing Requirements</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.29.html#">PCF (Pattern Capture Format) Vectors</a> &gt; PCF Patterns Must Meet Testing Requirements</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1005281">PCF Patterns Must Meet Testing Requirements</a></div>
+      <div class="Body"><a name="1005284">Patterns sets developed on a CAE system, or on a simulator with a pattern generator, will not necessarily be suitable for testing production boards on a test system.</a></div>
+      <div class="Body"><a name="1005285">Often such pattern sets are developed for design purposes and not for production board testing. Designers do not look for the kinds of faults that are seen in production — they focus on things that are often irrelevant in the production environment, such as finding faults in the design logic, and analyzing worst-case timing relationships to ensure that signals can propagate through a circuit correctly.</a></div>
+      <div class="Body"><a name="1005288">Simulators can usually be used to generate test patterns to find many different kinds of faults. But a pattern set designed to find logic faults will be different from a set designed to find production process faults. It is important to distinguish between the different purposes of the pattern sets — the wrong pattern set may not give you very good fault coverage. A simulator which can simulate faults will also be able to determine how good the fault coverage is for a particular pattern set. </a></div>
+      <div class="Body"><a name="1005289">Tests designed to verify the AC and DC parameters of a device's pins before it is loaded into a circuit can rarely be used to test the same device on an in-circuit test system. A test designed to find logic faults might be adapted to run on an in-circuit or functional board test system, but the parametric test almost certainly could not. When the device is surrounded by other components and parallel paths, and is subject to their extra capacitance, a parametric test would be meaningless.</a></div>
+      <div class="Body"><a name="1005290">As well as making sense on the test system, the test must also be compatible with the test system's characteristics. For example, if the required timing relationships are inconsistent with timing in the test system, then the circuit's responses to a pattern set may have to be learned. If the set of test patterns is extremely large, then the test may have to be partitioned to test the circuit in clusters (that is, as a series of small circuits).</a></div>
+      <div class="Body"><a name="1005291"> A simulator deals with a model of the circuit and not with the circuit itself. When a simulator develops a pattern set it assumes that the circuit starts with a specific set of states. Because the test system deals with the real circuit, you must manually add initializing vectors to the VCL test to bring the circuit to the states that the simulator assumes it will have. The initialization procedure is referred to as homing; that is, once the circuit is connected to the test system and turned on, it must be brought to a known (and repeatable) state so that testing can proceed. </a></div>
+      <div class="Body"><a name="1005292">Other considerations are generating disable vectors for a device, so that the device can be disabled while other devices are being tested; and device safety requirements, so that the pattern set does not overdrive an upstream device for too long.</a></div>
+      <div class="Body"><a name="1005293">As you can see, downloading test patterns is not simply a matter of translating them to PCF and sending them to the test system. First, you must decide what kinds of tests are needed to test your circuit. Then you must take the test system's specifications and timing characteristics into account in deciding how to implement those tests. You should tailor your test patterns for the fault spectrum that you expect to see in production boards. Try to do this before downloading your test patterns; it is much easier to change test patterns and try them on a simulator than it is to debug them on an in-circuit test system.</a></div>
+      <div class="Body"><a name="1005294">Ideally, the time to start considering the test requirements, and to start designing suitable digital in-circuit tests, is early in the design stage of the board.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

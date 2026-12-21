@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("executive","summary");
+x.t("summary","similar");
+x.t("summary","panel");
+x.t("summary","using");
+x.t("grader","test");
+x.t("test","grader");
+x.t("test","coverage");
+x.t("coverage","coverage");
+x.t("coverage","analyst");
+x.t("analyst","coverage");
+x.t("analyst","interpreting");
+x.t("analyst","reports");
+x.t("interpreting","coverage");
+x.t("reports","panel");
+x.t("board","executive");
+x.t("board","test");
+x.t("similar","board");
+x.t("panel","executive");
+x.t("using","board");
+}

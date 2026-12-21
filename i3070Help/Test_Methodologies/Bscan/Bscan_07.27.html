@@ -1,0 +1,915 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Sample VCL Source Code File</title>
+    <link rel="StyleSheet" href="css/Bscan_07.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_07.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_07.01.html#">Multichip Scan Port Driver</a> &gt; Sample VCL Source Code File </div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1003967">Sample VCL Source Code File </a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_07.27.html#1003982', '');" title="Sample VCL Source Code File" name="1003970">Example&nbsp;7-4</a></span> shows the test program generated during the sample chain-programming session.</div>
+      <div class="Body"><a name="1003973">The source code includes comments that:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003974">inform you of a particular operation that a range of vectors will perform</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003975">inform you of the current TAP state of a device</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003976">identify that the data for a particular cell of a device is being shifted out of TDO </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003977">identify which cell position and which corresponding chain position is affected by a particular vector</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1003978">Comments in the VCL file can help you find a specific vector during debug. If you want to move quickly from one part of the source code to another, you can use the BT-Basic editor to search for a vector near the one that you want to examine. The software allows you to search in increments of 25 vectors. For example, if you wanted to find vector 10038 because it failed, you can open a BT-Basic window and type:</a></div>
+      <div class="Code"><a name="1003979">&nbsp;&nbsp;findn "! vector 10025"</a></div>
+      <div class="Body"><a name="1003980">because vector 10025 is a comment that appears closest to the desired vector.</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 7-4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003982">Sample VCL Source Code for Boundary-Scan Chain</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003983">!!!!&nbsp;&nbsp;&nbsp;&nbsp;6&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;703446703&nbsp;&nbsp;V043a&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </a></div>
+      <div class="Code"><a name="1003984">! ********** Beginning Sample Test Session **********</a></div>
+      <div class="Code"><a name="1003985">! ********** Clicking on Shift‑IR iterator button **********</a></div>
+      <div class="Code"><a name="1003986">! ********** Modifying U1 to SAMPLE **********</a></div>
+      <div class="Code"><a name="1003987">! Boundary‑Scan Software [920406]</a></div>
+      <div class="Code"><a name="1003988">! IEEE Std 1149.1‑1990, BSDL (Version 0.0)</a></div>
+      <div class="Code"><a name="1003989">! ITL Test Source File:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/users/scan_brd/digital/u1_u4_cs</a></div>
+      <div class="Code"><a name="1003990">! Test Name:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; U1_U4</a></div>
+      <div class="Code"><a name="1003991">! VCL created for chain:&nbsp;&nbsp;&nbsp;&nbsp; U1_U4</a></div>
+      <div class="Code"><a name="1003992">! Date: Thu Apr 16 11:53:23 1992</a></div>
+      <div class="Code"><a name="1003993"> !! Writing code for 3070 family.</a></div>
+      <div class="Code"><a name="1003994">! Chain Composition (TDI to TDO)</a></div>
+      <div class="Code"><a name="1003995">! Device&nbsp;&nbsp;&nbsp;&nbsp; Entity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Package&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BSDL File</a></div>
+      <div class="Code"><a name="1003996">! ‑‑‑‑‑‑‑‑‑&nbsp;&nbsp;‑‑‑‑‑‑‑‑‑‑‑&nbsp;&nbsp;‑‑‑‑‑‑‑‑‑‑‑&nbsp;&nbsp;‑‑‑‑‑‑‑‑‑‑‑‑‑‑‑‑‑</a></div>
+      <div class="Code"><a name="1003997">! U1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TTL74BCT8374 DW_PACKAGE&nbsp;&nbsp; /users/scan_brd/digital/74bct8374</a></div>
+      <div class="Code"><a name="1003998">! U2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TTL74BCT8374 DW_PACKAGE&nbsp;&nbsp; /users/scan_brd/digital/74bct8374</a></div>
+      <div class="Code"><a name="1003999">! U3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TTL74BCT8374 DW_PACKAGE&nbsp;&nbsp; /users/scan_brd/digital/74bct8374</a></div>
+      <div class="Code"><a name="1004000">! U4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TTL74BCT8374 DW_PACKAGE&nbsp;&nbsp; /users/scan_brd/digital/74bct8374</a></div>
+      <div class="Code"><a name="1004001">sequential ! Test U1_U4</a></div>
+      <div class="Code"><a name="1004002">vector cycle&nbsp;&nbsp;200n</a></div>
+      <div class="Code"><a name="1004003">receive delay 100n</a></div>
+      <div class="Code"><a name="1004004">assign TCK&nbsp;&nbsp;to nodes "TCK"</a></div>
+      <div class="Code"><a name="1004005">assign TDI&nbsp;&nbsp;to nodes "TDI"</a></div>
+      <div class="Code"><a name="1004006">assign TDO&nbsp;&nbsp;to nodes "TDO"</a></div>
+      <div class="Code"><a name="1004007">assign TMS&nbsp;&nbsp;to nodes "TMS"</a></div>
+      <div class="Code"><a name="1004008">family TTL !! Warning, Defaulted family</a></div>
+      <div class="Code"><a name="1004009">inputs&nbsp;&nbsp;TCK</a></div>
+      <div class="Code"><a name="1004010">inputs&nbsp;&nbsp;TMS</a></div>
+      <div class="Code"><a name="1004011">inputs&nbsp;&nbsp;TDI</a></div>
+      <div class="Code"><a name="1004012">outputs TDO</a></div>
+      <div class="Code"><a name="1004013">pcf order default Scan is&nbsp;&nbsp; TCK,&nbsp;&nbsp;TMS,&nbsp;&nbsp;TDI,&nbsp;&nbsp;TDO</a></div>
+      <div class="Code"><a name="1004014">!Column‑to‑Node Map, Nodes 1 to 4</a></div>
+      <div class="Code"><a name="1004015">!TTTT!</a></div>
+      <div class="Code"><a name="1004016">!CMDD!</a></div>
+      <div class="Code"><a name="1004017">!KSIO!</a></div>
+      <div class="Code"><a name="1004018">!&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1004019">! </a></div>
+      <div class="Code"><a name="1004020">!</a></div>
+      <div class="Code"><a name="1004021">unit "Scan_Test" ! Vector 1</a></div>
+      <div class="Code"><a name="1004022">pcf</a></div>
+      <div class="Code"><a name="1004023">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004024">"01ZX"</a></div>
+      <div class="Code"><a name="1004025">"11ZX"</a></div>
+      <div class="Code"><a name="1004026">"01ZX"</a></div>
+      <div class="Code"><a name="1004027">"11ZX"</a></div>
+      <div class="Code"><a name="1004028">"01ZX"</a></div>
+      <div class="Code"><a name="1004029">"11ZX"</a></div>
+      <div class="Code"><a name="1004030">"01ZX"</a></div>
+      <div class="Code"><a name="1004031">"11ZX"</a></div>
+      <div class="Code"><a name="1004032">"01ZX"</a></div>
+      <div class="Code"><a name="1004033">"11ZX"!Test‑Logic‑Reset</a></div>
+      <div class="Code"><a name="1004034">"00ZX"</a></div>
+      <div class="Code"><a name="1004035">"10ZX"!Run‑Test/Idle</a></div>
+      <div class="Code"><a name="1004036">"01ZX"</a></div>
+      <div class="Code"><a name="1004037">"11ZX"!Select‑DR‑Scan</a></div>
+      <div class="Code"><a name="1004038">"01ZX"</a></div>
+      <div class="Code"><a name="1004039">"11ZX"!Select‑IR‑Scan</a></div>
+      <div class="Code"><a name="1004040">"00ZX"</a></div>
+      <div class="Code"><a name="1004041">"10ZX"!Capture‑IR</a></div>
+      <div class="Code"><a name="1004042">"00ZX"</a></div>
+      <div class="Code"><a name="1004043">"10ZX"!Shift‑IR</a></div>
+      <div class="Code"><a name="1004044">end pcf</a></div>
+      <div class="Code"><a name="1004045">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004046">message "&nbsp;&nbsp;Device U4 has failed,"</a></div>
+      <div class="Code"><a name="1004047">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004048">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004049">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004050">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004051">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004052">pcf</a></div>
+      <div class="Code"><a name="1004053">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004054">"000H"!0+0</a></div>
+      <div class="Code"><a name="1004055">"100X"</a></div>
+      <div class="Code"><a name="1004056">"001L"!1</a></div>
+      <div class="Code"><a name="1004057">"101X"</a></div>
+      <div class="Code"><a name="1004058">! Loading device U4 with instruction BYPASS(11111111).</a></div>
+      <div class="Code"><a name="1004059">"001L"!0+2 Vector 25</a></div>
+      <div class="Code"><a name="1004060">"101X"</a></div>
+      <div class="Code"><a name="1004061">"001L"!1</a></div>
+      <div class="Code"><a name="1004062">"101X"</a></div>
+      <div class="Code"><a name="1004063">"001L"!2</a></div>
+      <div class="Code"><a name="1004064">"101X"</a></div>
+      <div class="Code"><a name="1004065">"001L"!3</a></div>
+      <div class="Code"><a name="1004066">"101X"</a></div>
+      <div class="Code"><a name="1004067">"001L"!4</a></div>
+      <div class="Code"><a name="1004068">"101X"</a></div>
+      <div class="Code"><a name="1004069">"001H"!5</a></div>
+      <div class="Code"><a name="1004070">"101X"</a></div>
+      <div class="Code"><a name="1004071">end pcf</a></div>
+      <div class="Code"><a name="1004072">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004073">message "&nbsp;&nbsp;Device U3 has failed,"</a></div>
+      <div class="Code"><a name="1004074">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004075">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004076">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004077">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004078">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004079">pcf</a></div>
+      <div class="Code"><a name="1004080">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004081">"001H"!6</a></div>
+      <div class="Code"><a name="1004082">"101X"</a></div>
+      <div class="Code"><a name="1004083">"001L"!7</a></div>
+      <div class="Code"><a name="1004084">"101X"</a></div>
+      <div class="Code"><a name="1004085">! Loading device U3 with instruction BYPASS(11111111).</a></div>
+      <div class="Code"><a name="1004086">"001L"!0+10</a></div>
+      <div class="Code"><a name="1004087">"101X"</a></div>
+      <div class="Code"><a name="1004088">"001L"!1</a></div>
+      <div class="Code"><a name="1004089">"101X"</a></div>
+      <div class="Code"><a name="1004090">"001L"!2</a></div>
+      <div class="Code"><a name="1004091">"101X"</a></div>
+      <div class="Code"><a name="1004092">"001L"!3</a></div>
+      <div class="Code"><a name="1004093">"101X"</a></div>
+      <div class="Code"><a name="1004094">"001L"!4</a></div>
+      <div class="Code"><a name="1004095">"101X"! Vector 50</a></div>
+      <div class="Code"><a name="1004096">"001H"!5</a></div>
+      <div class="Code"><a name="1004097">"101X"</a></div>
+      <div class="Code"><a name="1004098">end pcf</a></div>
+      <div class="Code"><a name="1004099">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004100">message "&nbsp;&nbsp;Device U2 has failed,"</a></div>
+      <div class="Code"><a name="1004101">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004102">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004103">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004104">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004105">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004106">pcf</a></div>
+      <div class="Code"><a name="1004107">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004108">"001H"!6</a></div>
+      <div class="Code"><a name="1004109">"101X"</a></div>
+      <div class="Code"><a name="1004110">"001L"!7</a></div>
+      <div class="Code"><a name="1004111">"101X"</a></div>
+      <div class="Code"><a name="1004112">! Loading device U2 with instruction BYPASS(11111111).</a></div>
+      <div class="Code"><a name="1004113">"001L"!0+18</a></div>
+      <div class="Code"><a name="1004114">"101X"</a></div>
+      <div class="Code"><a name="1004115">"001L"!1</a></div>
+      <div class="Code"><a name="1004116">"101X"</a></div>
+      <div class="Code"><a name="1004117">"001L"!2</a></div>
+      <div class="Code"><a name="1004118">"101X"</a></div>
+      <div class="Code"><a name="1004119">"001L"!3</a></div>
+      <div class="Code"><a name="1004120">"101X"</a></div>
+      <div class="Code"><a name="1004121">"001L"!4</a></div>
+      <div class="Code"><a name="1004122">"101X"</a></div>
+      <div class="Code"><a name="1004123">"001H"!5</a></div>
+      <div class="Code"><a name="1004124">"101X"</a></div>
+      <div class="Code"><a name="1004125">end pcf</a></div>
+      <div class="Code"><a name="1004126">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004127">message "&nbsp;&nbsp;Device U1 has failed,"</a></div>
+      <div class="Code"><a name="1004128">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004129">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004130">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004131">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004132">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004133">pcf</a></div>
+      <div class="Code"><a name="1004134">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004135">"001H"!6</a></div>
+      <div class="Code"><a name="1004136">"101X"</a></div>
+      <div class="Code"><a name="1004137">"001L"!7</a></div>
+      <div class="Code"><a name="1004138">"101X"</a></div>
+      <div class="Code"><a name="1004139">! Loading device U1 with instruction SAMPLE(00000010).</a></div>
+      <div class="Code"><a name="1004140">"000L"!0+26</a></div>
+      <div class="Code"><a name="1004141">"100X"</a></div>
+      <div class="Code"><a name="1004142">"001L"!1 Vector 75</a></div>
+      <div class="Code"><a name="1004143">"101X"</a></div>
+      <div class="Code"><a name="1004144">"000L"!2</a></div>
+      <div class="Code"><a name="1004145">"100X"</a></div>
+      <div class="Code"><a name="1004146">"000L"!3</a></div>
+      <div class="Code"><a name="1004147">"100X"</a></div>
+      <div class="Code"><a name="1004148">"000L"!4</a></div>
+      <div class="Code"><a name="1004149">"100X"</a></div>
+      <div class="Code"><a name="1004150">"000H"!5</a></div>
+      <div class="Code"><a name="1004151">"100X"</a></div>
+      <div class="Code"><a name="1004152">"000L"!6</a></div>
+      <div class="Code"><a name="1004153">"100X"</a></div>
+      <div class="Code"><a name="1004154">"010H"!7</a></div>
+      <div class="Code"><a name="1004155">"110X"!Exit1‑IR</a></div>
+      <div class="Code"><a name="1004156">"01ZX"</a></div>
+      <div class="Code"><a name="1004157">"11ZX"!Update‑IR</a></div>
+      <div class="Code"><a name="1004158">end pcf</a></div>
+      <div class="Code"><a name="1004159">message ""</a></div>
+      <div class="Code"><a name="1004160">pcf</a></div>
+      <div class="Code"><a name="1004161">! ********** Clicking on Shift‑DR iterator button **********</a></div>
+      <div class="Code"><a name="1004162">! ********** Entering background pattern for U1 **********</a></div>
+      <div class="Code"><a name="1004163">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004164">"01ZX"</a></div>
+      <div class="Code"><a name="1004165">"11ZX"!Select‑DR‑Scan</a></div>
+      <div class="Code"><a name="1004166">"00ZX"</a></div>
+      <div class="Code"><a name="1004167">"10ZX"!Capture‑DR</a></div>
+      <div class="Code"><a name="1004168">"00ZX"</a></div>
+      <div class="Code"><a name="1004169">"10ZX"!Shift‑DR</a></div>
+      <div class="Code"><a name="1004170">! Loading device U4 register BYPASS[1] (for BYPASS).</a></div>
+      <div class="Code"><a name="1004171">end pcf</a></div>
+      <div class="Code"><a name="1004172">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004173">message "&nbsp;&nbsp;Device U4 has failed,"</a></div>
+      <div class="Code"><a name="1004174">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004175">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004176">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004177">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004178">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004179">pcf</a></div>
+      <div class="Code"><a name="1004180">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004181">"00ZL"!0+0</a></div>
+      <div class="Code"><a name="1004182">"10ZX"</a></div>
+      <div class="Code"><a name="1004183">! Loading device U3 register BYPASS[1] (for BYPASS).</a></div>
+      <div class="Code"><a name="1004184">end pcf</a></div>
+      <div class="Code"><a name="1004185">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004186">message "&nbsp;&nbsp;Device U3 has failed,"</a></div>
+      <div class="Code"><a name="1004187">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004188">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004189">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004190">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004191">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004192">pcf</a></div>
+      <div class="Code"><a name="1004193">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004194">"00ZL"!1+0</a></div>
+      <div class="Code"><a name="1004195">"10ZX"! Vector 100</a></div>
+      <div class="Code"><a name="1004196">! Loading device U2 register BYPASS[1] (for BYPASS).</a></div>
+      <div class="Code"><a name="1004197">end pcf</a></div>
+      <div class="Code"><a name="1004198">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004199">message "&nbsp;&nbsp;Device U2 has failed,"</a></div>
+      <div class="Code"><a name="1004200">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004201">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004202">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004203">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004204">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004205">pcf</a></div>
+      <div class="Code"><a name="1004206">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004207">"00ZL"!2+0</a></div>
+      <div class="Code"><a name="1004208">"10ZX"</a></div>
+      <div class="Code"><a name="1004209">! Loading device U1 register BOUNDARY[18] (for SAMPLE).</a></div>
+      <div class="Code"><a name="1004210">end pcf</a></div>
+      <div class="Code"><a name="1004211">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004212">message "&nbsp;&nbsp;Device U1 has failed,"</a></div>
+      <div class="Code"><a name="1004213">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004214">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004215">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004216">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004217">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004218">pcf</a></div>
+      <div class="Code"><a name="1004219">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004220">"00ZX"!3+0</a></div>
+      <div class="Code"><a name="1004221">"10ZX"</a></div>
+      <div class="Code"><a name="1004222">"00ZX"!1</a></div>
+      <div class="Code"><a name="1004223">"10ZX"</a></div>
+      <div class="Code"><a name="1004224">"00ZX"!2</a></div>
+      <div class="Code"><a name="1004225">"10ZX"</a></div>
+      <div class="Code"><a name="1004226">"00ZX"!3</a></div>
+      <div class="Code"><a name="1004227">"10ZX"</a></div>
+      <div class="Code"><a name="1004228">"00ZX"!4</a></div>
+      <div class="Code"><a name="1004229">"10ZX"</a></div>
+      <div class="Code"><a name="1004230">"00ZX"!5</a></div>
+      <div class="Code"><a name="1004231">"10ZX"</a></div>
+      <div class="Code"><a name="1004232">"00ZX"!6</a></div>
+      <div class="Code"><a name="1004233">"10ZX"</a></div>
+      <div class="Code"><a name="1004234">"00ZX"!7</a></div>
+      <div class="Code"><a name="1004235">"10ZX"</a></div>
+      <div class="Code"><a name="1004236">"00ZX"!8</a></div>
+      <div class="Code"><a name="1004237">"10ZX"</a></div>
+      <div class="Code"><a name="1004238">"00ZX"!9</a></div>
+      <div class="Code"><a name="1004239">"10ZX"</a></div>
+      <div class="Code"><a name="1004240">"00ZX"!10</a></div>
+      <div class="Code"><a name="1004241">"10ZX"</a></div>
+      <div class="Code"><a name="1004242">"00ZX"!11 Vector 125</a></div>
+      <div class="Code"><a name="1004243">"10ZX"</a></div>
+      <div class="Code"><a name="1004244">"00ZX"!12</a></div>
+      <div class="Code"><a name="1004245">"10ZX"</a></div>
+      <div class="Code"><a name="1004246">"00ZX"!13</a></div>
+      <div class="Code"><a name="1004247">"10ZX"</a></div>
+      <div class="Code"><a name="1004248">"00ZX"!14</a></div>
+      <div class="Code"><a name="1004249">"10ZX"</a></div>
+      <div class="Code"><a name="1004250">"00ZX"!15</a></div>
+      <div class="Code"><a name="1004251">"10ZX"</a></div>
+      <div class="Code"><a name="1004252">"001X"!16</a></div>
+      <div class="Code"><a name="1004253">"101X"</a></div>
+      <div class="Code"><a name="1004254">"01ZX"!17</a></div>
+      <div class="Code"><a name="1004255">"11ZX"!Exit1‑DR</a></div>
+      <div class="Code"><a name="1004256">"01ZX"</a></div>
+      <div class="Code"><a name="1004257">"11ZX"!Update‑DR</a></div>
+      <div class="Code"><a name="1004258">end pcf</a></div>
+      <div class="Code"><a name="1004259">message ""</a></div>
+      <div class="Code"><a name="1004260">pcf</a></div>
+      <div class="Code"><a name="1004261">! ********** Clicking on Shift‑IR iterator button **********</a></div>
+      <div class="Code"><a name="1004262">! ********** Modifying U1 to INTEST **********</a></div>
+      <div class="Code"><a name="1004263">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004264">"01ZX"</a></div>
+      <div class="Code"><a name="1004265">"11ZX"!Select‑DR‑Scan</a></div>
+      <div class="Code"><a name="1004266">"01ZX"</a></div>
+      <div class="Code"><a name="1004267">"11ZX"!Select‑IR‑Scan</a></div>
+      <div class="Code"><a name="1004268">"00ZX"</a></div>
+      <div class="Code"><a name="1004269">"10ZX"!Capture‑IR</a></div>
+      <div class="Code"><a name="1004270">"00ZX"</a></div>
+      <div class="Code"><a name="1004271">"10ZX"!Shift‑IR</a></div>
+      <div class="Code"><a name="1004272">! Loading device U4 with instruction BYPASS(11111111).</a></div>
+      <div class="Code"><a name="1004273">"001H"!0+0</a></div>
+      <div class="Code"><a name="1004274">"101X"! Vector 150</a></div>
+      <div class="Code"><a name="1004275">"001L"!1</a></div>
+      <div class="Code"><a name="1004276">"101X"</a></div>
+      <div class="Code"><a name="1004277">"001L"!2</a></div>
+      <div class="Code"><a name="1004278">"101X"</a></div>
+      <div class="Code"><a name="1004279">"001L"!3</a></div>
+      <div class="Code"><a name="1004280">"101X"</a></div>
+      <div class="Code"><a name="1004281">"001L"!4</a></div>
+      <div class="Code"><a name="1004282">"101X"</a></div>
+      <div class="Code"><a name="1004283">"001L"!5</a></div>
+      <div class="Code"><a name="1004284">"101X"</a></div>
+      <div class="Code"><a name="1004285">"001L"!6</a></div>
+      <div class="Code"><a name="1004286">"101X"</a></div>
+      <div class="Code"><a name="1004287">"001H"!7</a></div>
+      <div class="Code"><a name="1004288">"101X"</a></div>
+      <div class="Code"><a name="1004289">! Loading device U3 with instruction BYPASS(11111111).</a></div>
+      <div class="Code"><a name="1004290">"001H"!0+8</a></div>
+      <div class="Code"><a name="1004291">"101X"</a></div>
+      <div class="Code"><a name="1004292">"001L"!1</a></div>
+      <div class="Code"><a name="1004293">"101X"</a></div>
+      <div class="Code"><a name="1004294">"001L"!2</a></div>
+      <div class="Code"><a name="1004295">"101X"</a></div>
+      <div class="Code"><a name="1004296">"001L"!3</a></div>
+      <div class="Code"><a name="1004297">"101X"</a></div>
+      <div class="Code"><a name="1004298">"001L"!4</a></div>
+      <div class="Code"><a name="1004299">"101X"</a></div>
+      <div class="Code"><a name="1004300">"001L"!5 Vector 175</a></div>
+      <div class="Code"><a name="1004301">"101X"</a></div>
+      <div class="Code"><a name="1004302">"001L"!6</a></div>
+      <div class="Code"><a name="1004303">"101X"</a></div>
+      <div class="Code"><a name="1004304">"001H"!7</a></div>
+      <div class="Code"><a name="1004305">"101X"</a></div>
+      <div class="Code"><a name="1004306">! Loading device U2 with instruction BYPASS(11111111).</a></div>
+      <div class="Code"><a name="1004307">"001H"!0+16</a></div>
+      <div class="Code"><a name="1004308">"101X"</a></div>
+      <div class="Code"><a name="1004309">"001L"!1</a></div>
+      <div class="Code"><a name="1004310">"101X"</a></div>
+      <div class="Code"><a name="1004311">"001L"!2</a></div>
+      <div class="Code"><a name="1004312">"101X"</a></div>
+      <div class="Code"><a name="1004313">"001L"!3</a></div>
+      <div class="Code"><a name="1004314">"101X"</a></div>
+      <div class="Code"><a name="1004315">"001L"!4</a></div>
+      <div class="Code"><a name="1004316">"101X"</a></div>
+      <div class="Code"><a name="1004317">"001L"!5</a></div>
+      <div class="Code"><a name="1004318">"101X"</a></div>
+      <div class="Code"><a name="1004319">"001L"!6</a></div>
+      <div class="Code"><a name="1004320">"101X"</a></div>
+      <div class="Code"><a name="1004321">"001H"!7</a></div>
+      <div class="Code"><a name="1004322">"101X"</a></div>
+      <div class="Code"><a name="1004323">! Loading device U1 with instruction INTEST(00000011).</a></div>
+      <div class="Code"><a name="1004324">"001H"!0+24</a></div>
+      <div class="Code"><a name="1004325">"101X"</a></div>
+      <div class="Code"><a name="1004326">"001L"!1</a></div>
+      <div class="Code"><a name="1004327">"101X"! Vector 200</a></div>
+      <div class="Code"><a name="1004328">"000L"!2</a></div>
+      <div class="Code"><a name="1004329">"100X"</a></div>
+      <div class="Code"><a name="1004330">"000L"!3</a></div>
+      <div class="Code"><a name="1004331">"100X"</a></div>
+      <div class="Code"><a name="1004332">"000L"!4</a></div>
+      <div class="Code"><a name="1004333">"100X"</a></div>
+      <div class="Code"><a name="1004334">"000L"!5</a></div>
+      <div class="Code"><a name="1004335">"100X"</a></div>
+      <div class="Code"><a name="1004336">"000L"!6</a></div>
+      <div class="Code"><a name="1004337">"100X"</a></div>
+      <div class="Code"><a name="1004338">"010H"!7</a></div>
+      <div class="Code"><a name="1004339">"110X"!Exit1‑IR</a></div>
+      <div class="Code"><a name="1004340">"01ZX"</a></div>
+      <div class="Code"><a name="1004341">"11ZX"!Update‑IR</a></div>
+      <div class="Code"><a name="1004342">! ********** Clicking on Shift‑DR iterator button **********</a></div>
+      <div class="Code"><a name="1004343">! ********** Entering patterns 1c and 1u **********</a></div>
+      <div class="Code"><a name="1004344">"01ZX"</a></div>
+      <div class="Code"><a name="1004345">"11ZX"!Select‑DR‑Scan</a></div>
+      <div class="Code"><a name="1004346">"00ZX"</a></div>
+      <div class="Code"><a name="1004347">"10ZX"!Capture‑DR</a></div>
+      <div class="Code"><a name="1004348">"00ZX"</a></div>
+      <div class="Code"><a name="1004349">"10ZX"!Shift‑DR</a></div>
+      <div class="Code"><a name="1004350">! Loading device U4 register BYPASS[1] (for BYPASS).</a></div>
+      <div class="Code"><a name="1004351">end pcf</a></div>
+      <div class="Code"><a name="1004352">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004353">message "&nbsp;&nbsp;Device U4 has failed,"</a></div>
+      <div class="Code"><a name="1004354">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004355">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004356">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004357">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004358">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004359">pcf</a></div>
+      <div class="Code"><a name="1004360">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004361">"00ZL"!0+0</a></div>
+      <div class="Code"><a name="1004362">"10ZX"</a></div>
+      <div class="Code"><a name="1004363">! Loading device U3 register BYPASS[1] (for BYPASS).</a></div>
+      <div class="Code"><a name="1004364">end pcf</a></div>
+      <div class="Code"><a name="1004365">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004366">message "&nbsp;&nbsp;Device U3 has failed,"</a></div>
+      <div class="Code"><a name="1004367">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004368">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004369">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004370">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004371">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004372">pcf</a></div>
+      <div class="Code"><a name="1004373">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004374">"00ZL"!1+0</a></div>
+      <div class="Code"><a name="1004375">"10ZX"</a></div>
+      <div class="Code"><a name="1004376">! Loading device U2 register BYPASS[1] (for BYPASS).</a></div>
+      <div class="Code"><a name="1004377">end pcf</a></div>
+      <div class="Code"><a name="1004378">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004379">message "&nbsp;&nbsp;Device U2 has failed,"</a></div>
+      <div class="Code"><a name="1004380">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004381">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004382">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004383">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004384">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004385">pcf</a></div>
+      <div class="Code"><a name="1004386">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004387">"00ZL"!2+0 Vector 225</a></div>
+      <div class="Code"><a name="1004388">"10ZX"</a></div>
+      <div class="Code"><a name="1004389">! Loading device U1 register BOUNDARY[18] (for INTEST).</a></div>
+      <div class="Code"><a name="1004390">end pcf</a></div>
+      <div class="Code"><a name="1004391">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004392">message "&nbsp;&nbsp;Device U1 has failed,"</a></div>
+      <div class="Code"><a name="1004393">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004394">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004395">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004396">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004397">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004398">pcf</a></div>
+      <div class="Code"><a name="1004399">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004400">"00ZX"!3+0</a></div>
+      <div class="Code"><a name="1004401">"10ZX"</a></div>
+      <div class="Code"><a name="1004402">"00ZX"!1</a></div>
+      <div class="Code"><a name="1004403">"10ZX"</a></div>
+      <div class="Code"><a name="1004404">"00ZX"!2</a></div>
+      <div class="Code"><a name="1004405">"10ZX"</a></div>
+      <div class="Code"><a name="1004406">"00ZX"!3</a></div>
+      <div class="Code"><a name="1004407">"10ZX"</a></div>
+      <div class="Code"><a name="1004408">"00ZX"!4</a></div>
+      <div class="Code"><a name="1004409">"10ZX"</a></div>
+      <div class="Code"><a name="1004410">"00ZX"!5</a></div>
+      <div class="Code"><a name="1004411">"10ZX"</a></div>
+      <div class="Code"><a name="1004412">"00ZX"!6</a></div>
+      <div class="Code"><a name="1004413">"10ZX"</a></div>
+      <div class="Code"><a name="1004414">"00ZX"!7</a></div>
+      <div class="Code"><a name="1004415">"10ZX"</a></div>
+      <div class="Code"><a name="1004416">"000X"!8</a></div>
+      <div class="Code"><a name="1004417">"100X"</a></div>
+      <div class="Code"><a name="1004418">"000X"!9</a></div>
+      <div class="Code"><a name="1004419">"100X"</a></div>
+      <div class="Code"><a name="1004420">"000X"!10</a></div>
+      <div class="Code"><a name="1004421">"100X"</a></div>
+      <div class="Code"><a name="1004422">"000X"!11</a></div>
+      <div class="Code"><a name="1004423">"100X"! Vector 250</a></div>
+      <div class="Code"><a name="1004424">"000X"!12</a></div>
+      <div class="Code"><a name="1004425">"100X"</a></div>
+      <div class="Code"><a name="1004426">"000X"!13</a></div>
+      <div class="Code"><a name="1004427">"100X"</a></div>
+      <div class="Code"><a name="1004428">"000X"!14</a></div>
+      <div class="Code"><a name="1004429">"100X"</a></div>
+      <div class="Code"><a name="1004430">"000X"!15</a></div>
+      <div class="Code"><a name="1004431">"100X"</a></div>
+      <div class="Code"><a name="1004432">"001X"!16</a></div>
+      <div class="Code"><a name="1004433">"101X"</a></div>
+      <div class="Code"><a name="1004434">"010X"!17</a></div>
+      <div class="Code"><a name="1004435">"110X"!Exit1‑DR</a></div>
+      <div class="Code"><a name="1004436">"01ZX"</a></div>
+      <div class="Code"><a name="1004437">"11ZX"!Update‑DR</a></div>
+      <div class="Code"><a name="1004438">end pcf</a></div>
+      <div class="Code"><a name="1004439">message ""</a></div>
+      <div class="Code"><a name="1004440">pcf</a></div>
+      <div class="Code"><a name="1004441">! ********** Clicking on Shift‑DR iterator button **********</a></div>
+      <div class="Code"><a name="1004442">! ********** Entering patterns 2c and 2u **********</a></div>
+      <div class="Code"><a name="1004443">! ********** Will repeat this process two more times **********</a></div>
+      <div class="Code"><a name="1004444">! ********** for patterns 3c/3u and 4c/4u **********</a></div>
+      <div class="Code"><a name="1004445">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004446">"01ZX"</a></div>
+      <div class="Code"><a name="1004447">"11ZX"!Select‑DR‑Scan</a></div>
+      <div class="Code"><a name="1004448">"00ZX"</a></div>
+      <div class="Code"><a name="1004449">"10ZX"!Capture‑DR</a></div>
+      <div class="Code"><a name="1004450">"00ZX"</a></div>
+      <div class="Code"><a name="1004451">"10ZX"!Shift‑DR</a></div>
+      <div class="Code"><a name="1004452">! Loading device U4 register BYPASS[1] (for BYPASS).</a></div>
+      <div class="Code"><a name="1004453">end pcf</a></div>
+      <div class="Code"><a name="1004454">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004455">message "&nbsp;&nbsp;Device U4 has failed,"</a></div>
+      <div class="Code"><a name="1004456">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004457">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004458">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004459">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004460">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004461">pcf</a></div>
+      <div class="Code"><a name="1004462">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004463">"00ZL"!0+0</a></div>
+      <div class="Code"><a name="1004464">"10ZX"</a></div>
+      <div class="Code"><a name="1004465">! Loading device U3 register BYPASS[1] (for BYPASS).</a></div>
+      <div class="Code"><a name="1004466">end pcf</a></div>
+      <div class="Code"><a name="1004467">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004468">message "&nbsp;&nbsp;Device U3 has failed,"</a></div>
+      <div class="Code"><a name="1004469">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004470">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004471">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004472">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004473">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004474">pcf</a></div>
+      <div class="Code"><a name="1004475">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004476">"00ZL"!1+0</a></div>
+      <div class="Code"><a name="1004477">"10ZX"</a></div>
+      <div class="Code"><a name="1004478">! Loading device U2 register BYPASS[1] (for BYPASS).</a></div>
+      <div class="Code"><a name="1004479">end pcf</a></div>
+      <div class="Code"><a name="1004480">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004481">message "&nbsp;&nbsp;Device U2 has failed,"</a></div>
+      <div class="Code"><a name="1004482">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004483">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004484">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004485">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004486">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004487">pcf</a></div>
+      <div class="Code"><a name="1004488">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004489">"00ZL"!2+0 Vector 275</a></div>
+      <div class="Code"><a name="1004490">"10ZX"</a></div>
+      <div class="Code"><a name="1004491">! Loading device U1 register BOUNDARY[18] (for INTEST).</a></div>
+      <div class="Code"><a name="1004492">end pcf</a></div>
+      <div class="Code"><a name="1004493">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004494">message "&nbsp;&nbsp;Device U1 has failed,"</a></div>
+      <div class="Code"><a name="1004495">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004496">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004497">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004498">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004499">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004500">pcf</a></div>
+      <div class="Code"><a name="1004501">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004502">"00ZX"!3+0</a></div>
+      <div class="Code"><a name="1004503">"10ZX"</a></div>
+      <div class="Code"><a name="1004504">"00ZX"!1</a></div>
+      <div class="Code"><a name="1004505">"10ZX"</a></div>
+      <div class="Code"><a name="1004506">"00ZX"!2</a></div>
+      <div class="Code"><a name="1004507">"10ZX"</a></div>
+      <div class="Code"><a name="1004508">"00ZX"!3</a></div>
+      <div class="Code"><a name="1004509">"10ZX"</a></div>
+      <div class="Code"><a name="1004510">"00ZX"!4</a></div>
+      <div class="Code"><a name="1004511">"10ZX"</a></div>
+      <div class="Code"><a name="1004512">"00ZX"!5</a></div>
+      <div class="Code"><a name="1004513">"10ZX"</a></div>
+      <div class="Code"><a name="1004514">"00ZX"!6</a></div>
+      <div class="Code"><a name="1004515">"10ZX"</a></div>
+      <div class="Code"><a name="1004516">"00ZX"!7</a></div>
+      <div class="Code"><a name="1004517">"10ZX"</a></div>
+      <div class="Code"><a name="1004518">"000X"!8</a></div>
+      <div class="Code"><a name="1004519">"100X"</a></div>
+      <div class="Code"><a name="1004520">"000X"!9</a></div>
+      <div class="Code"><a name="1004521">"100X"</a></div>
+      <div class="Code"><a name="1004522">"000X"!10</a></div>
+      <div class="Code"><a name="1004523">"100X"</a></div>
+      <div class="Code"><a name="1004524">"000X"!11</a></div>
+      <div class="Code"><a name="1004525">"100X"! Vector 300</a></div>
+      <div class="Code"><a name="1004526">"000X"!12</a></div>
+      <div class="Code"><a name="1004527">"100X"</a></div>
+      <div class="Code"><a name="1004528">"000X"!13</a></div>
+      <div class="Code"><a name="1004529">"100X"</a></div>
+      <div class="Code"><a name="1004530">"000X"!14</a></div>
+      <div class="Code"><a name="1004531">"100X"</a></div>
+      <div class="Code"><a name="1004532">"000X"!15</a></div>
+      <div class="Code"><a name="1004533">"100X"</a></div>
+      <div class="Code"><a name="1004534">"001X"!16</a></div>
+      <div class="Code"><a name="1004535">"101X"</a></div>
+      <div class="Code"><a name="1004536">"011X"!17</a></div>
+      <div class="Code"><a name="1004537">"111X"!Exit1‑DR</a></div>
+      <div class="Code"><a name="1004538">"01ZX"</a></div>
+      <div class="Code"><a name="1004539">"11ZX"!Update‑DR</a></div>
+      <div class="Code"><a name="1004540">end pcf</a></div>
+      <div class="Code"><a name="1004541">message ""</a></div>
+      <div class="Code"><a name="1004542">pcf</a></div>
+      <div class="Code"><a name="1004543">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004544">"01ZX"</a></div>
+      <div class="Code"><a name="1004545">"11ZX"!Select‑DR‑Scan</a></div>
+      <div class="Code"><a name="1004546">"00ZX"</a></div>
+      <div class="Code"><a name="1004547">"10ZX"!Capture‑DR</a></div>
+      <div class="Code"><a name="1004548">"00ZX"</a></div>
+      <div class="Code"><a name="1004549">"10ZX"!Shift‑DR</a></div>
+      <div class="Code"><a name="1004550">! Loading device U4 register BYPASS[1] (for BYPASS).</a></div>
+      <div class="Code"><a name="1004551">end pcf</a></div>
+      <div class="Code"><a name="1004552">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004553">message "&nbsp;&nbsp;Device U4 has failed,"</a></div>
+      <div class="Code"><a name="1004554">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004555">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004556">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004557">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004558">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004559">pcf</a></div>
+      <div class="Code"><a name="1004560">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004561">"00ZL"!0+0</a></div>
+      <div class="Code"><a name="1004562">"10ZX"</a></div>
+      <div class="Code"><a name="1004563">! Loading device U3 register BYPASS[1] (for BYPASS).</a></div>
+      <div class="Code"><a name="1004564">end pcf</a></div>
+      <div class="Code"><a name="1004565">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004566">message "&nbsp;&nbsp;Device U3 has failed,"</a></div>
+      <div class="Code"><a name="1004567">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004568">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004569">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004570">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004571">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004572">pcf</a></div>
+      <div class="Code"><a name="1004573">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004574">"00ZL"!1+0</a></div>
+      <div class="Code"><a name="1004575">"10ZX"</a></div>
+      <div class="Code"><a name="1004576">! Loading device U2 register BYPASS[1] (for BYPASS).</a></div>
+      <div class="Code"><a name="1004577">end pcf</a></div>
+      <div class="Code"><a name="1004578">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004579">message "&nbsp;&nbsp;Device U2 has failed,"</a></div>
+      <div class="Code"><a name="1004580">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004581">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004582">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004583">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004584">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004585">pcf</a></div>
+      <div class="Code"><a name="1004586">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004587">"00ZL"!2+0 Vector 325</a></div>
+      <div class="Code"><a name="1004588">"10ZX"</a></div>
+      <div class="Code"><a name="1004589">! Loading device U1 register BOUNDARY[18] (for INTEST).</a></div>
+      <div class="Code"><a name="1004590">end pcf</a></div>
+      <div class="Code"><a name="1004591">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004592">message "&nbsp;&nbsp;Device U1 has failed,"</a></div>
+      <div class="Code"><a name="1004593">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004594">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004595">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004596">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004597">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004598">pcf</a></div>
+      <div class="Code"><a name="1004599">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004600">"00ZL"!3+0</a></div>
+      <div class="Code"><a name="1004601">"10ZX"</a></div>
+      <div class="Code"><a name="1004602">"00ZL"!1</a></div>
+      <div class="Code"><a name="1004603">"10ZX"</a></div>
+      <div class="Code"><a name="1004604">"00ZL"!2</a></div>
+      <div class="Code"><a name="1004605">"10ZX"</a></div>
+      <div class="Code"><a name="1004606">"00ZL"!3</a></div>
+      <div class="Code"><a name="1004607">"10ZX"</a></div>
+      <div class="Code"><a name="1004608">"00ZL"!4</a></div>
+      <div class="Code"><a name="1004609">"10ZX"</a></div>
+      <div class="Code"><a name="1004610">"00ZL"!5</a></div>
+      <div class="Code"><a name="1004611">"10ZX"</a></div>
+      <div class="Code"><a name="1004612">"00ZL"!6</a></div>
+      <div class="Code"><a name="1004613">"10ZX"</a></div>
+      <div class="Code"><a name="1004614">"00ZL"!7</a></div>
+      <div class="Code"><a name="1004615">"10ZX"</a></div>
+      <div class="Code"><a name="1004616">"001X"!8</a></div>
+      <div class="Code"><a name="1004617">"101X"</a></div>
+      <div class="Code"><a name="1004618">"001X"!9</a></div>
+      <div class="Code"><a name="1004619">"101X"</a></div>
+      <div class="Code"><a name="1004620">"001X"!10</a></div>
+      <div class="Code"><a name="1004621">"101X"</a></div>
+      <div class="Code"><a name="1004622">"001X"!11</a></div>
+      <div class="Code"><a name="1004623">"101X"! Vector 350</a></div>
+      <div class="Code"><a name="1004624">"001X"!12</a></div>
+      <div class="Code"><a name="1004625">"101X"</a></div>
+      <div class="Code"><a name="1004626">"001X"!13</a></div>
+      <div class="Code"><a name="1004627">"101X"</a></div>
+      <div class="Code"><a name="1004628">"001X"!14</a></div>
+      <div class="Code"><a name="1004629">"101X"</a></div>
+      <div class="Code"><a name="1004630">"001X"!15</a></div>
+      <div class="Code"><a name="1004631">"101X"</a></div>
+      <div class="Code"><a name="1004632">"001X"!16</a></div>
+      <div class="Code"><a name="1004633">"101X"</a></div>
+      <div class="Code"><a name="1004634">"011X"!17</a></div>
+      <div class="Code"><a name="1004635">"111X"!Exit1‑DR</a></div>
+      <div class="Code"><a name="1004636">"01ZX"</a></div>
+      <div class="Code"><a name="1004637">"11ZX"!Update‑DR</a></div>
+      <div class="Code"><a name="1004638">end pcf</a></div>
+      <div class="Code"><a name="1004639">message ""</a></div>
+      <div class="Code"><a name="1004640">pcf</a></div>
+      <div class="Code"><a name="1004641">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004642">"01ZX"</a></div>
+      <div class="Code"><a name="1004643">"11ZX"!Select‑DR‑Scan</a></div>
+      <div class="Code"><a name="1004644">"00ZX"</a></div>
+      <div class="Code"><a name="1004645">"10ZX"!Capture‑DR</a></div>
+      <div class="Code"><a name="1004646">"00ZX"</a></div>
+      <div class="Code"><a name="1004647">"10ZX"!Shift‑DR</a></div>
+      <div class="Code"><a name="1004648">! Loading device U4 register BYPASS[1] (for BYPASS).</a></div>
+      <div class="Code"><a name="1004649">end pcf</a></div>
+      <div class="Code"><a name="1004650">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004651">message "&nbsp;&nbsp;Device U4 has failed,"</a></div>
+      <div class="Code"><a name="1004652">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004653">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004654">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004655">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004656">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004657">pcf</a></div>
+      <div class="Code"><a name="1004658">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004659">"00ZL"!0+0</a></div>
+      <div class="Code"><a name="1004660">"10ZX"</a></div>
+      <div class="Code"><a name="1004661">! Loading device U3 register BYPASS[1] (for BYPASS).</a></div>
+      <div class="Code"><a name="1004662">end pcf</a></div>
+      <div class="Code"><a name="1004663">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004664">message "&nbsp;&nbsp;Device U3 has failed,"</a></div>
+      <div class="Code"><a name="1004665">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004666">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004667">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004668">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004669">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004670">pcf</a></div>
+      <div class="Code"><a name="1004671">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004672">"00ZL"!1+0</a></div>
+      <div class="Code"><a name="1004673">"10ZX"</a></div>
+      <div class="Code"><a name="1004674">! Loading device U2 register BYPASS[1] (for BYPASS).</a></div>
+      <div class="Code"><a name="1004675">end pcf</a></div>
+      <div class="Code"><a name="1004676">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004677">message "&nbsp;&nbsp;Device U2 has failed,"</a></div>
+      <div class="Code"><a name="1004678">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004679">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004680">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004681">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004682">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004683">pcf</a></div>
+      <div class="Code"><a name="1004684">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004685">"00ZL"!2+0 Vector 375</a></div>
+      <div class="Code"><a name="1004686">"10ZX"</a></div>
+      <div class="Code"><a name="1004687">! Loading device U1 register BOUNDARY[18] (for INTEST).</a></div>
+      <div class="Code"><a name="1004688">end pcf</a></div>
+      <div class="Code"><a name="1004689">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code"><a name="1004690">message "&nbsp;&nbsp;Device U1 has failed,"</a></div>
+      <div class="Code"><a name="1004691">message "&nbsp;&nbsp;suspect device or these pins:"</a></div>
+      <div class="Code"><a name="1004692">message "&nbsp;&nbsp;(tck)&nbsp;&nbsp;13"</a></div>
+      <div class="Code"><a name="1004693">message "&nbsp;&nbsp;(tms)&nbsp;&nbsp;12"</a></div>
+      <div class="Code"><a name="1004694">message "&nbsp;&nbsp;(tdi)&nbsp;&nbsp;14"</a></div>
+      <div class="Code"><a name="1004695">message "&nbsp;&nbsp;(tdo)&nbsp;&nbsp;11"</a></div>
+      <div class="Code"><a name="1004696">pcf</a></div>
+      <div class="Code"><a name="1004697">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004698">"00ZL"!3+0</a></div>
+      <div class="Code"><a name="1004699">"10ZX"</a></div>
+      <div class="Code"><a name="1004700">"00ZL"!1</a></div>
+      <div class="Code"><a name="1004701">"10ZX"</a></div>
+      <div class="Code"><a name="1004702">"00ZL"!2</a></div>
+      <div class="Code"><a name="1004703">"10ZX"</a></div>
+      <div class="Code"><a name="1004704">"00ZL"!3</a></div>
+      <div class="Code"><a name="1004705">"10ZX"</a></div>
+      <div class="Code"><a name="1004706">"00ZL"!4</a></div>
+      <div class="Code"><a name="1004707">"10ZX"</a></div>
+      <div class="Code"><a name="1004708">"00ZL"!5</a></div>
+      <div class="Code"><a name="1004709">"10ZX"</a></div>
+      <div class="Code"><a name="1004710">"00ZL"!6</a></div>
+      <div class="Code"><a name="1004711">"10ZX"</a></div>
+      <div class="Code"><a name="1004712">"00ZL"!7</a></div>
+      <div class="Code"><a name="1004713">"10ZX"</a></div>
+      <div class="Code"><a name="1004714">"00ZX"!8</a></div>
+      <div class="Code"><a name="1004715">"10ZX"</a></div>
+      <div class="Code"><a name="1004716">"00ZX"!9</a></div>
+      <div class="Code"><a name="1004717">"10ZX"</a></div>
+      <div class="Code"><a name="1004718">"00ZX"!10</a></div>
+      <div class="Code"><a name="1004719">"10ZX"</a></div>
+      <div class="Code"><a name="1004720">"00ZX"!11</a></div>
+      <div class="Code"><a name="1004721">"10ZX"! Vector 400</a></div>
+      <div class="Code"><a name="1004722">"00ZX"!12</a></div>
+      <div class="Code"><a name="1004723">"10ZX"</a></div>
+      <div class="Code"><a name="1004724">"00ZX"!13</a></div>
+      <div class="Code"><a name="1004725">"10ZX"</a></div>
+      <div class="Code"><a name="1004726">"00ZX"!14</a></div>
+      <div class="Code"><a name="1004727">"10ZX"</a></div>
+      <div class="Code"><a name="1004728">"00ZX"!15</a></div>
+      <div class="Code"><a name="1004729">"10ZX"</a></div>
+      <div class="Code"><a name="1004730">"001X"!16</a></div>
+      <div class="Code"><a name="1004731">"101X"</a></div>
+      <div class="Code"><a name="1004732">"01ZX"!17</a></div>
+      <div class="Code"><a name="1004733">"11ZX"!Exit1‑DR</a></div>
+      <div class="Code"><a name="1004734">"01ZX"</a></div>
+      <div class="Code"><a name="1004735">"11ZX"!Update‑DR</a></div>
+      <div class="Code"><a name="1004736">end pcf</a></div>
+      <div class="Code"><a name="1004737">message ""</a></div>
+      <div class="Code"><a name="1004738">pcf</a></div>
+      <div class="Code"><a name="1004739">! ********** Sample Test Session Completed **********</a></div>
+      <div class="Code"><a name="1004740">! ********** Selecting RESET item from MACROS menu **********</a></div>
+      <div class="Code"><a name="1004741">end pcf</a></div>
+      <div class="Code"><a name="1004742">end unit ! Scan_Test Vector 414</a></div>
+      <div class="Code"><a name="1004743">unit "Scan_Test" ! Vector 415</a></div>
+      <div class="Code"><a name="1004744">pcf</a></div>
+      <div class="Code"><a name="1004745">use pcf order Scan</a></div>
+      <div class="Code"><a name="1004746">"01ZX"</a></div>
+      <div class="Code"><a name="1004747">"11ZX"</a></div>
+      <div class="Code"><a name="1004748">"01ZX"</a></div>
+      <div class="Code"><a name="1004749">"11ZX"</a></div>
+      <div class="Code"><a name="1004750">"01ZX"</a></div>
+      <div class="Code"><a name="1004751">"11ZX"</a></div>
+      <div class="Code"><a name="1004752">"01ZX"</a></div>
+      <div class="Code"><a name="1004753">"11ZX"</a></div>
+      <div class="Code"><a name="1004754">"01ZX"</a></div>
+      <div class="Code"><a name="1004755">"11ZX"!Test‑Logic‑Reset</a></div>
+      <div class="Code"><a name="1004756">end pcf</a></div>
+      <div class="Code"><a name="1004757">end unit ! Scan_Test Vector 424</a></div>
+      <div class="Code"><a name="1004758">! Vectors with TDI High:&nbsp;&nbsp;&nbsp;&nbsp; 134,&nbsp;&nbsp;26.8 microseconds</a></div>
+      <div class="Code"><a name="1004759">! Vectors with TDI Low:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 62,&nbsp;&nbsp;12.4 microseconds</a></div>
+      <div class="Code"><a name="1004760">! Total Vectors :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;424,&nbsp;&nbsp;84.8 microseconds</a></div>
+      <div class="Bottom_line"><a name="1004761">&nbsp;</a></div>
+      <div class="Body"><a name="1004762">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Testplan Subroutine to Power Up CET Card</title>
+    <link rel="StyleSheet" href="css/build_fixtures_06.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "build_fixtures_06.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BuildingFixtures_toc.html#">Building Board Test Fixtures</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="build_fixtures_06.01.html#">Installing Fixture Components: CET&nbsp;Signal Conditioner Card</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="build_fixtures_06.05.html#">Powering the CET Signal Conditioner Card</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="build_fixtures_06.09.html#">Using Fixture Power Supply to Power the CET Signal Conditioner Card</a> &gt; Testplan Subroutine to Power Up CET Card</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1004055">Testplan Subroutine to Power Up CET Card</a></div>
+      <div class="Body"><a name="1004056">The following examples show sample </a><span class="Code">Setup_Power_supplies</span> subroutines that use the ASRU-N fixture power supply +12V output to power up the CET signal conditioner card.</div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fbbtf\u002Fbuild_fixtures_06.11.html#1004065', '');" title="Testplan Subroutine to Power Up CET Card" name="1004062">Example&nbsp;6-3</a></span> shows a subroutine when the CET card ground is connected directly to the system ground and no isolating relay is needed.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 6-3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004065">Using FPS to power up CET Card (FPS is connected directly to the card)</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004066">sub Setup_Power_Supplies (Status_Code, Message$)</a></div>
+      <div class="Code"><a name="1004067">global Status</a></div>
+      <div class="Code"><a name="1004068">global Pslimit</a></div>
+      <div class="Code"><a name="1004069">&nbsp;</a></div>
+      <div class="Code"><a name="1004070">cfps 102 ! Turn on power to CET card using module 2 fps +12V</a></div>
+      <div class="Code"><a name="1004071">&nbsp;</a></div>
+      <div class="Code"><a name="1004072">if Message$ &lt;&gt; "" then&nbsp;&nbsp;print tab(5);Message$</a></div>
+      <div class="Code"><a name="1004073">&nbsp;&nbsp; Status = Status_Code</a></div>
+      <div class="Code"><a name="1004074">&nbsp;&nbsp; cps</a></div>
+      <div class="Code"><a name="1004075">&nbsp;&nbsp; </a></div>
+      <div class="Code"><a name="1004076">&nbsp;&nbsp; sps 1,3.30,1.00;optimize</a></div>
+      <div class="Code"><a name="1004077">&nbsp;&nbsp; sps 2,3.30,1.00;optimize</a></div>
+      <div class="Code"><a name="1004078">&nbsp;&nbsp; sps 3,12.00,1.00;optimize </a></div>
+      <div class="Code"><a name="1004079">&nbsp;&nbsp; Pslimit = pslimit</a></div>
+      <div class="Code"><a name="1004080">&nbsp;&nbsp; pass device</a></div>
+      <div class="Code"><a name="1004081">&nbsp;&nbsp; if Pslimit then</a></div>
+      <div class="Code"><a name="1004082">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dps</a></div>
+      <div class="Code"><a name="1004083">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fail device</a></div>
+      <div class="Code"><a name="1004084">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I = 1</a></div>
+      <div class="Code"><a name="1004085">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for Pscount = 1 to 3</a></div>
+      <div class="Code"><a name="1004086">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if binand (Pslimit,I) then</a></div>
+      <div class="Code"><a name="1004087">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report "Power Supply Number "</a></div>
+      <div class="Code"><a name="1004088">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report Pscount</a></div>
+      <div class="Code"><a name="1004089">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report "In Current Limit"</a></div>
+      <div class="Code"><a name="1004090">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; end if</a></div>
+      <div class="Code"><a name="1004091">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I = 2*I</a></div>
+      <div class="Code"><a name="1004092">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Pscount</a></div>
+      <div class="Code"><a name="1004093">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report "________________________________________"</a></div>
+      <div class="Code"><a name="1004094">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report "Check for backwards"</a></div>
+      <div class="Code"><a name="1004095">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report "IC's or Capacitors."</a></div>
+      <div class="Code"><a name="1004096">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report "________________________________________"</a></div>
+      <div class="Code"><a name="1004097">&nbsp;&nbsp; end if</a></div>
+      <div class="Code"><a name="1004098">subend</a></div>
+      <div class="Bottom_line"><a name="1004099">&nbsp;</a></div>
+      <div class="Body"><a name="1004100">BT-Basic (verify command)</a></div>
+      <div class="Code"><a name="1004101">&nbsp;&nbsp;powered | cfps 102 | wait 500m | verify all cet cards</a></div>
+      <div class="Body"><a name="1004102">Disconnect fixture power supply (dfps) must be executed to turn off CET signal conditioner card power before </a><span class="Code">faoff</span> or an unpowered command. For example: </div>
+      <div class="Code"><a name="1004103">&nbsp;&nbsp;dfps 102 | faoff </a></div>
+      <div class="Body"><a name="1004104">See the descriptions of </a><span class="Code">cfps</span> and <span class="Code">dfps</span> in <span class="Emphasis">Syntax Reference</span> for more information.</div>
+      <div class="Body"><a name="998318">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

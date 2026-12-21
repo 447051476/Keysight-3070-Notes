@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("functional","port");
+x.t("prompts","operator");
+x.t("card","tests");
+x.t("test","prompts");
+x.t("test","2500");
+x.t("requires","manual");
+x.t("manual","intervention");
+x.t("tests","functional");
+x.t("prompt","requires");
+x.t("asru","card");
+x.t("diagnostics","asru");
+x.t("intervention","test");
+x.t("intervention","prompt");
+x.t("port","functional");
+x.t("port","test");
+x.t("port","diagnostics");
+x.t("port","intervention");
+x.t("2500","manual");
+x.t("operator","functional");
+}

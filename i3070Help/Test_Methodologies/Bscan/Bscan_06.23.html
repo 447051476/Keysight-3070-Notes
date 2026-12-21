@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Sample Device and Debug Code</title>
+    <link rel="StyleSheet" href="css/Bscan_06.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_06.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_06.01.html#">Automated Silicon Nails</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_06.21.html#">Debugging</a> &gt; Sample Device and Debug Code</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1005997">Sample Device and Debug Code</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_06.23.html#1006003', '');" title="Sample Device and Debug Code" name="1006000">Figure&nbsp;6-11</a></span> shows a simple device U3 as a 2-input device with a single output controlled by an output enabled line OE. OE is tied low through a 1k-ohm resistor and is inaccessible. The chain U1_U2 is used to test device U3.</div>
+      <div class="Figure_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_full_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 6-11	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_full_inner"><a name="1006003">Sample device</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_margin"><a name="1006149"><img class="Default" src="images/Bscan_06.23.1.png" width="644" height="278" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_06.23.html#1006157', '');" title="Sample Device and Debug Code" name="1006153">Example&nbsp;6-5</a></span> shows how the generated ITL file would look for this device.</div>
+      <div class="Body"><a name="1006155">As shown in the file, node U3-6 is inaccessible. This means that all of the vectors are commented, leaving a default vector.</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 6-5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1006157">Generated ITL file - “U3”</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1006158">! IPG: rev 04.00u2 Wed Mar 28 16:51:12 2001</a></div>
+      <div class="Code"><a name="1006159">&nbsp;</a></div>
+      <div class="Code"><a name="1006160">silicon nail "u3"</a></div>
+      <div class="Code"><a name="1006161">!IPG: User may add option statements here if needed.</a></div>
+      <div class="Code"><a name="1006162">&nbsp;</a></div>
+      <div class="Code"><a name="1006163">family "TTL"</a></div>
+      <div class="Code"><a name="1006164">&nbsp;</a></div>
+      <div class="Code"><a name="1006165">chain "u1_u2"</a></div>
+      <div class="Code"><a name="1006166">&nbsp;&nbsp;tdi "U1-TDI"</a></div>
+      <div class="Code"><a name="1006167">&nbsp;&nbsp;tdo "U2-TDO"</a></div>
+      <div class="Code"><a name="1006168">&nbsp;&nbsp;tms "U1-TMS"</a></div>
+      <div class="Code"><a name="1006169">&nbsp;&nbsp;tck "U1-TCK"</a></div>
+      <div class="Code"><a name="1006170">&nbsp;&nbsp;devices</a></div>
+      <div class="Code"><a name="1006171">&nbsp;&nbsp;&nbsp;&nbsp;"u1", "custom_lib/bs005", "DIP", no</a></div>
+      <div class="Code"><a name="1006172">&nbsp;&nbsp;&nbsp;&nbsp;"u2", "custom_lib/bs001", "DIP", no</a></div>
+      <div class="Code"><a name="1006173">&nbsp;&nbsp;end devices</a></div>
+      <div class="Code"><a name="1006174">end chain</a></div>
+      <div class="Code"><a name="1006175">&nbsp;</a></div>
+      <div class="Code"><a name="1006176">!IPG: User may add VCL pass-through statements here if needed.</a></div>
+      <div class="Code"><a name="1006177">&nbsp;</a></div>
+      <div class="Code"><a name="1006178">nodes</a></div>
+      <div class="Code"><a name="1006179">&nbsp;&nbsp;silicon node "U1-7" test "u3.3", "u1.7"&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1006180">&nbsp;&nbsp;silicon node "U1-8" test "u3.4", "u1.8"&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1006181">&nbsp;&nbsp;silicon node "U3-5" test "u3.5", "u2.7"&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1006182">&nbsp;</a></div>
+      <div class="Code"><a name="1006183"> !IPG: NO PROBE node "U3-6" test "u3.6"</a></div>
+      <div class="Code"><a name="1006184">&nbsp;&nbsp;inputs "U1-8"</a></div>
+      <div class="Code"><a name="1006185">&nbsp;&nbsp;inputs "U1-7"</a></div>
+      <div class="Code"><a name="1006186">&nbsp;&nbsp;outputs "U3-5"</a></div>
+      <div class="Code"><a name="1006187">&nbsp;&nbsp;set terminators to on</a></div>
+      <div class="Code"><a name="1006188">&nbsp;</a></div>
+      <div class="Code"><a name="1006189">&nbsp;&nbsp;pcf order is nodes "U1-7"</a></div>
+      <div class="Code"><a name="1006190">&nbsp;&nbsp;pcf order is nodes "U1-8"</a></div>
+      <div class="Code"><a name="1006191">&nbsp;&nbsp;pcf order is nodes "U3-5"</a></div>
+      <div class="Code"><a name="1006192">&nbsp;</a></div>
+      <div class="Code"><a name="1006193">&nbsp;&nbsp;unit </a></div>
+      <div class="Code"><a name="1006194">&nbsp;&nbsp;&nbsp;&nbsp;pcf</a></div>
+      <div class="Code"><a name="1006195">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"ZZX" !vector "Default"</a></div>
+      <div class="Code"><a name="1006196">&nbsp;&nbsp;&nbsp;&nbsp;end pcf</a></div>
+      <div class="Code"><a name="1006197">&nbsp;&nbsp;end unit</a></div>
+      <div class="Code"><a name="1006198">&nbsp;</a></div>
+      <div class="Code"><a name="1006199">end nodes</a></div>
+      <div class="Code"><a name="1006200">end silicon nail</a></div>
+      <div class="Bottom_line"><a name="1006201">&nbsp;</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_06.23.html#1006211', '');" title="Sample Device and Debug Code" name="1006205">Example&nbsp;6-6</a></span> and <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_06.23.html#1006244', '');" title="Sample Device and Debug Code">Example&nbsp;6-7</a></span> show how the files look after separating the files (shell command).</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 6-6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1006211">File U3.itl</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1006212">! IPG: rev 04.00u2 Wed Mar 28 16:51:44 2001</a></div>
+      <div class="Code"><a name="1006213">&nbsp;</a></div>
+      <div class="Code"><a name="1006214">silicon nail "u3"</a></div>
+      <div class="Code"><a name="1006215">!IPG: User may add option statements here if needed.</a></div>
+      <div class="Code"><a name="1006216">&nbsp;</a></div>
+      <div class="Code"><a name="1006217">family "TTL"</a></div>
+      <div class="Code"><a name="1006218">&nbsp;</a></div>
+      <div class="Code"><a name="1006219">chain "u1_u2"</a></div>
+      <div class="Code"><a name="1006220">&nbsp;&nbsp;tdi "U1-TDI"</a></div>
+      <div class="Code"><a name="1006221">&nbsp;&nbsp;tdo "U2-TDO"</a></div>
+      <div class="Code"><a name="1006222">&nbsp;&nbsp;tms "U1-TMS"</a></div>
+      <div class="Code"><a name="1006223">&nbsp;&nbsp;tck "U1-TCK"</a></div>
+      <div class="Code"><a name="1006224">&nbsp;&nbsp;devices</a></div>
+      <div class="Code"><a name="1006225">&nbsp;&nbsp;&nbsp;&nbsp;"u1", "custom_lib/bs005", "DIP", no</a></div>
+      <div class="Code"><a name="1006226">&nbsp;&nbsp;&nbsp;&nbsp;"u2", "custom_lib/bs001", "DIP", no</a></div>
+      <div class="Code"><a name="1006227">&nbsp;&nbsp;end devices</a></div>
+      <div class="Code"><a name="1006228">end chain</a></div>
+      <div class="Code"><a name="1006229">&nbsp;</a></div>
+      <div class="Code"><a name="1006230">&nbsp;</a></div>
+      <div class="Code"><a name="1006231">!IPG: User may add VCL pass-through statements here if needed.</a></div>
+      <div class="Code"><a name="1006232">&nbsp;</a></div>
+      <div class="Code"><a name="1006233">nodes</a></div>
+      <div class="Code"><a name="1006234">&nbsp;&nbsp;silicon node "U1-7" test "u3.3", "u1.7"&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1006235">&nbsp;&nbsp;silicon node "U1-8" test "u3.4", "u1.8"&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1006236">&nbsp;&nbsp;silicon node "U3-5" test "u3.5", "u2.7"&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1006237">&nbsp;</a></div>
+      <div class="Code"><a name="1006238"> !IPG: NO PROBE node "U3-6" test "u3.6"</a></div>
+      <div class="Code"><a name="1006239">&nbsp;&nbsp;inputs "U1-8"</a></div>
+      <div class="Code"><a name="1006240">&nbsp;&nbsp;inputs "U1-7"</a></div>
+      <div class="Code"><a name="1006241">&nbsp;&nbsp;outputs "U3-5"</a></div>
+      <div class="Bottom_line"><a name="1006242">&nbsp;</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 6-7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1006244">File U3.itf</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1006245">! IPG: rev 04.00u2 Wed Mar 28 16:51:44 2001</a></div>
+      <div class="Code"><a name="1006246">!&nbsp;&nbsp;&nbsp;&nbsp;LB005</a></div>
+      <div class="Code"><a name="1006247">!&nbsp;&nbsp;&nbsp;&nbsp;Single input, single output, single disable, inverting</a></div>
+      <div class="Code"><a name="1006248">!&nbsp;&nbsp;&nbsp;&nbsp;Single condition state</a></div>
+      <div class="Code"><a name="1006249">&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1006250">combinatorial </a></div>
+      <div class="Code"><a name="1006251">&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1006252">default device "u3"</a></div>
+      <div class="Code"><a name="1006253">set terminators to on</a></div>
+      <div class="Code"><a name="1006254">assign VCC&nbsp;&nbsp;&nbsp;&nbsp;to nodes *</a></div>
+      <div class="Code"><a name="1006255">assign GND&nbsp;&nbsp;&nbsp;&nbsp;to nodes * </a></div>
+      <div class="Code"><a name="1006256">&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1006257">assign Ins&nbsp;&nbsp;&nbsp;&nbsp;to nodes "U1-7", "U1-8"</a></div>
+      <div class="Code"><a name="1006258">assign Out&nbsp;&nbsp;&nbsp;&nbsp;to nodes "U3-5"</a></div>
+      <div class="Code"><a name="1006259">&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1006260">assign Enable to nodes *</a></div>
+      <div class="Code"><a name="1006261">&nbsp;</a></div>
+      <div class="Code"><a name="1006262">power VCC, GND</a></div>
+      <div class="Code"><a name="1006263">&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1006264">family TTL </a></div>
+      <div class="Code"><a name="1006265">&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1006266">inputs&nbsp;&nbsp; Ins, Enable</a></div>
+      <div class="Code"><a name="1006267">outputs&nbsp;&nbsp;Out</a></div>
+      <div class="Code"><a name="1006268">&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1006269">disable Out with Enable to "1"</a></div>
+      <div class="Code"><a name="1006270">&nbsp;</a></div>
+      <div class="Code"><a name="1006271">vector V1</a></div>
+      <div class="Code"><a name="1006272">&nbsp;&nbsp;set Ins&nbsp;&nbsp;&nbsp;&nbsp;to "11"</a></div>
+      <div class="Code"><a name="1006273">&nbsp;&nbsp;set Out&nbsp;&nbsp;&nbsp;&nbsp;to "1"</a></div>
+      <div class="Code"><a name="1006274">&nbsp;&nbsp;set Enable to "0"</a></div>
+      <div class="Code"><a name="1006275">end vector</a></div>
+      <div class="Code"><a name="1006276">&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1006277">vector V2</a></div>
+      <div class="Code"><a name="1006278">&nbsp;&nbsp;set Ins&nbsp;&nbsp;&nbsp;&nbsp;to "01"</a></div>
+      <div class="Code"><a name="1006279">&nbsp;&nbsp;set Out&nbsp;&nbsp;&nbsp;&nbsp;to "0"</a></div>
+      <div class="Code"><a name="1006280">&nbsp;&nbsp;set Enable to "0"</a></div>
+      <div class="Code"><a name="1006281">end vector</a></div>
+      <div class="Code"><a name="1006282">&nbsp;</a></div>
+      <div class="Code"><a name="1006283">vector V3</a></div>
+      <div class="Code"><a name="1006284">&nbsp;&nbsp;set Ins&nbsp;&nbsp;&nbsp;&nbsp;to "10"</a></div>
+      <div class="Code"><a name="1006285">&nbsp;&nbsp;set Out&nbsp;&nbsp;&nbsp;&nbsp;to "0"</a></div>
+      <div class="Code"><a name="1006286">&nbsp;&nbsp;set Enable to "0"</a></div>
+      <div class="Code"><a name="1006287">end vector</a></div>
+      <div class="Code"><a name="1006288">&nbsp;</a></div>
+      <div class="Code"><a name="1006289">vector V4</a></div>
+      <div class="Code"><a name="1006290">&nbsp;&nbsp;set Ins&nbsp;&nbsp;&nbsp;&nbsp;to "11"</a></div>
+      <div class="Code"><a name="1006291">&nbsp;&nbsp;set Out&nbsp;&nbsp;&nbsp;&nbsp;to "0"</a></div>
+      <div class="Code"><a name="1006292">&nbsp;&nbsp;set Enable to "0"</a></div>
+      <div class="Code"><a name="1006293">end vector</a></div>
+      <div class="Code"><a name="1006294">&nbsp;</a></div>
+      <div class="Code"><a name="1006295">unit</a></div>
+      <div class="Code"><a name="1006296">!IPG: Pin 6 is not accessible.</a></div>
+      <div class="Code"><a name="1006297">!*IPG*&nbsp;&nbsp;execute V1</a></div>
+      <div class="Code"><a name="1006298">!IPG: Pin 6 is not accessible.</a></div>
+      <div class="Code"><a name="1006299">!*IPG*&nbsp;&nbsp;execute V2</a></div>
+      <div class="Code"><a name="1006300">!IPG: Pin 6 is not accessible.</a></div>
+      <div class="Code"><a name="1006301">!*IPG*&nbsp;&nbsp;execute V3</a></div>
+      <div class="Code"><a name="1006302">!IPG: Pin 6 is not accessible.</a></div>
+      <div class="Code"><a name="1006303">!*IPG*&nbsp;&nbsp;execute V4</a></div>
+      <div class="Code"><a name="1006304">&nbsp;&nbsp;execute V1</a></div>
+      <div class="Code"><a name="1006305">&nbsp;&nbsp;execute V2</a></div>
+      <div class="Code"><a name="1006306">&nbsp;&nbsp;execute V3</a></div>
+      <div class="Code"><a name="1006307">&nbsp;&nbsp;execute V4</a></div>
+      <div class="Code"><a name="1006308">end unit</a></div>
+      <div class="Code"><a name="1006309">&nbsp;</a></div>
+      <div class="Code"><a name="1006310">!&nbsp;&nbsp; End of Test</a></div>
+      <div class="Bottom_line"><a name="1006311">&nbsp;</a></div>
+      <div class="Body"><a name="1006312">After the Join command is run, the final version of the ITL file </a><span class="k_regular">U3 </span>is shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_06.23.html#1006317', '');" title="Sample Device and Debug Code">Example&nbsp;6-8</a></span>. All vectors have now been generated for this test. </div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 6-8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1006317">Final version of file U3.itf</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1006318">! IPG: rev 04.00u2 Wed Mar 28 16:51:44 2001</a></div>
+      <div class="Code"><a name="1006319">&nbsp;</a></div>
+      <div class="Code"><a name="1006320">silicon nail "u3"</a></div>
+      <div class="Code"><a name="1006321">!IPG: User may add option statements here if needed.</a></div>
+      <div class="Code"><a name="1006322">&nbsp;</a></div>
+      <div class="Code"><a name="1006323">family "TTL"</a></div>
+      <div class="Code"><a name="1006324">&nbsp;</a></div>
+      <div class="Code"><a name="1006325">chain "u1_u2"</a></div>
+      <div class="Code"><a name="1006326">&nbsp;&nbsp;tdi "U1-TDI"</a></div>
+      <div class="Code"><a name="1006327">&nbsp;&nbsp;tdo "U2-TDO"</a></div>
+      <div class="Code"><a name="1006328">&nbsp;&nbsp;tms "U1-TMS"</a></div>
+      <div class="Code"><a name="1006329">&nbsp;&nbsp;tck "U1-TCK"</a></div>
+      <div class="Code"><a name="1006330">&nbsp;&nbsp;devices</a></div>
+      <div class="Code"><a name="1006331">&nbsp;&nbsp;&nbsp;&nbsp;"u1", "custom_lib/bs005", "DIP", no</a></div>
+      <div class="Code"><a name="1006332">&nbsp;&nbsp;&nbsp;&nbsp;"u2", "custom_lib/bs001", "DIP", no</a></div>
+      <div class="Code"><a name="1006333">&nbsp;&nbsp;end devices</a></div>
+      <div class="Code"><a name="1006334">end chain</a></div>
+      <div class="Code"><a name="1006335">&nbsp;</a></div>
+      <div class="Code"><a name="1006336">!IPG: User may add VCL pass-through statements here if needed.</a></div>
+      <div class="Code"><a name="1006337">&nbsp;</a></div>
+      <div class="Code"><a name="1006338">nodes</a></div>
+      <div class="Code"><a name="1006339">&nbsp;&nbsp;silicon node "U1-7" test "u3.3", "u1.7"&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1006340">&nbsp;&nbsp;silicon node "U1-8" test "u3.4", "u1.8"&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1006341">&nbsp;&nbsp;silicon node "U3-5" test "u3.5", "u2.7"&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1006342">&nbsp;</a></div>
+      <div class="Code"><a name="1006343"> !IPG: NO PROBE node "U3-6" test "u3.6"</a></div>
+      <div class="Code"><a name="1006344">&nbsp;&nbsp;inputs "U1-8"</a></div>
+      <div class="Code"><a name="1006345">&nbsp;&nbsp;inputs "U1-7"</a></div>
+      <div class="Code"><a name="1006346">&nbsp;&nbsp;outputs "U3-5"</a></div>
+      <div class="Code"><a name="1006347">&nbsp;&nbsp;set terminators to on</a></div>
+      <div class="Code"><a name="1006348">&nbsp;</a></div>
+      <div class="Code"><a name="1006349">&nbsp;&nbsp;pcf order is nodes "U1-7"</a></div>
+      <div class="Code"><a name="1006350">&nbsp;&nbsp;pcf order is nodes "U1-8"</a></div>
+      <div class="Code"><a name="1006351">&nbsp;&nbsp;pcf order is nodes "U3-5"</a></div>
+      <div class="Code"><a name="1006352">&nbsp;</a></div>
+      <div class="Code"><a name="1006353">&nbsp;&nbsp;unit </a></div>
+      <div class="Code"><a name="1006354">&nbsp;&nbsp;&nbsp;&nbsp;pcf</a></div>
+      <div class="Code"><a name="1006355">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"11H" !vector 1 "V1"</a></div>
+      <div class="Code"><a name="1006356">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"01L" !vector 2 "V2"</a></div>
+      <div class="Code"><a name="1006357">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"10L" !vector 3 "V3"</a></div>
+      <div class="Code"><a name="1006358">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"11L" !vector 4 "V4"</a></div>
+      <div class="Code"><a name="1006359">&nbsp;&nbsp;&nbsp;&nbsp;end pcf</a></div>
+      <div class="Code"><a name="1006360">&nbsp;&nbsp;end unit</a></div>
+      <div class="Code"><a name="1006361">&nbsp;</a></div>
+      <div class="Code"><a name="1006362">end nodes</a></div>
+      <div class="Code"><a name="1006363">end silicon nail</a></div>
+      <div class="Bottom_line"><a name="1006364">&nbsp;</a></div>
+      <table class="Note" style="text-align: left; width: 467.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1006370"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1006372">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 377.99856pt">
+            <div class="Note_text"><a name="1006374">The test developer must generate any additional information that may be required. If additional nodes are added to the ITL and VCL file, the fixture files should be modified to ensure that any resources deceived by adding nodes are not used or will be used in the future.</a></div>
+          </td>
+        </tr>
+      </table>
+      <table class="Note" style="text-align: left; width: 467.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1006381"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1006383">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 377.99856pt">
+            <div class="Note_text"><a name="1006385">There is no source generation in the integrate phase. There is no additional coverage information generated for these devices.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1006387">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

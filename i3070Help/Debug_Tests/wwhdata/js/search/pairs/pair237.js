@@ -1,0 +1,21 @@
+function FileData_Pairs(x)
+{
+x.t("debugging","analog");
+x.t("example","measurement");
+x.t("components","tested");
+x.t("test","example");
+x.t("test","insight");
+x.t("tests","debugging");
+x.t("tests","device");
+x.t("tests","board");
+x.t("tests","analog");
+x.t("device","test");
+x.t("insight","debugging");
+x.t("board","test");
+x.t("tested","debug");
+x.t("measurement","options");
+x.t("in-circuit","tests");
+x.t("debug","analog");
+x.t("analog","components");
+x.t("analog","in-circuit");
+}

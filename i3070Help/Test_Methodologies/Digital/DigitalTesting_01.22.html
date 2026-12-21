@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>An Example Safeguard File</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_01.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_01.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_01.01.html#">Digital Theory and Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_01.16.html#">Safeguard Protection</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_01.21.html#">SAFEGUARD Files</a> &gt; An Example Safeguard File</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1004073">An Example Safeguard File</a></div>
+      <div class="Body"><a name="1004076">An example of a SAFEGUARD file as it might appear in a custom library is shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_01.22.html#1004107', '');" title="An Example Safeguard File">Example&nbsp;1-1</a></span>. The file contains the entries for several arbitrary tests and for the three tests shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_01.21.html#1004030', '');" title="SAFEGUARD Files">Figure&nbsp;1-4</a></span>. File <span class="Code">safeguard</span> under the board test directory would be similar. You can edit a SAFEGUARD file in the <span class="Code">safeguard</span> mode; the statements are listed and described later in this chapter (see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_01.24.html#', '');" title="SAFEGUARD Statements">SAFEGUARD Statements</a></span>).</div>
+      <div class="Body"><a name="1004092">The file contains blocks of parameters, with each block bounded by the </a><span class="Code">parameters</span> and <span class="Code">end parameters</span> statements. Each block contains the parameter values that characterize a specific family of devices. If a parameter is not specified in a particular block, then that parameter's default values are automatically assumed in that block.</div>
+      <div class="Body"><a name="1004094">The parameter blocks are associated with specific device tests by the </a><span class="Code">use parameters</span> statements (e.g., use parameters <span class="Code">default</span> for <span class="Code">test_1</span>). As indicated above, every device test in each library directory must be referenced in that directory's SAFEGUARD file. A <span class="Code">use parameters</span> statement can appear anywhere in the file, except that it cannot be located in a parameter block and it cannot precede the block it references.</div>
+      <div class="Body"><a name="1004095">In the standard libraries, each block of safeguard parameters resides in its own file under directory </a><span class="Code">$AgilentICT_ROOT/standard/safeguard</span>. For example, the parameters for standard TTL are in file <span class="Code">$AgilentICT_ROOT/standard/safeguard/standard_ttl</span>. Each safeguard file in the standard libraries then uses <span class="Code">include</span> statements to reference the standard blocks. For example, file <span class="Code">$AgilentICT_ROOT/library/ttl/safeguard</span> contains the statement to include the standard TTL block:</div>
+      <div class="Code"><a name="1004105">&nbsp;&nbsp;include "standard_ttl"</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 1-1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004107">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004108">&nbsp;&nbsp;&nbsp;! Safeguard file for custom library "my_lib"</a></div>
+      <div class="Code"><a name="1004109">&nbsp;&nbsp;&nbsp;! The first parameter block has the default values for all parameters; </a></div>
+      <div class="Code"><a name="1004110">&nbsp;&nbsp;&nbsp;!&nbsp;because default values are assumed, the same block could be written as:</a></div>
+      <div class="Code"><a name="1004111">&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;parameters "default"</a></div>
+      <div class="Code"><a name="1004112">&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;end parameters</a></div>
+      <div class="Code"><a name="1004113">&nbsp;&nbsp;&nbsp;parameters "default"</a></div>
+      <div class="Code"><a name="1004114">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;backdrive current of 0.720 for "0", 0.720 for "1"</a></div>
+      <div class="Code"><a name="1004115">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bondwire 2540 by 25.4</a></div>
+      <div class="Code"><a name="1004116">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;heat source 50 by 10, 1 per output</a></div>
+      <div class="Code"><a name="1004117">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;operating temperature 40</a></div>
+      <div class="Code"><a name="1004118">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;overdrive power 2.88, 2.88 dissipated by heat source</a></div>
+      <div class="Code"><a name="1004119">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;package ceramic</a></div>
+      <div class="Code"><a name="1004120">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;thermal resistance 60</a></div>
+      <div class="Code"><a name="1004121">&nbsp;&nbsp;&nbsp;end parameters</a></div>
+      <div class="Code"><a name="1004122">&nbsp;&nbsp;&nbsp;! devices associated with the "default" parameters</a></div>
+      <div class="Code"><a name="1004123">&nbsp;&nbsp;&nbsp;use parameters "default" for "test_1"</a></div>
+      <div class="Code"><a name="1004124">&nbsp;&nbsp;&nbsp;use parameters "default" for "test_2"</a></div>
+      <div class="Code"><a name="1004125">&nbsp;&nbsp;&nbsp;use parameters "default" for "ram"</a></div>
+      <div class="Code"><a name="1004126">&nbsp;&nbsp;&nbsp;parameters "standard TTL"</a></div>
+      <div class="Code"><a name="1004127">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;backdrive current of 0.100 for "0", 0.275 for "1"</a></div>
+      <div class="Code"><a name="1004128">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bondwire 2540 by 25.4</a></div>
+      <div class="Code"><a name="1004129">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;heat source 50 by 10, 2 per output</a></div>
+      <div class="Code"><a name="1004130">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;operating temperature 40</a></div>
+      <div class="Code"><a name="1004131">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;overdrive power 0.97, 0.60 dissipated by heat source</a></div>
+      <div class="Code"><a name="1004132">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;package ceramic</a></div>
+      <div class="Code"><a name="1004133">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;thermal resistance 60</a></div>
+      <div class="Code"><a name="1004134">&nbsp;&nbsp;&nbsp;end parameters</a></div>
+      <div class="Code"><a name="1004135">&nbsp;&nbsp;&nbsp;! devices associated with the "standard TTL" parameters</a></div>
+      <div class="Code"><a name="1004136">&nbsp;&nbsp;&nbsp;use parameters "standard TTL" for "7400"</a></div>
+      <div class="Code"><a name="1004137">&nbsp;&nbsp;&nbsp;use parameters "standard TTL" for "7404"</a></div>
+      <div class="Code"><a name="1004138">&nbsp;&nbsp;&nbsp;use parameters "standard TTL" for "7408"</a></div>
+      <div class="Code"><a name="1004139">&nbsp;&nbsp;&nbsp;use parameters "standard TTL" for "7410"</a></div>
+      <div class="Code"><a name="1004140">&nbsp;&nbsp;&nbsp;parameters "high output TTL"</a></div>
+      <div class="Code"><a name="1004141">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;backdrive current of 0.250 for "0", 0.500 for "1"</a></div>
+      <div class="Code"><a name="1004142">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;heat source 100 by 10, 2 per output</a></div>
+      <div class="Code"><a name="1004143">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;operating temperature 40</a></div>
+      <div class="Code"><a name="1004144">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;overdrive power 1.75, 1.25 dissipated by heat source</a></div>
+      <div class="Code"><a name="1004145">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;package ceramic</a></div>
+      <div class="Code"><a name="1004146">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! "bond wire" and "thermal resistance" default</a></div>
+      <div class="Code"><a name="1004147">&nbsp;&nbsp;&nbsp;end parameters</a></div>
+      <div class="Code"><a name="1004148">&nbsp;&nbsp;&nbsp;! devices associated with the "high output TTL" parameters</a></div>
+      <div class="Code"><a name="1004149">&nbsp;&nbsp;&nbsp;use parameters "high output TTL" for "7411"</a></div>
+      <div class="Code"><a name="1004150">&nbsp;&nbsp;&nbsp;use parameters "high output TTL" for "7428"</a></div>
+      <div class="Code"><a name="1004151">&nbsp;&nbsp;&nbsp;use parameters "high output TTL" for "7437"</a></div>
+      <div class="Code"><a name="1004152">&nbsp;&nbsp;&nbsp;! miscellaneous devices </a></div>
+      <div class="Code"><a name="1004153">&nbsp;&nbsp;&nbsp;use parameters "default" for "72wb88"</a></div>
+      <div class="Code"><a name="1004154">&nbsp;&nbsp;&nbsp;use parameters "standard TTL" for "7130"</a></div>
+      <div class="Code"><a name="1004155">&nbsp;&nbsp;&nbsp;use parameters "high output TTL" for "74128"</a></div>
+      <div class="Code"><a name="1004156">&nbsp;&nbsp;&nbsp;use parameters "standard TTL" for "74144"</a></div>
+      <div class="Code"><a name="1004157">&nbsp;&nbsp;&nbsp;!  ***** END OF FILE *****</a></div>
+      <div class="Bottom_line"><a name="1004158">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

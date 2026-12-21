@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>buffer$ (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Bsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bsyn.01.html#">B</a> &gt; buffer$ (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001413">buffer$ (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1001414">Title: RETURN CONTENTS OF INPUT BUFFER</a></div>
+      <div class="Body"><a name="1001415">The </a><span class="Code">buffer$</span> function returns a string containing the last record entered by an <span class="Code">enter</span>, <span class="Code">enter using</span>, <span class="Code">input</span>, or <span class="Code">input using</span> function. The string can contain up to 2048 characters.</div>
+      <div class="Head_4"><a name="1001416">Syntax</a></div>
+      <div class="Code"><a name="1001417">&nbsp;&nbsp;buffer$</a></div>
+      <div class="Head_4"><a name="1001418">Parameters</a></div>
+      <div class="Body"><a name="1001419">(none)</a></div>
+      <div class="Head_4"><a name="1001420">Examples</a></div>
+      <div class="Code"><a name="1001421">&nbsp;&nbsp;input A$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! User types 'board test'</a></div>
+      <div class="Code"><a name="1001422">&nbsp;&nbsp;String$ = buffers$</a></div>
+      <div class="Code"><a name="1001423">&nbsp;&nbsp;print String$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Prints 'board test'</a></div>
+      <div class="Code"><a name="1001424">&nbsp;&nbsp;! This example assumes the test system's RS-232 port is connected to an external device</a></div>
+      <div class="Code"><a name="1001426">&nbsp;&nbsp;! and the external device sends a string to the test system.</a></div>
+      <div class="Code"><a name="1001427">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign @Input to '/dev/rs232_port'</a></div>
+      <div class="Code"><a name="1002444">&nbsp;</a></div>
+      <div class="Code"><a name="1001428">&nbsp;&nbsp;! Now assume that "board test" with no &lt;cr&gt; is transmitted to the test system's</a></div>
+      <div class="Code"><a name="1002436">&nbsp;&nbsp;!&nbsp;'/dev/rs232_port'.</a></div>
+      <div class="Code"><a name="1001430">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;enter @Input,,Error;String$</a></div>
+      <div class="Code"><a name="1002451">&nbsp;</a></div>
+      <div class="Code"><a name="1001431">&nbsp;&nbsp;! This generates a timeout error and sets the variable 'Error' appropriately. </a></div>
+      <div class="Code"><a name="1001433">&nbsp;&nbsp;! Note that because an error occurred, "enter" does not retrieve the contents of </a></div>
+      <div class="Code"><a name="1002502">&nbsp;&nbsp;! the input buffer.</a></div>
+      <div class="Code"><a name="1001435">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if Error = Timeout then String$ = buffer$</a></div>
+      <div class="Code"><a name="1001436">&nbsp;&nbsp;! even though the data is incomplete -- that is, the string was not terminated by </a></div>
+      <div class="Code"><a name="1002519">&nbsp;&nbsp;! an EOR character.</a></div>
+      <div class="Code"><a name="1002528">&nbsp;</a></div>
+      <div class="Code"><a name="1001438">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print String$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! prints "board test"</a></div>
+      <div class="Head_4"><a name="1001439">General Information</a></div>
+      <div class="Body"><a name="1001440">This function returns a string even if an error occurred while reading the input data; for example, if the record is not terminated by a valid EOR character.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

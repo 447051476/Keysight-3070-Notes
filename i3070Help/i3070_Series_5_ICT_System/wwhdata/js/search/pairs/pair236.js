@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("hardware","reference");
+x.t("shown","figure");
+x.t("mux","hardware");
+x.t("mux","relay");
+x.t("mux","double-density");
+x.t("mux","system");
+x.t("pin","card");
+x.t("pin","cards");
+x.t("relay","mux");
+x.t("card","shown");
+x.t("card","mux");
+x.t("double-density","hybridplus");
+x.t("4-12","relay");
+x.t("4-12","page");
+x.t("reference","pin");
+x.t("figure","4-12");
+x.t("page","shown");
+x.t("hybridplus","card");
+x.t("cards","hybrid");
+x.t("system","relay");
+x.t("hybrid","pin");
+}

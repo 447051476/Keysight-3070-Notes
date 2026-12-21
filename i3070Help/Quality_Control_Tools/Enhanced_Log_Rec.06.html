@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Baseline Create</title>
+    <link rel="StyleSheet" href="css/Enhanced_Log_Rec.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Enhanced_Log_Rec.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Enhanced_Log_Rec.01.html#">Version Tracking with Enhanced Log Records</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Enhanced_Log_Rec.05.html#">Baseline Commands</a> &gt; Baseline Create</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1007966">Baseline Create</a></div>
+      <div class="Body"><a name="1007967">To create and save a baseline event, the board test must first be loaded via the </a><span class="Code">load board</span> command. </div>
+      <div class="Body"><a name="1007968">To create a baseline on the board directory, execute the command:</a></div>
+      <div class="Code"><a name="1007969">baseline create on all</a></div>
+      <div class="Body"><a name="1007970">The first time this command is run, it reads all files in the board directory and creates a starting baseline for all files discovered. This baseline event is saved to a database named </a><span class="Code">.dbRevTracker</span> in the board directory.</div>
+      <div class="Body"><a name="1007971">You will be asked to enter an administrative password, proxy password, and passphrase (for digital signing and verification of the records) for the database.</a></div>
+      <div class="Body"><a name="1007972">If the database already exists, this command requires you to enter the password. Then it updates the baseline for existing files as well as any new files in the board directory.</a></div>
+      <div class="Body"><a name="1007973">Using the baseline create command is the easiest way to update the baseline for </a><span class="Bold">all</span> the files in a board directory. (The baseline update command will only run the update on files that were previously baselined.)</div>
+      <div class="Body"><a name="1007974">After running the baseline create command, you remain logged in to the database until you log out (</a><span class="Code">baseline logout</span>), scratch the board, or exit BT-Basic. </div>
+      <table class="Note" style="text-align: left; width: 375.1092pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1007980"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1007982">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 292.3092pt">
+            <div class="Note_text"><a name="1007984">Once the baseline is created, the testplan cannot be modified except by authorized users.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="1007986">Option to Exclude Files</a></div>
+      <div class="Body"><a name="1007987">To exclude log files or other folders from baselining, create a string array with the list of folders to be excluded, and pass the string array with the baseline command.</a></div>
+      <div class="Body"><a name="1007990">In </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Quality_Control_Tools', '..\u002FQuality_Control_Tools\u002FEnhanced_Log_Rec.06.html#1007993', '');" title="Baseline Create">Example&nbsp;1</a></span>, the folders <span class="Code">fixture</span> and <span class="Code">ca_data</span> will not be included when the baseline is created. </div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1007993">Exclude folders from baseline</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1007994">dim D$(1:2)[20] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! dimension D$ to have 2 strings with <br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 20 characters each</a></div>
+      <div class="Code"><a name="1007995">D$(1) = "fixture" | D$(2) = "ca_data"</a></div>
+      <div class="Code"><a name="1007996">&nbsp;</a></div>
+      <div class="Code"><a name="1007997">load board | baseline create on all; exclude D$(*)</a></div>
+      <div class="Bottom_line"><a name="1007998">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

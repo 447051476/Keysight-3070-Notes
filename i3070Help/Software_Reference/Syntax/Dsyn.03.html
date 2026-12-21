@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>data/end data (VCL)</title>
+    <link rel="StyleSheet" href="css/Dsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Dsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Dsyn.01.html#">D</a> &gt; data/end data (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000134">data/end data (VCL)</a></div>
+      <div class="Syntax_title"><a name="1000135">Title: DATA BLOCKS FOR VARIABLE VECTORS</a></div>
+      <div class="Body"><a name="1000136">The </a><span class="Code">data</span> function is used in the Vector Definition section of a test to start a data block. The block contains <span class="Code">values</span> and <span class="Code">file</span> statements that define a set of values that are to be applied as vector states to a group of pins. The block ends with the <span class="Code">end data</span> function.</div>
+      <div class="Body"><a name="1000137">Each data block must have a unique id. Every </a><span class="Code">data</span> function must have a corresponding <span class="Code">end data</span> function.</div>
+      <div class="Body"><a name="1000138">The values in the data block are treated similarly to the values saved in VCL arrays (see the </a><span class="Code">variable to groups</span> function). Values are the decimal equivalents of 32-bit, two's complement values (or ASCII characters). The values are binary and are not subject to <span class="Code">format</span> statements. The bits are used by the vector execution statements to assign states to the pins in the specified pin group. The bits are assigned to the pins from right (lsb) to left (msb) in the same order the pins appear in the <span class="Code">assign to</span> function.</div>
+      <div class="Body"><a name="1000139">During vector execution, the data in the block is read sequentially, with the next value being read each time the block is accessed. The data can be read by the </a><span class="Code">count</span>, <span class="Code">execute</span> or <span class="Code">preset counter</span> statements. A <span class="Code">rewind</span> function sets the access point back to the beginning of the data block.</div>
+      <div class="Head_4"><a name="1000140">Syntax</a></div>
+      <div class="Code"><a name="1000141">&nbsp;&nbsp;data &lt;data block id&gt; to groups &lt;group id&gt;</a></div>
+      <div class="Code"><a name="1000142">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;data block id&gt; and &lt;group id&gt; are &lt;labels&gt;</a></div>
+      <div class="Head_4"><a name="1000156">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 111.59928pt">
+            <div class="Body"><a name="1000145">&lt;data block id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 370.79928pt">
+            <div class="Body"><a name="1000147">The name of the data block.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000149">&lt;group id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000151">The name of the group of pins that are driven or received by the states in the data block by vectors that reference the data block.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000153">&lt;label&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000155">This is the same as a BT-Basic &lt;label&gt;. It can contain up to 32 characters, but with no spaces. The first character must be an uppercase letter and the remaining characters can be letters, numbers, or underscores (_).</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000157">Examples</a></div>
+      <div class="Code"><a name="1000158">&nbsp;&nbsp;! in the Declaration section of the test</a></div>
+      <div class="Code"><a name="1000159">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; . . .</a></div>
+      <div class="Code"><a name="1000160">&nbsp;&nbsp;assign Write_enable to pins 10,12</a></div>
+      <div class="Code"><a name="1000161">&nbsp;&nbsp;assign Data_bus to pins 1, 2, 3</a></div>
+      <div class="Code"><a name="1000162">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000163">&nbsp;&nbsp;! in the Vector Definition section of the test</a></div>
+      <div class="Code"><a name="1000164">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000165">&nbsp;&nbsp;data FlashRAM_Data to groups Data_bus</a></div>
+      <div class="Code"><a name="1000166">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;values 2, 3, 7, 6</a></div>
+      <div class="Code"><a name="1000167">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;values A(3), A(9), A(21)</a></div>
+      <div class="Code"><a name="1000168">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;values B(2:51)</a></div>
+      <div class="Code"><a name="1000169">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file "Data_File" 120</a></div>
+      <div class="Code"><a name="1000170">&nbsp;&nbsp;end data</a></div>
+      <div class="Code"><a name="1000171">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000172">&nbsp;&nbsp;! in the Vector Execution section</a></div>
+      <div class="Code"><a name="1000173">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1011823">&nbsp;&nbsp;execute V1 drive data FlashRAM_Data&nbsp;&nbsp;&nbsp;&nbsp;! drives the states defined for V1 and </a></div>
+      <div class="Code"><a name="1011824">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! the variable states from the data block</a></div>
+      <div class="Code"><a name="1011825">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! to group "Data_Bus"</a></div>
+      <div class="Code"><a name="1000177">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Head_4"><a name="1000178">General Information</a></div>
+      <div class="Body"><a name="1000179">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

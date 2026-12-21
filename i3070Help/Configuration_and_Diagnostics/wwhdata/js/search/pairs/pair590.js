@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("timing","four-module");
+x.t("4764","test");
+x.t("4764","calibrate");
+x.t("4764","diagnostics");
+x.t("four-module","tclk");
+x.t("four-module","system");
+x.t("card","test");
+x.t("test","4764");
+x.t("test","calibrates");
+x.t("tclk","timing");
+x.t("tclk","test");
+x.t("calibrates","multi-module");
+x.t("tests","module");
+x.t("autoadjust","tests");
+x.t("control","card");
+x.t("calibrate","four-module");
+x.t("diagnostics","autoadjust");
+x.t("module","control");
+x.t("multi-module","tclk");
+}

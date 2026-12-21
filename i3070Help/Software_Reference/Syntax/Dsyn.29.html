@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>disable with (VCL)</title>
+    <link rel="StyleSheet" href="css/Dsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Dsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Dsyn.01.html#">D</a> &gt; disable with (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001214">disable with (VCL)</a></div>
+      <div class="Syntax_title"><a name="1001215">Title: DISABLE BUSABLE OR UPSTREAM DEVICE </a></div>
+      <div class="Body"><a name="1001216">The </a><span class="Code">disable with</span> function is used in the library tests for devices that may have to be disabled while another device is being tested. Disabling implies setting the outputs of the device to their high impedance states.</div>
+      <div class="Body"><a name="1001219">The </a><span class="Code">disable with</span> statements contain the information which enables the i3070 In-Circuit Test Software to create the disabling statements. The software then places the disabling statements in the executable test for the device under test. The <span class="Code">disable with</span> statements are ignored by the software when it creates the executable version of the library test in which the <span class="Code">disable with</span> statements reside.</div>
+      <div class="Body"><a name="1001221">The </a><span class="Code">disable with</span> function specifies the group(s) of pins to be disabled, the group to be used to disable them, and the disabling states to be used to disable the device. If there are many groups of pins, there can be more than one <span class="Code">disable with</span> function. </div>
+      <div class="Body"><a name="1001222">There are two kinds of disabling: single‑vector disabling and multi‑vector disabling. With single‑vector disabling, the </a><span class="Code">disable with</span> statements are placed in the Declaration section of the library test. In this case, the i3070 In-Circuit Test Software gathers all of the disabling states for all devices to be disabled and generates a single vector, <span class="Code">DisableVector</span>, that is executed first when the test is run.</div>
+      <div class="Body"><a name="1001226">If the device can be disabled by just one vector repeated several times, use the optional </a><span class="Code">times</span> parameter. The i3070 In-Circuit Test Software then writes the required number of execution statements or places the <span class="Code">execute</span> function in a <span class="Code">repeat</span> loop.</div>
+      <div class="Body"><a name="1001230">With multi‑vector disabling, the </a><span class="Code">disable with</span> statements are placed in a special unit, the <span class="Code">unit disable method</span>, in the Vector Execution section of the library test. In this case, the i3070 In-Circuit Test Software reads the vectors associated with the unit and places them in a subroutine, <span class="Code">DisableSub</span>, in the executable test. The subroutine is then executed first when the test runs.</div>
+      <div class="Body"><a name="1001234">When a VCL test that requires other devices to be disabled is run, the disabling vectors are executed first. In the case of the single‑vector disabling, the disabling states are then held, by default, by the remaining vectors in the test, to maintain the disabling.</a></div>
+      <div class="Body"><a name="1001235">Multi‑vector disabling optionally uses </a><span class="Code">hold</span> states specified in the <span class="Code">disable with</span> statements. After disabling, <span class="Code">hold</span> states are held to maintain the disabling for the remainder of the test. Disabling pins that are not specified as <span class="Code">hold</span> pins go to their default states but are available for testing purposes if required.</div>
+      <div class="Head_4_top"><a name="1001236">Syntax</a></div>
+      <div class="Code"><a name="1001237">&nbsp;&nbsp;disable &lt;group list 1&gt;</a></div>
+      <div class="Code"><a name="1001238">&nbsp;&nbsp;disable &lt;group list 1&gt; with &lt;group list 2&gt;</a></div>
+      <div class="Code"><a name="1001239">&nbsp;&nbsp;disable &lt;group list 1&gt; with &lt;group list 2&gt; to &lt;drive states&gt;</a></div>
+      <div class="Code"><a name="1001240">&nbsp;&nbsp;disable &lt;group list 1&gt; with &lt;group list 2&gt; to &lt;drive states&gt; &lt;number of&gt; times</a></div>
+      <div class="Code"><a name="1001241">&nbsp;&nbsp;disable &lt;group list 1&gt; with &lt;group list 2&gt; hold &lt;hold states&gt;</a></div>
+      <div class="Code"><a name="1001242">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group list n&gt; can be:&nbsp;&nbsp;&nbsp;&lt;group id&gt; </a></div>
+      <div class="Code"><a name="1001243">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt;,&lt;group id&gt; </a></div>
+      <div class="Code"><a name="1001244">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt;,&lt;group id&gt;, . . . &lt;group id&gt; </a></div>
+      <div class="Code"><a name="1001245">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt; is a &lt;label&gt; </a></div>
+      <div class="Code"><a name="1001246">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;drive states&gt; and &lt;hold states&gt; are &lt;string constants&gt; </a></div>
+      <div class="Code"><a name="1001247">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;number of&gt; is a &lt;numeric constant&gt; </a></div>
+      <div class="Head_4"><a name="1001274">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 115.19928pt">
+            <div class="Body"><a name="1001250">&lt;group list 1&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 367.19928pt">
+            <div class="Body"><a name="1001252">The groups of pins that are to be disabled. The groups must be in binary format.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001254">&lt;group list 2&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001256">The groups of pins that are to be used to do the disabling. The groups must be in binary format.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001258">&lt;group id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001260">The identifiers of the pin groups.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001262">&lt;drive states&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001264">(Used in single‑vector disables) states that do the disabling. States allowed: 0 1 T</a></div>
+            <div class="Body"><a name="1001265">In the Declaration section of the test, if the states are omitted, the function is ignored by the  software's preconditioning routine. However, an error occurs if invalid group names are used.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001267">&lt;hold states&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001269">(Used in a </a><span class="Code">unit disable method</span>) states that must be held for the duration of the test to maintain the disabled states. States allowed: 0 1 K T</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001271">&lt;number of&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001273">The number of times that the specified states are to be applied to the disabling pins before they are held. This parameter is a positive integer less than or equal to 65536. If the value is omitted, it defaults to 1 (i.e., apply the states once only). </a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001275">Examples</a></div>
+      <div class="Body"><a name="1001276">(1) ! in the Declaration section</a></div>
+      <div class="Code"><a name="1001277">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . .</a></div>
+      <div class="Code"><a name="1001278">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Databus to pins 3, 4, 5, 6 </a></div>
+      <div class="Code"><a name="1001279">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign G_ab to pins 1 </a></div>
+      <div class="Code"><a name="1001280">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . .</a></div>
+      <div class="Code"><a name="1001281">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inputs G_ab </a></div>
+      <div class="Code"><a name="1001282">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bidirectional Databus </a></div>
+      <div class="Code"><a name="1001283">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;family TTL</a></div>
+      <div class="Code"><a name="1001284">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . .</a></div>
+      <div class="Code"><a name="1001285">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;disable Databus with G_ab to "1"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! applied once and held</a></div>
+      <div class="Code"><a name="1001286">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . .</a></div>
+      <div class="Body"><a name="1001287">(2) ! apply five clock cycles as part of the disable</a></div>
+      <div class="Code"><a name="1001288">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;disable Register with Clk to "T" 10 times</a></div>
+      <div class="Body"><a name="1001289">(3) ! a multi‑vector disable</a></div>
+      <div class="Code"><a name="1001290">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! in the Declaration section</a></div>
+      <div class="Code"><a name="1001291">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001292">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Test to pins 1</a></div>
+      <div class="Code"><a name="1001293">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Clk to pins 2</a></div>
+      <div class="Code"><a name="1001294">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Reset to pins 3</a></div>
+      <div class="Code"><a name="1001295">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Out to pins 4</a></div>
+      <div class="Code"><a name="1001296">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001297">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inputs Clk, Test, Reset</a></div>
+      <div class="Code"><a name="1001298">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;outputs Out</a></div>
+      <div class="Code"><a name="1001299">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;family TTL on Clk, Test, Reset</a></div>
+      <div class="Code"><a name="1001300">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001301">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf order ASIC_Disable is Test, Clk, Reset</a></div>
+      <div class="Code"><a name="1001302">&nbsp;&nbsp;&nbsp;! in the Vector Execution section</a></div>
+      <div class="Code"><a name="1001303">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unit disable method "Disable Out"</a></div>
+      <div class="Code"><a name="1001304">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;disable Out with Reset hold "0"</a></div>
+      <div class="Code"><a name="1001305">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;disable Out with Clk hold "T"</a></div>
+      <div class="Code"><a name="1001306">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;disable Out with Test</a></div>
+      <div class="Code"><a name="1001307">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf</a></div>
+      <div class="Code"><a name="1001308">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use pcf order ASIC_Disable</a></div>
+      <div class="Code"><a name="1001309">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"000"</a></div>
+      <div class="Code"><a name="1001310">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"010"</a></div>
+      <div class="Code"><a name="1001311">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . . .</a></div>
+      <div class="Code"><a name="1001312">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . . .</a></div>
+      <div class="Code"><a name="1001313">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"000"</a></div>
+      <div class="Code"><a name="1001314">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end pcf</a></div>
+      <div class="Code"><a name="1001315">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end unit</a></div>
+      <div class="Head_4"><a name="1001316">General Information</a></div>
+      <div class="Body"><a name="1001319">You can include more than one method of disabling a group in your test. This helps the i3070 In-Circuit Test Software decide how to disable the group if there is a topology conflict on the board. However, if the test has too many options, the test generation time may become unacceptably long.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

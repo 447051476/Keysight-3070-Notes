@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>rti delay (ITL)</title>
+    <link rel="StyleSheet" href="css/Rsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Rsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Rsyn.01.html#">R</a> &gt; rti delay (ITL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001759">rti delay (ITL)</a></div>
+      <div class="Syntax_title"><a name="1001760">Title: Set Run-Test/Idle delay</a></div>
+      <div class="Body"><a name="1001761">The </a><span class="Code">rti delay</span> statement appears between the Test Type statement and the chain description block of the boundary-scan (interconnect, powered short, buswire) ITL file. </div>
+      <div class="Body"><a name="1001762">A capacitor placed between non-compliant IEEE 1149.1/1149.6 differential pins might interfere during boundary-scan testing. For example, a 0.1 uF capacitor has an approximate time constant of 5 microseconds, which is twice the typical Update-IR and Capture-DR default of 2.5 TCK or 2.5 microseconds. The state of these two boundary-scan cells connected to the capacitor at Update-IR is uncertain.</a></div>
+      <div class="Body"><a name="1001763">The </a><span class="Code">rti delay</span> statement adds the specified delay between Update-IR and Capture-DR by inserting a repeat cycle into Run-Test/Idle during execution of the VCL test. </div>
+      <table class="Note" style="text-align: left; width: 467.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: none; border-bottom-style: none; border-bottom-width: 0.0pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1001769"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="border-bottom-color: none; border-bottom-style: none; border-bottom-width: 0.0pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1001771">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 385.19856pt">
+            <div class="Note_text"><span class="Code"><a name="1001775">rti delay</a></span> is available on i3070 In-Circuit Test Software release 07.10p and above. The <span class="Code">rti delay</span> statement only applies to a non-compliant differential signal during a 1149.1 boundary-scan test.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001778">Syntax</a></div>
+      <div class="Code"><a name="1001779">&nbsp;&nbsp;rti delay&nbsp;&nbsp;&lt;time&gt;</a></div>
+      <div class="Code"><a name="1001780">&nbsp;&nbsp;&nbsp;&nbsp; &lt;time&gt; is a &lt;numeric constant&gt; (0 to 10000)</a></div>
+      <div class="Head_4"><a name="1001786">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 79.19928pt">
+            <div class="Body"><a name="1001783">&lt;time&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 403.19928pt">
+            <div class="Body"><a name="1001785">The rti delay time can be 0 to 10000 microseconds. If an rti delay is not specified, the delay time defaults to </a><span class="Code">rti delay 10</span> (10 microseconds). <span class="Code">rti delay 0</span> is the same as no delay.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001787">Example</a></div>
+      <div class="Code"><a name="1001788">interconnect "chain"</a></div>
+      <div class="Code"><a name="1001789">rti delay 25&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! RTI delay 25 microseconds</a></div>
+      <div class="Code"><a name="1001790">chain "Chain1"</a></div>
+      <div class="Code"><a name="1001791">tdi "Buffer-1"</a></div>
+      <div class="Code"><a name="1001792">tdo "Buffer-2"</a></div>
+      <div class="Head_4"><a name="1001793">General Information</a></div>
+      <div class="Body"><a name="1001794">The compliant aio (IEEE 1149.6) boundary-scan Run-Test/Idle delay is provided in the BSDL statement:</a></div>
+      <div class="Code"><a name="1001795">Attribute AIO_EXTEST_Pulse_Execution of ACDEV:entity is</a></div>
+      <div class="Code"><a name="1001796">"Wait_Duration 1.0e-3";</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

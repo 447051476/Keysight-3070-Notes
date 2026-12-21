@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Turn on DUT power supplies</title>
+    <link rel="StyleSheet" href="css/Debug_06.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Debug_06.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Debug_toc.html#">Using the Engineer Test Interface</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_06.1.html#">Turning on DUT Power Supplies</a> &gt; Turn on DUT power supplies</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000411">Turn on DUT power supplies</a></div>
+      <div class="Body"><a name="1000412">Turning on the DUT power supplies for the first time should be done from a BT-Basic window.  Modify the testplan’s </a><span class="Code">Setup_Power_Supplies</span> subroutine as described below.  You can then use Pushbutton Debug to execute the Power Supplies testplan macro to turn on the DUT supplies and verify their operation.</div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1000413">Turn on the DUT power supplies.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1000414">Start with a low current limit and gradually increase it until the voltage comes up to the set level. Note the current setting and increase it by approximately thirty percent.</a></div>
+      <div class="Body_indented"><a name="1000415">If the voltage does not increase as you increase the current limit, there is a problem with the fixture or the board under test.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000416">Optimize DUT power supplies.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1000417">The </a><span class="Code">optimize</span> keyword instructs the system to optimize test throughput by turning on the power supplies simultaneously and by combining wait times. The system automatically includes the <span class="Code">optimize</span> keyword with the <span class="Code">sps</span> statements in the testplan.</div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><span style="color: #000000; font-family: &quot;Keysight Sans Light&quot;; font-size: 2.0pt; font-style: normal; font-variant: normal; font-weight: normal; text-transform: none; vertical-align: baseline"><a name="1000423"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></span></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1000425">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1000427">Note that the order in which optimized power supplies are turned on is not controlled by the order of the </a><span class="Code">sps</span> statements in the testplan. If the timing or order of the power supplies is critical for your board test, you can turn off optimizing for some or all the power supplies by removing the <span class="Code">optimize</span> keyword from the appropriate <span class="Code">sps</span> statements.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1000429">Optimized power supplies increase test throughput two ways:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000430">The wait times are combined for a series of adjacent </a><span class="Code">sps</span> statements. All supplies in the series of <span class="Code">sps</span> statements are turned on simultaneously, then a single wait occurs. The wait is equal to the longest specified wait in the <span class="Code">sps</span> statements; if no wait is specified, the system uses 30 msec. This happens every time you run the testplan, including the first run.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000431">Test throughput is further increased for the 6621 and 6624 power supplies by using the </a><span class="Code">store/recall</span> feature. This feature allows the settings for all outputs to be stored and later recalled with a single command. Recalling the stored states is much faster than programming all outputs individually. The settings are stored the first time you run the testplan (<span class="Code">nrun=1</span>); the settings are recalled on the second and subsequent runs (<span class="Code">nrun&gt;1</span>).</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1000432">The following examples show how optimized power supplies are turned on:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000433">Turn on supplies 1, 2, and 3 simultaneously with one 30 msec. wait.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000434">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sps 1, 4; optimize</a></div>
+      <div class="Code"><a name="1000435">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sps 2, 5; optimize</a></div>
+      <div class="Code"><a name="1000436">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sps 3, 10; optimize</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000437">Turn on supplies 1, 2, and 3 simultaneously and wait 50 msec.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000438">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sps 1, 4; optimize</a></div>
+      <div class="Code"><a name="1000439">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sps 2, 5, wa 50m; optimize</a></div>
+      <div class="Code"><a name="1000440">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sps 3, 10; optimize</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000441">Turn on supplies 1 and 2 simultaneously and wait 30 msec., then turn on supply 3 and wait 50 msec., then turn on supplies 4 and 5 simultaneously and wait 30 msec.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000442">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sps 1, 4; optimize</a></div>
+      <div class="Code"><a name="1000443">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sps 2, 5; optimize</a></div>
+      <div class="Code"><a name="1000444">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sps 3, 5, wa 50m</a></div>
+      <div class="Code"><a name="1000445">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sps 4, 20; optimize</a></div>
+      <div class="Code"><a name="1000446">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sps 5, 20; optimize</a></div>
+      <div class="Code"><a name="1000571">&nbsp;</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000448">If you have to connect DUT power supplies in parallel to achieve the desired current, check that the fixture wiring for the parallel DUT power supplies is connected to all module interface pins that are listed in the fixture wiring report.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1000450">Parallel DUT power supplies should be programmed differently in the </a><span class="Code">Setup_Power_Supplies</span> subroutine of the testplan. This is done automatically for you if you entered the parallel supplies in the i3070 In-Circuit Test Software. One of the supplies that are connected in parallel should be programmed to the needed voltage value, the others should be programmed to 1% higher than the needed voltage. This places the first supply in constant voltage mode to control the other supplies which are in constant current mode. Specify the current for each supply as shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fdebug\u002FDebug_06.2.html#1000461', '');" title="Turn on DUT power supplies">Table&nbsp;6-1</a></span>.</div>
+      <div class="Body_indented"><a name="1000457">You can verify that the supplies are programmed properly after they are turned on by observing the front panels. With power applied to the board under test, one of the parallel supplies should indicate constant voltage with the CV indicator on the front panel; the others should indicate constant current with the CC indicator on the front panel.</a></div>
+      <table class="Ruled_with_title" style="text-align: left; width: 483.1092pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table 6-1	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1000461">Specifying current for parallel DUT power supplies</a></div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1000467">Supply</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1000469">Current</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1000471">Example</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1000473">For the supply set to the lowest voltage value</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000475">Use half the maximum current capability of the supply plus half the expected current swing of the board under test; we recommend that you increase the value to the next integer.</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000477">The board under test requires 10 to 12 amps (swing of two amps) and you are using three supplies capable of five amps each:</a></div>
+            <div class="Table_-_row"><a name="1000478">Use half its capability (5 / 2 or 2.5 amp) plus half the expected swing (2 / 2 or 1 amp) = 3.5 amps; round up to 4 amps.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1000480">For the other supplies</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000482">Use the maximum requirement of the board under test minus half the capability of the first supply divided by the number of other supplies.</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000484">The board under test requires 10 to 12 amps (swing of two amps) and you are using three supplies capable of five amps each:</a></div>
+            <div class="Table_-_row"><a name="1000485">Use the total requirement (12 amps) minus half the first supply’s capability (5&nbsp;/&nbsp;2 or 2.5 amps) = 9.5 amps, divided by the number of other supplies (9.5&nbsp;/&nbsp;2) = 4.8 amps each.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000487">If you have to connect DUT power supplies in series to achieve the desired voltage, change the fixture wiring for DUT power supplies.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1000491">The left side of </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fdebug\u002FDebug_06.2.html#1000512', '');" title="Turn on DUT power supplies">Figure&nbsp;6-1</a></span> represents what the fixture wiring should look like if you entered the supplies in the i3070 In-Circuit Test Software. The right side of represents the changes you need to perform on the wiring. </div>
+      <div class="Body_indented"><a name="1000496">If you entered the supplies in the development software, refer to </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fdebug\u002FDebug_06.2.html#1000512', '');" title="Turn on DUT power supplies">Figure&nbsp;6-1</a></span> and follow these steps:</div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1000500">The low side of one supply and the high side of the other supply are connected to the ground node; remove this connection from the ground node but maintain the connection between the two supplies.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000501">The low side of one supply is connect to an imaginary node; move this connection from the imaginary node to the ground node.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1000502">If you did not enter the supplies in the development software, see the right side of </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fdebug\u002FDebug_06.2.html#1000512', '');" title="Turn on DUT power supplies">Figure&nbsp;6-1</a></span> and follow these steps:</div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1000506">Connect the low side of one supply to ground.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000507">Connect the high side of the same supply to the low side of the next supply (this connection should not include any board node).</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">c	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000508">Connect the high side of the second supply to the power node.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">d	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1000509">DUT power supplies connected in series should be programmed differently in the </a><span class="Code">Setup_Power_Supplies</span> subroutine of the testplan. Program each of the supplies to half the total desired voltage. Program one of the supplies to the desired current limit; program the other supply to 1% higher than the desired current limit.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 6-1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1000512">DUT power supplies connections when wired in series</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1000516"><img class="Default" src="images/dut_power_supplies.gif" width="292" height="201" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="998318">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

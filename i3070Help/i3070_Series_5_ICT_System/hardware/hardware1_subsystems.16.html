@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Digital Testing</title>
+    <link rel="StyleSheet" href="css/hardware1_subsystems.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "hardware1_subsystems.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="hardware_toc.html#">Hardware&nbsp;Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware1_subsystems.01.html#">i3070 Subsystems</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware1_subsystems.12.html#">Total System</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware1_subsystems.13.html#">Subsystem Functions During Testing</a> &gt; Digital Testing </div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1000194">Digital Testing </a></div>
+      <div class="Body"><a name="1000196">In digital testing, often more than one module is used to test a component. One module’s CPU is in control of the test, and the other modules are synchronized to it via the high-speed link. The controlling module is designated as such in the task lists. The controlling module designation will change from one component to the next. </a></div>
+      <div class="Body"><a name="1000197">During a digital test, all of the Pin Cards listen to the vector address bus from the Module Control Card. For each component test, the task list closes relays on the Pin Card to set up the measurement path, programs digital drive and receive levels, loads the sequencer with vector patterns and timing sets, loads data into pin RAM, sets up special modes (e.g., CRC, halt-on-first-failure), and turns over test execution to the sequencer on the Module Control Card. </a></div>
+      <div class="Body"><a name="1000198">The sequencer then takes control of the address bus, sending sequences to the format chip on the Pin Card. It halts when the sequence of vectors is completed. The sequencer knows if the test passed or failed from the M_FAIL/ line from the format chip. </a></div>
+      <div class="Body"><a name="1000199">The CPU interrogates the sequencer to see if a failure occurred. If a failure occurred, the CPU interrogates the format chips to determine which channel failed. From this information it identifies the failed device and pin. By running debug and interrogating the response RAM (in the Pin Card’s format chip) the CPU can also provide timing and sequence information about the failing pin.</a></div>
+      <div class="Body"><a name="1000200">The ASRU Card’s only purpose during digital-only testing is to provide the probe functions.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

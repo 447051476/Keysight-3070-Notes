@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Board Design Recommendations</title>
+    <link rel="StyleSheet" href="css/FlashProg_2design.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FlashProg_2design.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="FlashProgramming_toc.html#">Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_2design.01.html#">Design for On-board Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_2design.03.html#">Planning for On-board Programming</a> &gt; Board Design Recommendations</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1003239">Board Design Recommendations</a></div>
+      <div class="Head_4"><a name="1003240">Disable Bi-directional Signals to Prevent Bus Conflicts</a></div>
+      <div class="Body"><a name="1003241">For digital testing, the capability to disable other devices on the bi-directional signals of the device under test is critical. The i3070 ICT system cannot program flash devices in-circuit unless all bi-directional pins on the data bus are disabled. Therefore, an important element of OBP design is the capability to quickly and easily disable the board’s bi-directional signals with the automated test equipment. The best OBP board design utilizes a single input that can disable all parts directly accessing the memory to be programmed. This strategy enables more error free programming results. If this is not possible, it is important to supply test developers with disabling specifications for all ASICS and custom devices.</a></div>
+      <div class="Head_4"><a name="1003245">Disable Input Signals to Prevent Backdriving Damage</a></div>
+      <div class="Body"><a name="1003246">Newer devices are more resilient to overdriving damage than those produced in earlier generations. Also, new i3070 programming libraries release backdriving signals more frequently within the test to limit backdriving time. However, board designers should provide isolation of all I/O pins on the device to be programmed to protect upstream devices from damage that might result from long periods of backdriving activity. </a></div>
+      <div class="Body"><a name="1003247">Disabling can be accomplished by three-stating devices. There are many methods to three-state devices for flash programming. Some of the most common OBP three-stating methods follow:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003248">Design ASICs with fully three-statable outputs. This eliminates the need for tests to overdrive the device’s signals.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003249">Use volatile FPGAs, which power-up in a three-state condition.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003250">Add three state-able buffers to protect output. Commercial microprocessor units (mpu) are often difficult to disable. If the test developer disables mpu, the output signals are not likely to be three-stated along with the bidirectional signals. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003251">Use Boundary-Scan Interconnect Plus to three-state signals on BSDL compliant devices. Boundary-Scan Interconnect Plus automatically disables all I/Os on the device.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4"><a name="1003252">Provide Access to all I/O Signals</a></div>
+      <div class="Body"><a name="1003253">Some board designs use only 8 bits of data on flash devices that can be operated in 8 or 16 data bit mode. Since flash devices can be programmed by word-wide methods, it is much more efficient to retain access to all device signals for in-circuit test. In 16-bit cases, if the board design permits full access to all pins on the flash device, programming time can be reduced by almost 50 percent.</a></div>
+      <div class="Head_4"><a name="1003254">Use System Power Supply Levels and Document Operational V</a><span class="Subscript">CC</span> </div>
+      <div class="Body"><a name="1003255">Power and ground transient noise spikes are another source of OBP power supply problems. Board designers must address power, ground noise, and signal integrity issues in OBP environments. Pin drivers often route signals across long distances through ATE equipment which adds capacitance and inductance to the transmission line. By the time the data, address and control signals reach the flash device under test, the signal integrity can degrade.</a></div>
+      <div class="Body"><a name="1003256">Utilize in-system power supply levels to gain the most reliable OBP results. This reduces the risk of inconsistent voltage applications, because the automatic write mechanism of some flash devices verifies the data content against thresholds relevant to the V</a><span class="Subscript">CC</span> levels. If the V<span class="Subscript">CC</span> level during programming is lower than it will be in the final product, data bits which verified as high during program verification may read below the high threshold during product operation.</div>
+      <div class="Body"><a name="1003257">If there is a voltage regulator present to generate V</a><span class="Subscript">CC</span> during testing, then discrepancies in power supply levels disappear. When V<span class="Subscript">CC</span> signals are provided directly from the i3070 ICT system, the design team should document the operational V<span class="Subscript">CC</span> level for the test team. </div>
+      <div class="Head_4"><a name="1003261">Establish Direct Access to BSDL Signals</a></div>
+      <div class="Body"><a name="1003262">Devices that are compliant with IEEE 1149.1 standards can take advantage of Boundary-Scan technology to provide disabling. Boundary-Scan automates the disabling process via BSDL. Because most testing and programming of programmable logic is performed through the boundary-scan ports, having direct access to these signals and providing chains to interconnect them enhances the testability of the board. Designers need to supply accurate boundary-scan description files that operate properly with the devices on the board. The importance of Boundary-Scan for testing should be emphasized in on-board programming design plans.</a></div>
+      <div class="Head_4"><a name="1003263">Provide Data Protection and Disabling Information </a></div>
+      <div class="Body"><a name="1003264">Most flash devices have programmatic protection capabilities against V</a><span class="Subscript">PP</span> voltage so the board design does not need to be modified for OBP. Some older flash devices have data protection features which require that 12v be applied to address pins for erase and program operations. However, if the test program needs to apply 12 volts to an address line, buffers should be added to isolate V<span class="Subscript">PP </span>from the address line to protect upstream devices from V<span class="Subscript">PP</span> damage. When using this method, it is very important that the designer provides information to the manufacturing test team about how to disable access of the V<span class="Subscript">CC</span> address lines when the program protection voltages are in use.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

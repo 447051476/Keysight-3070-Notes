@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("registers","verify");
+x.t("card","tests");
+x.t("1034","test");
+x.t("1034","cell");
+x.t("1034","diagnostics");
+x.t("test","1034");
+x.t("test","writes");
+x.t("communication","test");
+x.t("tests","communication");
+x.t("address","decoding");
+x.t("writes","unique");
+x.t("cell","address");
+x.t("control","card");
+x.t("decoding","test");
+x.t("unique","data");
+x.t("reads","registers");
+x.t("verify","cell");
+x.t("several","cells");
+x.t("diagnostics","module");
+x.t("module","control");
+x.t("data","several");
+x.t("cells","reads");
+}

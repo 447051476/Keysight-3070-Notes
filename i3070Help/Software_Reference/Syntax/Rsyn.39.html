@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>rinit (ANALOG) (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Rsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Rsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Rsyn.01.html#">R</a> &gt; rinit (ANALOG) (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001533">rinit (ANALOG) (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1001534">Title: INITIALIZE A MEASUREMENT SERVER</a></div>
+      <div class="Body"><a name="1001535">The </a><span class="Code">rinit</span> statement initializes a measurement server. It usually is executed only once each time a testplan is loaded and run; i.e., only when <span class="Code">nrun = 1</span>.</div>
+      <div class="Body"><a name="1001538">The </a><span class="Code">debug</span> option is used to start the Keysight&nbsp;VEE instrument server in its debug mode. When you subsequently make an <span class="Code">rcall</span> to an Keysight&nbsp;VEE statement, it opens a debug window that contains that statement for debugging, using the Keysight&nbsp;VEE debugging tools. When you finish debugging, close the window to continue running the BT-Basic or analog program. When you specify the debug mode, use a timeout that is longer than the expected debug time for any one statement. If timeout occurs, it will not affect your ability to complete debugging the statement, but it will stop the testplan. (The <span class="Code">debug</span> option operates with Keysight&nbsp;VEE version 3.2 and later.)</div>
+      <div class="Head_4"><a name="1001549">Syntax</a></div>
+      <div class="Code"><a name="1001550">&nbsp;&nbsp;&nbsp;rinit &lt;server name&gt;</a></div>
+      <div class="Code"><a name="1001551">&nbsp;&nbsp;&nbsp;rinit &lt;server name&gt;; &lt;service&gt;</a></div>
+      <div class="Code"><a name="1001552">&nbsp;&nbsp;&nbsp;rinit &lt;server name&gt;; &lt;service&gt;, &lt;options&gt;</a></div>
+      <div class="Code"><a name="1001553">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;server name&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1001554">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;service&gt; can be:&nbsp;&nbsp;&nbsp;program &lt;file id&gt;</a></div>
+      <div class="Code"><a name="1001555">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;servicetype &lt;service name&gt;</a></div>
+      <div class="Code"><a name="1001556">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;program &lt;file id&gt;, servicetype &lt;service name&gt;</a></div>
+      <div class="Code"><a name="1001557">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt; and &lt;service name&gt; are &lt;string expressions&gt;</a></div>
+      <div class="Code"><a name="1001558">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;options&gt; can be:&nbsp;&nbsp;&nbsp;hostname &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1001559">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;debug</a></div>
+      <div class="Code"><a name="1001560">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;timeout &lt;seconds&gt;</a></div>
+      <div class="Code"><a name="1001561">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hostname &lt;string expression&gt;, debug</a></div>
+      <div class="Code"><a name="1001562">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hostname &lt;string expression&gt;, timeout &lt;seconds&gt;</a></div>
+      <div class="Code"><a name="1001563">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hostname &lt;string expression&gt;, debug, timeout &lt;seconds&gt;</a></div>
+      <div class="Code"><a name="1001564">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;seconds&gt; is a &lt;numeric expression&gt;</a></div>
+      <div class="Head_4"><a name="1001565">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 115.19928pt">
+            <div class="Body"><a name="1001568">&lt;server name&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 367.19928pt">
+            <div class="Body"><a name="1001570">A string expression containing the unique name of a measurement server. </a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001572">&lt;file id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001574">The identifier of a file containing the programs or statements that are to be executed by </a><span class="Code">rcall</span> statements.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001576">&lt;service name&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001578">The name of the software that makes calls to the server. For Keysight&nbsp;VEE, the name is (</a><span class="Code">vee</span>). If the &lt;servicetype&gt; parameter is omitted, it defaults to <span class="Code">vee</span>.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001583">host name</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001585">Used in a networked system to specify the name of the system on which the measurement server is to run.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001587">timeout</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001589">The number of seconds a call to the measurement server will wait before a timeout error occurs. Specifying a value for </a><span class="Code">timeout</span> affects both the initialization of the measurement server—i.e., the <span class="Code">rinit</span> statement itself can time out if the initialization takes too long—and any subsequent calls that appear in <span class="Code">rcall</span> statements. When no value is specified, <span class="Code">timeout</span> defaults to 30 seconds.</div>
+            <div class="Body"><a name="1001590">If the </a><span class="Code">debug</span> option is used, specify a timeout that is longer than the longest time it will take to debug any one of the instrument server’s statements.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001592">Example</a></div>
+      <div class="Code"><a name="1001593">! Invoke VEE from the testplan.</a></div>
+      <div class="Code"><a name="1001594">rinit "vee";</a></div>
+      <div class="Code"><a name="1001597">program btgetenv$("AgilentICT_ROOT") &amp; "/boards/myboard/workfile.vee", servicetype "vee"</a></div>
+      <div class="Code"><a name="1001599">&nbsp;</a></div>
+      <div class="Code"><a name="1001600">! Invoke VEE with a timeout that occurs if the measurement server fails to </a></div>
+      <div class="Code"><a name="1001601">! respond within 80 seconds. The service type defaults to "vee".</a></div>
+      <div class="Code"><a name="1001602">rinit "vee";</a></div>
+      <div class="Code"><a name="1001605">program btgetenv$("AgilentICT_ROOT") &amp; "/boards/myboard/workfile.vee", timeout 80</a></div>
+      <div class="Code"><a name="1001607">&nbsp;</a></div>
+      <div class="Code"><a name="1001608">! Invoke VEE in debug mode; here, timeout is set to four minutes (240 seconds)</a></div>
+      <div class="Code"><a name="1001609">rinit "vee";</a></div>
+      <div class="Code" style="font-size: 10.0pt; text-transform: none; vertical-align: baseline"><span style="color: #505a7a; font-family: Consolas; font-size: 10.0pt; font-style: normal; font-variant: normal; font-weight: normal; text-transform: none; vertical-align: baseline"><a name="1001612">program btgetenv$("AgilentICT_ROOT") &amp; "/boards/myboard/workfile.vee", debug, timeout 240</a></span></div>
+      <div class="Head_4"><a name="1001614">General Information</a></div>
+      <div class="Body"><a name="1001615">Having each &lt;server name&gt; be unique is important only when more than one measurement server can run simultaneously. Because the board test system normally does not use more than one measurement server at a time, you can use any arbitrarily chosen name for &lt;server name&gt;; if you like, all of your board tests can even use the same name. For consistency, we typically use </a><span class="Code">vee</span> as the name of the measurement server.</div>
+      <div class="Body"><a name="1001616">String expressions, such as &lt;server name&gt; and &lt;file id&gt;, are passed by value. The subprogram being called cannot alter data in the BT-Basic environment when data is passed by value.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

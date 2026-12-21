@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>log clear for retest (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Lsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Lsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Lsyn.01.html#">L</a> &gt; log clear for retest (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000878">log clear for retest (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1000879">Title: CLEAR CORRUPT LOG DATA STORED IN BUFFER</a></div>
+      <div class="Body"><a name="1000880">The </a><span class="Code">log clear for retest</span> function selectively clears the buffer of log data known to be corrupt because of a true <span class="Code">pinsfailed</span> function. For example, suppose a test fails because of poor pin contact, which sets <span class="Code">pinsfailed</span> true. The test operator can recycle the vacuum until <span class="Code">pinsfailed</span> goes false, and a <span class="Code">log clear for retest</span> can discard the corrupt data acquired when <span class="Code">pinsfailed</span> was true.</div>
+      <div class="Head_4"><a name="1000881">Syntax</a></div>
+      <div class="Code"><a name="1000882">&nbsp;&nbsp;log clear for retest</a></div>
+      <div class="Head_4"><a name="1000883">Parameters</a></div>
+      <div class="Body"><a name="1000884">(none)</a></div>
+      <div class="Head_4"><a name="1000885">Example</a></div>
+      <div class="Code"><a name="1000886">&nbsp;&nbsp;:</a></div>
+      <div class="Code"><a name="1000887">&nbsp;&nbsp;TestThisBoard:</a></div>
+      <div class="Code"><a name="1000888">&nbsp;&nbsp;:</a></div>
+      <div class="Code"><a name="1000889">&nbsp;&nbsp;log board start BoardID$, IsGoodBoard$</a></div>
+      <div class="Code"><a name="1000890">&nbsp;&nbsp;:</a></div>
+      <div class="Code"><a name="1000891">&nbsp;&nbsp;Cleanup:</a></div>
+      <div class="Code"><a name="1000892">&nbsp;&nbsp;:</a></div>
+      <div class="Code"><a name="1000893">&nbsp;&nbsp;if boardfailed then</a></div>
+      <div class="Code"><a name="1000894">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print "FAILED"</a></div>
+      <div class="Code"><a name="1000895">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test "pins"</a></div>
+      <div class="Code"><a name="1000896">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if dutfailed then</a></div>
+      <div class="Code"><a name="1000897">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;log clear for retest</a></div>
+      <div class="Code"><a name="1000898">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call CycleVacuum</a></div>
+      <div class="Code"><a name="1000899">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;log board end BadPinContact</a></div>
+      <div class="Code"><a name="1000900">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clear failures</a></div>
+      <div class="Code"><a name="1000901">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;goto TestThisBoard&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Again</a></div>
+      <div class="Code"><a name="1000902">&nbsp;&nbsp;&nbsp;&nbsp;end if</a></div>
+      <div class="Code"><a name="1000903">&nbsp;&nbsp;else</a></div>
+      <div class="Code"><a name="1000904">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print "PASSED"</a></div>
+      <div class="Code"><a name="1000905">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;log board end Passed</a></div>
+      <div class="Code"><a name="1000906">&nbsp;&nbsp;end if</a></div>
+      <div class="Code"><a name="1000907">&nbsp;&nbsp;:</a></div>
+      <div class="Code"><a name="1000908">&nbsp;&nbsp;log out LogFile$</a></div>
+      <div class="Code"><a name="1000909">&nbsp;&nbsp;log clear</a></div>
+      <div class="Code"><a name="1000910">&nbsp;&nbsp;:</a></div>
+      <div class="Head_4"><a name="1000911">General Information</a></div>
+      <div class="Body"><a name="1000912">Each </a><span class="Code">log clear for retest</span> generates an @RETEST log record to show that a <span class="Code">log clear for retest</span> occurred. (Also see the <span class="Code">log clear</span> function.)</div>
+      <div class="Body"><a name="1000914">When using multiple board states (</a><span class="Code">board number is</span> function) to test a multi‑board panel, an @RETEST log record produced by the <span class="Code">log clear for retest</span> function is sent to the log buffer for the current board. </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

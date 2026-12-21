@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("table","5-11");
+x.t("description","e9947-80006");
+x.t("parts","list");
+x.t("6040-1349","lubricant-grease");
+x.t("list","maintenance");
+x.t("kit","inline");
+x.t("part","number");
+x.t("preventive","maintenance");
+x.t("number","description");
+x.t("maintenance","table");
+x.t("maintenance","parts");
+x.t("maintenance","kit");
+x.t("maintenance","maintenance");
+x.t("maintenance","service");
+x.t("lubricant-grease","lithium");
+x.t("5-11","part");
+x.t("inline","6040-1349");
+x.t("e9947-80006","preventive");
+x.t("service","maintenance");
+}

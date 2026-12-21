@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("counted","loop");
+x.t("refer","description");
+x.t("description","for\u2011to\u2011step/next");
+x.t("statement","form");
+x.t("form","counted");
+x.t("loop","refer");
+x.t("loop","step");
+x.t("details","step");
+x.t("secondary","keyword");
+x.t("syntax","reference");
+x.t("step","secondary");
+x.t("step","(bt-basic)");
+x.t("keyword","used");
+x.t("reference","step");
+x.t("title","counted");
+x.t("for\u2011to\u2011step/next","details");
+x.t("used","conjunction");
+x.t("conjunction","statement");
+x.t("(bt-basic)","syntax");
+x.t("(bt-basic)","step");
+x.t("(bt-basic)","title");
+}

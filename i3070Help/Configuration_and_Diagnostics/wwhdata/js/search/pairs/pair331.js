@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("detector","test");
+x.t("detector","input");
+x.t("current","test");
+x.t("card","tests");
+x.t("1-megohm","resistor");
+x.t("places","1-megohm");
+x.t("bias","current");
+x.t("test","places");
+x.t("test","2066");
+x.t("tests","detector");
+x.t("input","bias");
+x.t("input","measures");
+x.t("2066","detector");
+x.t("2066","test");
+x.t("2066","diagnostics");
+x.t("asru","card");
+x.t("diagnostics","asru");
+x.t("resistor","across");
+x.t("across","detector");
+x.t("measures","bias");
+}

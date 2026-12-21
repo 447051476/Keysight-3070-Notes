@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("service-trained","personnel");
+x.t("required","equipment");
+x.t("familiar","running");
+x.t("procedures","required");
+x.t("software","performing");
+x.t("maintenance","procedures");
+x.t("performing","maintenance");
+x.t("calibration","calibration");
+x.t("calibration","process");
+x.t("calibration","system");
+x.t("calibration","performed");
+x.t("running","diagnostic");
+x.t("tools","system");
+x.t("i3070","service-trained");
+x.t("system","calibration");
+x.t("diagnostic","software");
+x.t("personnel","familiar");
+x.t("performed","i3070");
+x.t("equipment","tools");
+}

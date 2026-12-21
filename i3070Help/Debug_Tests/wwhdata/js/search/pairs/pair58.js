@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("describes","autodebug");
+x.t("interface","autodebug");
+x.t("unpowered","analog");
+x.t("utilities","unpowered");
+x.t("test","interface");
+x.t("test","requirements");
+x.t("suit","test");
+x.t("tests","autodebug");
+x.t("tests","customize");
+x.t("tests","using");
+x.t("autodebug","auto");
+x.t("auto","optimizer");
+x.t("chapter","describes");
+x.t("customize","suit");
+x.t("optimizer","utilities");
+x.t("optimizer","chapter");
+x.t("optimizer","analog");
+x.t("engineer","test");
+x.t("in-circuit","tests");
+x.t("using","engineer");
+x.t("analog","tests");
+x.t("analog","in-circuit");
+}

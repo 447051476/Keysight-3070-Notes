@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>power (VCL)</title>
+    <link rel="StyleSheet" href="css/Psyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Psyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Psyn.01.html#">P</a> &gt; power (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001103">power (VCL)</a></div>
+      <div class="Syntax_title"><a name="1001104">Title: DECLARE POWER‑NODES </a></div>
+      <div class="Body"><a name="1001105">The </a><span class="Code">power</span> function appears in the Declaration section of the test to indicate which groups of device pins are connected to power nodes on the PC board. </div>
+      <div class="Body"><a name="1001106">Power nodes are nodes that are permanently set to some voltage level; this includes ground, the power supplies that power the ICs, and any other node connected to some fixed level.</a></div>
+      <div class="Body"><a name="1001107">The power function is required in library tests but is optional in executable tests. The power statements must include all of the power nodes in the logic families (see the </a><span class="Code">family</span> function) specified in the test. The power nodes for the standard families are:</div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1001108"> for TTL – VCC and GND </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1001109"> for CMOS – VDD and VSS </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1001112"> for ECL – VCC1, VCC2 and VEE (Mux systems only)</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1001114">You can change these names in individual board tests if you wish to.</a></div>
+      <div class="Head_4"><a name="1001115">Syntax</a></div>
+      <div class="Code"><a name="1001116">&nbsp;&nbsp;power &lt;group id&gt; </a></div>
+      <div class="Code"><a name="1001117">&nbsp;&nbsp;power &lt;group id&gt;,&lt;group id&gt; </a></div>
+      <div class="Code"><a name="1001118">&nbsp;&nbsp;power &lt;group id&gt;,&lt;group id&gt;, . . . . &lt;group id&gt; </a></div>
+      <div class="Code"><a name="1001119">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt; is a &lt;label&gt; </a></div>
+      <div class="Head_4"><a name="1001126">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 89.99928pt">
+            <div class="Body"><a name="1001122">&lt;group id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 392.39928pt">
+            <div class="Body"><a name="1001124">The identifier of a group of pins to be declared as power pins (i.e., connected to a power node). The group must have been defined in an </a><span class="Code">assign to</span> function. </div>
+            <div class="Body"><a name="1001125">Group &lt;id&gt;’s assigned to power nodes are global throughout the test for a PC board; a power node in one device test cannot be driven or received in the test for another device on the same board. </a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001127">Example</a></div>
+      <div class="Code"><a name="1001128">&nbsp;&nbsp;assign&nbsp;&nbsp;VCC&nbsp;&nbsp;to pins&nbsp;&nbsp;14, 22 </a></div>
+      <div class="Code"><a name="1001129">&nbsp;&nbsp;assign&nbsp;&nbsp;GND&nbsp;&nbsp;to pins&nbsp;&nbsp;7 </a></div>
+      <div class="Code"><a name="1001130">&nbsp;&nbsp;assign&nbsp;&nbsp;Data_1 to pins 3,4,5,8 </a></div>
+      <div class="Code"><a name="1001131">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1001132">&nbsp;&nbsp;family TTL </a></div>
+      <div class="Code"><a name="1001133">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1001134">&nbsp;&nbsp;power VCC, GND </a></div>
+      <div class="Code"><a name="1001135">&nbsp;&nbsp;inputs Data_1 </a></div>
+      <div class="Code"><a name="1001136">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Head_4_top"><a name="1001137">General Information</a></div>
+      <div class="Body"><a name="1001138">Power nodes cannot be driven or received by the vectors, and they cannot be referenced by the </a><span class="Code">inputs</span>, <span class="Code">outputs</span>, or <span class="Code">bidirectional</span> statements. However, the program generators assign driver and receiver pins to power nodes, for shorts testing and for check probing. </div>
+      <div class="Body"><a name="1001139">When the test is compiled, the compiler checks to ensure that no attempt has been made to set a logic value on any pin included in a power group. </a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

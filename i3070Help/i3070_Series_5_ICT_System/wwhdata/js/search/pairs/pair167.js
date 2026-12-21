@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("hardware","reference");
+x.t("describes","non-pin");
+x.t("objectives","chapter");
+x.t("mother","card");
+x.t("introduction","multiplexing");
+x.t("card","objectives");
+x.t("card","mother");
+x.t("card","asru");
+x.t("card","module");
+x.t("control","card");
+x.t("chapter","describes");
+x.t("reference","cards");
+x.t("asru","card");
+x.t("non-pin","cards");
+x.t("multiplexing","system");
+x.t("module","control");
+x.t("cards","hardware");
+x.t("cards","introduction");
+x.t("cards","testhead");
+x.t("cards","non-pin");
+x.t("cards","cards");
+x.t("system","card");
+}

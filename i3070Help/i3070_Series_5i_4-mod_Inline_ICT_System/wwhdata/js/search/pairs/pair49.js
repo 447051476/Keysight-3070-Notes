@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("apply","grease");
+x.t("access","worm");
+x.t("lightly","apply");
+x.t("remove","lower");
+x.t("remove","worm");
+x.t("cover","brush");
+x.t("air","supplies");
+x.t("supplies","system");
+x.t("brush","lightly");
+x.t("side","panel");
+x.t("maintenance","worm");
+x.t("lower","side");
+x.t("power","air");
+x.t("panel","access");
+x.t("grease","worm");
+x.t("worm","gear");
+x.t("turn","power");
+x.t("system","remove");
+x.t("gear","remove");
+x.t("gear","cover");
+x.t("gear","maintenance");
+x.t("gear","worm");
+x.t("gear","turn");
+}

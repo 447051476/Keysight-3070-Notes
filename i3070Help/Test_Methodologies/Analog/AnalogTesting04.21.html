@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Using the Digitizer Detector</title>
+    <link rel="StyleSheet" href="css/AnalogTesting04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.01.html#">Analog Functional and Mixed Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.02.html#">Analog Functional Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.20.html#">Setting Up a Detector</a> &gt; Using the Digitizer Detector</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3_top"><a name="1002504">Using the Digitizer Detector</a></div>
+      <div class="Body"><a name="1002506">Use the digitizer detector to perform multiple measurements of an input signal or waveform. You set up the digitizer source with the </a><span class="Code">detector</span> (ANALOG) statement. You can define multiple test limits in analog data blocks or one-dimensional numeric arrays.</div>
+      <div class="Body"><a name="1002507">Remember that data blocks are automatically global to the analog test; that is, they can be used in the test level and the subtest level without declaring them as global. Numeric arrays, however, must be declared as global to be used in both the test and subtest levels.</a></div>
+      <div class="Body"><a name="1002508">You can use the </a><span class="Code">measure</span> (ANALOG) statement to execute the multiple measurements, compare the results of the measurements to the test limit data blocks or arrays, and optionally save the results in an array.</div>
+      <div class="Body"><a name="1002509">If you need to do any special manipulating of the results before comparing them against the limits, you can replace the </a><span class="Code">measure</span> statement with the <span class="Code">initiate detector</span>, <span class="Code">fetch</span>, and a special version of the <span class="Code">report analog</span> statements.</div>
+      <div class="Body"><a name="1002510">Use the </a><span class="Code">detector</span> statement to specify the digitizer detector and appropriate options. The options for the digitizer detector are described in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.21.html#1002519', '');" title="Using the Digitizer Detector">Table&nbsp;4-8</a></span>.</div>
+      <table class="Ruled_with_title" style="text-align: left; width: 389.5092pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table 4-8	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1002519">Options for the digitizer detector statement&nbsp;</a></div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002524">Option</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002526">Description</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002528">digital</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002530">Sets the detector to receive a digital trigger.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002532">expect &lt;value&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002534">Sets the detector range for the maximum expected voltage. The digitizer detector does not autorange, so </a><span class="Code">expect</span> is mandatory, and it is important to set the &lt;value&gt; properly.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002536">falling &lt;value&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002538">Specifies that the digitizer detector be triggered when the measured waveform is on a falling edge and crosses the voltage specified by the &lt;value&gt; in volts. &lt;value&gt; can be from -100 to 100.</a></div>
+            <div class="Table_-_row"><a name="1002539">The </a><span class="Code">falling &lt;value&gt;</span> option has a 5 second timeout, and cannot be used with the <span class="Code">single step</span> option.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002541">interval &lt;value&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002543">Specifies the time interval between voltage samples (in seconds) for the digitizer detector. &lt;value&gt; can be from 25u to 31.2m. If no interval value is specified, the digitizer detector samples the waveform every 100u seconds.</a></div>
+            <div class="Table_-_row"><span class="Code"><a name="1002544">The interval &lt;value&gt; </a></span>option cannot be used with the <span class="Code">single step</span> option. The interval multiplied by the number of samples must be less than or equal to 10 seconds.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002546">rising &lt;value&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002548">Specifies that the digitizer detector be triggered when the measured waveform is on a rising edge and crosses the voltage specified by the &lt;value&gt; in volts. &lt;value&gt; can be from -100 to 100.</a></div>
+            <div class="Table_-_row"><a name="1002549">The </a><span class="Code">rising &lt;value&gt;</span> option has a 5 second timeout, and cannot be used with the <span class="Code">single step</span> option.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002551">samples &lt;value&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002553">Specifies the number of samples to be measured. This value can be from 1 to 8192. If no value is specified, the detector takes 1024 samples. The number of samples multiplied by the interval time must be less than or equal to 10 seconds.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002555">single step</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002557">Instructs the digitizer to take one sample each time it receives a digital trigger.</a></div>
+            <div class="Table_-_row"><a name="1002558">The </a><span class="Code">single step</span> option requires the <span class="Code">digital</span> option to be included. The <span class="Code">single step</span> option cannot be used with the <span class="Code">falling</span>, <span class="Code">rising</span>, or <span class="Code">interval</span> options.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002560">timeout &lt;value&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002562">For the digitizer detector, the </a><span class="Code">timeout &lt;value&gt;</span> option specifies the minimum length of time (in seconds) to wait for the measurements to complete before timing out. &lt;value&gt; can be from 0 to 4260. If no <span class="Code">timeout &lt;value&gt;</span> is specified, the digitizer detector waits 1 second for the measurements to complete before timing out.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1002564">There are two ways to make the multiple measurements with the digitizer detector:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002565">You can use the </a><span class="Code">measure</span> statement to initiate the detector, gather the results, and compare the results against the test limits. You can optionally save the results in an array.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002566">You can use the </a><span class="Code">initiate detector</span> statement to initiate the detector; the <span class="Code">fetch</span> statement to gather the results and save them in an array; and a special version of the <span class="Code">report analog</span> statement to compare the results against test limits.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1002567">For either case, you can create analog data blocks or one-dimensional arrays for the test limits. For information about using arrays and analog data blocks see the </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.19.html#', '');" title="Using The Arbitrary Waveform Generator">Using The Arbitrary Waveform Generator</a></span>.</div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.21.html#1002577', '');" title="Using the Digitizer Detector" name="1002573">Example&nbsp;4-9</a></span> shows an analog test that uses the digitizer detector with the <span class="Code">measure</span> statement. The ARB is set to apply the waveform specified by the analog data block “WaveForm.” </div>
+      <div class="Body"><a name="1002575">The </a><span class="Code">measure</span> statement stores the results in an array called <span class="Code">Results</span>, and compares the results to data blocks that contain the high limits and low limits.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-9	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1002577">Example of using the digitizer detector with the </a><span class="Code">measure</span> statement</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1002578">test powered analog</a></div>
+      <div class="Code_full"><a name="1002579">&nbsp;&nbsp;data "WaveForm"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Data block that contains the 1024</a></div>
+      <div class="Code_full"><a name="1002580">&nbsp;&nbsp;&nbsp;&nbsp;values 0.0, 0.5, 1.0, 1.5, 2.0, 2.5&nbsp;&nbsp;&nbsp;! values that define the waveform.</a></div>
+      <div class="Code_full"><a name="1002581">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002582">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002583">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002584">&nbsp;&nbsp;end data</a></div>
+      <div class="Code_full"><a name="1002585">&nbsp;&nbsp;data "HiLimits"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Data block that contains the 1024</a></div>
+      <div class="Code_full"><a name="1002586">&nbsp;&nbsp;&nbsp;&nbsp;values 0.5, 1.0, 1.5, 2.0, 2.5, 3.0&nbsp;&nbsp;&nbsp;! values that define the high limits.</a></div>
+      <div class="Code_full"><a name="1002587">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002588">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002589">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002590">&nbsp;&nbsp;end data</a></div>
+      <div class="Code_full"><a name="1002591">&nbsp;&nbsp;data "LoLimits"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Data block that contains the 1024</a></div>
+      <div class="Code_full"><a name="1002592">&nbsp;&nbsp;&nbsp;&nbsp;values -0.5, 0.0, 0.5, 1.0, 1.5, 2.0&nbsp;&nbsp;! values that define the low limits.</a></div>
+      <div class="Code_full"><a name="1002593">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002594">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002595">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002596">&nbsp;&nbsp;end data</a></div>
+      <div class="Code_full"><a name="1002597">&nbsp;&nbsp;dim Results(1024)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Dimension the array for the results.</a></div>
+      <div class="Code_full"><a name="1002598">&nbsp;&nbsp;connect s to "Node_1"</a></div>
+      <div class="Code_full"><a name="1002599">&nbsp;&nbsp;connect i to "Node_2"; l to "Node_3"</a></div>
+      <div class="Code_full"><a name="1002600">&nbsp;&nbsp;source arb, samples 1024, repetition 1, voltages "Waveform", on</a></div>
+      <div class="Code_full"><a name="1002601">&nbsp;&nbsp;detector digitizer, expect 4.5, rising 0.2, interval 100u, samples 1024</a></div>
+      <div class="Code_full"><a name="1002602">&nbsp;&nbsp;measure "HiLimits", "LoLimits", Results(*)</a></div>
+      <div class="Code_full"><a name="1002603">end test</a></div>
+      <div class="Bottom_line_full"><a name="1002604">&nbsp;</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.21.html#1002610', '');" title="Using the Digitizer Detector" name="1002607">Example&nbsp;4-10</a></span> shows a test that uses the digitizer detector with the <span class="Code">initiate detector</span>, <span class="Code">fetch</span> and <span class="Code">report analog</span> statements instead of the <span class="Code">measure</span> statement.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-10	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1002610">Example of using the digitizer detector with </a><span class="Code">initiate detector</span>, <span class="Code">fetch</span>, and <span class="Code">report analog</span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1002611">test powered analog</a></div>
+      <div class="Code_full"><a name="1002612">&nbsp;&nbsp;data "WaveForm"</a></div>
+      <div class="Code_full"><a name="1002613">&nbsp;&nbsp;&nbsp;&nbsp;values 0.0, 0.5, 1.0, 1.5, 2.0, 2.5</a></div>
+      <div class="Code_full"><a name="1002614">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002615">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002616">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002617">&nbsp;&nbsp;end data</a></div>
+      <div class="Code_full"><a name="1002618">&nbsp;&nbsp;data "HiLimits"</a></div>
+      <div class="Code_full"><a name="1002619">&nbsp;&nbsp;&nbsp;&nbsp;values 0.5, 1.0, 1.5, 2.0, 2.5, 3.0</a></div>
+      <div class="Code_full"><a name="1002620">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002621">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002622">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002623">&nbsp;&nbsp;end data</a></div>
+      <div class="Code_full"><a name="1002624">&nbsp;&nbsp;data "LoLimits"</a></div>
+      <div class="Code_full"><a name="1002625">&nbsp;&nbsp;&nbsp;&nbsp;values -0.5, 0.0, 0.5, 1.0, 1.5, 2.0</a></div>
+      <div class="Code_full"><a name="1002626">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002627">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002628">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1002629">&nbsp;&nbsp;end data</a></div>
+      <div class="Code_full"><a name="1002630">&nbsp;&nbsp;dim Results(1024)</a></div>
+      <div class="Code_full"><a name="1002631">&nbsp;&nbsp;connect s to "Node_1"</a></div>
+      <div class="Code_full"><a name="1002632">&nbsp;&nbsp;connect i to "Node_2"; l to "Node_3"</a></div>
+      <div class="Code_full"><a name="1002633">&nbsp;&nbsp;source arb, samples 1024, repetition 512, voltages "Waveform", on</a></div>
+      <div class="Code_full"><a name="1002634">&nbsp;&nbsp;detector digitizer, expect 4.5, rising 0.2, interval 100u, samples 1024</a></div>
+      <div class="Code_full"><a name="1002635">&nbsp;&nbsp;initiate detector</a></div>
+      <div class="Code_full"><a name="1002636">&nbsp;&nbsp;fetch Results(*)</a></div>
+      <div class="Code_full"><a name="1002637">&nbsp;&nbsp;report multiple "HiLimits", "LoLimits", Results(*)</a></div>
+      <div class="Code_full"><a name="1002638">end test</a></div>
+      <div class="Bottom_line_full"><a name="1002639">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

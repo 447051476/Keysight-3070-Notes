@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Debugging Polarity Check Tests</title>
+    <link rel="StyleSheet" href="css/pushbutton_debug.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "pushbutton_debug.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="pushbutton_debug.01.html#">Using Pushbutton Debug</a> &gt; Debugging Polarity Check Tests</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1002311">Debugging Polarity Check Tests</a></div>
+      <div class="Body"><a name="1002312">When debugging Polarity Check tests, determine the marginal and failing devices. You can comment out, adjust the threshold, or change the bus connections for those devices by editing the </a><span class="Code">polarity</span> file.</div>
+      <div class="Head_4"><a name="1002313">Commenting Out Devices</a></div>
+      <div class="Body"><a name="1002316">You can comment out marginal or failing devices, as shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fother\u002Fpushbutton_debug.50.html#1002319', '');" title="Debugging Polarity Check Tests">Example&nbsp;5</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1002319">Commenting out devices</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002320">failure message "Capacitor is placed wrong."</a></div>
+      <div class="Code"><a name="1002321">default threshold 1.0</a></div>
+      <div class="Code"><a name="1002322">device "c1"; negative pin 1</a></div>
+      <div class="Code"><a name="1002323">! device "c2" bottom; negative pin 2</a></div>
+      <div class="Code"><a name="1002324">! C2 is a marginal test.</a></div>
+      <div class="Code"><a name="1002325">.</a></div>
+      <div class="Code"><a name="1002326">.</a></div>
+      <div class="Code"><a name="1002327">.</a></div>
+      <div class="Code"><a name="1002328">device "c99"; negative pin 1</a></div>
+      <div class="Bottom_line"><a name="1002329">&nbsp;</a></div>
+      <div class="Head_4"><a name="1002330">Adjusting the Test Threshold</a></div>
+      <div class="Body"><a name="1002331">You can adjust the test threshold on a device level by adding the threshold keyword to the appropriate device in the polarity file; the new threshold applies only to that device. The default threshold applies to any device that has no threshold keyword, as shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fother\u002Fpushbutton_debug.50.html#1002336', '');" title="Debugging Polarity Check Tests">Example&nbsp;6</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1002336">Adjusting the test threshold</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002337">default threshold 1.0</a></div>
+      <div class="Code"><a name="1002338">device "c1"; negative pin 1</a></div>
+      <div class="Code"><a name="1002339">device "c2" bottom; negative pin 2, </a></div>
+      <div class="Code"><a name="1002340">&nbsp;&nbsp;&nbsp;threshold 15.0</a></div>
+      <div class="Code"><a name="1002341">device "c3" bottom; negative pin 1</a></div>
+      <div class="Code"><a name="1002342">.</a></div>
+      <div class="Code"><a name="1002343">.</a></div>
+      <div class="Code"><a name="1002344">.</a></div>
+      <div class="Code"><a name="1002345">device "c99"; negative pin 1</a></div>
+      <div class="Bottom_line"><a name="1002346">&nbsp;</a></div>
+      <div class="Body"><a name="1002349">In </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fother\u002Fpushbutton_debug.50.html#1002336', '');" title="Debugging Polarity Check Tests">Example&nbsp;6</a></span>, the default threshold of 1.0 applies to C1 and C3 through C99; the threshold for C2 is 15.0.</div>
+      <div class="Head_4_top"><a name="1002351">Changing Bus Connections</a></div>
+      <div class="Body"><a name="1002352">You can improve some marginal or failing devices by changing the internal measurement bus connections. If a measurement is marginal or failing its present bus connections, you can try three other combinations (a, b, or c) one at a time, and use the one that provides the best test results.</a></div>
+      <div class="Body"><a name="1002353">To change the bus connections:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1002354">Add the </a><span class="Code">alternate path</span> keyword to the appropriate line in the polarity test source file (see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fother\u002Fpushbutton_debug.50.html#1002367', '');" title="Debugging Polarity Check Tests">Example&nbsp;7</a></span>).</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002358">Select </a><span class="k_regular">File</span> &gt; <span class="k_regular">Save</span> to save the new test source.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002359">Select </a><span class="k_regular">Debug</span> &gt; <span class="k_regular">Compile</span> to compile the test.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002360">Select </a><span class="k_regular">Execute</span> &gt; <span class="k_regular">Run</span> to execute the test.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002361">Examine the results of the test and repeat this procedure to try other alternate paths if necessary.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002362">Re-save and compile the polarity file.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002363">&nbsp;&nbsp;&nbsp;re-save "polarity"</a></div>
+      <div class="Code"><a name="1002364">&nbsp;&nbsp;&nbsp;compile "polarity"</a></div>
+      <div class="Body"><a name="1002365">Test a known-good board again to be sure all tests are working properly.</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1002367">Adding alternate path Keyword</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002368">failure message "Capacitor is placed wrong."</a></div>
+      <div class="Code"><a name="1002369">default threshold 1.0</a></div>
+      <div class="Code"><a name="1002370">device "c1"; negative pin 1</a></div>
+      <div class="Code"><a name="1002371">device "c2"; negative pin 2, alternate path a</a></div>
+      <div class="Code"><a name="1002372">device "c3"; negative pin 1, threshold 2.0, alternate path b</a></div>
+      <div class="Code"><a name="1002373">device "c4"; bottom; negative pin 2, alternate path c</a></div>
+      <div class="Bottom_line"><a name="1002374">&nbsp;</a></div>
+      <div class="Body"><a name="1002375">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

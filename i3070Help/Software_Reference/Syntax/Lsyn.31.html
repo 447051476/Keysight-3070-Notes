@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>log devices (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Lsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Lsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Lsyn.01.html#">L</a> &gt; log devices (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000917">log devices (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1000918">Title: GENERATE LOG RECORDS FOR SELECTED DEVICES</a></div>
+      <div class="Body"><a name="1000919">The </a><span class="Code">log devices</span> function specifies that log records are to be generated for the selected devices. For the selected devices, this function overrides the current log level, except that the records are not generated if the level is <span class="Code">none</span>.</div>
+      <div class="Body"><a name="1000920">The </a><span class="Code">log devices</span> statements are cumulative. A maximum of sixteen devices can have selected status at any one time. If more are selected, a runtime error occurs. Any currently selected devices remain selected through all subsequent program runs until the devices are cancelled, or until the user logs off the system. All current device selections are cancelled when a <span class="Code">log devices off</span> function is executed.</div>
+      <div class="Head_4"><a name="1000921">Syntax</a></div>
+      <div class="Code"><a name="1000922">&nbsp;&nbsp;log devices &lt;device list&gt;</a></div>
+      <div class="Code"><a name="1000923">&nbsp;&nbsp;log devices &lt;device list&gt; &lt;without&gt;</a></div>
+      <div class="Code"><a name="1000924">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;device list&gt; can be:&nbsp;&nbsp;&nbsp;&lt;designator&gt;</a></div>
+      <div class="Code"><a name="1000925">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;designator&gt;,&lt;designator&gt;</a></div>
+      <div class="Code"><a name="1000926">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;designator&gt;,&lt;designator&gt;, . . . &lt;designator&gt;</a></div>
+      <div class="Code"><a name="1000927">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;designator&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1000928">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;without&gt; can be:&nbsp;&nbsp;&nbsp;without nhls</a></div>
+      <div class="Code"><a name="1000929">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;without pins</a></div>
+      <div class="Code"><a name="1000930">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;without nhls,pins</a></div>
+      <div class="Code"><a name="1000931">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;without pins,nhls</a></div>
+      <div class="Head_4"><a name="1000949">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 104.39928pt">
+            <div class="Body"><a name="1000934">&lt;designator&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 377.99928pt">
+            <div class="Body"><a name="1000936">The name of the device for which a log record is to be generated. The name can have a maximum of eight characters.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000938">&lt;without&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000940">Turns off generation of the following records:</a></div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1000941">nhls: nominal‑high‑low (@LIM3)</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1000942">high‑low (@LIM2)</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1000943">pins: interface pin list (@PIN)</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Body"><a name="1000947">(See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FSyntax\u002FLsyn.31.html#1000957', '');" title="log devices (BT-Basic)">General Information</a></span>).</div>
+            <div class="Body"><a name="1000948">If the same device is specified in more than one </a><span class="Code">log devices</span> function, any &lt;without&gt; parameters for that device in the last function override any &lt;without&gt; parameters for that device in the earlier statements.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000950">Examples</a></div>
+      <div class="Code"><a name="1000951">&nbsp;&nbsp;log devices "R1", "U21" without pins, nhls</a></div>
+      <div class="Code"><a name="1000952">&nbsp;&nbsp;R1$ = "A24R301" | R2$ = "A24R501"</a></div>
+      <div class="Code"><a name="1000953">&nbsp;&nbsp;log devices R1$, R2$, "D73"</a></div>
+      <div class="Code"><a name="1000954">&nbsp;&nbsp;log devices "CR1" without nhls&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Turns off "nhls"</a></div>
+      <div class="Code"><a name="1000955">&nbsp;&nbsp;log devices "CR1"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Turns "nhls" back on</a></div>
+      <div class="Head_4"><a name="1000957">General Information</a></div>
+      <div class="Body"><a name="1000958">The without parameters, </a><span class="Code">nhls</span> and <span class="Code">pins</span>, turn off generation of specific types of records. <span class="Code">nhls</span> turns off logging of a component's nominal value (if any), and the high and low value limits. <span class="Code">pins</span> turns off the logging of failed interface pins.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

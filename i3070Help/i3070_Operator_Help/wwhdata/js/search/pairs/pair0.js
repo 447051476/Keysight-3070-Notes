@@ -1,0 +1,20 @@
+function FileData_Pairs(x)
+{
+x.t("ict","system");
+x.t("interface","i3070");
+x.t("test","system");
+x.t("4-module","inline");
+x.t("help","i3070");
+x.t("i3070","4-module");
+x.t("i3070","series");
+x.t("i3070","operator");
+x.t("inline","ict");
+x.t("inline","in-circuit");
+x.t("in-circuit","test");
+x.t("system","i3070");
+x.t("system","operator");
+x.t("series","ict");
+x.t("series","inline");
+x.t("operator","interface");
+x.t("operator","help");
+}

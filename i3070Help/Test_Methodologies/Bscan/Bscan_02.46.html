@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Merged Cells</title>
+    <link rel="StyleSheet" href="css/Bscan_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_02.01.html#">IEEE BSDL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_02.43.html#">Example Applications of BSDL</a> &gt; Merged Cells</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3_top"><a name="1005149">Merged Cells</a></div>
+      <div class="Body"><a name="1005152">The component shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_02.46.html#1005155', '');" title="Merged Cells">Figure&nbsp;2-7</a></span> is used to illustrate a boundary-scan register description and which special cases are handled. These special cases arise because IEEE allows boundary-scan cells to be merged when the system logic between them is null. Cells may be merged if the "logic" between them is simply a data path, such as a wire or buffer. When merging is done, the resulting cell must obey a combination of the rules of the merged cells.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1005155">Component Illustrating Several Merged Cells</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1005409"><img class="Default" src="images/Bscan_02.46.1.png" width="470" height="511" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1005413">The definition of the boundary-scan register for </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_02.46.html#1005155', '');" title="Merged Cells">Figure&nbsp;2-7</a></span> is given in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_02.46.html#1005419', '');" title="Merged Cells">Example&nbsp;2-52</a></span>.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-52	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1005419">Definition of Boundary-Scan Register Illustrating Merged Cells</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1005420">attribute BOUNDARY_LENGTH of Figure_7: entity is 10;</a></div>
+      <div class="Code_full"><a name="1005421">attribute BOUNDARY_REGISTER of Figure_7: entity is</a></div>
+      <div class="Code_full"><a name="1005422">--</a></div>
+      <div class="Code_full"><a name="1005423">&nbsp;&nbsp;&nbsp;num&nbsp;&nbsp;&nbsp;&nbsp;cell&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;port&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;&nbsp;&nbsp;&nbsp;safe&nbsp;&nbsp;&nbsp;&nbsp;[ccell&nbsp;&nbsp;&nbsp;disval&nbsp;&nbsp;&nbsp;rslt]</a></div>
+      <div class="Code_full"><a name="1005424">--</a></div>
+      <div class="Code_full"><a name="1005425">"&nbsp;&nbsp; 0 (&nbsp;&nbsp;&nbsp;BC_1,&nbsp;&nbsp;&nbsp;&nbsp;*,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;control,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0),&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&amp;</a></div>
+      <div class="Code_full"><a name="1005426">"&nbsp;&nbsp; 1 (&nbsp;&nbsp;&nbsp;BC_1,&nbsp;&nbsp;&nbsp;&nbsp;out2,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;output2,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1,&nbsp;&nbsp;Weak1),&nbsp;"&amp;</a></div>
+      <div class="Code_full"><a name="1005427">"&nbsp;&nbsp; 2 (&nbsp;&nbsp;&nbsp;BC_7,&nbsp;&nbsp;&nbsp;&nbsp;BIDIR1,&nbsp;&nbsp;&nbsp;bidir,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0,&nbsp;&nbsp;&nbsp;&nbsp;Z),&nbsp;&nbsp;&nbsp;"&amp;</a></div>
+      <div class="Code_full"><a name="1005428">"&nbsp;&nbsp; 3 (&nbsp;&nbsp;&nbsp;BC_2,&nbsp;&nbsp;&nbsp;&nbsp;*,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;control,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0),&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&amp;</a></div>
+      <div class="Code_full"><a name="1005429">"&nbsp;&nbsp; 4 (&nbsp;&nbsp;&nbsp;BC_1.&nbsp;&nbsp;&nbsp;&nbsp;*,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;control,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0),&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&amp;</a></div>
+      <div class="Code_full"><a name="1005430">"&nbsp;&nbsp; 5 (&nbsp;&nbsp;&nbsp;BC_1,&nbsp;&nbsp;&nbsp;&nbsp;BIDIR3,&nbsp;&nbsp;&nbsp;input,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X),&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&amp;</a></div>
+      <div class="Code_full"><a name="1005431">"&nbsp;&nbsp; 5 (&nbsp;&nbsp;&nbsp;BC_1,&nbsp;&nbsp;&nbsp;&nbsp;BIDIR2,&nbsp;&nbsp;&nbsp;ouptut3,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1,&nbsp;&nbsp;&nbsp;&nbsp;Z),&nbsp;&nbsp;"&amp;</a></div>
+      <div class="Code_full"><a name="1005432">"&nbsp;&nbsp; 6 (&nbsp;&nbsp;&nbsp;BC_1,&nbsp;&nbsp;&nbsp;&nbsp;BIDIR2,&nbsp;&nbsp;&nbsp;input,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X),&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&amp;</a></div>
+      <div class="Code_full"><a name="1005433">"&nbsp;&nbsp; 6 (&nbsp;&nbsp;&nbsp;BC_1,&nbsp;&nbsp;&nbsp;&nbsp;BIDIR3,&nbsp;&nbsp;&nbsp;output3,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0,&nbsp;&nbsp;&nbsp;&nbsp;Z),&nbsp;&nbsp;"&amp;</a></div>
+      <div class="Code_full"><a name="1005434">"&nbsp;&nbsp; 7 (&nbsp;&nbsp;&nbsp;BC_1,&nbsp;&nbsp;&nbsp;&nbsp;*,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;control,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1),&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&amp;</a></div>
+      <div class="Code_full"><a name="1005435">"&nbsp;&nbsp; 8 (&nbsp;&nbsp;&nbsp;BC_1,&nbsp;&nbsp;&nbsp;&nbsp;IN2,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;input,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X),&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&amp;</a></div>
+      <div class="Code_full"><a name="1005436">"&nbsp;&nbsp; 9 (&nbsp;&nbsp;&nbsp;BC_1,&nbsp;&nbsp;&nbsp;&nbsp;IN1,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;input,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X),&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&amp;</a></div>
+      <div class="Code_full"><a name="1005437">"&nbsp;&nbsp; 9 (&nbsp;&nbsp;&nbsp;BC_1,&nbsp;&nbsp;&nbsp;&nbsp;OUT1,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;output3,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0,&nbsp;&nbsp;&nbsp;&nbsp;Z)&nbsp;&nbsp;";</a></div>
+      <div class="Bottom_line_full"><a name="1005438">&nbsp;</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005439">Cells 0, 4, and 7 are control cells located between the system logic and the enable for signals OUT1, BIDIR2, and BIDIR3. Notice that values are assigned to the "safe" subfields for these cells to cause the associated drivers to disable.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005440">Cell 3 is the control for the reversible cell used on the bidirectional signal BIDIR1. Notice its "safe" subfield is given the value that causes BIDIR1 to be an input.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005441">Cell 1 is a 2-state output data cell. Note that it has the three extra fields indicating that it controls its own open-collector, asymmetrical driver. By placing a 1 in cell 1, the driver at OUT2 can be set to the inactive drive state in which it will output the WEAK1 state.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005442">Cell 2 is a reversible cell serving either as an input (if the control cell has turned off the output driver, meaning that cell 3 produces a 0) or as the data source for the driver (if the output is enabled).</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005443">Note that the structures for BIDIR2 AND BIDIR3 allow observation of the driver, thus allowing a simple consistency check.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005444">Cell 5 (and similarly cells 6 and 9) has merged behavior: it serves as the input receiver for BIDIR3, and as the data source for BIDIR2. As a result, the cell has two lines of description in the boundary-scan register definition. The first gives its behavior as an input cell while the second describes its characteristics as an output cell. Note that cell BC_1 used in this capacity must support both INPUT and OUTPUT3 functions. This is reflected in the definition of BC_1 where both functions exist for all instructions.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1005447">The example in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_02.46.html#1005155', '');" title="Merged Cells">Figure&nbsp;2-7</a></span> is extreme and includes several unusual cases. Most component implementations are quite simple and routine.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

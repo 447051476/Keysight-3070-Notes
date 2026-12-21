@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("table","5-8");
+x.t("description","pneumatic");
+x.t("parts","list");
+x.t("facility","panel");
+x.t("0960-3198","discrete");
+x.t("list","facility");
+x.t("0960-3200","discrete");
+x.t("valve","base");
+x.t("part","number");
+x.t("discrete","valve");
+x.t("base","installation");
+x.t("number","description");
+x.t("maintenance","parts");
+x.t("5-8","part");
+x.t("pneumatic","0960-3198");
+x.t("panel","table");
+x.t("panel","facility");
+x.t("panel","service");
+x.t("service","maintenance");
+x.t("installation","2-pos-double-solenoid");
+x.t("2-pos-double-solenoid","0960-3200");
+}

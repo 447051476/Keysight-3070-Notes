@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("describes","additional");
+x.t("multiple-board","tests");
+x.t("formats","structure");
+x.t("multiple","board");
+x.t("file","structure");
+x.t("test","methods");
+x.t("tests","multiple");
+x.t("methods","multiple-board");
+x.t("methods","data");
+x.t("methods","structure");
+x.t("syntax","multiple-board");
+x.t("syntax","optional");
+x.t("chapter","describes");
+x.t("board","versions");
+x.t("additional","file");
+x.t("optional","test");
+x.t("data","formats");
+x.t("structure","syntax");
+x.t("versions","chapter");
+}

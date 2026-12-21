@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("hardware","reference");
+x.t("mux","system");
+x.t("uses","relay");
+x.t("pin","card");
+x.t("pin","cards");
+x.t("relay","drivers");
+x.t("relay","driver");
+x.t("card","mux");
+x.t("card","uses");
+x.t("card","relay");
+x.t("drivers","hybridplus");
+x.t("reference","pin");
+x.t("analogplus","pin");
+x.t("analogplus","card");
+x.t("hybridplus","card");
+x.t("cards","analogplus");
+x.t("system","relay");
+x.t("driver","hardware");
+x.t("driver","relay");
+x.t("driver","analogplus");
+}

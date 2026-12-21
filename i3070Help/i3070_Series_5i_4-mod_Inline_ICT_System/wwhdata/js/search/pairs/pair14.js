@@ -1,0 +1,19 @@
+function FileData_Pairs(x)
+{
+x.t("conveyor","rails");
+x.t("block","additional");
+x.t("fixturing","guidelines");
+x.t("guidelines","fixturing");
+x.t("guidelines","board");
+x.t("placement","fixture");
+x.t("fixture","specifications");
+x.t("fixture","(optional)");
+x.t("specifications","block");
+x.t("signals","board");
+x.t("control","signals");
+x.t("(optional)","conveyor");
+x.t("board","placement");
+x.t("board","stopper");
+x.t("additional","control");
+x.t("stopper","fixture");
+}

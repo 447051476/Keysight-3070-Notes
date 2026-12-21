@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>uciRegisterFunction</title>
+    <link rel="StyleSheet" href="css/UCIserver_C++.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "UCIserver_C++.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Section_InstrControl.html#">Instrument Control</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="UCIserver_C++.01.html#">A UCI Instrument Server Using C/C++</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="UCIserver_C++.12.html#">UCI Library Syntax Reference</a> &gt; uciRegisterFunction</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1001251">uciRegisterFunction</a></div>
+      <div class="Head_4"><a name="1001252">Title: REGISTER A FUNCTION WITH THE UCI SERVER</a></div>
+      <div class="Body"><a name="1001253">The </a><span class="Code">uciRegisterFunction( )</span> function adds a user-defined function to the list of functions that is available for calling from BT-Basic. Every user-defined function that is to be registered takes a single parameter of type UCIPARMHANDLE and returns <span class="Code">void</span>. Within the user function, parameter data is accessed using special <span class="k_regular">uci</span> functions for that purpose (e.g., <span class="Code">uciGetReal64</span>).</div>
+      <div class="Body"><a name="1001254">The C name of the user function and the name by which it is registered do not necessarily have to be the same.</a></div>
+      <div class="Head_4"><a name="1001255">Syntax</a></div>
+      <div class="Code"><a name="1001256">&nbsp;&nbsp;UCIRESULT uciRegisterFunction(UCISERVERHANDLE hServer, const char * funcName, (UCIFUNCPTR funcPointer);</a></div>
+      <div class="Head_4"><a name="1006605">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 389.50919999999996pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top; width: 83.51496pt">
+            <div class="Table_-_row"><a name="1006591">hServer</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top; width: 305.99424pt">
+            <div class="Table_-_row"><a name="1006593">The UCI server handle that was received from uciCreateServer.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1006595">funcName</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1006597">A string containing the name by which this user function is referred to in the </a><span class="Code">rcall</span> statement:</div>
+            <div class="Table_-_bullet_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_bullet_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_bullet_inner"><a name="1006598">the name does not necessarily have to be the same as the C name (</a><span class="Code">funcPointer</span>) of the user function;</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Table_-_bullet_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_bullet_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_bullet_inner"><a name="1006599">the name is case-insensitive, so that </a><span class="Code">InitFunc</span> and <span class="Code">initfunc</span> are the same;</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Table_-_bullet_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_bullet_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_bullet_inner"><a name="1006600">the name can have a maximum of 32 characters.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1006602">funcPointer</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1006604">The C/C++ name of the user function that is executed in response to the </a><span class="Code">rcall</span> that calls <span class="Code">funcName</span>.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1006606">Return values</a></div>
+      <table class="Parameters" style="text-align: left; width: 390.2292pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top; width: 105.8364pt">
+            <div class="Table_-_row"><a name="1006620">UCI_SUCCESS</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top; width: 284.3928pt">
+            <div class="Table_-_row"><a name="1006622">The user function was successfully registered.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1006624">UCI_EBADHANDLE</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1006626">Error — the server handle was not valid.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1006628">UCI_EFUNCEXISTS</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1006630">Error — a function has already been registered using the name found in the </a><span class="Code">funcName</span> parameter.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1006632">UCI_EMEMALLOC</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1006634">Error — the function could not be registered due to a lack of available memory.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1006636">UCI_ENAMELENGTH</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1006638">Error — the name provided in the </a><span class="Code">funcName</span> parameter was too long (i.e., more than 32 characters). Could indicate bad C string.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1006640">UCI_ENULLPARM</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1006642">Error — either the </a><span class="Code">funcName</span> or <span class="Code">funcPointer</span> input is NULL.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="1001324">Example</a></div>
+      <div class="Code"><a name="1001325">(Error handling omitted for clarity)</a></div>
+      <div class="Code"><a name="1001328">&nbsp;&nbsp;#include "&lt;$AgilentICT_ROOT&gt;/standard/uciapi.h"</a></div>
+      <div class="Code"><a name="1001330">&nbsp;</a></div>
+      <div class="Code"><a name="1001331">&nbsp;&nbsp;void SayHelloFunc(UCIPARMHANDLE ph) {</a></div>
+      <div class="Code"><a name="1001332">&nbsp;&nbsp;&nbsp;&nbsp;uciSetCString(ph, 1, "Hello There!");</a></div>
+      <div class="Code"><a name="1001333">&nbsp;&nbsp;}</a></div>
+      <div class="Code"><a name="1001334">&nbsp;</a></div>
+      <div class="Code"><a name="1001335">&nbsp;&nbsp;void SayGoodbyeFunc(UCIPARMHANDLE ph) {</a></div>
+      <div class="Code"><a name="1001336">&nbsp;&nbsp;&nbsp;&nbsp;uciSetCString(ph, 1, "Bye now.");</a></div>
+      <div class="Code"><a name="1001337">&nbsp;&nbsp;}</a></div>
+      <div class="Code"><a name="1001338">&nbsp;</a></div>
+      <div class="Code"><a name="1001339">&nbsp;&nbsp;int main(int argc, char * argv[])</a></div>
+      <div class="Code"><a name="1001340">&nbsp;&nbsp;{</a></div>
+      <div class="Code"><a name="1001341">&nbsp;&nbsp;&nbsp;&nbsp;UCISERVERHANDLE hServer;</a></div>
+      <div class="Code"><a name="1001342">&nbsp;</a></div>
+      <div class="Code"><a name="1001343">&nbsp;&nbsp;&nbsp;&nbsp;uciCreateServer(&amp;hServer, argc, argv);</a></div>
+      <div class="Code"><a name="1001344">&nbsp;&nbsp;&nbsp;/* Make a call here to uciRegisterFunc for each function that </a></div>
+      <div class="Code"><a name="1001345">&nbsp;&nbsp;&nbsp;&nbsp;* you want to make accessible through BT-Basic "rcall" </a></div>
+      <div class="Code"><a name="1001346">&nbsp;&nbsp;&nbsp;&nbsp;* statements.</a></div>
+      <div class="Code"><a name="1001347">&nbsp;&nbsp;&nbsp;&nbsp;* NOTE: When calling these from BT-Basic, you will use the </a></div>
+      <div class="Code"><a name="1001348">&nbsp;&nbsp;&nbsp;&nbsp;* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;names "HelloFunc" and "GoodbyeFunc".</a></div>
+      <div class="Code"><a name="1001349">&nbsp;&nbsp;&nbsp;&nbsp;*/</a></div>
+      <div class="Code"><a name="1001350">&nbsp;&nbsp;&nbsp;&nbsp;uciRegisterFunction(hServer, "HelloFunc", SayHelloFunc);</a></div>
+      <div class="Code"><a name="1001351">&nbsp;&nbsp;&nbsp;&nbsp;uciRegisterFunction(hServer, "GoodbyeFunc", SayGoodbyeFunc);</a></div>
+      <div class="Code"><a name="1001352">&nbsp;</a></div>
+      <div class="Code"><a name="1001353">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

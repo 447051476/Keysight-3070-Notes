@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Flash ISP Syntax</title>
+    <link rel="StyleSheet" href="css/FlashProg_4ISP.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FlashProg_4ISP.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="FlashProgramming_toc.html#">Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_4ISP.1.html#">Flash ISP Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_4ISP.5.html#">Flash ISP Use Model</a> &gt; Flash ISP Syntax</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1003933">Flash ISP Syntax</a></div>
+      <div class="Body"><a name="1003934">Most of the syntax for Flash ISP is the same as what is used for Flash70 programming. However, there are some differences. The Flash ISP syntax is shown below:</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004413">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4"><a name="1003935">Sample Flash ISP File Input Declarations</a></div>
+      <div class="Code"><a name="1003937">&nbsp;&nbsp;&nbsp;flash assignments</a></div>
+      <div class="Code"><a name="1003938">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file "1Mbits.srec" srecord</a></div>
+      <div class="Code"><a name="1003939">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data Data to groups DataBus</a></div>
+      <div class="Code"><a name="1003940">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;address Address to groups AddressBus</a></div>
+      <div class="Code"><a name="1003941">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eod reuse</a></div>
+      <div class="Code"><a name="1003942">&nbsp;&nbsp;&nbsp;end flash assignments</a></div>
+      <div class="Head_4"><a name="1003943">Sample Flash ISP “Program” Unit in VCL</a></div>
+      <div class="Code"><a name="1003944">unit "program device"</a></div>
+      <div class="Code"><a name="1003945">execute vector1</a></div>
+      <div class="Code"><a name="1003946">&nbsp;</a></div>
+      <div class="Code"><a name="1003947">&nbsp;&nbsp;segment hexadecimal "800"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 800h = 2048 decimal</a></div>
+      <div class="Code"><a name="1003948">&nbsp;&nbsp;&nbsp;&nbsp;repeat [65536 times]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Specifying number of repeats </a></div>
+      <div class="Code"><a name="1003949">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! is optional.</a></div>
+      <div class="Code"><a name="1003950">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute DataWrite drive data Address</a></div>
+      <div class="Code"><a name="1003951">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute DataWrite drive data Data</a></div>
+      <div class="Code"><a name="1003952">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute EndCycle</a></div>
+      <div class="Code"><a name="1003953">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;homingloop hexadecimal "FFFF" times</a></div>
+      <div class="Code"><a name="1003954">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute STS_Done exit if pass</a></div>
+      <div class="Code"><a name="1003955">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end homingloop</a></div>
+      <div class="Code"><a name="1003956">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Address</a></div>
+      <div class="Code"><a name="1003957">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Data</a></div>
+      <div class="Code"><a name="1003958">&nbsp;&nbsp;&nbsp;&nbsp;end repeat</a></div>
+      <div class="Code"><a name="1003959">&nbsp;&nbsp;end segment</a></div>
+      <div class="Code"><a name="1003960">end unit</a></div>
+      <div class="Head_4"><a name="1004189">Flash Assignments Block Syntax Definitions</a></div>
+      <div class="Code"><a name="1004191">flash assignments</a></div>
+      <div class="Code"><a name="1004192">&nbsp;&nbsp;file &lt;path_name&gt; &lt;record_type&gt; </a></div>
+      <div class="Code"><a name="1004193">&nbsp;&nbsp;data &lt;alias_data_name&gt; to groups &lt;dynamic_data_bus&gt;</a></div>
+      <div class="Code"><a name="1004194">&nbsp;&nbsp;address &lt;alias_address_name&gt; to groups &lt;dynamic_address_bus&gt; [step &lt;value&gt;]</a></div>
+      <div class="Code"><a name="1004195">end flash assignments</a></div>
+      <div class="Head_4"><a name="1005257">Sample Flash ISP Program</a></div>
+      <div class="Code"><a name="1005258">!~~~~~~~~~~ Define the type of flash and vector cycle rate ~~~~~~~~~~~</a></div>
+      <div class="Code"><a name="1004199">&nbsp;</a></div>
+      <div class="Code"><a name="1004200">flash isp&nbsp;&nbsp;&nbsp;! Flash ISP type of test. This turns on the new flash technique.</a></div>
+      <div class="Code"><a name="1004201">&nbsp;</a></div>
+      <div class="Code"><a name="1004202">enable loop counter</a></div>
+      <div class="Code"><a name="1004203">generate static test</a></div>
+      <div class="Code"><a name="1004204">default device "flash1"</a></div>
+      <div class="Code"><a name="1004205">&nbsp;0</a></div>
+      <div class="Code"><a name="1004206">vector cycle 160n</a></div>
+      <div class="Code"><a name="1004207">receive delay 100n</a></div>
+      <div class="Code"><a name="1004208">&nbsp;</a></div>
+      <div class="Code"><a name="1004209">!~~~~~~~~~~~~~~~~~~~~~~~ Data Pin Assignments ~~~~~~~~~~~~~~~~~~~~~~~~</a></div>
+      <div class="Code"><a name="1004210">&nbsp;</a></div>
+      <div class="Code"><a name="1004211">assign&nbsp;&nbsp; VCC&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins&nbsp;&nbsp; *</a></div>
+      <div class="Code"><a name="1004212">assign&nbsp;&nbsp; GND&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins&nbsp;&nbsp; *</a></div>
+      <div class="Code"><a name="1004213">&nbsp;</a></div>
+      <div class="Code"><a name="1004214">assign AddressBus to pins&nbsp;&nbsp; 73, 72, 71, 70, 69, 68, 67, 66</a></div>
+      <div class="Code"><a name="1004215">assign AddressBus to pins&nbsp;&nbsp; 65, 64, 63, 62, 61, 60, 59, 58</a></div>
+      <div class="Code"><a name="1004216">assign AddressBus to pins&nbsp;&nbsp; 57, 56, 55, 54, 53, 52, 51, 50</a></div>
+      <div class="Code"><a name="1004217">&nbsp;</a></div>
+      <div class="Code"><a name="1004218">assign&nbsp;&nbsp;DataBus&nbsp;&nbsp;&nbsp;&nbsp;to pins&nbsp;&nbsp;25, 24, 23, 22, 21, 20, 19, 18</a></div>
+      <div class="Code"><a name="1004219">assign&nbsp;&nbsp;DataBus&nbsp;&nbsp;&nbsp;&nbsp;to pins&nbsp;&nbsp;17, 16, 15, 14, 13, 12, 11, 10</a></div>
+      <div class="Code"><a name="1004220">&nbsp;</a></div>
+      <div class="Code"><a name="1004221">assign&nbsp;&nbsp;CEBar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins 90, 91</a></div>
+      <div class="Code"><a name="1004222">assign&nbsp;&nbsp;OEBar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins 92</a></div>
+      <div class="Code"><a name="1004223">assign&nbsp;&nbsp;WEBar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins 93</a></div>
+      <div class="Code"><a name="1004224">assign&nbsp;&nbsp;WPBar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins 94</a></div>
+      <div class="Code"><a name="1004225">assign&nbsp;&nbsp;RPBar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins 95</a></div>
+      <div class="Code"><a name="1004226">assign&nbsp;&nbsp;ByteBar&nbsp;&nbsp;&nbsp;&nbsp;to pins 96</a></div>
+      <div class="Code"><a name="1004227">assign&nbsp;&nbsp;STS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins 97</a></div>
+      <div class="Code"><a name="1004228">assign&nbsp;&nbsp;RD_BY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins 97</a></div>
+      <div class="Code"><a name="1004229">&nbsp;</a></div>
+      <div class="Code"><a name="1004230">family&nbsp;&nbsp; TTL</a></div>
+      <div class="Code"><a name="1004231">&nbsp;</a></div>
+      <div class="Code"><a name="1004232">power&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; VCC, GND</a></div>
+      <div class="Code"><a name="1004233">&nbsp;</a></div>
+      <div class="Code"><a name="1004234">bidirectional&nbsp;&nbsp; DataBus</a></div>
+      <div class="Code"><a name="1004235">inputs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AddressBus, CEBar, WEBar, ByteBar, WPBar, RPBar, OEBar</a></div>
+      <div class="Code"><a name="1004236">outputs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; STS</a></div>
+      <div class="Code"><a name="1004237">&nbsp;</a></div>
+      <div class="Code"><a name="1004266">!~~~~~~~~~~~~~~~~~~~~~~~~~ Flash dynamic buses ~~~~~~~~~~~~~~~~~~~~~~~</a></div>
+      <div class="Code"><a name="1004267">&nbsp;</a></div>
+      <div class="Code"><a name="1004268">dynamic DataBus, AddressBus</a></div>
+      <div class="Code"><a name="1004269">&nbsp;</a></div>
+      <div class="Code"><a name="1004270">!~~~~~~~~~~~~~~~~~~ Receiver loads (pull up / pull down) ~~~~~~~~~~~~~</a></div>
+      <div class="Code"><a name="1004271">&nbsp;</a></div>
+      <div class="Code"><a name="1004272">set load on groups STS to pull up</a></div>
+      <div class="Code"><a name="1005264">&nbsp;</a></div>
+      <div class="Code"><a name="1005265">!~~~~~~~~~~~~~~~~~~~~~~~~~~~~ Disable States ~~~~~~~~~~~~~~~~~~~~~~~~~</a></div>
+      <div class="Code"><a name="1004275">&nbsp;</a></div>
+      <div class="Code"><a name="1004276">disable DataBus with OEBar to "1"</a></div>
+      <div class="Code"><a name="1004277">disable DataBus with CEBar to "11"</a></div>
+      <div class="Code"><a name="1004278">&nbsp;</a></div>
+      <div class="Code"><a name="1004279">!~~~~~~~~~~~~~~~~~~~~~~~~ Vector Definitions ~~~~~~~~~~~~~~~~~~~~~~~~~</a></div>
+      <div class="Code"><a name="1004280">&nbsp;</a></div>
+      <div class="Code"><a name="1004281">vector Initialize</a></div>
+      <div class="Code"><a name="1004282">&nbsp;&nbsp; drive DataBus</a></div>
+      <div class="Code"><a name="1004283">&nbsp;&nbsp; set&nbsp;&nbsp; CEBar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "00"</a></div>
+      <div class="Code"><a name="1004284">&nbsp;&nbsp; set&nbsp;&nbsp; OEBar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "1"</a></div>
+      <div class="Code"><a name="1004285">&nbsp;&nbsp; set&nbsp;&nbsp; WEBar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "1"</a></div>
+      <div class="Code"><a name="1004286">&nbsp;&nbsp; set&nbsp;&nbsp; WPBar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "1"</a></div>
+      <div class="Code"><a name="1004287">&nbsp;&nbsp; set&nbsp;&nbsp; RPBar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "x"</a></div>
+      <div class="Code"><a name="1004288">&nbsp;&nbsp; set&nbsp;&nbsp; ByteBar&nbsp;&nbsp;&nbsp;&nbsp;to "x"</a></div>
+      <div class="Code"><a name="1004289">&nbsp;&nbsp; set&nbsp;&nbsp; AddressBus to "0000 0000 0000 0000 0000 0000"</a></div>
+      <div class="Code"><a name="1004290">&nbsp;&nbsp; set&nbsp;&nbsp; DataBus&nbsp;&nbsp;&nbsp;&nbsp;to "0000 0000 0000 0000"</a></div>
+      <div class="Code"><a name="1004291">end vector</a></div>
+      <div class="Code"><a name="1004292">&nbsp;</a></div>
+      <div class="Code"><a name="1004293">vector KeepState</a></div>
+      <div class="Code"><a name="1004294">&nbsp;&nbsp; drive DataBus</a></div>
+      <div class="Code"><a name="1004295">&nbsp;&nbsp; set&nbsp;&nbsp; CEBar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "kk"</a></div>
+      <div class="Code"><a name="1004296">&nbsp;&nbsp; set&nbsp;&nbsp; OEBar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "k"</a></div>
+      <div class="Code"><a name="1004297">&nbsp;&nbsp; set&nbsp;&nbsp; WEBar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "k"</a></div>
+      <div class="Code"><a name="1004298">&nbsp;&nbsp; set&nbsp;&nbsp; WPBar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "k"</a></div>
+      <div class="Code"><a name="1004299">&nbsp;&nbsp; set&nbsp;&nbsp; RPBar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "x"</a></div>
+      <div class="Code"><a name="1004300">&nbsp;&nbsp; set&nbsp;&nbsp; ByteBar&nbsp;&nbsp;&nbsp;&nbsp;to "x"</a></div>
+      <div class="Code"><a name="1004301">&nbsp;&nbsp; set&nbsp;&nbsp; AddressBus to "kkkk kkkk kkkk kkkk kkkk kkkk"</a></div>
+      <div class="Code"><a name="1004302">&nbsp;&nbsp; set&nbsp;&nbsp; DataBus&nbsp;&nbsp;&nbsp;&nbsp;to "kkkk kkkk kkkk kkkk"</a></div>
+      <div class="Code"><a name="1004303">end vector</a></div>
+      <div class="Code"><a name="1004304">&nbsp;</a></div>
+      <div class="Code"><a name="1004305">.</a></div>
+      <div class="Code"><a name="1004306">.</a></div>
+      <div class="Code"><a name="1004307">.</a></div>
+      <div class="Code"><a name="1004308">&nbsp;</a></div>
+      <div class="Code"><a name="1004309">vector&nbsp;&nbsp;DataWrite</a></div>
+      <div class="Code"><a name="1004310">&nbsp;&nbsp; initialize&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; to KeepState</a></div>
+      <div class="Code"><a name="1004311">&nbsp;&nbsp; drive DataBus</a></div>
+      <div class="Code"><a name="1004312">&nbsp;&nbsp; set&nbsp;&nbsp; WEBar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "0"</a></div>
+      <div class="Code"><a name="1004313">&nbsp;&nbsp; set&nbsp;&nbsp; DataBus&nbsp;&nbsp;&nbsp;&nbsp;to "0000 0000 0000 0000"</a></div>
+      <div class="Code"><a name="1004509">end vector</a></div>
+      <div class="Code"><a name="1004510">&nbsp;</a></div>
+      <div class="Code"><a name="1004511">!~~~~~~~~~~~~~~~~~~~~ File Input Declarations ~~~~~~~~~~~~~~~~~~~~~~~~</a></div>
+      <div class="Code"><a name="1004351">&nbsp;</a></div>
+      <div class="Code"><a name="1004352">flash assignments&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Start of the Flash ISP block </a></div>
+      <div class="Code"><a name="1004353">&nbsp;&nbsp;&nbsp;file "path/name" srecord&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Select image file and data image format</a></div>
+      <div class="Code"><a name="1004354">&nbsp;&nbsp;&nbsp;data Data to groups DataBus&nbsp;&nbsp;&nbsp;&nbsp;! Assignment of the data bus</a></div>
+      <div class="Code"><a name="1004355">&nbsp;&nbsp;&nbsp;address Address to groups AddressBus step 1</a></div>
+      <div class="Code"><a name="1004524">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Address bus assignment and step</a></div>
+      <div class="Code"><a name="1004356">&nbsp;&nbsp;&nbsp;eod unused&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! End-of-Data statement</a></div>
+      <div class="Code"><a name="1004357">end flash assignments&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! End of the Flash Assignments block</a></div>
+      <div class="Code"><a name="1004358">&nbsp;</a></div>
+      <div class="Code"><a name="1004359">unit&nbsp;&nbsp;"Program Main Block"</a></div>
+      <div class="Code"><a name="1004360">&nbsp;&nbsp;&nbsp;execute&nbsp;&nbsp;Initialize</a></div>
+      <div class="Code"><a name="1004361">&nbsp;&nbsp;&nbsp;execute&nbsp;&nbsp;ClearSTSCmd</a></div>
+      <div class="Code"><a name="1004362">&nbsp;&nbsp;&nbsp;execute&nbsp;&nbsp;EndCycle</a></div>
+      <div class="Code"><a name="1004363">&nbsp;&nbsp;&nbsp;execute&nbsp;&nbsp;StatusReadCmd</a></div>
+      <div class="Code"><a name="1004364">&nbsp;&nbsp;&nbsp;execute&nbsp;&nbsp;EndCycle</a></div>
+      <div class="Code"><a name="1004365">&nbsp;&nbsp;&nbsp;execute&nbsp;&nbsp;OETrue</a></div>
+      <div class="Code"><a name="1004366">&nbsp;&nbsp;&nbsp;execute&nbsp;&nbsp;XSRReady</a></div>
+      <div class="Code"><a name="1004367">&nbsp;&nbsp;&nbsp;execute&nbsp;&nbsp;EndCycle</a></div>
+      <div class="Code"><a name="1004368">&nbsp;</a></div>
+      <div class="Code"><a name="1004369">&nbsp;&nbsp;&nbsp;segment&nbsp;&nbsp;2048</a></div>
+      <div class="Code"><a name="1004370">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;repeat&nbsp;&nbsp;65536 times</a></div>
+      <div class="Code"><a name="1004371">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute&nbsp;&nbsp;SetupProgramCmd</a></div>
+      <div class="Code"><a name="1004372">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute&nbsp;&nbsp;EndCycle</a></div>
+      <div class="Code"><a name="1004373">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute&nbsp;&nbsp;DataWrite </a></div>
+      <div class="Code"><a name="1004374">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;drive data Address </a></div>
+      <div class="Code"><a name="1004375">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute DataWrite</a></div>
+      <div class="Code"><a name="1004376">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;drive data Data</a></div>
+      <div class="Code"><a name="1004377">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute&nbsp;&nbsp;EndCycle</a></div>
+      <div class="Code"><a name="1004378">&nbsp;</a></div>
+      <div class="Code"><a name="1004379">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute&nbsp;&nbsp;TriState</a></div>
+      <div class="Code"><a name="1004380">&nbsp;</a></div>
+      <div class="Code"><a name="1004381">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;homingloop hexadecimal "FFFF"</a></div>
+      <div class="Code"><a name="1004382">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute STS_Done exit if pass</a></div>
+      <div class="Code"><a name="1004383">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end homingloop</a></div>
+      <div class="Code"><a name="1004384">&nbsp;</a></div>
+      <div class="Code"><a name="1004385">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute&nbsp;&nbsp;EndCycle</a></div>
+      <div class="Code"><a name="1004386">&nbsp;</a></div>
+      <div class="Code"><a name="1004387">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Address&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!Increments address to point to.</a></div>
+      <div class="Code"><a name="1004388">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Data&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!Increments data value to be written.</a></div>
+      <div class="Code"><a name="1004389">&nbsp;</a></div>
+      <div class="Code"><a name="1004390">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end repeat</a></div>
+      <div class="Code"><a name="1004391">&nbsp;&nbsp;&nbsp;end segment</a></div>
+      <div class="Code"><a name="1004392">end unit</a></div>
+      <div class="Bottom_line"><a name="1003961">&nbsp;</a></div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1004116"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1004118">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1004120">Unless you specify an address with the </a><span class="Code">eod user </span>statement, a Flash ISP program runs through the <span class="Code">eod</span> statements in a particular order until it reaches a statement that "works". This may or may not be the statement you specified. The order is as follows: <span class="Code">eod reuse, eod unused, eod last.</span></div>
+          </td>
+        </tr>
+      </table>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

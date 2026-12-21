@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("describes","maintenance");
+x.t("pin","maintenance");
+x.t("ultra","series");
+x.t("guide","describes");
+x.t("test","system");
+x.t("i317x","i327x");
+x.t("maintenance","processes");
+x.t("maintenance","replacement");
+x.t("maintenance","mint");
+x.t("processes","i3070");
+x.t("i327x","ultra");
+x.t("i3070","series");
+x.t("in-circuit","test");
+x.t("replacement","maintenance");
+x.t("replacement","i327x");
+x.t("replacement","system");
+x.t("mint","pin");
+x.t("system","maintenance");
+x.t("system","i307x");
+x.t("series","guide");
+x.t("series","in-circuit");
+x.t("i307x","i317x");
+}

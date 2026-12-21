@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>What is a Timing Set?</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.14.html#">Timing Sets (Mux Systems)</a> &gt; What is a Timing Set?</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1004091">What is a Timing Set?</a></div>
+      <div class="Body"><a name="1004097">Timing sets are placed in the Timing section of the VCL test. They control the timing of the formatted driver and receiver signals, and of the vectors applied to the board under test.</a></div>
+      <div class="Body"><a name="1004098">A timing set controls one or more of the formatted drivers and receivers, and the formatted bidirectional pins. The sequence of states defined by a timing set is applied to the board under test each time that timing set is executed. During test execution, whenever a timing set is used, all of the sequences of states defined in that timing set will occur. </a></div>
+      <div class="Body"><a name="1004099">Timing sets also control the drive and receive times for the vectors applied to the board. Each vector in the test must be associated with a specific timing set by the </a><span class="Code">use timing set</span> statement.</div>
+      <div class="Body"><a name="1004100">There can be any number of timing sets in one VCL test and they can be of differing lengths. In tests which use timing sets, there must be a default timing set (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.23.html#', '');" title="Default Timing Set">Default Timing Set</a></span>). A timing set is executed only when a vector block which references it is executed. Any number of vector blocks can reference the same timing set.</div>
+      <div class="Body"><a name="1004104">Timing sets can be defined to execute either a single vector or more than one vector. This part of the description of timing sets deals with sets which execute just single vectors; for information on using more than one vector, refer to </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.28.html#', '');" title="Timing Sets and Subvectors">Timing Sets and Subvectors</a></span>.</div>
+      <div class="Body"><a name="1004110">An example of a simple timing set called </a><span class="Code">Input_Data</span> is shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.15.html#1004122', '');" title="What is a Timing Set?">Example&nbsp;3-2</a></span>. It controls a formatted input group called <span class="Code">Write_Read_bar</span>. The example also includes the vector definition and execution statements which relate to this timing set. <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.15.html#1004147', '');" title="What is a Timing Set?">Figure&nbsp;3-7</a></span> shows the timing relationships between the timing set and its vector.</div>
+      <div class="Body"><a name="1004117">Basically, there are three tasks associated with defining timing sets; this section deals with those tasks.</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1004118">declaring which board nodes are to be connected to formatted pins </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1004119">writing the timing sets </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1004120">associating specific timing sets with specific vectors </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004122">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004123">&nbsp;&nbsp;! in the Timing section . . .</a></div>
+      <div class="Code"><a name="1004124">&nbsp;&nbsp;events every 120n pll 60n period edge rising</a></div>
+      <div class="Code"><a name="1004125">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! establishes the referenceclock and the time between events</a></div>
+      <div class="Code"><a name="1004126">&nbsp;&nbsp;timing set Input_Data is 10 events&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! the timing set is 1200 ns long</a></div>
+      <div class="Code"><a name="1004127">&nbsp;&nbsp;&nbsp;&nbsp;at event 0 set Write_Read_bar to "1"</a></div>
+      <div class="Code"><a name="1004128">&nbsp;&nbsp;&nbsp;&nbsp;at event 6 set Write_Read_bar to "0"</a></div>
+      <div class="Code"><a name="1004129">&nbsp;&nbsp;&nbsp;&nbsp;drive vector at event 2</a></div>
+      <div class="Code"><a name="1004130">&nbsp;&nbsp;&nbsp;&nbsp;receive vector at event 8</a></div>
+      <div class="Code"><a name="1004131">&nbsp;&nbsp;end timing set</a></div>
+      <div class="Code"><a name="1004132">&nbsp;&nbsp;! in the Vector Definition section . . .</a></div>
+      <div class="Code"><a name="1004133">&nbsp;&nbsp;vector Write_Read_Data</a></div>
+      <div class="Code"><a name="1004134">&nbsp;&nbsp;&nbsp;&nbsp;use timing set Input_Data&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! associates the vector with a specific</a></div>
+      <div class="Code"><a name="1004135">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! timing set</a></div>
+      <div class="Code"><a name="1004136">&nbsp;&nbsp;&nbsp;&nbsp;set Inp_1 to "1"</a></div>
+      <div class="Code"><a name="1004137">&nbsp;&nbsp;&nbsp;&nbsp;set Clear to "0"</a></div>
+      <div class="Code"><a name="1004138">&nbsp;&nbsp;&nbsp;&nbsp;set Data_Bus to "1101"</a></div>
+      <div class="Code"><a name="1004139">&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1004140">&nbsp;&nbsp;end vector</a></div>
+      <div class="Code"><a name="1004141">&nbsp;&nbsp;! in the Vector Execution section . . .</a></div>
+      <div class="Code"><a name="1004142">&nbsp;&nbsp;execute Write_Read_Data&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! executes the timing set, which in turn</a></div>
+      <div class="Code"><a name="1004143">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! executes the vector</a></div>
+      <div class="Bottom_line"><a name="1004144">&nbsp;</a></div>
+      <div class="Body"><a name="1004145">When the </a><span class="Code">execute Write_Read_Data</span> statement is encountered, instead of executing the vector immediately, it executes the timing set <span class="Code">Input_Data</span>, which is specified in the vector's <span class="Code">use timing set</span> statement. The timing set asserts the write line to a device at event 0 (the beginning of the timing set) and strobes the vector drivers to input the data two event‑spaces later. At event 6, the timing set asserts the read, which also prevents the data in the device from changing, and then strobes the vector receivers to read the data from the device at event 8. The next timing set starts (event 0) exactly one event space after event 9 of this timing set.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 3-7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1004147">Timing set controls formatted pins and vectors</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1004205"><img class="Default" src="images/DigitalTesting_03.15.1.png" width="519" height="192" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

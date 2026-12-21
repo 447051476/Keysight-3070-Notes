@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("ict","system");
+x.t("ultra","series");
+x.t("overview","overview");
+x.t("overview","controller");
+x.t("overview","maintenance");
+x.t("controller","dut");
+x.t("pdu","rear");
+x.t("supplies","located");
+x.t("beneath","testhead");
+x.t("dut","power");
+x.t("front","system");
+x.t("testhead","front");
+x.t("maintenance","replacement");
+x.t("located","beneath");
+x.t("i327x","ultra");
+x.t("power","supplies");
+x.t("3-1","i327x");
+x.t("figure","3-1");
+x.t("replacement","i327x");
+x.t("replacement","replacement");
+x.t("system","pdu");
+x.t("series","ict");
+x.t("series","overview");
+x.t("rear","figure");
+}

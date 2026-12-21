@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Performing a Parallel Test</title>
+    <link rel="StyleSheet" href="css/FlashProg_9series_parallel.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FlashProg_9series_parallel.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="FlashProgramming_toc.html#">Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_9series_parallel.1.html#">Series and Parallel Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_9series_parallel.3.html#">Parallel Topology Cluster Test Programming Model</a> &gt; Performing a Parallel Test</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1004915">Performing a Parallel Test</a></div>
+      <div class="Body"><a name="1004916">Create a new PDL that includes all the uniquely-noded pins of the flash devices. </a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1004917">Create appropriate setup tests.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1004918">Use definition sections as described below for the PDL. </a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004919">In the board file, add a new device that has enough pins to contain all the independently noded pins.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1004920">For example, in u8_u11, this is easy to do by copying parts of one device into the new device. </a></div>
+      <div class="Body_indented"><a name="1004923">(UnMux systems: Add the device by selecting </a><span class="k_regular">Data Input</span> &gt; <span class="k_regular">Pin Library Devices</span> in the Developer Interface.)</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004930">Save the board and run the i3070 In-Circuit Test Software to generate the flash device tests.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1004934">(Mux systems: In Board Consultant, save the board with the </a><span class="k_regular">Board File List Format</span> set to <span class="k_regular">Device</span> in the Global Options Form.)</div>
+      <div class="Body_indented"><a name="1004936">This creates a board file with device references only, so you can easily copy parts of the four existing devices to the new devices, u8_u11. With these additions, you can proceed with board development. You can make changes to the test while the fixture is being built. </a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004937">Modify the test definition section:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1004938">Add the required data buses for the additional devices. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1004939">Add any control lines that are not on common nodes on the board. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">c	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1004940">Assign </a><span class="Code">dynamic</span> to any new data buses.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">d	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1004941">If you will be using different data files for each device, the data bus and data block will need to be assigned independently. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="1004942">If you have a single data file containing (in this case) 64 bits of data to be distributed to the devices, you’ll use a single data bus assignment and data block. Careful analysis of the data structure is required to make this determination. The benefit of this is that FF stripping can still be applied to achieve maximum speed. </a></div>
+      <div class="Body_indented2"><a name="1004943">Each case cannot be described here, so this is an exercise for an experienced user. See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_9series_parallel.4.html#1004951', '');" title="Performing a Parallel Test">Example&nbsp;9-5</a></span> and <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_9series_parallel.4.html#1004961', '');" title="Performing a Parallel Test">Example&nbsp;9-6</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 9-5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004951">Add new data blocks to reference separate files for each device</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004952">data Data_u8&nbsp;&nbsp;&nbsp;&nbsp; to groups&nbsp;&nbsp; Data_bus_u8 </a></div>
+      <div class="Code"><a name="1004953">&nbsp;&nbsp;&nbsp;file&nbsp;&nbsp;"2Mx8.data" 1048576 s record data</a></div>
+      <div class="Code"><a name="1004954">end data</a></div>
+      <div class="Code"><a name="1004955">&nbsp;</a></div>
+      <div class="Code"><a name="1004956">data Address to groups&nbsp;&nbsp; Address_bus</a></div>
+      <div class="Code"><a name="1004957">&nbsp;&nbsp;&nbsp;file&nbsp;&nbsp;"2Mx8.data" 1048576 s record address</a></div>
+      <div class="Code"><a name="1004958">end data</a></div>
+      <div class="Bottom_line"><a name="1004959">&nbsp;</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 9-6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004961">Add new data blocks for each new bus</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004962">data Data_u9 to groups&nbsp;&nbsp; Data_bus_u9</a></div>
+      <div class="Code"><a name="1004963">&nbsp;&nbsp;&nbsp;file&nbsp;&nbsp;"2Mx8.data_u9" 1048576 s record data </a></div>
+      <div class="Code"><a name="1004964">end data</a></div>
+      <div class="Code"><a name="1004965">&nbsp;</a></div>
+      <div class="Code"><a name="1004966">data Data_u10 to groups&nbsp;&nbsp; Data_bus_u10</a></div>
+      <div class="Code"><a name="1004967">&nbsp;&nbsp;file&nbsp;&nbsp;"2Mx8.data_u10" 1048576 s record data </a></div>
+      <div class="Code"><a name="1004968">end data</a></div>
+      <div class="Code"><a name="1004969">&nbsp;</a></div>
+      <div class="Code"><a name="1004970">data Data_u11 to groups&nbsp;&nbsp; Data_bus_u11</a></div>
+      <div class="Code"><a name="1004971">&nbsp;&nbsp;file&nbsp;&nbsp;"2Mx8.data_u11" 1048576 s record data </a></div>
+      <div class="Code"><a name="1004972">end data</a></div>
+      <div class="Bottom_line"><a name="1004973">&nbsp;</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004974">Modify the vector section.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1004975">Modify each vector by adding the additional data bus with matching data content to the original vector. Be sure to include the assertion of the control lines. </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_9series_parallel.4.html#1004983', '');" title="Performing a Parallel Test">Example&nbsp;9-7</a></span> shows the coding of the original vector; <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_9series_parallel.4.html#1004992', '');" title="Performing a Parallel Test">Example&nbsp;9-8</a></span> shows how the vector should be coded. Make sure to use the 8-bit command bus in the command vectors.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 9-7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004983">Original vector</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004984">vector Data_FF</a></div>
+      <div class="Code"><a name="1004985">&nbsp;&nbsp;&nbsp;initialize&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to Keep_Control</a></div>
+      <div class="Code"><a name="1004986">&nbsp;&nbsp;&nbsp;drive Data_bus</a></div>
+      <div class="Code"><a name="1004987">&nbsp;&nbsp;&nbsp;set&nbsp;&nbsp;&nbsp;WE_bar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "0"</a></div>
+      <div class="Code"><a name="1004988">&nbsp;&nbsp;&nbsp;set&nbsp;&nbsp;&nbsp;Data_bus&nbsp;&nbsp;&nbsp;&nbsp;to "FFFF"</a></div>
+      <div class="Code"><a name="1004989">end vector</a></div>
+      <div class="Bottom_line"><a name="1004990">&nbsp;</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 9-8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004992">New vector</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004993">vector Data_FF</a></div>
+      <div class="Code"><a name="1004994">&nbsp;&nbsp;&nbsp;initialize&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to Keep_Control</a></div>
+      <div class="Code"><a name="1004995">&nbsp;&nbsp;&nbsp;drive Data_bus_u8, Data_bus_u9, Data_bus_u10, Data_bus_u11</a></div>
+      <div class="Code"><a name="1004996">&nbsp;&nbsp;&nbsp;set&nbsp;&nbsp;&nbsp;WE_bar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to "0000" !&lt;&lt;&lt; WE_bar is &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!assigned to all WE pins</a></div>
+      <div class="Code"><a name="1004997">&nbsp;&nbsp;&nbsp;set&nbsp;&nbsp;&nbsp;Data_bus_u8&nbsp;&nbsp;&nbsp;&nbsp;to "FFFF"</a></div>
+      <div class="Code"><a name="1004998">&nbsp;&nbsp;&nbsp;set&nbsp;&nbsp;&nbsp;Data_bus_u9&nbsp;&nbsp;&nbsp;&nbsp;to "FFFF"</a></div>
+      <div class="Code"><a name="1004999">&nbsp;&nbsp;&nbsp;set&nbsp;&nbsp;&nbsp;Data_bus_u10&nbsp;&nbsp;&nbsp;to "FFFF"</a></div>
+      <div class="Code"><a name="1005000">&nbsp;&nbsp;&nbsp;set&nbsp;&nbsp;&nbsp;Data_bus_u11&nbsp;&nbsp;&nbsp;to "FFFF"</a></div>
+      <div class="Code"><a name="1005001">end vector</a></div>
+      <div class="Bottom_line"><a name="1005002">&nbsp;</a></div>
+      <div class="Body"><a name="1005003">After correcting the vectors, additions to the executable section should be minimal. Change the dynamic vector to drive all buses. </a></div>
+      <div class="Body"><a name="1005006">The new executable section should look like </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_9series_parallel.4.html#1005016', '');" title="Performing a Parallel Test">Example&nbsp;9-9</a></span>.</div>
+      <div class="Body"><a name="1005008">Hardware waits can be used if there are less than three conditional pins in the cluster, since three hardware trigger resources are available for a single digital test. </a></div>
+      <div class="Body"><a name="1005009">These tests should inhibit data removal to prevent inappropriate address and data linking. Otherwise, any FF values will result in a skipped address location for both parts.</a></div>
+      <div class="Body"><a name="1005012">This general example, </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_9series_parallel.4.html#1005016', '');" title="Performing a Parallel Test">Example&nbsp;9-9</a></span>, should help you to generate this test. If you created the setup tests prior to board development, you will have plenty of time to develop the test because the resources are contained in the fixture file. </div>
+      <div class="Body"><a name="1005014">You can use the standard libraries for production until you’ve validated the new tests. </a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 9-9	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005016">New executable section</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005017">segment 2048</a></div>
+      <div class="Code"><a name="1005018">&nbsp;&nbsp;&nbsp;repeat 1048576 times </a></div>
+      <div class="Code"><a name="1005019">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Setup_Program_Cmd&nbsp;&nbsp;&nbsp;&nbsp;! data = 40 </a></div>
+      <div class="Code"><a name="1005020">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!!each command drives the correct data</a></div>
+      <div class="Code"><a name="1005021">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! to all 4 devices.</a></div>
+      <div class="Code"><a name="1005022">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute End_Cycle</a></div>
+      <div class="Code"><a name="1005023">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute&nbsp;Data_W drive data Address drive data Data_u8 drive data Data_u9 drive data Data_u10 drive data Data_u11 </a></div>
+      <div class="Code"><a name="1005024">&nbsp;</a></div>
+      <div class="Code"><a name="1005025">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute End_Cycle </a></div>
+      <div class="Code"><a name="1005026">&nbsp;</a></div>
+      <div class="Code"><a name="1005027">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait 4u</a></div>
+      <div class="Code"><a name="1005028">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;homingloop&nbsp;&nbsp;60000 times </a></div>
+      <div class="Code"><a name="1005029">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!!The XSR vector has been modified</a></div>
+      <div class="Code"><a name="1005030">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! to look for each device.</a></div>
+      <div class="Code"><a name="1005031">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute XSR_Ready exit if pass</a></div>
+      <div class="Code"><a name="1005032">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Three_state</a></div>
+      <div class="Code"><a name="1005033">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end homingloop</a></div>
+      <div class="Code"><a name="1005034">&nbsp;</a></div>
+      <div class="Code"><a name="1005035">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Address&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! point to next address for any device</a></div>
+      <div class="Code"><a name="1005036">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Data_u8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! point to next data word</a></div>
+      <div class="Code"><a name="1005037">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Data_u9&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! for each data block </a></div>
+      <div class="Code"><a name="1005038">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Data_u10&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! and each device </a></div>
+      <div class="Code"><a name="1005039">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Data_u11</a></div>
+      <div class="Code"><a name="1005040">&nbsp;&nbsp;&nbsp;end repeat</a></div>
+      <div class="Code"><a name="1005041">end segment</a></div>
+      <div class="Bottom_line"><a name="1005042">&nbsp;</a></div>
+      <div class="Body"><a name="1005043">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

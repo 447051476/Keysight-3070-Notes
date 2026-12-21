@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>What is SAFEGUARD?</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_01.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_01.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_01.01.html#">Digital Theory and Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_01.16.html#">Safeguard Protection</a> &gt; What is SAFEGUARD?</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1003926">What is SAFEGUARD?</a></div>
+      <div class="Body"><a name="1003929">The safety protection is an automatic feature of digital testing on the i3070 In-Circuit Test System. It establishes time limits for tests, thus guarding against accidental damage to you PC board, caused by overstressing overdriven devices. The time limit is referred to as a timeout; it automatically stops the test if the time limit is reached. Rather than dictating some arbitrary limit on the time that tests can run, the SAFEGUARD safety analysis routines calculate a separate time for each digital test.</a></div>
+      <div class="Head_4"><a name="1003931">Test Timeout</a></div>
+      <div class="Body"><a name="1003938">To calculate a realistic timeout for each test, the safety routines consider the physical characteristics of each device being overdriven and the topology of the PC board. From this data, they calculate a safe time that the test can run (i.e., without damaging overdriven devices). The safety routines also calculate an estimated normal time that the test is expected to run. The normal time (plus a small margin for error) then becomes the timeout, unless it is longer than the safe time, in which case the test is inhibited from running. When a test is inhibited, you can run it if you first specify </a><span class="Code">safeguard cool</span> or <span class="Code">safeguard none</span>.</div>
+      <table class="Caution" style="text-align: left; width: 467.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1007166"><img class="Default" src="images/02-CAUTION.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1007168">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #fcc207; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 385.19856pt">
+            <div class="Note_text"><a name="1007187">Inhibited tests can be run if you execute </a><span class="Code">safeguard none</span> or <span class="Code">safeguard cool</span>; the latter enforces cooldown delays between tests. However, if you execute either statement, it is your responsibility as the test developer to ensure that the tests do not damage devices on the board.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1003950">There are two timeout timers in the test system: the safeguard timer just described, and a watchdog timer. The safeguard timer starts any time a digital test is run, unless safeguard </a><span class="Code">none</span> or <span class="Code">cool</span> was specified. The watchdog timer is set to approximately one and a half times the safeguard timer. It always starts when a digital test is run, regardless of the safeguard status.</div>
+      <div class="Head_4"><a name="1003951">Cooldown Delays: Normal &amp; Steady State</a></div>
+      <div class="Body"><a name="1003958">In addition to the timeout calculations, the safety analysis routines also calculate a delay time to allow devices affected by a test to cool down before they are again stressed by the next test. The delays are automatically inserted between device tests and are referred to as cooldown delays.</a></div>
+      <div class="Body"><a name="1003959">There are two types of cooldown delays: normal delay and steady state delay. Steady state delay is usually longer than normal delay. It is used if a test is repeated. Otherwise the normal delay is used between tests.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

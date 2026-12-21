@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>execute and drive</title>
+    <link rel="StyleSheet" href="css/FlashProg_6vcl_syntax.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FlashProg_6vcl_syntax.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="FlashProgramming_toc.html#">Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_6vcl_syntax.01.html#">VCL Syntax for Flash On-board Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_6vcl_syntax.05.html#">Placing Flash VCL Statements in a Test</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_6vcl_syntax.13.html#">Flash VCL Statements in the Execution Section</a> &gt; execute and drive</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1003516">execute and drive</a></div>
+      <div class="Body"><a name="1003517">In flash OBP digital tests, the </a><span class="Code">drive</span> statement appears in the Vector Execution section of the test. The drive statement parses addresses and data from the formatted data file. It applies this data to a vector, and this vector drives the data pin states to the device being programming. The <span class="Code">execute</span> statement shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_6vcl_syntax.16.html#1003527', '');" title="execute and drive">Example&nbsp;6-3</a></span> calls the <span class="Code">Data_W</span> vector, parses the address and data records to the variables Address and Data, and then the vector drives the pins belonging to the Data_bus group. In this manner, every pass through the repeat loop programs one word of the file 1Mx8.data onto the flash device.</div>
+      <div class="Body"><a name="1003521">The relationship between the programming statements in the Vector Definition and Vector Execution sections is shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_6vcl_syntax.16.html#1003527', '');" title="execute and drive">Example&nbsp;6-3</a></span>.</div>
+      <div class="Body"><a name="1003525">If the end of the data file is reached before the end of the repeat sequence, additional repeats are completed using the data value FF. It is applied to the address defined in the data file statement. The default is to write to the highest address location. </a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 6-3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003527">Vector declaration and execution</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004278">Declarations:</a></div>
+      <div class="Code"><a name="1004279">&nbsp;</a></div>
+      <div class="Code"><a name="1004280">&nbsp;&nbsp;&nbsp;vector Data_W</a></div>
+      <div class="Code"><a name="1004281">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initialize to Keep_Control</a></div>
+      <div class="Code"><a name="1004282">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;drive Data_bus</a></div>
+      <div class="Code"><a name="1004283">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Address_bus to </a><span class="green">"000000"</span> </div>
+      <div class="Code"><a name="1004284">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set WE_bar to "0"</a></div>
+      <div class="Code"><a name="1004285">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Data_bus to&nbsp;&nbsp;</a><span class="green">"0000"</span> </div>
+      <div class="Code"><a name="1004286">&nbsp;&nbsp;&nbsp;end vector</a></div>
+      <div class="Code"><a name="1004287">&nbsp;</a></div>
+      <div class="Code"><a name="1004288">&nbsp;&nbsp;&nbsp;data </a><span class="green">Data</span> to groups Data_bus</div>
+      <div class="Code"><a name="1004289">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file "1Mx8.data" 1048576 s record data</a></div>
+      <div class="Code"><a name="1004290">&nbsp;&nbsp;&nbsp;end data</a></div>
+      <div class="Code"><a name="1004291">&nbsp;</a></div>
+      <div class="Code"><a name="1004292">&nbsp;&nbsp;&nbsp;data </a><span class="green">Address</span> to groups Address_bus</div>
+      <div class="Code"><a name="1004293">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file "1Mx8.data" 1048576 s record address step 1</a></div>
+      <div class="Code"><a name="1004294">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! step 1 is necessary when you have a 16-bit situation</a></div>
+      <div class="Code"><a name="1004295">&nbsp;&nbsp;&nbsp;end data</a></div>
+      <div class="Code"><a name="1004296">Dynamic Vectors:</a></div>
+      <div class="Code"><a name="1004297">&nbsp;</a></div>
+      <div class="Code"><a name="1004251">&nbsp;&nbsp;&nbsp;execute </a><span class="green">Data_W</span> drive data <span class="green">Address</span> drive data <span class="green">Data</span> </div>
+      <div class="Bottom_line"><a name="1003562">&nbsp;</a></div>
+      <div class="Body"><a name="1003563">Notice that the </a><span class="Code">drive data Address</span> and <span class="Code">drive data Data</span> statements reference the data block definitions for Address_bus and Data_bus. This reference determines which data record in the file should be programmed on this pass through the repeat loop. The <span class="Code">set</span> statements in vector <span class="Code">Data_W</span> is a place holder for the <span class="Code">drive data Data</span> and <span class="Code">drive data Address</span> values.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

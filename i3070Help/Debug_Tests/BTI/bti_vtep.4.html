@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>AutoDebug for VTEP/TestJet</title>
+    <link rel="StyleSheet" href="css/bti_vtep.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "bti_vtep.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BoardTestInsight_toc.html#">Board Test Insight</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="bti_vtep.1.html#">Debugging VTEP/TestJet Tests</a> &gt; AutoDebug for VTEP/TestJet</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1040604">AutoDebug for VTEP/TestJet</a></div>
+      <div class="Body"><a name="1040605">The AutoDebug utility for VTEP/TestJet tests attempts to set limits so that the board will pass reliably in production. During AutoDebug, tests are run, measurements taken and evaluated, new tests written and compiled. Ten readings are taken for each pin during this process. AutoDebug will set limits for each pin and comments out pins which do not meet the acceptance criteria (minimum CPK).</a></div>
+      <div class="Body"><a name="1040606">After the first time AutoDebug is run on a test, the old limits are taken into account when setting new limits. This allows debugging across multiple known good boards and fixtures. If a new limit is calculated outside the old limit, the new limit is used. If the old limit is outside the new limit, the old limit is kept. The old limit represents previous AutoDebug runs on other boards. If the old limit is outside the newly calculated one, it means that there is another board which needs the limit set wider and AutoDebug should not bring it in closer.</a></div>
+      <div class="Body"><a name="1040607">Ideally, AutoDebug should be run on several known good boards with devices from different manufacturers’ lots and across each fixture if more than one is being built. This will take into account the fixture-to-fixture and board-to-board variations. Realistically, you may have only one fixture and board available. In this case, run AutoDebug again on the same board after opening and closing the fixture. This will help simulate any variations due to mechanical inconsistencies in sensor plate alignment in the fixture. After this, AutoDebug can be run again after the board is in production. This may be the only way to cover all fixtures. Boards from a production run will also tend to have new lots of devices loaded.</a></div>
+      <div class="Head_4"><a name="1040609">Run iVTEP</a></div>
+      <div class="Body"><a name="1040610">This option runs AutoDebug on the selected devices. Any pins commented out by AutoDebug are then re-tested using the iVTEP technique.</a></div>
+      <div class="Body"><a name="1040611">It makes a backup of the test, runs the test, evaluates the results to calculate the new thresholds, and applies a CPK analysis. Pins that read below a minimum CPK then have </a><span class="Code">throughput adjustment 2</span> added and thresholds set to 1 and 10. This turns on the iVTEP measurement for those pins. </div>
+      <div class="Body"><a name="1040612">The test is compiled and run a second time and only those pins are analyzed. Those that are less than the minimum CPK are commented, the test is compiled for a final time.</a></div>
+      <table class="Note" style="text-align: left; width: 374.40000000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1040618"><img class="Default" src="images/bti_vtep.4.1.png" width="96" height="29" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1040620">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 291.6pt">
+            <div class="Note_text"><a name="1040622">Do not change the threshold values when using this option.</a></div>
+          </td>
+        </tr>
+      </table>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

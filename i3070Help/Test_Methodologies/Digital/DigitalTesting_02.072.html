@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Hardware Waits</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.041.html#">Vector Execution Section</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.070.html#">Waits and Hardware Triggers</a> &gt; Hardware Waits</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1008360">Hardware Waits</a></div>
+      <div class="Body"><a name="1008361">Statements associated with hardware waits are:</a></div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1008363">wait line</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1008364">wait terminated when</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1008365">set wait line offset</a></span> (Mux systems only)</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1008366">A wait is started by the </a><span class="Code">wait</span> keyword used with a vector execution statement (<span class="Code">execute</span>, <span class="Code">count</span> or <span class="Code">preset counter</span>). When a wait is specified, the vector is not executed (that is, its drivers are not strobed) until the end of the wait.</div>
+      <div class="Body"><a name="1008368">The </a><span class="Code">wait line</span> statement appears in the Declaration section of the test. The statement specifies which group, or groups, of pins (outputs from the board under test) are to act as triggers to terminate the wait. These pins are always assigned to the <span class="Code">event trigger</span> pins on the Module Control Card in the master module in the testhead. Each module has six <span class="Code">event trigger</span> pins, multiplexed 2:1. Because the wait lines for any one VCL test come from the same module, a VCL test can have up to three nodes connected to wait lines. Each module has six wait lines available for a board test; therefore, the maximum number of wait lines available for any board test depends on the number of modules in the testhead.</div>
+      <div class="Body"><a name="1008371">The </a><span class="Code">wait terminated when</span> statement appears in the Declaration section of the test. The statement specifies, for one group of wait lines, the states that terminate the wait. There can be more than one <span class="Code">wait terminated when</span> statement in a VCL test. If there are, their triggering conditions are OR'd in determining when to terminate the wait—that is, when any of the groups of wait lines has its specified trigger states, then the wait terminates.</div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.072.html#1008377', '');" title="Hardware Waits" name="1008374">Example&nbsp;2-25</a></span> illustrates how the wait statements are used in a VCL test.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-25	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1008377">Example of using the wait line in a digital test</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1008378">! Declaration Section</a></div>
+      <div class="Code"><a name="1008379">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1008380">&nbsp;&nbsp;&nbsp;assign Continue to pins 9, 4</a></div>
+      <div class="Code"><a name="1008381">&nbsp;&nbsp;&nbsp;assign Wait_bar to pins 17</a></div>
+      <div class="Code"><a name="1008382">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1008383">&nbsp;&nbsp;&nbsp;wait line Continue, Wait_bar</a></div>
+      <div class="Code"><a name="1008384">&nbsp;&nbsp;&nbsp;wait terminated when Continue is "01"</a></div>
+      <div class="Code"><a name="1008385">&nbsp;&nbsp;&nbsp;wait terminated when Continue is "10"</a></div>
+      <div class="Code"><a name="1008386">&nbsp;&nbsp;&nbsp;wait terminated when Wait_bar is "0"</a></div>
+      <div class="Code"><a name="1008387">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1008388">&nbsp;&nbsp;&nbsp;! Execution Section</a></div>
+      <div class="Code"><a name="1008389">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1030493">&nbsp;&nbsp;&nbsp;execute V0</a></div>
+      <div class="Code"><a name="1030498">&nbsp;&nbsp;&nbsp;execute V1 wait&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! waits until any one of the </a></div>
+      <div class="Code"><a name="1030499">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! trigger conditions is met</a></div>
+      <div class="Code"><a name="1030500">&nbsp;&nbsp;&nbsp;execute V2</a></div>
+      <div class="Code"><a name="1008394">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Bottom_line"><a name="1008395">&nbsp;</a></div>
+      <div class="Body"><a name="1008396">As indicated above, the triggering conditions do not all have to be met to trigger termination of the wait. Any one group set to the correct states will suffice. In the example, the wait terminates when group </a><span class="Code">Continue</span> is set to 01 or to 10, or when group Wait_bar is set to 0. </div>
+      <div class="Body"><a name="1008397">It takes about 550&nbsp;ns to restart once the triggering conditions are met. Therefore, if the conditions are already met when the </a><span class="Code">wait</span> keyword is executed, the wait occurs and lasts (about) 550&nbsp;ns.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("constants","numeric");
+x.t("string","characters");
+x.t("characters","quotation");
+x.t("quotation","marks");
+x.t("syntax","reference");
+x.t("syntax","conventions");
+x.t("fixed","constants");
+x.t("marks","hello");
+x.t("reference","syntax");
+x.t("value","fixed");
+x.t("constant","syntax");
+x.t("constant","value");
+x.t("constant","constant");
+x.t("hello","1.1");
+x.t("numeric","132.69");
+x.t("132.69","string");
+x.t("definitions","constant");
+x.t("definitions","definitions");
+x.t("conventions","definitions");
+}

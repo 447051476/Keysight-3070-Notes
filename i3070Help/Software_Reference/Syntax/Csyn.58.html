@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>copy over/copy to (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Csyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Csyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Csyn.01.html#">C</a> &gt; copy over/copy to (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1003436">copy over/copy to (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1003437">Title: COPY OVER AN EXISTING FILE AND COPY TO A NEW FILE</a></div>
+      <div class="Body"><a name="1003438">The </a><span class="Code">copy over</span> and <span class="Code">copy to</span> statements are used to copy between files or devices on the test system, to copy a file to the local line printer or plotter, and to copy between files on different systems in a network. Copying files across a network requires that the networked systems be properly configured to communicate with one another; i.e., remote file system(s) you need to access must be mounted to your local file system.</div>
+      <div class="Body"><a name="1003439">The </a><span class="Code">copy over</span> function copies the contents of a file or a device (the source) over an existing file or device (the destination). The source remains unchanged. If the destination is a file that does not exist, <span class="Code">copy over</span> creates it; if the destination is a file that does exist, its original contents are lost (overwritten). If the source and destination files are of different types—e.g., a BT-Basic program is copied over a VCL program, or ASCII‑source code is copied over object code—then the destination file is changed to the same type as the source file.</div>
+      <div class="Body"><a name="1003440">The </a><span class="Code">copy to</span> function copies only to files that do not already exist; an attempt to copy to an existing file generates an error. <span class="Code">copy to</span> creates a new file (the destination) and then copies a file or device (the source) into it. The source remains unchanged. Unlike <span class="Code">copy over</span>, <span class="Code">copy to</span> does not copy to a device; an attempt to copy to a device generates an error.</div>
+      <div class="Body"><a name="1003441">Either function can copy multiple files; that is, the function can specify several source files. (Note, however, that a destination file cannot be used as a source.) Also, either function can copy a partial file by including first and/or last line numbers with the specified source file.</a></div>
+      <div class="Body"><a name="1003442">The following rules apply when copying multiple source files:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003443">If the multiple source files are of the same mode (text, basic, etc.), the resultant file is of that mode. Otherwise, it is of text mode.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003444">Multiple source files are copied in the order of their appearance, left to right, in the </a><span class="Code">copy</span> function.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1003445">If no line numbers are specified in the </a><span class="Code">copy</span> function, the entire file is copied. If line numbers are specified, the following rules apply:</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003446">When first and/or last line numbers are included with the source file, then only the specified file lines are copied.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003447">If only a first line number is specified, the system copies from that line number to the end of the file. However, do not specify a line number that is beyond the end of the source file or an error results.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003448">If only a last line number is specified, the system copies from the beginning of the file to that (last) line number. If you specify a last line number that is beyond the end of the source file, the entire file is copied.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1003449">File copying over a network is similar to local copying, except that you must also specify which remote system is to be accessed. Because the networking information is simply added to the file id's, the general format of the statements—i.e., </a><span class="Code">copy &lt;file&gt; over/to &lt;file&gt;</span>—remains the same. </div>
+      <div class="Head_4_top"><a name="1003450">Syntax</a></div>
+      <div class="Code"><a name="1003451">&nbsp;&nbsp;copy &lt;source list&gt; over &lt;destination&gt;</a></div>
+      <div class="Code"><a name="1003452">&nbsp;&nbsp;copy &lt;source list&gt; over &lt;destination&gt;,&lt;error variable&gt;</a></div>
+      <div class="Code"><a name="1003453">&nbsp;&nbsp;copy &lt;source list&gt; to &lt;destination&gt;</a></div>
+      <div class="Code"><a name="1003454">&nbsp;&nbsp;copy &lt;source list&gt; to &lt;destination&gt;,&lt;error variable&gt;</a></div>
+      <div class="Code"><a name="1003455">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;error variable&gt; is a &lt;numeric variable&gt;</a></div>
+      <div class="Code"><a name="1003456">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;destination&gt; can be:&nbsp;&nbsp;&nbsp;&lt;file id&gt;</a></div>
+      <div class="Code"><a name="1003457">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lineprinter</a></div>
+      <div class="Code"><a name="1003458">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;plotter</a></div>
+      <div class="Code"><a name="1003459">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;source list&gt; can be:&nbsp;&nbsp;&nbsp;&lt;source&gt;</a></div>
+      <div class="Code"><a name="1003460">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;source&gt;;&lt;source&gt;</a></div>
+      <div class="Code"><a name="1003461">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;source&gt;;&lt;source&gt;; . . . &lt;source&gt;</a></div>
+      <div class="Code"><a name="1003462">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;source&gt; can be:&nbsp;&nbsp;&nbsp;&lt;file id&gt;</a></div>
+      <div class="Code"><a name="1003463">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt;,&lt;1st line #&gt;</a></div>
+      <div class="Code"><a name="1003464">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt;,&lt;1st line #&gt;,&lt;last line #&gt;</a></div>
+      <div class="Code"><a name="1003465">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt;,,&lt;last line #&gt;</a></div>
+      <div class="Code"><a name="1003466">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1003467">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;1st line #&gt; and &lt;last line #&gt; are &lt;numeric expressions&gt;</a></div>
+      <div class="Head_4"><a name="1003497">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 118.79928pt">
+            <div class="Body"><a name="1003470">&lt;source&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 363.59928pt">
+            <div class="Body"><a name="1003472">The file or device whose contents are to be copied. The source is opened shared—i.e, other users have access to it—for the copy, and then closed.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003474">&lt;destination&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003476">The file or device to which the copy is to be sent. The destination is opened exclusively and then closed after the copy.</a></div>
+            <div class="Body"><a name="1003477">If the copy is aborted (Break or stop) during execution, a newly‑created destination file is automatically unlinked. An existing destination file is closed partially written.</a></div>
+            <div class="Body"><a name="1003478">If &lt;destination&gt; is lineprinter, the contents of the file are printed on the local line printer.</a></div>
+            <div class="Body"><a name="1003479">If &lt;destination&gt; is plotter, the contents of the file are printed on the local plotter.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003481">&lt;file id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003483">The identifier of a file, which can represent a file on the disk or a device. If &lt;file id&gt; specifies a file, that file must be an ASCII file, not a binary (object code) file.</a></div>
+            <div class="Body"><a name="1003484">When networking, &lt;file id&gt; must be prefixed with the path to the remote system. By convention, the prefix is </a><span class="Code">/sys</span> followed by the name of the remote host; for example, <span class="Code">/sys/alpha/&lt;file id&gt;</span>.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003486">&lt;1st line #&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003488">Numeric expression that delineates a partial file to be copied. Note that unless the numeric expressions used as line numbers evaluate to positive numbers, an error message is issued.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003490">&lt;last line #&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003492">Numeric expression that delineates a partial file to be copied. Note that unless the numeric expressions used as line numbers evaluate to positive numbers, an error message is issued.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003494">&lt;error variable&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1003496">The identifier of an error variable</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1003498">Examples</a></div>
+      <div class="Code"><a name="1003499">&nbsp;&nbsp;! Copy one file to another file (not networked)</a></div>
+      <div class="Code"><a name="1003500">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copy "test1" over "testnn"</a></div>
+      <div class="Code"><a name="1003501">&nbsp;&nbsp;! Copy multiple files into a single file (not networked)</a></div>
+      <div class="Code"><a name="1003502">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copy "File1"; "File2" over "File3"</a></div>
+      <div class="Code"><a name="1003503">&nbsp;&nbsp;! Copy part of a file to another file (not networked)</a></div>
+      <div class="Code"><a name="1003504">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copy "File1",5,10 over "File3"</a></div>
+      <div class="Code"><a name="1003505">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copy "text_file" over "example", Error ! Includes error variable</a></div>
+      <div class="Code"><a name="1003506">&nbsp;&nbsp;! Copy a file into a new file</a></div>
+      <div class="Code"><a name="1003507">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copy "/library/ttl/safeguard/parameters/sttl" to "sttl"</a></div>
+      <div class="Code"><a name="1003508">&nbsp;&nbsp;! Copy a local file to a remote system named "beta"</a></div>
+      <div class="Code"><a name="1003509">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copy "test_­­data" over "/sys/beta/records/tests</a></div>
+      <div class="Code"><a name="1003510">&nbsp;&nbsp;! Copy a file to the local line printer</a></div>
+      <div class="Code"><a name="1003511">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copy "test_data" over lineprinter</a></div>
+      <div class="Code"><a name="1003512">&nbsp;&nbsp;! Copy a file to the local plotter</a></div>
+      <div class="Code"><a name="1003513">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copy "probes.p" over plotter</a></div>
+      <div class="Head_4"><a name="1003515">General Information</a></div>
+      <div class="Body"><a name="1003516">If you use </a><span class="Code">copy over</span> with the intention of creating a new file, there is always the possibility that you copy over a file that you do not know exists, and that belongs to another test developer; use <span class="Code">copy to</span> when copying to a new file.</div>
+      <div class="Body"><a name="1003517">When copying with devices, the copy must make sense. For example, trying to copy an object file over a printer, or copying a printer over a file, results in an error.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

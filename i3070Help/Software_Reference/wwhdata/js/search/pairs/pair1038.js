@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("objectives","finish");
+x.t("sample","wirelist");
+x.t("formats","wirelist");
+x.t("file","objectives");
+x.t("file","overview");
+x.t("file","data");
+x.t("file","wirelist");
+x.t("able","understand");
+x.t("overview","wirelist");
+x.t("understand","structure");
+x.t("syntax","sample");
+x.t("syntax","wirelist");
+x.t("chapter","able");
+x.t("data","formats");
+x.t("finish","reading");
+x.t("structure","syntax");
+x.t("wirelist","file");
+x.t("wirelist","syntax");
+x.t("reading","chapter");
+}

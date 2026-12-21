@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>log clear (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Lsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Lsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Lsyn.01.html#">L</a> &gt; log clear (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000849">log clear (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1000850">Title: CLEAR LOG DATA STORED IN BUFFER</a></div>
+      <div class="Body"><a name="1000851">The </a><span class="Code">log clear</span> function clears the buffer of all test data.</div>
+      <div class="Head_4"><a name="1000852">Syntax</a></div>
+      <div class="Code"><a name="1000853">&nbsp;&nbsp;log clear</a></div>
+      <div class="Head_4"><a name="1000854">Parameters</a></div>
+      <div class="Body"><a name="1000855">(none)</a></div>
+      <div class="Head_4"><a name="1000856">Examples</a></div>
+      <div class="Code"><a name="1000857">&nbsp;&nbsp;All = 4 ! Number of boards on a panel</a></div>
+      <div class="Code"><a name="1000858">&nbsp;&nbsp;:</a></div>
+      <div class="Code"><a name="1000859">&nbsp;&nbsp;for Board_tested = 1 to All</a></div>
+      <div class="Code"><a name="1000860">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;input "Read bar code on next board." , Board_id$</a></div>
+      <div class="Code"><a name="1000861">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Board_data$ = trim$(Board_id$)</a></div>
+      <div class="Code"><a name="1000862">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;faon</a></div>
+      <div class="Code"><a name="1000863">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Test program module</a></div>
+      <div class="Code"><a name="1000864">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! (Testplan modified for four identical tests.)</a></div>
+      <div class="Code"><a name="1000865">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;faoff</a></div>
+      <div class="Code"><a name="1000866">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;log out Board_data$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Store test failure data</a></div>
+      <div class="Code"><a name="1000867">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;log clear&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Clear data in buffer</a></div>
+      <div class="Code"><a name="1000868">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clear failures&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Clear failure flags</a></div>
+      <div class="Code"><a name="1000869">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print "Board"; Board_data$; ", number "; Board_tested; " done."</a></div>
+      <div class="Code"><a name="1000870">&nbsp;&nbsp;next Board_tested</a></div>
+      <div class="Code"><a name="1000871">&nbsp;&nbsp;:</a></div>
+      <div class="Head_4"><a name="1000872">General Information</a></div>
+      <div class="Body"><a name="1000873">Most test programs include a prompt line telling the operator to press the START key. In the program, this prompt is followed by the </a><span class="Code">wait for start</span> function. <span class="Code">log clear</span> can be used in a similar manner by using an <span class="Code">input</span> function that prompts the user to press the Return key. Unlike the <span class="Code">wait for start</span> function, <span class="Code">log clear</span> does not clear failures, or check the autofile code on the test fixture.</div>
+      <div class="Body"><span class="Code"><a name="1000874">log clear</a></span> can be used to store test failure data as individual records when testing multiple, identical boards on a single panel. The test failure data is stored using a <span class="Code">log out</span> function prior to <span class="Code">log clear</span>. Because <span class="Code">log out</span> does not automatically clear the failure flags, a <span class="Code">clear failures</span> function should follow <span class="Code">log clear</span> in your program. This precaution assures that none of the tests within the sequence are adversely affected by a previous test failure.</div>
+      <div class="Body"><a name="1000875">When using multiple board states (</a><span class="Code">board number is</span> function) to test a multi‑board panel, the <span class="Code">log clear</span> function clears the log buffer for the current board. </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

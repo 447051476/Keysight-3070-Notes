@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("supply","configuring");
+x.t("supply","configuration");
+x.t("6621","supply");
+x.t("6624","supply");
+x.t("configuring","6621");
+x.t("configuring","6624");
+x.t("configuring","6642");
+x.t("configuring","66xx");
+x.t("configuring","6634");
+x.t("6642","supply");
+x.t("supplies","configuring");
+x.t("supplies","system");
+x.t("dut","power");
+x.t("configuration","dut");
+x.t("configuration","power");
+x.t("power","supply");
+x.t("power","supplies");
+x.t("66xx","supplies");
+x.t("6634","supply");
+x.t("system","configuration");
+}

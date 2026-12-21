@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Running Test Coverage on a Custom Testplan</title>
+    <link rel="StyleSheet" href="css/board_test_grader.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "board_test_grader.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="board_test_grader.01.html#">Using Board Test Grader, Test Coverage, and Coverage Analyst</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="board_test_grader.16.html#">Test Coverage</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="board_test_grader.17.html#">Running Test Coverage</a> &gt; Running Test Coverage on a Custom Testplan</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3_top"><a name="1002228">Running Test Coverage on a Custom Testplan</a></div>
+      <div class="Body"><a name="1002229">Under normal circumstances, the Generate Test Coverage Report macro performs the steps listed in the previous section and creates a complete </a><span class="Code">testcoverage.rpt</span> report file. However, if a <span class="Code">testplan</span> has been heavily customized, the macro may have problems performing the steps successfully. You must make changes to your customized <span class="Code">testplan</span> file to allow the macro to run all device tests, then rerun the macro.</div>
+      <div class="Body"><a name="1002230">In some cases, when the macro executes the </a><span class="Code">testplan.cov</span> file an error can occur that prevents all tests from being run and logged in the <span class="Code">testcoverage_fail.dat</span> file. In other cases no error occurs, but the report generated is not complete or correct (for example, some test sections may have been skipped).</div>
+      <div class="Body"><a name="1002231">For these reasons, we recommend you perform the following tasks whenever you run this macro for the first time on a board. These tasks change the macro so it does not unlink the failure data file. Then, by examining this file, you can identify which tests have been run.</a></div>
+      <div class="Body"><a name="1002232">Follow these steps to run Test Coverage on a custom testplan:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1002234">Generate a Test Coverage Report.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1002235">In Pushbutton Debug, from the </a><span class="k_regular">Macros</span> menu, select <span class="k_regular">Test Grader Macros</span> followed by <span class="k_regular">Generate Test Coverage Report</span>.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002237">Remove all unlink statements.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1002238">Because you have already run the macro, it is available on the BT_BASIC command line (you may have to break it first if it is running, or use the recall minus key if it is not visible). </a></div>
+      <div class="Body_indented"><a name="1002239">In the set of commands, delete all unlink statements so that </a><span class="Code">testplan.cov</span> and <span class="Code">testcoverage_fail.dat</span> files are not removed. (There is more than one unlink statement per file. Make sure you remove them all.)</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002241">Execute the modified macro.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1002242">Use the execute key, or press Return. This generates a new </a><span class="Code">testplan.cov</span> from the <span class="Code">testplan</span> file and runs it.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002244">Examine the testcoverage_fail.dat file.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1002245">If no errors occurred and the </a><span class="Code">testcoverage.rpt</span> report was generated, you can look in this report and in the <span class="Code">testcoverage_fail.dat</span> file to see which type of tests were run. </div>
+      <div class="Body_indented"><a name="1002246">If an error occurred, then you may or may not have a </a><span class="Code">testcoverage_fail.dat</span> to examine. In this case, the BT-Basic window should indicate the line number within the <span class="Code">testplan.cov</span> file on which the error occurred. When fixing errors, remember that they must be made to the original <span class="Code">testplan</span>, not to <span class="Code">testplan.cov</span>.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002248">Make a backup copy of testplan. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1002249">You use this backup copy to restore the original </a><span class="Code">testplan</span> after you have finished running Test Coverage.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002251">Edit the testplan file.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1002252">To correct the execution problems:</a></div>
+      <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_inner"><a name="1002253">Look at </a><span class="Code">testplan.cov</span>, <span class="Code">testcoverage.rpt</span>, and <span class="Code">testcoverage_fail.dat</span> (when present) to determine how you should edit the <span class="Code">testplan</span> file. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_inner"><a name="1005030">Do not comment out any </a><span class="Code">test</span> statements (except pins and shorts) or the report may not be accurate for these devices.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1005031">Repeat the process to generate a good testcoverage.rpt file.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1005038">Repeat </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fother\u002Fboard_test_grader.19.html#1002241', '');" title="Running Test Coverage on a Custom Testplan">step&nbsp;3</a></span> through <span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fother\u002Fboard_test_grader.19.html#1002251', '');" title="Running Test Coverage on a Custom Testplan">step&nbsp;6</a></span> until you generate a good <span class="Code">testcoverage.rpt</span> file.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002265">Keep track of the changes to the testplan file. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1002266">When you run Test Coverage in the future, you always want to use the most current </a><span class="Code">testplan</span>. Therefore, we recommend you do not just save a copy of the edited <span class="Code">testplan</span> (from <span class="CrossRef"><a href="javascript:WWHClickedPopup('Debug_Tests', '..\u002FDebug_Tests\u002Fother\u002Fboard_test_grader.19.html#1002251', '');" title="Running Test Coverage on a Custom Testplan">step&nbsp;6</a></span>), as it may not be up to date the next time you run Test Coverage. </div>
+      <div class="Body_indented"><a name="1002270">For example, if you comment out a test in the new </a><span class="Code">testplan</span>, your old edited <span class="Code">testplan</span> does not reflect this. Rather, we recommend you make a note (perhaps in the original <span class="Code">testplan</span>) of the lines that need to be edited for Test Coverage.</div>
+      <div class="Body_indented"><a name="1002271">The </a><span class="Code">testplan.cov</span> file contains the <span class="Code">Doing_Test_Coverage</span> variable. This variable is set to <span class="Code">1</span> in <span class="Code">testplan.cov</span>. This lets you put branches in your <span class="Code">testplan</span> based on this variable (for example, <span class="Code">if Doing_Test_Coverage then ...</span>). Any variable not set to a value defaults to <span class="Code">0</span>, so your <span class="Code">testplan</span> works correctly for normal production board testing.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

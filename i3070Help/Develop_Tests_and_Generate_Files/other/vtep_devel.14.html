@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>The vtep File</title>
+    <link rel="StyleSheet" href="css/vtep_devel.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "vtep_devel.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Develop_other_tests.html#">Using Other Test Methodologies</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="vtep_devel.01.html#">Developing VTEP/TestJet and CET Tests</a> &gt; The vtep File</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1003643">The vtep File</a></div>
+      <table class="Note" style="text-align: left; width: 375.1092pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1003649"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1003651">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 292.3092pt">
+            <div class="Note_text"><a name="1003653">Information on VTEP also applies to TestJet, unless otherwise specified.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1003657">The </a><span class="Code">vtep</span> file or <span class="Code">testjet</span> file is the test file for all devices to be tested with VTEP; this one test file includes the tests for all VTEP devices. (On UnMux systems, either a <span class="Code">testjet</span> or <span class="Code">vtep</span> file is created, depending on the technology selected. On Mux systems, a <span class="Code">testjet</span> file is created, regardless of whether VTEP or TestJet is selected for testing.)</div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fother\u002Fvtep_devel.14.html#1003690', '');" title="The vtep File" name="1003660">Example&nbsp;8</a></span> shows a sample <span class="Code">vtep</span> file.</div>
+      <div class="Body"><a name="1003662">The </a><span class="Code">default threshold</span> statement sets the test thresholds for all the devices in the file.</div>
+      <div class="Body"><a name="1003663">The </a><span class="Code">default throughput adjustment</span> statement enables or disables throughput adjustment for all the devices in the file. (For more information on throughput adjustment, see the test pins and test node statements in <span class="Emphasis">Syntax Reference</span>.)</div>
+      <div class="Body"><a name="1003664">There is a </a><span class="Code">device/end device</span> block for each device to be tested. The <span class="Code">device</span> statement specifies the device designator. If the device is mounted on the bottom side of the board, the <span class="Code">device</span> statement includes the <span class="Code">bottom</span> keyword.</div>
+      <div class="Body"><a name="1003665">The </a><span class="Code">test pins</span> statement specifies the pin or pins to be tested. Pins that are tied together in the circuit are specified and are tested together.</div>
+      <div class="Body"><a name="1003666">The </a><span class="Code">test node</span> statement evaluates the pin or pins to be tested through resistor(s) with DriveThru test.</div>
+      <div class="Body"><a name="1003667">The </a><span class="Code">inaccessible pins</span> statement declares pins that are not tested because they are not accessible. This statement always appears at the end of the device block.</div>
+      <div class="Body"><a name="1003668">For PanelTest and Throughput Multiplier, there is one </a><span class="Code">vtep</span> file for each board being tested. Each file name is prefixed with the board number and a colon. For example:</div>
+      <div class="Code"><a name="1003669">&nbsp;&nbsp;&nbsp;1:vtep</a></div>
+      <div class="Body"><a name="1003670">The </a><span class="Code">device</span> statements also include the board number prefix. For example:</div>
+      <div class="Code"><a name="1003671">&nbsp;&nbsp;&nbsp;device "1:u101";</a></div>
+      <div class="Body"><a name="1003674">In </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fother\u002Fvtep_devel.14.html#1003690', '');" title="The vtep File">Example&nbsp;8</a></span>, the following pins are tested together because they are tied together in the circuit:</div>
+      <div class="Code"><a name="1003676">&nbsp;&nbsp;&nbsp;U101 pins 2 and 3</a></div>
+      <div class="Code"><a name="1003677">&nbsp;&nbsp;&nbsp;U101 pins 4, 5, and 6</a></div>
+      <div class="Code"><a name="1003678">&nbsp;&nbsp;&nbsp;U102 pins 8, 9, and 10</a></div>
+      <div class="Body"><a name="1003679">The following pins are not tested because they are not accessible:</a></div>
+      <div class="Code"><a name="1003680">&nbsp;&nbsp;&nbsp;U101 pins 9 and 10</a></div>
+      <div class="Code"><a name="1003681">&nbsp;&nbsp;&nbsp;U102 pins 11, 12, and 13</a></div>
+      <div class="Body"><a name="1003682">Pins 7 and 14 on both devices are commented by the development software because VTEP does not test ground and power pins.</a></div>
+      <div class="Body"><a name="1003683">If the </a><span class="Code">test pins</span> statement is too long to fit on one line, it looks like this:</div>
+      <div class="Code"><a name="1003684">&nbsp;&nbsp;&nbsp;test pins 1</a></div>
+      <div class="Code"><a name="1003685">&nbsp;&nbsp;&nbsp;test pins 2, 3, 4, 5, 6, 7, 8</a></div>
+      <div class="Code"><a name="1003686">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pins 10, 11, 12, 13, 14</a></div>
+      <div class="Code"><a name="1003687">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pins 64, 65, 66, 67</a></div>
+      <div class="Code"><a name="1003688">&nbsp;&nbsp;&nbsp;test pins 68</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003690">Sample vtep file</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003691">&nbsp;&nbsp;&nbsp;default threshold low 20 high 10000</a></div>
+      <div class="Code"><a name="1003692">&nbsp;&nbsp;&nbsp;default throughput adjustment 4</a></div>
+      <div class="Code"><a name="1003693">&nbsp;&nbsp;&nbsp;device "u101"</a></div>
+      <div class="Code"><a name="1003694">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test pins 1</a></div>
+      <div class="Code"><a name="1003695">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test pins 2,3</a></div>
+      <div class="Code"><a name="1003696">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test pins 4,5,6</a></div>
+      <div class="Code"><a name="1003697">&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;test pins 7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Ground pins commented by IPG.</a></div>
+      <div class="Code"><a name="1003698">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test pins 8</a></div>
+      <div class="Code"><a name="1003699">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test pins 4; threshold low 1 high 10, throughput adjustment 2</a></div>
+      <div class="Code"><a name="1010922">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! iVTEP</a></div>
+      <div class="Code"><a name="1003700">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test pins 12</a></div>
+      <div class="Code"><a name="1003701">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test pins 13</a></div>
+      <div class="Code"><a name="1003702">&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;test pins 14&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Fixed pins commented by IPG.</a></div>
+      <div class="Code"><a name="1003703">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inaccessible pins 9,10</a></div>
+      <div class="Code"><a name="1003704">&nbsp;&nbsp;&nbsp;end device</a></div>
+      <div class="Code"><a name="1003705">&nbsp;&nbsp;&nbsp;device "u102" bottom</a></div>
+      <div class="Code"><a name="1003706">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test node "/J202-1" ! pins 1 through rp210%r4</a></div>
+      <div class="Code"><a name="1003707">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test node "/J202-2" ! pins 2 through rp210%r3</a></div>
+      <div class="Code"><a name="1003708">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test node "/J202-3" ! pins 3 through rp210%r2</a></div>
+      <div class="Code"><a name="1003709">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test node "/J202-4" ! pins 4 through rp210%r1</a></div>
+      <div class="Code"><a name="1003710">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test pins 5</a></div>
+      <div class="Code"><a name="1003711">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test pins 6</a></div>
+      <div class="Code"><a name="1003712">&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;test pins 7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Ground pins commented by IPG.</a></div>
+      <div class="Code"><a name="1003713">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test pins 8,9,10</a></div>
+      <div class="Code"><a name="1003714">&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;test pins 14&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Fixed pins commented by IPG.</a></div>
+      <div class="Code"><a name="1003715">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inaccessible pins 11,12,13</a></div>
+      <div class="Code"><a name="1003716">&nbsp;&nbsp;&nbsp;end device</a></div>
+      <div class="Bottom_line"><a name="1003717">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

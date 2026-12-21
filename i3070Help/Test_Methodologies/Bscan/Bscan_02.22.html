@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Optional Register Description</title>
+    <link rel="StyleSheet" href="css/Bscan_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_02.01.html#">IEEE BSDL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_02.10.html#">Components of a BSDL Description</a> &gt; Optional Register Description</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1003024">Optional Register Description</a></div>
+      <div class="Body"><a name="1003025">This section identifies whether the optional device identification register is provided by specifying the bit patterns returned in response to selection of the device identification register instructions – </a><span class="k_regular">IDCODE</span> and if implemented, <span class="k_regular">USERCODE</span>. The optional register description uses the following format:</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-23	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1003026">Optional Register Description Syntax</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1003027">&lt;optional register description&gt; ::=&nbsp;&nbsp;¦ &lt;idcode statement&gt; [ &lt;usercode statement&gt; ] ¦</a></div>
+      <div class="Code_full"><a name="1003028">&lt;idcode statement&gt; ::= attribute IDCODE_REGISTER of &lt;component name&gt;</a></div>
+      <div class="Code_full"><a name="1003029">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: entity is &lt;32-bit pattern list string&gt; ;</a></div>
+      <div class="Code_full"><a name="1003030">&lt;usercode statement&gt; ::= attribute USERCODE_REGISTER of &lt;component name&gt;</a></div>
+      <div class="Code_full"><a name="1003031">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: entity is &lt;32-bit pattern list string&gt; ;</a></div>
+      <div class="Code_full"><a name="1003032">&lt;32-bit pattern list string&gt; ::= " &lt;32-bit pattern list&gt; "</a></div>
+      <div class="Code_full"><a name="1003033">&lt;32-bit pattern list&gt; ::= &lt;32-bit pattern&gt; { , &lt;32-bit pattern&gt; }</a></div>
+      <div class="Bottom_line_full"><a name="1003034">&nbsp;</a></div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-24	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1003035">Optional Register Description Example</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1003036">attribute IDCODE_REGISTER of MY_IC : entity is</a></div>
+      <div class="Code_full"><a name="1003037">&nbsp;&nbsp;"0011" &amp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- version</a></div>
+      <div class="Code_full"><a name="1003038">&nbsp;&nbsp;"1111000011110000" &amp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- part number</a></div>
+      <div class="Code_full"><a name="1003039">&nbsp;&nbsp;"00001010100" &amp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- manufacturer’s identity</a></div>
+      <div class="Code_full"><a name="1003040">&nbsp;&nbsp;"1";&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- required by 1149.1</a></div>
+      <div class="Code_full"><a name="1003041">&nbsp;</a></div>
+      <div class="Code_full"><a name="1003042">attribute USERCODE_REGISTER of MY_IC : entity is</a></div>
+      <div class="Code_full"><a name="1003043">&nbsp;&nbsp;"10XX" &amp; "0011" &amp; "1100" &amp; "1111"&nbsp;&nbsp;&nbsp;&amp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- start of 1st 32-bit pattern</a></div>
+      <div class="Code_full"><a name="1003044">&nbsp;&nbsp;"0000" &amp; "0000" &amp; "0000" &amp; "1111", "&amp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- end&nbsp;&nbsp; of 1st 32-bit pattern</a></div>
+      <div class="Code_full"><a name="1003045">&nbsp;&nbsp;"111X" &amp; "0011" &amp; "1001" &amp; "1000"&nbsp;&nbsp; &amp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- start of 2nd 32-bit pattern</a></div>
+      <div class="Code_full"><a name="1003046">&nbsp;&nbsp;"0000" &amp; "0100" &amp; "1001" &amp; "1000";&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- end&nbsp;&nbsp; of 2nd 32-bit pattern</a></div>
+      <div class="Bottom_line_full"><a name="1003047">&nbsp;</a></div>
+      <div class="Body"><a name="1003048">In the above example, concatenation is used to delimit fields within the codes. An </a><span class="k_regular">X</span> may be used to mask subfields within a code that are not important for testing purposes; <span class="k_regular">X</span> specifies a “don’t care.” It is also possible that a single component type may be sourced from different manufacturers with different version fields. The &lt;32-bit pattern list&gt; allows all desired sourcing to be fully specified without using <span class="k_regular">X </span>bits.</div>
+      <div class="Body"><a name="1003049">If a device identification register is specified by inclusion of an &lt;idcode statement&gt;, the least significant bit in any &lt;32-bit pattern&gt; element within the &lt;idcode statement&gt; has to be 1.</a></div>
+      <div class="Body"><a name="1003050">An &lt;idcode statement&gt; appears in a BSDL description if and only if IDCODE appears as the value of an &lt;instruction name&gt; element in an &lt;opcode description&gt; of the &lt;instruction opcode stmt&gt;.</a></div>
+      <div class="Body"><a name="1003051">A &lt;usercode statement&gt; appears in a BSDL description if and only if both IDCODE and USERCODE appear as the value of &lt;instruction name&gt; elements in an &lt;opcode description&gt; of the &lt; instruction opcode stmt&gt;.</a></div>
+      <div class="Body"><a name="1003052">A bit pattern (Bits 11-1 equal to 00001111111) in the manufacturer code is illegal. </a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

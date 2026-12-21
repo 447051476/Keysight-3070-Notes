@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Maintaining Persistence of Boundary-Scan Disables</title>
+    <link rel="StyleSheet" href="css/Bscan_04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.01.html#">Testing Boundary-Scan Device Chains</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.28.html#">Generating Tests for Boundary-Scan Chains</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.39.html#">Using Boundary-Scan Disabling</a> &gt; Maintaining Persistence of Boundary-Scan Disables</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1023551">Maintaining Persistence of Boundary-Scan Disables</a></div>
+      <div class="Body"><a name="1023552">Some device and board designs may destroy boundary-scan disables. You may thus need to take additional measures to maintain the disables for subsequent tests.</a></div>
+      <div class="Body"><a name="1023553">Without boundary-scan disabling, boundary-scan device TAPs end testing in the Test-Logic-Reset state. Boundary-scan disabling, however, parks each TAP in the Run-Test/Idle state (</a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.45.html#1023566', '');" title="Maintaining Persistence of Boundary-Scan Disables">Figure&nbsp;4-35</a></span>).</div>
+      <div class="Body"><a name="1023557">TAP state machines in every device of the chain must be held in Run-Test/Idle during any subsequent digital testing that depends on boundary-scan disables. This is called </a><span class="k_regular">persistence</span>.</div>
+      <div class="Body"><a name="1023558">A standard boundary-scan device contains internal pull-up resistors on TMS. These resistors may make the TAP go to the Test-Logic-Reset state if:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1023559">An oscillator is connected to the TCK input.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1023560">Noise is generated by other parts of the board that couple into TCK.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1023561">The existence of these conditions should alert you to check the persistence of boundary-scan disables.</a></div>
+      <div class="Body"><a name="1023562">Also, after performing boundary-scan disables, the test plan pauses and displays the message:</a></div>
+      <div class="Code"><a name="1023563">Test Programmer Action Reminder:</a></div>
+      <div class="Code"><a name="1023564">Evaluate, act, and then delete this 'pause' section.</a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 4-35	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1023566">TAP Controller State Diagram</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1023579"><img class="Default" src="images/Bscan_04.45.1.png" width="490" height="390" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1023581">The test plan inserts a comment into the test program that reminds you to check the persistence of your boundary-scan disables. These comments follow the pause statement. You can view them when you edit the test program. </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.45.html#1023586', '');" title="Maintaining Persistence of Boundary-Scan Disables">Example&nbsp;4-5</a></span> shows a sample message.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1023586">Sample message</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1023587">&nbsp;&nbsp;print "Test Programmer Action Reminder:"</a></div>
+      <div class="Code_full"><a name="1023588">&nbsp;&nbsp;print "Evaluate, act, and then delete this ’pause’ section."</a></div>
+      <div class="Code_full"><a name="1023589">&nbsp;&nbsp;pause ! Comment out pause and print statements above when evaluation is complete.</a></div>
+      <div class="Code_full"><a name="1023590">&nbsp;&nbsp;!!&nbsp;&nbsp;This ’pause’ section is placed here to remind the test programmer that the</a></div>
+      <div class="Code_full"><a name="1023591">&nbsp;&nbsp;!!&nbsp;&nbsp;Boundary-Scan disable tests depend upon their respective TCK/TMS signals being </a></div>
+      <div class="Code_full"><a name="1023592">&nbsp;&nbsp;!!&nbsp;&nbsp;held in a stable state while other testing is done. This assures that the disabled </a></div>
+      <div class="Code_full"><a name="1023593">&nbsp;&nbsp;!!&nbsp;&nbsp;state of the Boundary-Scan chain is not accidently lost. Board level circuitry may </a></div>
+      <div class="Code_full"><a name="1023595">&nbsp;&nbsp;!!&nbsp;&nbsp;interfere with the persistence of the disabled state. You may need to take </a></div>
+      <div class="Code_full"><a name="1023596">&nbsp;&nbsp;!!&nbsp;&nbsp;additional measures; for example, you may place your own pullup/down resistor in </a></div>
+      <div class="Code_full"><a name="1023598">&nbsp;&nbsp;!!&nbsp;&nbsp;the fixture to assure a stable TMS and/or TCK, or utilize a GP relay to disable</a></div>
+      <div class="Code_full"><a name="1053079">&nbsp;&nbsp;!!&nbsp;&nbsp;some TCK oscillator, etc.</a></div>
+      <div class="Code_full"><a name="1023599">&nbsp;&nbsp;!!&nbsp;&nbsp;For further explanation, see ’Maintaining Persistence of Boundary-Scan Disables’ </a></div>
+      <div class="Code_full"><a name="1023600">&nbsp;&nbsp;!!&nbsp;&nbsp;in the Boundary-Scan guide.</a></div>
+      <div class="Code_full"><a name="1023601">&nbsp;&nbsp;!!</a></div>
+      <div class="Code_full"><a name="1023602">&nbsp;&nbsp;!!&nbsp;&nbsp;When you have assured persistence of the disable state, you should comment out the </a></div>
+      <div class="Code_full"><a name="1023603">&nbsp;&nbsp;!!&nbsp;&nbsp;print/pause statements above. It would also be a good idea to briefly document the</a></div>
+      <div class="Code_full"><a name="1023604">&nbsp;&nbsp;!!&nbsp;&nbsp;measures you may have taken, if any, to assure persistence of the disables.</a></div>
+      <div class="Bottom_line_full"><a name="1023606">&nbsp;</a></div>
+      <div class="Body"><a name="1023607">As stated in the message, you should change the print and pause statements to comments after you check persistence and debug the program.</a></div>
+      <div class="Body"><a name="1023608">To check persistence:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1023609">Prepare the test with the Boundary-Scan Disabling field set to </a><span class="k_regular">On</span>. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1023610">Run the test until it pauses.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1023611">Examine the TCK and TMS signals to make sure they are in a stable state. TMS and TCK should be held to a logic low level. (TCK could also be held to a logic high level if all boundary-scan devices support a stable state when TCK stops at 1.)</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1023612">If TCK and TMS are not quiescent - such as when an oscillator is connected to TCK - do one of the following:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_inner"><a name="1023613">Shut the oscillator off.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_inner"><a name="1023614">Connect TCK to a general purpose relay to a pull-down resistor (typically 150 ohms to ground for TTL/CMOS). This keeps the TAP in Run-Test/Idle. For example, the oscillator line may include an AND gate to which you can connect the pull-down (</a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.45.html#1023637', '');" title="Maintaining Persistence of Boundary-Scan Disables">Figure&nbsp;4-36</a></span>).</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_inner"><a name="1023618">If the oscillator is not gated, add the relay to pull-down to TMS (</a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.45.html#1023637', '');" title="Maintaining Persistence of Boundary-Scan Disables">Figure&nbsp;4-36</a></span>). As shown in the state diagram (<span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.45.html#1023736', '');" title="Maintaining Persistence of Boundary-Scan Disables">Figure&nbsp;4-37</a></span>), feeding a zero signal to TMS keeps the TAP in Run-Test/Idle.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <table class="Note" style="text-align: left; width: 467.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1023630"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1023632">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 377.99856pt">
+            <div class="Note_text"><a name="1023634">If you use a GP relay to pull down a signal, the relay must be closed when the testplan implements boundary-scan disables.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 4-36	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1023637">Maintaining the persistence of a boundary-scan disable by adding a pull-down or relay</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1023729"><img class="Default" src="images/Bscan_04.45.3.png" width="517" height="356" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1023731">If you have multiple chains with a common TCK and different TMS signals - such as the two paralleled serial chains with common TCK in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.45.html#1023736', '');" title="Maintaining Persistence of Boundary-Scan Disables">Figure&nbsp;4-37</a></span> - you may need multiple put-downs to the TMS lines to maintain persistence. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 4-37	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1023736">Example of chain that requires multiple pulldowns</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1023800"><img class="Default" src="images/Bscan_04.45.4.png" width="444" height="254" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

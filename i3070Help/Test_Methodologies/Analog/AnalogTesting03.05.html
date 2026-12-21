@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Enhanced Mode MOSFET Testing</title>
+    <link rel="StyleSheet" href="css/AnalogTesting03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting03.01.html#">Analog Tests: Reference</a> &gt; Enhanced Mode MOSFET Testing</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1002813">Enhanced Mode MOSFET Testing</a></div>
+      <div class="Body"><a name="1002815">The test for enhancement mode MOSFETs automatically generates a powered analog test. The test consists of two subtests: one that tests the MOSFET when it is turned on and the other when it is turned off.</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.05.html#1002821', '');" title="Enhanced Mode MOSFET Testing" name="1002818">Figure&nbsp;3-6</a></span> shows the circuit symbols for these FETs.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 3-6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1002821">JFETs and MOSFETs circuit symbols</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1002825"><img class="Default" src="images/mosfet1.png" width="420" height="177" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1002827">FETs conduct because of the channel that forms between the source and drain under the influence of an electric field applied at the gate.</a></div>
+      <div class="Body"><a name="1002828">The difference between enhancement mode MOSFETs and the other FETs is the non-existence of the channel; a positive gate-source voltage must be applied before a channel is formed. Instead of simply applying a potential difference across the drain and source pins in order to conduct a current, the gate pin must also have a voltage applied to it (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.05.html#1002833', '');" title="Enhanced Mode MOSFET Testing">Figure&nbsp;3-7</a></span>).</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 3-7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1002833">Cross-section of enhancement mode MOSFET in linear operating region</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1002837"><img class="Default" src="images/mosfet2.gif" width="222" height="98" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1002839">The unpowered nfetr and pfetr tests for FETs are only effective for JFETs and depletion mode MOSFETs as the gate pin is grounded by a guard and a channel is already present. These tests are not widely used because they are unable to catch the scenario where the gate pin is not properly connected to the guard; the test will yield the same result whether the gate was really connected to the guard or not.</a></div>
+      <div class="Body"><a name="1002840">Note that the ASRU speedup (</a><span class="Code">as</span>) option is not applicable to MOSFET tests.</div>
+      <div class="Head_4"><a name="1002841">New Board</a></div>
+      <div class="Body"><a name="1002842">For a new board, enhancement-mode MOSFETs can be specified under the </a><span class="k_regular">FET</span> section in the board file, by adding the <span class="k_regular">E</span> option and furnishing a gate voltage. In <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.05.html#1002847', '');" title="Enhanced Mode MOSFET Testing">Example&nbsp;3-5</a></span>, the gate voltage is specified to be 2 V. They do not need to be specified as pin libraries. </div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1002847">Specify enhancement-mode MOSFET</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002848">FET</a></div>
+      <div class="Code"><a name="1002849">&nbsp;&nbsp;"QF201" 100 20 EN 2 PN"2N4393" "FET";</a></div>
+      <div class="Bottom_line"><a name="1002850">&nbsp;</a></div>
+      <div class="Body"><a name="1002853">A generic powered analog test source with two subtests (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting03.05.html#1002862', '');" title="Enhanced Mode MOSFET Testing">Example&nbsp;3-6</a></span>) will be automatically generated in the <span class="Code">analog</span> directory for each of these MOSFETs. The first subtest tests the MOSFET in its “On” state and the second subtest tests its “Off” state. The onus still remains on the user to verify the accuracy and debug the powered analog test sources.</div>
+      <div class="Body"><a name="1002855">If the gate voltage specified in the board file is zero, an additional warning will be written in the test source.</a></div>
+      <div class="Head_4"><a name="1002856">Existing Boards</a></div>
+      <div class="Body"><a name="1002857">If enhancement-mode MOSFETs were developed as pin libraries in existing boards, the existing test sources will not be overwritten unless all the following conditions are fulfilled:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002858">Device is specified under the FET section of the board file</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002859">Device is not marked as “permanent” in the testorder file</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002860">Device shares the same name as the pin library</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1002862">Generic powered analog test for N-type enhancement-mode MOSFET</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002863">!!!!&nbsp;&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;1 1166516992&nbsp;&nbsp; 0000</a></div>
+      <div class="Code"><a name="1002864">! IPG: rev 07.00p Tue Dec 19 16:29:53 2006</a></div>
+      <div class="Code"><a name="1002865">! </a></div>
+      <div class="Code"><a name="1002866">! "qf201" test: Powered Analog test for enhancement mode MOSFET</a></div>
+      <div class="Code"><a name="1002867">! high 100, low 20, gate 2, type N</a></div>
+      <div class="Code"><a name="1002868">&nbsp;</a></div>
+      <div class="Code"><a name="1002869">test powered analog</a></div>
+      <div class="Code"><a name="1002870">&nbsp;</a></div>
+      <div class="Code"><a name="1002871">warning "Generic enhancement mode MOSFET test: debug with caution."</a></div>
+      <div class="Code"><a name="1002872">&nbsp;</a></div>
+      <div class="Code"><a name="1002873">&nbsp;&nbsp; disconnect all</a></div>
+      <div class="Code"><a name="1002874">&nbsp;&nbsp; clear connect s to nodes "QF201-D" ! Drain</a></div>
+      <div class="Code"><a name="1002875">&nbsp;&nbsp; connect a to nodes "QF201-G" ! Gate</a></div>
+      <div class="Code"><a name="1002876">&nbsp;&nbsp; connect i to nodes "QF201-D" ! Drain</a></div>
+      <div class="Code"><a name="1002877">&nbsp;&nbsp; connect l to nodes "QF201-S" ! Source</a></div>
+      <div class="Code"><a name="1002878">&nbsp;&nbsp; source dcv, am 2*1.1, terminated 500, ico 0, on</a></div>
+      <div class="Code"><a name="1002879">&nbsp;</a></div>
+      <div class="Code"><a name="1002880">&nbsp;&nbsp; test "On"</a></div>
+      <div class="Code"><a name="1002881">&nbsp;&nbsp; test "Off"</a></div>
+      <div class="Code"><a name="1002882">&nbsp;</a></div>
+      <div class="Code"><a name="1002883">end test</a></div>
+      <div class="Code"><a name="1002884">&nbsp;</a></div>
+      <div class="Code"><a name="1002885">subtest "On"</a></div>
+      <div class="Code"><a name="1002886">&nbsp;&nbsp; Exp_On = 0.0</a></div>
+      <div class="Code"><a name="1002887">&nbsp;&nbsp;&nbsp;auxiliary dcv, am 2*1.1, on</a></div>
+      <div class="Code"><a name="1002888">&nbsp;&nbsp; detector dcv, expect Exp_On</a></div>
+      <div class="Code"><a name="1002889">&nbsp;&nbsp; measure Exp_On+1.0, Exp_On-1.0</a></div>
+      <div class="Code"><a name="1002890">end subtest</a></div>
+      <div class="Code"><a name="1002891">&nbsp;</a></div>
+      <div class="Code"><a name="1002892">subtest "Off"</a></div>
+      <div class="Code"><a name="1002893">&nbsp;&nbsp; Exp_Off = 2*1.1</a></div>
+      <div class="Code"><a name="1002894">&nbsp;&nbsp;&nbsp;auxiliary dcv, am 0.0, on</a></div>
+      <div class="Code"><a name="1002895">&nbsp;&nbsp; detector dcv, expect Exp_Off</a></div>
+      <div class="Code"><a name="1002896">&nbsp;&nbsp; measure Exp_Off, Exp_Off-1.0</a></div>
+      <div class="Code"><a name="1002897">end subtest</a></div>
+      <div class="Bottom_line"><a name="1002898">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

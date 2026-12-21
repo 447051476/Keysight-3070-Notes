@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("appendix","editing");
+x.t("files","editing");
+x.t("files","forward-");
+x.t("files","system");
+x.t("versus","back-slash");
+x.t("bt-basic","editing");
+x.t("editing","files");
+x.t("editing","korn");
+x.t("file","paths");
+x.t("quick","reference");
+x.t("korn","shell");
+x.t("back-slash","file");
+x.t("reference","viw");
+x.t("viw","quick");
+x.t("shell","quick");
+x.t("administration","appendix");
+x.t("forward-","versus");
+x.t("system","administration");
+x.t("using","bt-basic");
+x.t("paths","using");
+}

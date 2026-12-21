@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("files","specify");
+x.t("mux","platform");
+x.t("holes","holes");
+x.t("holes","completely");
+x.t("receptacles","inserted");
+x.t("tests","mux");
+x.t("tests","fixture");
+x.t("partially","drilled");
+x.t("fixture","files");
+x.t("developing","tests");
+x.t("instructs","mpa");
+x.t("option","mpa");
+x.t("generate","tests");
+x.t("platform","generate");
+x.t("mpa","developing");
+x.t("mpa","drilled");
+x.t("mpa","resources");
+x.t("drilled","holes");
+x.t("drilled","receptacles");
+x.t("drilled","instructs");
+x.t("drilled","option");
+x.t("completely","drilled");
+x.t("specify","drilled");
+x.t("resources","partially");
+}

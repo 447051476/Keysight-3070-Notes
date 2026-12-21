@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>wait (VCL)</title>
+    <link rel="StyleSheet" href="css/Wsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Wsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Wsyn.01.html#">W</a> &gt; wait (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000507">wait (VCL)</a></div>
+      <div class="Syntax_title"><a name="1000508">Title: WAIT FOR A SPECIFIED TIME</a></div>
+      <div class="Body"><a name="1000509">The </a><span class="Code">wait</span> function is used in the Vector Execution section of a VCL test to pause the test for a specified time. During the wait, the driver states from the preceding vector are held on the inputs to the device under test. At the end of the wait, the test resumes at the next function after the <span class="Code">wait</span> function.</div>
+      <div class="Body"><a name="1000510">The minimum possible length of a wait is related to the internal timing in the system. </a></div>
+      <div class="Body"><a name="1000513">In tests with timing sets (on Mux systems only), the minimum time is the event spacing multiplied by the depth of the pipe in the targeted system (event spacing is specified in the </a><span class="Code">events every</span> function). Specify a wait time that is a multiple of the event spacing; if you do not, the time will automatically be rounded up to meet that requirement (note that the actual time will never be less than your specified time). </div>
+      <div class="Body"><a name="1000515">For tests that do not use timing sets, if you require the minimum wait time, we recommend that you specify a time at least equal to the vector cycle time multipled by the depth of the pipe in the targeted system. If necessary, when the test is compiled, the time will be rounded up to an acceptable value. If you do require the minimum possible wait time for your test, specify too low a value (e.g., 10&nbsp;ns) and compile the test. The compiler will set the time to the lowest acceptable value and will issue a warning stating what that value is.</a></div>
+      <div class="Body"><a name="1000516">It is not practical to predict the maximum time that can be specified for a timed wait; that time depends on the availability and usage of the sequence RAM resources in the system. Theoretically, the wait could last for several hours.</a></div>
+      <div class="Body"><a name="1000517">Since the drivers are on during the wait, the wait time is included in the total test time calculated by the SAFEGUARD safety analysis routines.</a></div>
+      <div class="Body"><a name="1000521">The machine vectors generated for the wait will require minimum sequencer RAM resources. These vectors will not be counted as user vectors. However, one pipe depth of machine vectors will be counted and, if requested, displayed by the debug software.</a></div>
+      <div class="Head_4"><a name="1000522">Syntax</a></div>
+      <div class="Code"><a name="1000523">&nbsp;&nbsp;wait &lt;seconds&gt;</a></div>
+      <div class="Code"><a name="1000524">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;seconds&gt; is a &lt;numeric constant&gt;</a></div>
+      <div class="Head_4"><a name="1000530">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 305.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 107.99928pt">
+            <div class="Body"><a name="1000527">&lt;seconds&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 197.99928pt">
+            <div class="Body"><a name="1000529">The duration of the wait.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="1000531">Example</a></div>
+      <div class="Code"><a name="1000532">&nbsp;&nbsp;! Vector Execution Section</a></div>
+      <div class="Code"><a name="1000533">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . .</a></div>
+      <div class="Code"><a name="1000534">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unit "Multiple waits"</a></div>
+      <div class="Code"><a name="1000535">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute V1</a></div>
+      <div class="Code"><a name="1000536">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait 600n&nbsp;&nbsp;&nbsp;&nbsp;! holds driven states from V1</a></div>
+      <div class="Code"><a name="1000537">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute V2</a></div>
+      <div class="Code"><a name="1000538">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf</a></div>
+      <div class="Code"><a name="1000539">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000540">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end pcf</a></div>
+      <div class="Code"><a name="1000541">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait 1.2u&nbsp;&nbsp;&nbsp;&nbsp;! holds drive states from the last PCF vector</a></div>
+      <div class="Code"><a name="1000542">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute V2</a></div>
+      <div class="Code"><a name="1000543">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Head_4"><a name="1000544">General Information</a></div>
+      <div class="Body"><a name="1000545">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

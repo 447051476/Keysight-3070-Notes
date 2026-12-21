@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("compression","spring");
+x.t("belt","movable");
+x.t("belt","fixed");
+x.t("conveyor","belt");
+x.t("conveyor","belt/spring");
+x.t("movable","side");
+x.t("spring","movable");
+x.t("spring","fixed");
+x.t("belt/spring","zone");
+x.t("belt/spring","replacing");
+x.t("belt/spring","service");
+x.t("procedures","replacing");
+x.t("fixed","side");
+x.t("side","compression");
+x.t("side","zone");
+x.t("maintenance","replacement");
+x.t("zone","conveyor");
+x.t("replacement","procedures");
+x.t("replacing","zone");
+x.t("service","maintenance");
+}

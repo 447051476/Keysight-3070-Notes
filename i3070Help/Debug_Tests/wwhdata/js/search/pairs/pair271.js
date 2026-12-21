@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("debugging","powered");
+x.t("subroutine","sure");
+x.t("setup_power_supplies","subroutine");
+x.t("current","limit");
+x.t("clicking","power");
+x.t("sure","power");
+x.t("test","insight");
+x.t("tests","power");
+x.t("testplan\u2019s","setup_power_supplies");
+x.t("supplies","current");
+x.t("supplies","clicking");
+x.t("supplies","toolbar");
+x.t("dut","power");
+x.t("powered","tests");
+x.t("insight","debugging");
+x.t("board","test");
+x.t("board","board");
+x.t("board","power");
+x.t("board","turn");
+x.t("power","supplies");
+x.t("power","board");
+x.t("toolbar","executes");
+x.t("executes","testplan\u2019s");
+x.t("turn","dut");
+}

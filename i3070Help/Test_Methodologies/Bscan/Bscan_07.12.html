@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Writing an ITL Source File</title>
+    <link rel="StyleSheet" href="css/Bscan_07.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_07.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_07.01.html#">Multichip Scan Port Driver</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_07.10.html#">Using MSPD</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_07.11.html#">Before You Use MSPD</a> &gt; Writing an ITL Source File</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1002524">Writing an ITL Source File</a></div>
+      <div class="Body"><a name="1002526">The items required in the ITL source file to permit custom test development include:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="k_regular"><a name="1002528">Test title</a></span> - (custom) identifies the chain as a custom test.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="k_regular"><a name="1002529">Chain block </a></span>- provides the path names for the software to retrieve the BSDL files for each device in the chain.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="k_regular"><a name="1002530">Disables block </a></span>- (optional) you can enter disable information if you know about disable needs, but this information might not be needed to develop your custom test.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="k_regular"><a name="1002531">Nodes block </a></span>- (usually empty) this block must be present in every ITL source file (even if it is empty) to satisfy the syntactic requirements of the parser. If you have nodes that are critical to your device test, such as clock nodes, you should enter that information here.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1002532">You might have to edit the VCL source file after you have developed your test; for example, if you have a BIST that requires the use of system clocks, or if you have added node information for testing parallel pins. The software would automatically place Zs and Xs in vector positions corresponding to the nodes. You would edit the VCL source file to place your information in these positions.</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_07.12.html#1002544', '');" title="Writing an ITL Source File" name="1002535">Example&nbsp;7-1</a></span> shows a basic ITL file for the <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.83.html#', '');" title="Sample Boundary‑Scan Device Chain">Sample Boundary‑Scan Device Chain</a></span> used to describe the testing of device chains. For more information about ITL and its syntax, refer to <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.70.html#', '');" title="InterconnectPlus Test Language (ITL)">InterconnectPlus Test Language (ITL)</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 7-1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1002544">ITL File for Sample Circuit</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002545">custom "u1_u4"</a></div>
+      <div class="Code"><a name="1002546">chain "u1_u4"</a></div>
+      <div class="Code"><a name="1002547">tdi "TDI"</a></div>
+      <div class="Code"><a name="1002548">tdo "TDO"</a></div>
+      <div class="Code"><a name="1002549">tms "TMS"</a></div>
+      <div class="Code"><a name="1002550">tck "TCK"</a></div>
+      <div class="Code"><a name="1002551">devices</a></div>
+      <div class="Code"><a name="1002552">"u1", "../demo_original/custom/74bct8374", "DW_PACKAGE", no</a></div>
+      <div class="Code"><a name="1002553">"u2", "../demo_original/custom/74bct8374", "DW_PACKAGE", no</a></div>
+      <div class="Code"><a name="1002554">"u3", "../demo_original/custom/74bct8374", "DW_PACKAGE", no</a></div>
+      <div class="Code"><a name="1002555">"u4", "../demo_original/custom/74bct8374", "DW_PACKAGE", no</a></div>
+      <div class="Code"><a name="1002556">end devices</a></div>
+      <div class="Code"><a name="1002557">end chain</a></div>
+      <div class="Code"><a name="1002558">disables&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! (optional disables block)</a></div>
+      <div class="Code"><a name="1002559">end disables</a></div>
+      <div class="Code"><a name="1002560">nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! (usually empty block; needed for parser)</a></div>
+      <div class="Code"><a name="1002561">end nodes</a></div>
+      <div class="Code"><a name="1002562">end custom</a></div>
+      <div class="Bottom_line"><a name="1002563">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

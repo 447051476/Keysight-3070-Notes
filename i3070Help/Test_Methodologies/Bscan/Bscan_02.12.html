@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Generic Parameter Statement</title>
+    <link rel="StyleSheet" href="css/Bscan_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_02.01.html#">IEEE BSDL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_02.10.html#">Components of a BSDL Description</a> &gt; Generic Parameter Statement</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1002549">Generic Parameter Statement</a></div>
+      <div class="Body"><a name="1002550">The generic parameter is a VHDL construct used to pass data into a VHDL model. In BSDL the generic parameter is intended as a method for selecting among several physical packaging options that a device might have. Each option could have a different mapping between the pins of the package and the bonding pads of the device. Even devices manufactured in a single package will be tested before packaging, with a different mapping possible. This is called the </a><span class="Emphasis">logical-to-physical relationship</span> of the device’s signals. </div>
+      <div class="Body"><a name="1002554">Logical pins are the control, input, and output pins of the Boundary Register. They are assigned logical names that describe their function and location within the device.</a></div>
+      <div class="Body"><a name="1002555">Physical pins are the actual pins or terminals of the device. They are typically numbered 1 through X (depending on the number of pins the device has), or A1 through Ax for pin grid arrays (the alphanumeric pattern can have any combination typically found in PGAs). </a></div>
+      <div class="Body"><a name="1002556">BSDL describes the device’s boundary-scan architecture with the logical signals. When you develop a board test, you will need to know how the logical structure of the device maps onto a set of physical pins. The generic parameter must have the name PHYSICAL_PIN_MAP so test development software can identify it. </a></div>
+      <div class="Body"><a name="1002557">The generic parameter has the following form:</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1002558">Generic Paramater Statement Syntax</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002559">&lt;generic parameter&gt; ::=</a></div>
+      <div class="Code"><a name="1002560">&nbsp;&nbsp;generic (PHYSICAL_PIN_MAP : string); |&nbsp;</a></div>
+      <div class="Code"><a name="1002561">&nbsp;&nbsp;generic (PHYSICAL_PIN_MAP : string := &lt;default device package type&gt;);</a></div>
+      <div class="Code"><a name="1002562">&nbsp;&nbsp;&lt;default device package type&gt; ::= " &lt;VHDL identifier&gt; "</a></div>
+      <div class="Bottom_line"><a name="1002563">&nbsp;</a></div>
+      <div class="Body"><a name="1002564">In the first alternative &lt;generic parameter&gt; statement syntax, a &lt;pin mapping name&gt; that identifies a component package option must be supplied with the BSDL description when it is referenced. In the second alternative syntax, a value is given for the &lt;default device package type&gt; that will be used as the default in the case in which no &lt;pin mapping name&gt; is supplied with the BSDL description when it is referenced. The &lt;default device package type&gt; must be the quoted name of a &lt;pin mapping name&gt; used to specify the pin mapping for the component.</a></div>
+      <div class="Body"><a name="1002565">It is an error if:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002566">no &lt;default device package type&gt; is specified in the &lt;generic parameter&gt; statement of a BSDL description, and no package &lt;pin mapping name&gt; is specified when a BSDL description is processed.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002567">the &lt;default device package type&gt; specified in the &lt;generic parameter&gt; statement is not identical to any &lt;pin mapping name&gt; appearing in any &lt;pin mapping&gt; and no &lt;pin mapping name&gt; is specified BSDL description is processed.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002568">a &lt;pin mapping name&gt; is specified when a given BSDL description is processed, and that &lt;pin mapping name&gt; is not identical to any &lt;pin mapping name&gt; appearing in any &lt;pin mapping&gt; of that description.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1002569">Generic Parameter Examples</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002570">generic (PHYSICAL_PIN_MAP : string := "UNDEFINED");</a></div>
+      <div class="Code"><a name="1002571">&nbsp;</a></div>
+      <div class="Code"><a name="1002572">generic (PHYSICAL_PIN_MAP : string := "DW_Package") </a></div>
+      <div class="Bottom_line"><a name="1002573">&nbsp;</a></div>
+      <div class="Body"><a name="1002574">In the first example above, note that the string is initialized to an arbitrary (undefined) value that will not allow a package selection if a parameter has not been bound to a value; that is, a parameter has not been passed, so the package will have to be selected by some external mechanism. </a></div>
+      <div class="Body"><a name="1002577">In the second example, the DW_Package is selected as the package. </a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

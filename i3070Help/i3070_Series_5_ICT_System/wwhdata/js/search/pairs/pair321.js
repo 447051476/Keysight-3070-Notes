@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("mpu","mpu");
+x.t("mpu","enable");
+x.t("pdu","5v/");
+x.t("24v","power");
+x.t("supplies","module");
+x.t("dut","power");
+x.t("enable","dut");
+x.t("5v/","24v");
+x.t("troubleshooting","troubleshooting");
+x.t("troubleshooting","power");
+x.t("power","mpu");
+x.t("power","supplies");
+x.t("power","subsystem");
+x.t("power","subsystems");
+x.t("subsystem","troubleshooting");
+x.t("module","blower");
+x.t("blower","power");
+x.t("subsystems","e1135c");
+x.t("e1135c","pdu");
+}

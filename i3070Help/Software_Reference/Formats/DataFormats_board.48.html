@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Disabling Information (Preconditioning)</title>
+    <link rel="StyleSheet" href="css/DataFormats_board.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DataFormats_board.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DataFormats_toc.html#">Data Formats</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DataFormats_board.01.html#">The Board File</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DataFormats_board.11.html#">Board File Structure</a> &gt; Disabling Information (Preconditioning)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1008163">Disabling Information (Preconditioning)</a></div>
+      <div class="Body"><a name="1008164">Disabling information specifies the conditioning or disabling of a device, pin, or node on the board for a test or group of tests. Conditioning and disabling are referred to as preconditioning. Preconditioning sets a pin, node, or device to some specific state, and holds it there, to minimize its effect on the device under test. </a></div>
+      <div class="Body"><a name="1008168">Refer to </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.001.html#', '');" title="Vector Control Language (VCL)">Vector Control Language (VCL)</a></span> in <span class="Emphasis">Digital Testing</span> for more information about preconditioning. </div>
+      <div class="Body"><a name="1008169">Preconditioning information is listed in the DISABLING INFORMATION block.</a></div>
+      <div class="Head_4"><a name="1008170">Syntax</a></div>
+      <div class="Code"><a name="1008171">&nbsp;&nbsp;&nbsp;condition nodes &lt;node list&gt; on &lt;node library&gt; for &lt;device list&gt;</a></div>
+      <div class="Code"><a name="1008172">&nbsp;&nbsp;&nbsp;condition pins &lt;pin list&gt; on &lt;pin library&gt; for &lt;device list&gt;</a></div>
+      <div class="Code"><a name="1008173">&nbsp;&nbsp;&nbsp;condition device &lt;library&gt; for &lt;device list&gt;</a></div>
+      <div class="Code"><a name="1008174">&nbsp;&nbsp;&nbsp;disable nodes &lt;node list&gt; on &lt;node library&gt; for &lt;device list&gt;</a></div>
+      <div class="Code"><a name="1008175">&nbsp;&nbsp;&nbsp;disable pins &lt;pin list&gt; on &lt;pin library&gt; for &lt;device list&gt;</a></div>
+      <div class="Code"><a name="1008176">&nbsp;&nbsp;&nbsp;disable device &lt;library&gt; for &lt;device list&gt;</a></div>
+      <div class="Code"><a name="1008177">&nbsp;&nbsp;&nbsp;set &lt;node-id&gt; to &lt;state&gt; for &lt;device list&gt;</a></div>
+      <div class="Code"><a name="1008178">&nbsp;&nbsp;&nbsp;set &lt;node-id&gt; to &lt;state&gt; family &lt;family-id&gt; for &lt;device list&gt;</a></div>
+      <div class="Body"><a name="1008180">The order of the statements specifies the order in which the operations are done. For example, refer to the ordering of the following statements:</a></div>
+      <div class="Code"><a name="1008181">&nbsp;&nbsp;&nbsp;disable device U1 for U3</a></div>
+      <div class="Code"><a name="1008182">&nbsp;&nbsp;&nbsp;disable device U2 for U3</a></div>
+      <div class="Code"><a name="1008183">&nbsp;&nbsp;&nbsp;disable device U4 for U3</a></div>
+      <div class="Body"><a name="1008184">Disabling will occur for U1 first, followed by U2, and finally disabling U4, for testing device U3.</a></div>
+      <div class="Body"><a name="1008185">If you are adding a DISABLING INFORMATION block, it must be located as the last block in the </a><span class="Code">board</span> file, before the END statement. The DISABLING INFORMATION block uses the previous definitions listed in the DEVICES, NODES, and CONNECTIONS blocks.</div>
+      <div class="Body"><a name="1008186">The preconditioning statements are described in the following sections.</a></div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FFormats\u002FDataFormats_board.49.html#', '');" title="Device Node Preconditioning" name="1008189">Device Node Preconditioning</a></span></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FFormats\u002FDataFormats_board.50.html#', '');" title="Device Pin Preconditioning" name="1008193">Device Pin Preconditioning</a></span></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FFormats\u002FDataFormats_board.51.html#', '');" title="Board-Level Device Preconditioning" name="1008197">Board-Level Device Preconditioning</a></span></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FFormats\u002FDataFormats_board.52.html#', '');" title="Board-Level Preconditioning of Individual Nodes" name="1008201">Board-Level Preconditioning of Individual Nodes</a></span></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>homingloop (VCL)</title>
+    <link rel="StyleSheet" href="css/Hsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Hsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Hsyn.1.html#">H</a> &gt; homingloop (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="999923">homingloop (VCL)</a></div>
+      <div class="Syntax_title"><a name="999924">Title: START HOMING LOOP </a></div>
+      <div class="Body"><a name="999925">The </a><span class="Code">homingloop</span> function is used in the Vector Execution section of a device test to mark the start of a homing loop; the <span class="Code">end homingloop</span> function marks the end of the loop. </div>
+      <div class="Body"><a name="999926">Homing is a process which enables a device to be brought from an unknown state to some known state; once the state of the device is known, actual testing can proceed. The statements in the loop are executed repetitively until the device reaches some predetermined state, at which time the exit is made from the loop. </a></div>
+      <div class="Body"><a name="999927">The decision to exit the loop is made by a vector execution function which has the </a><span class="Code">exit if pass</span> keyword. If the actual received states for that vector match the expected states, the exit is made; otherwise, execution of the statements in the loop continue.</div>
+      <div class="Body"><a name="999928">Twelve </a><span class="Code">no‑op</span> (no operation) vectors are executed after each <span class="Code">exit if pass</span> vector, unless the loop contains <span class="Code">piped</span> vectors (see the third example, below). If piped vectors are used, they determine the state of the device after the exit from the loop. Refer to <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.44.html#', '');" title="The Pipe">The Pipe</a></span> in <span class="Emphasis">Digital Testing</span>, and to the description of <span class="Code">piped</span> (VCL) for more details.</div>
+      <div class="Body"><a name="999932">There are two types of homingloops: uncounted and counted. The uncounted loop is time indeterministic; therefore, the VCL test which contains an uncounted loop requires a </a><span class="Code">test time</span> function for the &nbsp;SAFEGUARD safety analysis routines, otherwise the test is inhibited from running. If the loop fails to exit for any reason, it continues to run until a test timeout.</div>
+      <div class="Body"><a name="999933">The counted loop has a </a><span class="Code">&lt;maximum&gt; times</span> parameter that can operate in either of two ways, depending on whether the test contains an <span class="Code">enable loop counter</span> function. </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="999934">If there is no </a><span class="Code">enable loop counter</span> in the test (or if the function is not valid), the <span class="Code">&lt;maximum&gt; times</span> parameter indicates to the safety analysis routines the maximum number of times the test is expected to run. This number is one of the parameters used in determining the timeout for the test. If the device fails to home for any reason, then, like the uncounted loop, the loop continues to run until test timeout.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="999935">If there is a valid </a><span class="Code">enable loop counter</span> function, the homingloop becomes a true counted loop. The <span class="Code">&lt;maximum&gt; times</span> parameter indicates the maximum number of times the homingloop can run. If the loop runs that many times and fails to exit, the loop and the test stop, and a failure is recorded.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="999936">The following rules apply to homing loops: </a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="999937">Homing loops cannot be nested. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999938">A subroutine </a><span class="Code">call</span> cannot be used in the loop; but a homing loop can be included in a subroutine. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999939">Compression (CRC) cannot be used in the loop. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999940">At least one of the vector execution statements (</a><span class="Code">execute</span>, <span class="Code">preset counter</span> or <span class="Code">count</span>) must have an <span class="Code">exit if pass</span> keyword. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999941">The vector execution statements can use only the </a><span class="Code">exit if pass</span> and <span class="Code">sync</span> keywords.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999942">A library program for a combinatorial device cannot contain a homing loop. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999943">Statements which halt the test cannot be used; these are:<br />– </a><span class="Code">delay for cooling<br /></span>– <span class="Code">halt <br /></span>– <span class="Code">pause</span></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999944"> Fixed nodes must not exist in any vectors used within a homingloop unless they are specified as </a><span class="Code">x</span> (don’t care).</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4"><a name="999945">Syntax</a></div>
+      <div class="Code"><a name="999946">&nbsp;&nbsp;homingloop</a></div>
+      <div class="Code"><a name="999947">&nbsp;&nbsp;homingloop &lt;maximum&gt; times </a></div>
+      <div class="Code"><a name="999948">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;maximum&gt; is a &lt;numeric constant&gt; </a></div>
+      <div class="Head_4"><a name="999954">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 111.59928pt">
+            <div class="Body"><a name="999951">&lt;maximum&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 370.79928pt">
+            <div class="Body"><a name="999953">Maximum number of passes which the loop is expected to make. Any positive integer up to 2</a><span class="Superscript">16</span> – 1 (65535) can be specified.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="999955">Examples</a></div>
+      <div class="Code"><a name="999956">&nbsp;&nbsp;! uncounted homing loop</a></div>
+      <div class="Code"><a name="999957">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="999958">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;homingloop</a></div>
+      <div class="Code"><a name="999959">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vec0 </a></div>
+      <div class="Code"><a name="999960">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vec_Home exit if pass&nbsp;&nbsp;&nbsp;! determines the device's final states</a></div>
+      <div class="Code"><a name="999961">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vec0</a></div>
+      <div class="Code"><a name="999962">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vec1</a></div>
+      <div class="Code"><a name="999963">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end homingloop </a></div>
+      <div class="Code"><a name="999964">&nbsp;&nbsp;! a counted loop&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! without "enable loop count" function</a></div>
+      <div class="Code"><a name="999965">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="999966">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;homingloop 8 times&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! no more than 8 passes are expected</a></div>
+      <div class="Code"><a name="999967">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Clock0</a></div>
+      <div class="Code"><a name="999968">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Clock1 exit if pass</a></div>
+      <div class="Code"><a name="999969">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Null_Clock</a></div>
+      <div class="Code"><a name="999970">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end homingloop </a></div>
+      <div class="Code"><a name="999971">&nbsp;&nbsp;! a true counted loop</a></div>
+      <div class="Code"><a name="999972">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Declaration section of the test</a></div>
+      <div class="Code"><a name="999973">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;enable loop counter</a></div>
+      <div class="Code"><a name="999974">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="999975">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Vector Execution section of the test</a></div>
+      <div class="Code"><a name="999976">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="999977">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;homingloop 8 times&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! test fails if loop fails to exit after 8 passes</a></div>
+      <div class="Code"><a name="999978">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Clock0</a></div>
+      <div class="Code"><a name="999979">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Clock1 exit if pass</a></div>
+      <div class="Code"><a name="999980">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Null_Clock</a></div>
+      <div class="Code"><a name="999981">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end homingloop</a></div>
+      <div class="Code"><a name="999982">&nbsp;&nbsp;! uncounted homing loop, with four "piped" statements</a></div>
+      <div class="Code"><a name="999983">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="999984">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;homingloop</a></div>
+      <div class="Code"><a name="999985">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vec0 </a></div>
+      <div class="Code"><a name="999986">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vec1 exit if pass </a></div>
+      <div class="Code"><a name="999987">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vec2 piped</a></div>
+      <div class="Code"><a name="999988">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vec3 piped</a></div>
+      <div class="Code"><a name="999989">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vec4 piped</a></div>
+      <div class="Code"><a name="999990">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vec_Home piped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! determines the device's final states</a></div>
+      <div class="Code"><a name="999991">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vec_A</a></div>
+      <div class="Code"><a name="999992">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end homingloop </a></div>
+      <div class="Head_4"><a name="999993">General Information</a></div>
+      <div class="Body"><a name="999994">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

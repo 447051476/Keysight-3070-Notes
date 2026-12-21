@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Mixed Test with a Controller Loop</title>
+    <link rel="StyleSheet" href="css/AnalogTesting04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.01.html#">Analog Functional and Mixed Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.36.html#">Mixed (Analog and Digital) Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.48.html#">Mixed Test Examples</a> &gt; Mixed Test with a Controller Loop</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1003731">Mixed Test with a Controller Loop</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.50.html#1003737', '');" title="Mixed Test with a Controller Loop" name="1003734">Example&nbsp;4-24</a></span> uses a controller loop in the digital section of the mixed test to apply vectors while passing control to the analog section to make an analog measurement. An external oscilloscope is triggered from the digital section. The example uses repeat loops with a <span class="Code">fetch</span> statement, and a controller loop with a <span class="Code">measure</span> statement.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-24	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003737">Digital source file</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003738">&nbsp;&nbsp;default device "u1"</a></div>
+      <div class="Code"><a name="1003739">&nbsp;&nbsp;assign In&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins 1,2</a></div>
+      <div class="Code"><a name="1003740">&nbsp;&nbsp;assign Out&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins 4,5</a></div>
+      <div class="Code"><a name="1003741">&nbsp;&nbsp;assign GND&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins *</a></div>
+      <div class="Code"><a name="1003742">&nbsp;&nbsp;assign VCC&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins *</a></div>
+      <div class="Code"><a name="1003743">&nbsp;&nbsp;inputs In</a></div>
+      <div class="Code"><a name="1003744">&nbsp;&nbsp;outputs Out</a></div>
+      <div class="Code"><a name="1003745">&nbsp;&nbsp;power VCC, GND</a></div>
+      <div class="Code"><a name="1003746">&nbsp;&nbsp;vector cycle 100u&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Run slowly for analog measurement.</a></div>
+      <div class="Code"><a name="1003747">&nbsp;&nbsp;receive delay 80u</a></div>
+      <div class="Code"><a name="1003748">&nbsp;&nbsp;family TTL</a></div>
+      <div class="Code"><a name="1003749">&nbsp;&nbsp;vector Three_state</a></div>
+      <div class="Code"><a name="1003750">&nbsp;&nbsp;&nbsp;&nbsp;set In to "ZZ"</a></div>
+      <div class="Code"><a name="1003751">&nbsp;&nbsp;&nbsp;&nbsp;set Out to "ZZ"</a></div>
+      <div class="Code"><a name="1003752">&nbsp;&nbsp;end vector</a></div>
+      <div class="Code"><a name="1003753">&nbsp;&nbsp;vector All_Zeros</a></div>
+      <div class="Code"><a name="1003754">&nbsp;&nbsp;&nbsp;&nbsp;set In to "00"</a></div>
+      <div class="Code"><a name="1003755">&nbsp;&nbsp;&nbsp;&nbsp;set Out to "00"</a></div>
+      <div class="Code"><a name="1003756">&nbsp;&nbsp;end vector</a></div>
+      <div class="Code"><a name="1003757">&nbsp;&nbsp;vector Midpoint</a></div>
+      <div class="Code"><a name="1003758">&nbsp;&nbsp;&nbsp;&nbsp;set In to "01"</a></div>
+      <div class="Code"><a name="1003759">&nbsp;&nbsp;&nbsp;&nbsp;set Out to "01"</a></div>
+      <div class="Code"><a name="1003760">&nbsp;&nbsp;end vector</a></div>
+      <div class="Code"><a name="1003761">&nbsp;&nbsp;vector All_Ones</a></div>
+      <div class="Code"><a name="1003762">&nbsp;&nbsp;&nbsp;&nbsp;set In to "11"</a></div>
+      <div class="Code"><a name="1003763">&nbsp;&nbsp;&nbsp;&nbsp;set Out to "11"</a></div>
+      <div class="Code"><a name="1003764">&nbsp;&nbsp;end vector</a></div>
+      <div class="Code"><a name="1003765">&nbsp;&nbsp;!--------------------------------------</a></div>
+      <div class="Code"><a name="1003766">&nbsp;&nbsp;!--------------------------------------</a></div>
+      <div class="Code"><a name="1003767">&nbsp;&nbsp;unit</a></div>
+      <div class="Code"><a name="1003768">&nbsp;&nbsp;&nbsp;&nbsp;execute Three_state</a></div>
+      <div class="Code"><a name="1003769">&nbsp;&nbsp;&nbsp;&nbsp;continue analog</a></div>
+      <div class="Code"><a name="1003770">&nbsp;&nbsp;&nbsp;&nbsp;execute All_Zeros&nbsp;&nbsp;trigger external</a></div>
+      <div class="Code"><a name="1003771">&nbsp;&nbsp;&nbsp;&nbsp;continue analog</a></div>
+      <div class="Code"><a name="1003772">&nbsp;&nbsp;&nbsp;&nbsp;execute Midpoint</a></div>
+      <div class="Code"><a name="1003773">&nbsp;&nbsp;&nbsp;&nbsp;execute Midpoint&nbsp;&nbsp;trigger dcv</a></div>
+      <div class="Code"><a name="1003774">&nbsp;&nbsp;&nbsp;&nbsp;repeat 1100 times</a></div>
+      <div class="Code"><a name="1003775">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Midpoint</a></div>
+      <div class="Code"><a name="1003776">&nbsp;&nbsp;&nbsp;&nbsp;end repeat</a></div>
+      <div class="Code"><a name="1003777">&nbsp;&nbsp;&nbsp;&nbsp;execute Three_state</a></div>
+      <div class="Code"><a name="1003778">&nbsp;&nbsp;&nbsp;&nbsp;continue analog</a></div>
+      <div class="Code"><a name="1003779">&nbsp;&nbsp;&nbsp;&nbsp;execute All_Ones</a></div>
+      <div class="Code"><a name="1003780">&nbsp;&nbsp;&nbsp;&nbsp;controllerloop</a></div>
+      <div class="Code"><a name="1003781">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute All_Ones</a></div>
+      <div class="Code"><a name="1003782">&nbsp;&nbsp;&nbsp;&nbsp;end controllerloop</a></div>
+      <div class="Code"><a name="1003783">&nbsp;&nbsp;end unit</a></div>
+      <div class="Bottom_line"><a name="1003784">&nbsp;</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-25	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003785">Sample analog source file</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003786">&nbsp;&nbsp;test powered mixed</a></div>
+      <div class="Code"><a name="1003787">&nbsp;&nbsp;&nbsp;&nbsp;clear connect i to "Vout"; l to "GND"</a></div>
+      <div class="Code"><a name="1003788">&nbsp;&nbsp;&nbsp;&nbsp;test "Vout_Zeros"</a></div>
+      <div class="Code"><a name="1003789">&nbsp;&nbsp;&nbsp;&nbsp;test "Vout_Midpoint"</a></div>
+      <div class="Code"><a name="1003790">&nbsp;&nbsp;&nbsp;&nbsp;test "Vout_Ones"</a></div>
+      <div class="Code"><a name="1003791">&nbsp;&nbsp;&nbsp;&nbsp;continue digital</a></div>
+      <div class="Code"><a name="1003792">&nbsp;&nbsp;end test</a></div>
+      <div class="Code"><a name="1003793">&nbsp;&nbsp;subtest "Vout_Zeros"</a></div>
+      <div class="Code"><a name="1003794">&nbsp;&nbsp;&nbsp;&nbsp;trigger "scope" from digital</a></div>
+      <div class="Code"><a name="1003795">&nbsp;&nbsp;&nbsp;&nbsp;detector dcv, expect 1</a></div>
+      <div class="Code"><a name="1003796">&nbsp;&nbsp;&nbsp;&nbsp;continue digital</a></div>
+      <div class="Code"><a name="1003797">&nbsp;&nbsp;&nbsp;&nbsp;measure 1, -1</a></div>
+      <div class="Code"><a name="1003798">&nbsp;&nbsp;end subtest</a></div>
+      <div class="Code"><a name="1003799">&nbsp;&nbsp;subtest "Vout_Midpoint"</a></div>
+      <div class="Code"><a name="1003800">&nbsp;&nbsp;&nbsp;&nbsp;detector dcv, expect 12, digital</a></div>
+      <div class="Code"><a name="1003801">&nbsp;&nbsp;&nbsp;&nbsp;continue digital</a></div>
+      <div class="Code"><a name="1003802">&nbsp;&nbsp;&nbsp;&nbsp;fetch Mid_Volts</a></div>
+      <div class="Code"><a name="1003803">&nbsp;&nbsp;&nbsp;&nbsp;report analog 12, 10, Mid_Volts</a></div>
+      <div class="Code"><a name="1003804">&nbsp;&nbsp;end subtest</a></div>
+      <div class="Code"><a name="1003805">&nbsp;&nbsp;subtest "Vout_Ones"</a></div>
+      <div class="Code"><a name="1003806">&nbsp;&nbsp;&nbsp;&nbsp;detector dcv, expect 26</a></div>
+      <div class="Code"><a name="1003807">&nbsp;&nbsp;&nbsp;&nbsp;initiate detector</a></div>
+      <div class="Code"><a name="1003808">&nbsp;&nbsp;&nbsp;&nbsp;continue digital</a></div>
+      <div class="Code"><a name="1003809">&nbsp;&nbsp;&nbsp;&nbsp;fetch R</a></div>
+      <div class="Code"><a name="1003810">&nbsp;&nbsp;&nbsp;&nbsp;report analog 26, 24, R</a></div>
+      <div class="Code"><a name="1003811">&nbsp;&nbsp;end subtest</a></div>
+      <div class="Bottom_line"><a name="1003812">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

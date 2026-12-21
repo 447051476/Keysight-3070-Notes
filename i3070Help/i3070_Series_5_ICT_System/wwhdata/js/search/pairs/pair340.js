@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("cable","dut");
+x.t("supply","check");
+x.t("supply","dut");
+x.t("supply","troubleshooting");
+x.t("supply","programming");
+x.t("check","gpib");
+x.t("manual","overvoltage");
+x.t("lines","disconnected");
+x.t("disconnected","overvoltage");
+x.t("supplies","dut");
+x.t("dut","supply");
+x.t("dut","power");
+x.t("dut","supply\u2019s");
+x.t("overvoltage","lines");
+x.t("overvoltage","condition");
+x.t("gpib","cable");
+x.t("troubleshooting","dut");
+x.t("troubleshooting","power");
+x.t("power","supplies");
+x.t("power","subsystem");
+x.t("subsystem","troubleshooting");
+x.t("programming","dut");
+x.t("supply\u2019s","service");
+x.t("service","manual");
+}

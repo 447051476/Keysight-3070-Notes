@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Development Process on UnMux Systems</title>
+    <link rel="StyleSheet" href="css/FlashProg_7generate.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FlashProg_7generate.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="FlashProgramming_toc.html#">Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_7generate.01.html#">Generating Flash Digital Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_7generate.11.html#">Steps to Developing Flash Digital Tests </a> &gt; Development Process on UnMux Systems</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1003557">Development Process on UnMux Systems</a></div>
+      <div class="Head_4"><a name="1003559">Configuring the board config file</a></div>
+      <div class="Body"><a name="1003560">Before using Flash70 features on a board, you must enable Flash70 in the board </a><span class="Code">config</span> file. Enabling Flash70 activates software features that speed up the programming mechanisms used in the digital executable tests. </div>
+      <div class="Body"><a name="1003561">To enable the Flash70 features in your board configuration file, from the Developer Interface select </a><span class="k_regular">Configuration</span> &gt; <span class="k_regular">Features</span> &gt; <span class="k_regular">Flash70</span>.</div>
+      <div class="Head_4"><a name="1003565">Setting up the Board for Flash Programming</a></div>
+      <div class="Body"><a name="1003568">The i3070 In-Circuit Test Software generates the flash OBP tests. There are a number of things to check as part of the development process. To set up your board for flash OBP, perform the following steps in the Developer Interface: </a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1003573">Enter library directories.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003575">If you have created digital flash library models for devices not represented in the standard libraries, enter the paths to those directories that contain your custom flash device library files (select </a><span class="k_regular">Data Input </span>&gt; <span class="k_regular">Library Search Paths</span>).</div>
+      <div class="Body_indented"><a name="1003576">Since the board compiler searches library directories in the same order that they are listed (from top to bottom), the directories containing custom PDLs should be entered into the list before the paths that contain the standard flash device libraries. Set the flash device number to the appropriate PDL name. Verify that library test options have been set correctly for all the flash devices on your board.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003577">Make sure the Flash device is marked as testable and that a library test is expected.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003578">This can be verified by selecting </a><span class="k_regular">Data Input</span> &gt; <span class="k_regular">Board Data</span> &gt; <span class="k_regular">Device Test Data</span> &gt; <span class="k_regular">Pin Library Device</span>. Make sure the <span class="k_regular">Test</span> and <span class="k_regular">Library</span> options are selected.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003579">Check that the library defined for the flash device can be found by the i3070 In-Circuit Test Software.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003583">You can verify that the library test points to a valid PDL name by selecting </a><span class="k_regular">Final Test Generation</span> &gt; <span class="k_regular">Create Test Library</span>. Look at the <span class="k_regular">Library Path</span> field for the flash device. If it says “<span class="k_regular">Not Found”</span>, then no library test for that device can be found.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003584">Verify that the upstream devices have disable information.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003585">To verify upstream disabling informaion, select </a><span class="k_regular">Final Test Generation</span> &gt; <span class="k_regular">Create Test Library</span>. Check the digital devices that are upstream of the flash device you intend to program. Make sure that those device have disabling information available in the library test. Look at the <span class="k_regular">Status</span> field for the upstream devices. If the <span class="k_regular">Status</span> field is blank, then disabling information exists in the library test for the upstream device. The i3070 In-Circuit Test Software will use that information to disable the upstream devices. If no disabling information is found, the <span class="k_regular">Status</span> field will say “<span class="k_regular">disable information missing</span>”.</div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1003594"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1003596">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1003598">If the board under test was not intended for on-board programming, consult with the test design team to verify that tests eliminate damage potential from excessive backdriving. For information on design considerations for on-board programming, see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_2design.04.html#', '');" title="On-board Programming Design Considerations">On-board Programming Design Considerations</a></span>.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003603">After all the appropriate libraries and device options have been set and verified, complete the development process in the Developer Interface.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4"><a name="1003607">Verifying the VCL Tests</a></div>
+      <div class="Body"><a name="1003610">The i3070 In-Circuit Test Software generates six VCL tests that correspond to the subdevices of the flash parts installed on your board. After the tests have been generated, you need to open at least one of the flash VCL test files in the </a><span class="Code">digital/</span> subdirectory to ensure that all requirements for OBP are included. To verify that the newly created flash test suite is in working order, open the program tests for each type of flash device installed. </div>
+      <div class="Body"><a name="1003612">The verification steps are as follows:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1003613">View the digital tests.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003616">From the Developer Interface, select</a><span class="k_regular"> Launch</span> &gt;<span class="k_regular"> BT-Basic</span> to open a BT-Basic window.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003619">Load the test files for each flash device.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003620">Load the files into the BT-Basic window as you normally would. For example, enter the following line on the BT-Basic command line:</a></div>
+      <div class="Body_indented"><span class="Code"><a name="1003621">get "digital/u8%program"</a></span> </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003623">Look for unexpected disabling warnings.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003624">Six disabling warnings for every flash test installed on your board will be listed in the tests.</a></div>
+      <div class="Body_indented"><a name="1003627">Remember, the standard flash libraries are not what the i3070 In-Circuit Test Software would normally expect. They are only logical flash programming steps, not pin library subdevices. Since these devices share the same pin assignments, the software reports that they must be disabled for testing. In fact, they do not need to be disabled, and any disabling warnings about the flash devices that share the same device name as your installed part can be ignored.</a></div>
+      <div class="Body_indented"><a name="1003629">You can find disabling problems by searching for character strings that begin with </a><span class="Code">!IPG:</span> and reading through the device names shown. Once the warnings are found, any device name that does not belong to the flash device under test is suspect.</div>
+      <div class="Body_indented"><a name="1003630">Since the warnings are written to every test file for the flash device, only one test file must be searched in this manner. However, any disabling which the test developer determines to be required must be added to each test in the suite.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003631">Comment out lines as needed.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003633">Some devices can use hardware waits to speed up programming. There will be commented instructions in the library in these cases. Uncomment the wait assign statements. If you have enabled the Flash70 package, then comment out the homingloop waits in your VCL program and verify tests and uncomment the wait assign statements. See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_7generate.12.html#1003638', '');" title="Development Process on UnMux Systems">Modifying the Assignment Section</a></span>.</div>
+      <div class="Head_4"><a name="1003638">Modifying the Assignment Section</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 7-2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003640">Syntax for the assignment section - uncommented hardware wait syntax</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003641">!ASSIGNMENT SECTION</a></div>
+      <div class="Code"><a name="1003642">&nbsp;&nbsp;wait line STS</a></div>
+      <div class="Code"><a name="1003643">&nbsp;&nbsp;wait terminated when STS is "1"</a></div>
+      <div class="Code"><a name="1003644">&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1003645">&nbsp;</a></div>
+      <div class="Code"><a name="1003646">&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1003647">!EXECUTION SECTION</a></div>
+      <div class="Code"><a name="1003648">&nbsp;&nbsp;homing loop 60000 times&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! allow cell to program</a></div>
+      <div class="Code"><a name="1003649">&nbsp;&nbsp;execute Device_Ready exit if pass&nbsp;&nbsp;&nbsp;&nbsp;! Program Completed</a></div>
+      <div class="Code"><a name="1003650">&nbsp;&nbsp;end homingloop</a></div>
+      <div class="Code"><a name="1003651">! execute three_state wait</a></div>
+      <div class="Bottom_line"><a name="1003652">&nbsp;</a></div>
+      <div class="Body"><a name="1003655">Modify by commenting out the homing loop, as shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_7generate.12.html#1003658', '');" title="Development Process on UnMux Systems">Example&nbsp;7-3</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 7-3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003658">Syntax to comment out the homing loop - commented hardware wait syntax</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003659">!ASSIGNMENT SECTION</a></div>
+      <div class="Code"><a name="1003660">&nbsp;&nbsp;wait line STS</a></div>
+      <div class="Code"><a name="1003661">&nbsp;&nbsp;wait terminated when STS is "1"</a></div>
+      <div class="Code"><a name="1003662">&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1003663">&nbsp;</a></div>
+      <div class="Code"><a name="1003664">&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1003665">!EXECUTION SECTION</a></div>
+      <div class="Code"><a name="1003666">&nbsp;&nbsp;! homing loop 60000 times&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! allow cell to program</a></div>
+      <div class="Code"><a name="1003667">&nbsp;&nbsp;! execute Device_Ready exit if pass&nbsp;&nbsp;&nbsp;&nbsp;! Program Completed</a></div>
+      <div class="Code"><a name="1003668">&nbsp;&nbsp;! end homingloop</a></div>
+      <div class="Code"><a name="1003669">execute three_state wait</a></div>
+      <div class="Bottom_line"><a name="1003670">&nbsp;</a></div>
+      <table class="Note" style="text-align: left; width: 367.2pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1003676"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1003678">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 284.4pt">
+            <div class="Note_text"><a name="1003680">You can improve flash programming speed by approximately 15% by making these changes.</a></div>
+          </td>
+        </tr>
+      </table>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

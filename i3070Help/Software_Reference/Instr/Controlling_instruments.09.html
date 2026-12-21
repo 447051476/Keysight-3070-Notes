@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Calling User Functions from BT-Basic</title>
+    <link rel="StyleSheet" href="css/Controlling_instruments.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Controlling_instruments.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Section_InstrControl.html#">Instrument Control</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Controlling_instruments.01.html#">Controlling Instruments</a> &gt; Calling User Functions from BT-Basic</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000119">Calling User Functions from BT-Basic</a></div>
+      <div class="Body"><a name="1000122">If you prefer to control remote instruments from the BT-Basic testplan, see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FControlling_instruments.09.html#1000138', '');" title="Calling User Functions from BT-Basic">Example&nbsp;7</a></span>. Although this method produces the same results as <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FControlling_instruments.08.html#1000070', '');" title="Passing Parameters to Instrument Server Functions">Example&nbsp;6</a></span>, the frequent interaction between BT-Basic and ATL make this a more complex way to do the test.</div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FControlling_instruments.09.html#1000138', '');" title="Calling User Functions from BT-Basic" name="1000131">Example&nbsp;7</a></span> has an analog test that uses a high-frequency coaxial port ("FREQ_CNTR_HIGH" and "FREQ_CNTR_LOW") on the module to connect a frequency counter, FREQ_CNTR, to two nodes ("Node1" and "Node2") on the DUT and then make a measurement. The example works as follows:</div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1000133">BT-Basic starts the instrument server, calls a user function that sets the frequency counter to a known condition, and executes the analog functional test, "measure1".</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000134">ATL instructs the ASRU Card to make the connections between the frequency counter and the DUT and then passes control back to BT-Basic.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000135">BT-Basic calls a function that makes the measurement, and stores the result in variable "F" so that it can be passed to ATL.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000136">An ATL "report analog" statement evaluates the results.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1000138">Controlling instruments from BT-Basic using rcall</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1000139">! IN THE BT-Basic TESTPLAN:</a></div>
+      <div class="Code_full"><a name="1000140">!&nbsp;&nbsp;&nbsp; &gt;&gt;&gt; Near the beginning of the testplan &lt;&lt;&lt;</a></div>
+      <div class="Code_full"><a name="1000141">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000142">&nbsp;&nbsp;&nbsp;if nrun = 1 then</a></div>
+      <div class="Code_full"><a name="1000143">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000144">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call Initialize_IServer&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Start instrument server once</a></div>
+      <div class="Code_full"><a name="1000145">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! when the testplan is run.</a></div>
+      <div class="Code_full"><a name="1000146">&nbsp;&nbsp;&nbsp;end if</a></div>
+      <div class="Code_full"><a name="1000147">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000148">!&nbsp;&nbsp;&nbsp; &gt;&gt;&gt; In the main body of the testplan &lt;&lt;&lt;</a></div>
+      <div class="Code_full"><a name="1000149">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000150">&nbsp;&nbsp;&nbsp;rcall FREQ_CNTR_SETUP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Initialize the counter.</a></div>
+      <div class="Code_full"><a name="1000151">&nbsp;&nbsp;&nbsp;test "measure1"; F&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Begin analog functional test.</a></div>
+      <div class="Code_full"><a name="1000152">&nbsp;&nbsp;&nbsp;rcall FREQ_CNTR_SETUP_READ(F)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Make measurement, put result in "F".</a></div>
+      <div class="Code_full"><a name="1000153">&nbsp;&nbsp;&nbsp;test cont&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Go to analog functional test.</a></div>
+      <div class="Code_full"><a name="1000154">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000155">!&nbsp;&nbsp;&nbsp; &gt;&gt;&gt; With subroutines near the end of the testplan &lt;&lt;&lt;</a></div>
+      <div class="Code_full"><a name="1000156">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000157">&nbsp;&nbsp;&nbsp;sub Initialize_IServer</a></div>
+      <div class="Code_full"><a name="1000158">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rinit "C_Server";program btgetenv$("AgilentICT_ROOT")&amp;"/boards/my_board/workfile.uci", servicetype "UCI"</a></div>
+      <div class="Code_full"><a name="1000159">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Starts instrument server.</a></div>
+      <div class="Code_full"><a name="1000160">&nbsp;&nbsp;&nbsp;subend</a></div>
+      <div class="Code_full"><a name="1000161">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000162">&nbsp;</a></div>
+      <div class="Code_full"><a name="1000163">! IN AN ANALOG FUNCTIONAL TEST CALLED "measure1":</a></div>
+      <div class="Code_full"><a name="1000164">!</a></div>
+      <div class="Code_full"><a name="1000165">&nbsp;&nbsp;&nbsp;test powered analog; F</a></div>
+      <div class="Code_full"><a name="1000166">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connect "FREQ_CNTR_HIGH" high to "Node1"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Make connections between </a></div>
+      <div class="Code_full"><a name="1000167">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! frequency counter and DUT.</a></div>
+      <div class="Code_full"><a name="1000168">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pause&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Return to BT-Basic.</a></div>
+      <div class="Code_full"><a name="1000169">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report analog 10, 5, F&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Evaluate the results.</a></div>
+      <div class="Code_full"><a name="1000170">&nbsp;&nbsp;&nbsp;end tests</a></div>
+      <div class="Bottom_line_full"><a name="1000171">&nbsp;</a></div>
+      <div class="Body"><a name="1000172">In more complex tests the interaction between BT-Basic and ATL, via </a><span class="Code">pause</span> and <span class="Code">test cont</span> statements, becomes even more frequent. This additional complexity is why we recommend that you call the user functions from ATL, as described earlier.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

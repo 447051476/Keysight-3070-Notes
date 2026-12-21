@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Vacuum Ports</title>
+    <link rel="StyleSheet" href="css/SystemConfig_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "SystemConfig_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_toc.html#">System Configuration</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_03.01.html#">Configuration Files</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_03.11.html#">Configuration of Miscellaneous Hardware</a> &gt; Vacuum Ports</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1005163">Vacuum Ports</a></div>
+      <div class="Head_4"><a name="1005166">i3070 Series&nbsp;5 (i307x, i317x, and i327x) only</a></div>
+      <div class="Body"><a name="1005300">Each module in the testhead has a vacuum port that is accessible from the rear of the testhead. Note that the numbers of the vacuum ports correspond to the module numbers.</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fconfig\u002FSystemConfig_03.15.html#1005187', '');" title="Vacuum Ports" name="1005170">Figure&nbsp;3-1</a></span> shows the ports for a four‑module testhead. two‑module testheads have ports 2 and 3. The one‑ module testheads have only port 3, but with port 2 as an option, to support dual‑stage fixturing.</div>
+      <div class="Body"><a name="1005171">Vacuum to the ports is controlled by solenoids that are controlled by external relays on the system card. You can connect the external relays and vacuum hoses in various ways to best fit your needs. For example, you can connect each vacuum port to an individual solenoid and external relay. Or, you can simultaneously actuate two vacuum ports by connecting them to a single solenoid and external relay.</a></div>
+      <div class="Body"><a name="1005173">One or more </a><span class="Code">relay controls vacuum</span> statements in the system config file specify which external relay controls which vacuum port(s). </div>
+      <div class="Body"><a name="1005174">The </a><span class="Code">fxon</span> statements (<span class="Code">faon</span>, <span class="Code">fbon</span>, etc.) in your testplan apply vacuum to the fixture’s vacuum wells. You can use the default definitions for vacuum wells (<span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fconfig\u002FSystemConfig_03.15.html#1005187', '');" title="Vacuum Ports">Figure&nbsp;3-1</a></span>), or you can use <span class="Code">vacuum well </span>statements to redefine them.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1005179">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1005180">relay 1 controls vacuum 0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! External relay 1 controls solenoid valve on vacuum hose</a></div>
+      <div class="Code_full"><a name="1005181">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! connected to port 0.</a></div>
+      <div class="Code_full"><a name="1005182">&nbsp;</a></div>
+      <div class="Code_full"><a name="1005183">relay 2 controls vacuum 2, 3&nbsp;&nbsp;! External relay 2 controls solenoid valve on vacuum hose</a></div>
+      <div class="Code_full"><a name="1005184">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! connected to ports 2 and 3.</a></div>
+      <div class="Bottom_line_full"><a name="1005185">&nbsp;</a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 3-1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1005187">Default definitions for vacuum wells </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1005191"><img class="Default" src="images/vacuum_wells.png" width="297" height="284" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1005192">The default definitions are determined by whichever module is specified for the guided probe (</a><span class="Code">probe</span> statement) in the system config file. If the probe module is module&nbsp;3, the defaults are the letters without parentheses. If the probe module is module 1, the defaults are the letters shown in parentheses.</div>
+      <div class="Body"><a name="1005193">An easy way to remember the defaults for the most commonly used configurations is:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005194">If the probe is declared in module 3, an </a><span class="Code">faon</span> statement turns on the vacuum to module 3.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005195">If the probe is declared in module 1, an </a><span class="Code">faon</span> statement turns on the vacuum to module 1.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fconfig\u002FSystemConfig_03.15.html#1005204', '');" title="Vacuum Ports" name="1005200">Example&nbsp;3-6</a></span> shows how you can use <span class="Code">vacuum well</span> statements to override the defaults definitions for vacuum wells.</div>
+      <div class="Body"><a name="1005201">If you use the default connections, you do not need </a><span class="Code">vacuum well</span> statements. If you use connections other than the default, you must use <span class="Code">vacuum well</span> statements.</div>
+      <div class="Body"><a name="1005202">Note that external relays not used to control vacuum can be used for other tasks. They are controlled by </a><span class="Code">auxconnect</span> and <span class="Code">auxdisconnect</span> statements.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1005204">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1005205">vacuum well d is 0, 1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! "fdon" will turn on the vacuum to modules 0 and 1.</a></div>
+      <div class="Code_full"><a name="1005206">vacuum well a is 3; b is 2&nbsp;&nbsp;! "faon" will turn on the vacuum to module 3 and "fbon" </a></div>
+      <div class="Code_full"><a name="1005207">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! will turn on vacuum to module 2.</a></div>
+      <div class="Bottom_line_full"><a name="1005208">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

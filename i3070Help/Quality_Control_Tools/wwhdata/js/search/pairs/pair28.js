@@ -1,0 +1,21 @@
+function FileData_Pairs(x)
+{
+x.t("q-stats","sqc");
+x.t("histogram","report");
+x.t("produced","pushbutton");
+x.t("pushbutton","q-stats");
+x.t("pushbutton","q\u2011stats");
+x.t("report","histogram");
+x.t("report","failure");
+x.t("report","production");
+x.t("report","repair");
+x.t("reports","produced");
+x.t("reports","pushbutton");
+x.t("reports","sqc");
+x.t("yield","report");
+x.t("failure","report");
+x.t("sqc","reports");
+x.t("production","report");
+x.t("q\u2011stats","yield");
+x.t("repair","report");
+}

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Using TAP Override</title>
+    <link rel="StyleSheet" href="css/Bscan_04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.01.html#">Testing Boundary-Scan Device Chains</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.03.html#">Introduction to Testing Device Chains</a> &gt; Using TAP Override</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1004563">Using TAP Override</a></div>
+      <div class="Body"><a name="1004564">Sometimes a TAP signal (TDI, TDO, TCK, TMS, or TRST) will contain a device that causes the signal to be split into multiple node names. The device may be a buffer, a logic level converter, or a resistor with a value above the IPG Digital Resistance Threshold. The InterconnectPlus software, by default, treats boundary-scan devices on opposite sides of such a split signal as separate chains. </a></div>
+      <div class="Body"><a name="1004567">For example, </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.05.html#1004570', '');" title="Using TAP Override">Figure&nbsp;4-5</a></span> shows a circuit where the TMS and TCK lines have buffers. InterconnectPlus software, by default, would see two distinct chains: a chain consisting of u1 and u2, and a chain consisting of u3, u4, and u5.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 4-5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1004570">A single boundary-scan chain split into two chains</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1004574"><img class="Default" src="images/tap_override1.png" width="457" height="133" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1004576">The development software allows you to specify that certain nodes which are logically equivalent to physical TAP signal connections should be used in place of the physical TAP signal nodes. This enables you to override nodes so that InterconnectPlus software will see devices with logically equivalent TAP signal nodes as a single chain. To accommodate the chain shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.04.html#1003970', '');" title="Keeping TAP-only Devices in the Chain">Figure&nbsp;4-4</a></span>, you would enter data for devices u3, u4, and u5. Each device has the same overrides for TCK and TMS. TCK is overridden to node TCK1, and TMS is overridden to node TMS1. </div>
+      <div class="Body"><a name="1004580">Specify TAP overrides as follows:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1004583">UnMux systems: From the Developer Interface, select </a><span class="k_regular">Data Input</span> &gt; <span class="k_regular">Board Data</span> &gt; <span class="k_regular">Boundary Scan</span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1004590">Mux systems: In Board Consultant, invoke the TAP Override Form from the Device Entry Form.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1004592">The software allows you to override any TAP signal node for any device being tested with InterconnectPlus. However, generally you should not change the TDI node for any device but the first one in a chain, or change TDO for any device but the last one in a chain. You may override TDI or TDO in the middle of a chain only if the chain would otherwise be seen as separate chains. For example, a TDI or TDO override is allowed between U2 and U3 in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.05.html#1004597', '');" title="Using TAP Override">Figure&nbsp;4-6</a></span>, but not necessary between U1 and U2, or U3 and U4. In this case, only do one or the other: either override U3 TDI or U2 TDO.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 4-6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1004597">TDI or TDO override allowed between U2 and U3</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1004601"><img class="Default" src="images/tap_override2.png" width="419" height="126" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1004603">TAP overrides are not necessary on TDO/TDI nodes connected by a series resistor with a value below the IPG digital resistance threshold. However, TAP overrides on the chain’s TDI and TDO may be necessary (if series resistors of any value are present and test access should be through them).</a></div>
+      <div class="Body"><a name="1004604">The TAP override cannot be used to work around pad bits in boundary-scan linkers. </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.06.html#', '');" title="Using Chain Override">Using Chain Override</a></span> explains how to handle such situations.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

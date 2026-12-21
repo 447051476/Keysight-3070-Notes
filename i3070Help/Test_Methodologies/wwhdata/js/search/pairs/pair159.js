@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("program","asru");
+x.t("testing","using");
+x.t("overview","asru");
+x.t("test","program");
+x.t("selected","tests");
+x.t("speedup","migrating");
+x.t("speedup","feature");
+x.t("speedup","option");
+x.t("speedup","adding");
+x.t("migrating","existing");
+x.t("feature","overview");
+x.t("feature","using");
+x.t("feature","analog");
+x.t("asru","speedup");
+x.t("option","selected");
+x.t("existing","test");
+x.t("using","asru");
+x.t("adding","asru");
+x.t("analog","testing");
+}

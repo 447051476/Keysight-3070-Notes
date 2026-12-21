@@ -1,0 +1,54 @@
+﻿:root{--ink:#183149;--muted:#647689;--line:#dce4ed;--blue:#135ea6;--pale:#e4effc;--paper:#fff;--panel:#f7f9fc;font:14px/1.45 "Segoe UI","Microsoft YaHei UI",sans-serif;color:var(--ink);background:var(--paper);color-scheme:light}
+*{box-sizing:border-box}
+body{height:100vh;margin:0;display:grid;grid-template-rows:48px 1fr;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{border:0;border-radius:5px;padding:5px 9px;cursor:pointer;background:none;white-space:nowrap}
+button:enabled:hover,summary:hover{background:#e8eef6;color:#084c89}
+button:disabled{opacity:.33;cursor:default}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #3883c8;outline-offset:-2px}
+[hidden]{display:none!important}
+header,footer,#summary,#home{display:flex;align-items:center}
+header{border-bottom:1px solid var(--line);padding:0 10px;gap:4px;font-size:13px;min-width:0}
+#menu{font-size:16px}
+#home{font-size:17px;letter-spacing:-.25px;font-weight:650;gap:8px;margin-right:8px;padding-left:6px}
+#home i{display:block;width:15px;height:15px;border:3px solid var(--blue);border-right:4px double var(--blue);border-radius:2px}
+#back,#fwd{font-size:19px;line-height:1}
+#section{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--muted);margin-left:3px}
+#copy{margin-left:auto;color:var(--blue);border:1px solid var(--line);font-size:12px}
+#layout{display:flex;min-height:0;position:relative}
+aside{width:clamp(226px,27%,310px);background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0}
+.closed aside{display:none}
+.searchbox{padding:12px 12px 0}
+#query{width:100%;border:1px solid #c7d3e2;border-radius:6px;background:var(--paper);padding:7px 9px;font-size:13px}
+#summary{justify-content:space-between;font-size:12px;color:var(--muted);padding:5px 1px}
+#reset{color:var(--blue)}
+#tree,#results{overflow-y:auto;overflow-x:hidden;min-height:0;padding:0 8px 30px;scrollbar-width:thin;scrollbar-color:#c4d1e0 transparent}
+summary{display:flex;align-items:baseline;list-style:none;cursor:pointer;padding:6px 5px;gap:5px;border-radius:5px}
+summary:before{content:'';width:6px;height:6px;border:solid #7e91a6;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(-45deg);margin:0 4px 0 3px;flex-shrink:0}
+details[open]>summary:before{transform:translateY(-3px) rotate(45deg)}
+.book>summary b{display:block;font-size:13px;font-weight:600}
+.book>summary span{display:block;color:var(--muted);font-size:11.5px;line-height:1.35}
+.book[open]>summary{color:#15568d}
+.book>.branch,.book>.leaf{margin-left:9px}
+.branch{margin-left:9px;border-left:1px solid #dae4ef;padding-left:2px}
+.branch>summary{padding:0 0 0 4px;gap:0}
+.topic,.hit{display:block;text-align:left;white-space:normal;overflow-wrap:anywhere;line-height:1.42}
+.topic{font-size:13px;padding:4px 4px;flex:1;min-width:0}
+.leaf{padding-left:20px;width:calc(100% - 9px)}
+.topic[aria-current],.hit.active{background:var(--pale);color:#064c8e;font-weight:600}
+.hit{width:100%;padding:9px 8px;border-bottom:1px solid var(--line);font-size:13px}
+.hit strong,.hit small{display:block}
+.hit small{font-size:11px;margin-top:4px;color:var(--muted)}
+.snippet{color:#52667c;margin-top:4px;font:12px/1.4 "Segoe UI",sans-serif}
+.empty,.more{font-size:13px;color:var(--muted);margin:10px}
+mark{background:#ffe799;color:inherit}
+main{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0}
+#scroller{flex:1;overflow:auto;scrollbar-width:thin;padding:20px clamp(16px,3vw,40px) 40px;scrollbar-color:#bdcad9 transparent}
+#paper{max-width:1040px;margin:0 auto}
+footer{justify-content:space-between;padding:5px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--blue)}
+#number{color:var(--muted);font-variant-numeric:tabular-nums}
+#toast{position:fixed;bottom:48px;left:50%;transform:translateX(-50%);background:#152e46;color:white;padding:8px 16px;border-radius:6px;font-size:13px;z-index:3}
+#appendix:not(:empty){margin-top:18px;padding:12px;background:var(--panel);border:1px solid var(--line);font-size:13px}
+#appendix code{display:block;margin:10px 0;overflow-wrap:anywhere;user-select:all;color:var(--blue)}
+@media(max-width:670px){aside{position:absolute;inset:0 auto 0 0;z-index:1;width:min(325px,90vw);box-shadow:3px 6px 12px #1234}#section{display:none}#home{font-size:15px;margin:0}header{padding:0 4px;gap:1px}#back,#fwd{padding:4px 6px}}
+@media(max-width:390px){#copy{font-size:0;padding:6px}#copy:after{content:'复制链接';font-size:12px}#home i{display:none}#scroller{padding:12px}}

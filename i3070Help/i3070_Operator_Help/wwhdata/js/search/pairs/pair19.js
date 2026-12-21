@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("ict","system");
+x.t("interface","file");
+x.t("exit","windows");
+x.t("exit","operator");
+x.t("start","log");
+x.t("file","menu");
+x.t("menu","select");
+x.t("sure","exit");
+x.t("logging","logging");
+x.t("logging","i3070");
+x.t("logging","system");
+x.t("logging","log");
+x.t("select","exit");
+x.t("select","start");
+x.t("windows","select");
+x.t("i3070","series");
+x.t("inline","ict");
+x.t("system","logging");
+x.t("series","inline");
+x.t("operator","interface");
+x.t("log","sure");
+}

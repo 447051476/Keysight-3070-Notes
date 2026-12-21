@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>What is a Subroutine?</title>
+    <link rel="StyleSheet" href="css/Btbas_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Btbas_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BT-Basic_toc.html#">BT-Basic Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_03.01.html#">Branching, Looping, and Subprograms</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_03.18.html#">Subroutines</a> &gt; What is a Subroutine?</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1004737">What is a Subroutine?</a></div>
+      <div class="Body"><a name="1004738">A subroutine is a subprogram consisting of a group of statements which can be called and executed from any point in a program. When the subroutine is called (</a><span class="Code">call</span> statement), execution of the program is suspended while the subroutine is executed. When the subroutine ends, execution of the program resumes at the next statement after the statement which called the subroutine. </div>
+      <div class="Body"><a name="1004739">From the calling program's point of view, the subroutine looks like a single statement. The subroutine can also have one or more values passed to it so that, if required, it can operate on different data each time it is called. </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_03.19.html#1004744', '');" title="What is a Subroutine?">Example&nbsp;4-12</a></span> shows a program making calls to a subroutine named <span class="Code">Printer</span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-12	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004744">Example of calling subroutine </a><span class="Code">Printer</span></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004745">&nbsp;&nbsp;&nbsp;! Main program</a></div>
+      <div class="Code"><a name="1004746">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1004747">&nbsp;&nbsp;&nbsp;input N | call Printer(N)</a></div>
+      <div class="Code"><a name="1004748">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1004749">&nbsp;&nbsp;&nbsp;! more statements</a></div>
+      <div class="Code"><a name="1004750">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1004751">&nbsp;&nbsp;&nbsp;input X | call Printer(X)</a></div>
+      <div class="Code"><a name="1004752">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1004753">&nbsp;&nbsp;&nbsp;end&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! end of main program</a></div>
+      <div class="Code"><a name="1004754">&nbsp;&nbsp;&nbsp;! Subroutine</a></div>
+      <div class="Code"><a name="1004755">&nbsp;&nbsp;&nbsp;sub Printer(Passed_value)</a></div>
+      <div class="Code"><a name="1004756">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print "This is the latest value input", Passed_value</a></div>
+      <div class="Code"><a name="1004757">&nbsp;&nbsp;&nbsp;subend</a></div>
+      <div class="Bottom_line"><a name="1004758">&nbsp;</a></div>
+      <div class="Body"><a name="1004759">The program calls the subroutine twice to print the two values, N and X, together with the message. As explained later, the subroutine thinks that it is printing its variable (</a><span class="Code">Passed_value</span>), but actually it accesses the variable passed to it when it is called—in this case, the first time N, and the second time X. The next example show that, if the subroutine changes the value of a variable passed to it, then that variable retains its new value after the exit from the subroutine.</div>
+      <div class="Code"><a name="1004760">&nbsp;&nbsp;&nbsp;A = 6 | print A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! prints&nbsp;&nbsp;6</a></div>
+      <div class="Code"><a name="1004761">&nbsp;&nbsp;&nbsp;call Sub_X(A) | print A&nbsp;&nbsp;&nbsp;&nbsp;! prints&nbsp;&nbsp;100</a></div>
+      <div class="Code"><a name="1004762">&nbsp;&nbsp;&nbsp;end</a></div>
+      <div class="Code"><a name="1004763">&nbsp;</a></div>
+      <div class="Code"><a name="1004764">&nbsp;&nbsp;&nbsp;sub Sub_X(New_Value)</a></div>
+      <div class="Code"><a name="1004765">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;New_Value = 100</a></div>
+      <div class="Code"><a name="1004766">&nbsp;&nbsp;&nbsp;subend</a></div>
+      <div class="Body"><a name="1004767">A subroutine can also be called from another subroutine or from a user‑definable function: this is referred to as nesting subroutines and is explained later. Subroutines (and user‑definable functions), if any, must be located in the workspace below the main program (that is, after the </a><span class="Code">end</span> statement, as shown in the above example).</div>
+      <div class="Body"><a name="1004768">Most of the statements which can appear in a main program can also appear in a subroutine. The statements in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_03.19.html#1004775', '');" title="What is a Subroutine?">Table&nbsp;4-8</a></span> control the operation of the subroutines; they can be located only in a subroutine.</div>
+      <table class="Ruled_with_title" style="text-align: left; width: 389.50991999999996pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table 4-8	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1004775">Statements found only in a subroutine</a></div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1004779">Statement</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1004781">Description</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1004784">sub</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1004786">The first statement in the subroutine; it establishes the name of the subroutine (its &lt;id&gt;) and the names (&lt;id&gt;s) of its formal parameters.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1004789">global</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1004791">Lists the main program parameters which can be accessed by the subroutine without their being passed to the subroutine. Global parameters can include variables and @&lt;name&gt;'s. If used, this statement must immediately follow the </a><span class="Code">sub</span> statement. </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1004794">subexit</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1004796">(Optional) Causes the exit from the subroutine; can be located anywhere in the subroutine.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1004799">subend</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1004801">The last statement in the subroutine; it marks the physical end of the subroutine in the workspace (if executed, it acts like </a><span class="Code">subexit</span>).</div>
+          </td>
+        </tr>
+      </table>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

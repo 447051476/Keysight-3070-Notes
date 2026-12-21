@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Functional Shorts Testing</title>
+    <link rel="StyleSheet" href="css/AnalogTesting01.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting01.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting01.01.html#">Shorts and Opens Testing</a> &gt; Functional Shorts Testing</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001146">Functional Shorts Testing</a></div>
+      <div class="Body"><a name="1001148">This feature enables shorts testing when external instruments are connected to the system and the DUT is connected to system ground. This differs from normal shorts testing and some restrictions apply.</a></div>
+      <div class="Body"><a name="1001149">Normally, shorts tests are run with all circuits isolated from system ground, to prevent damage to the relays on the cards in the testhead. In the testplan, shorts testing is preceded by the BT-Basic </a><span class="Code">unpowered</span> statement, which performs several functions. Among others, these functions include running the <span class="Code">.discharge</span> file, which prevents further testing if a system ground is present.</div>
+      <div class="Body"><a name="1001152">Add the </a><span class="Code">functional</span> parameter to the BT-Basic <span class="Code">unpowered</span> statement to allow shorts testing when a system ground is present. </div>
+      <div class="Head_4"><a name="1001153">Syntax for Functional Shorts Testing</a></div>
+      <div class="Body"><a name="1001154">Use the following syntax for the </a><span class="Code">unpowered</span> statement:</div>
+      <div class="Code"><a name="1001155">&nbsp;&nbsp;unpowered; functional</a></div>
+      <div class="Code"><a name="1001156">&nbsp;&nbsp;unpowered, &lt;error variable&gt;; functional</a></div>
+      <div class="Body"><a name="1001157">Without the </a><span class="Code">functional</span> parameter, the statement operates exactly as before.</div>
+      <div class="Head_4"><a name="1001158">Guidelines for Functional Shorts Testing</a></div>
+      <div class="Body"><a name="1001159">The following rules apply to functional shorts testing:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001160">Reorder the node names in the shorts file:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_inner"><a name="1001161">If necessary, reorder the parameters in any </a><span class="Code">short</span> statement that indicates a known short to ground, so that the ground node appears first. For example, change:</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><span class="Code"><a name="1001162">short&nbsp;&nbsp;"tx1"&nbsp;&nbsp;to&nbsp;&nbsp;"gnd"</a></span>&nbsp;<br />to <br /><span class="Code">short&nbsp;&nbsp;"gnd"&nbsp;&nbsp;to&nbsp;&nbsp;"tx1"</span>&nbsp;</div>
+      <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_inner"><a name="1001163">If necessary, reorder the list of </a><span class="Code">nodes</span> statements so that all nodes that reference ground (no matter what names they have) appear first. These nodes can be listed in any order but they must precede all other nodes in the list. If any node that references ground appears elsewhere in the list, then shorts test reports failures on all ground nodes.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001165">In the testplan, the </a><span class="Code">unpowered; functional</span> statement must precede shorts testing, and must precede the <span class="Code">faon</span> statement if there is one.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1001166">While the </a><span class="Code">unpowered; functional</span> statement is in effect, you cannot execute any unpowered analog tests (other than shorts). First execute an <span class="Code">unpowered</span> statement (without the <span class="Code">functional</span> parameter) and then execute the analog tests.</div>
+      <table class="Note" style="text-align: left; width: 468.7092pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1001172"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1001174">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378.7092pt">
+            <div class="Note_text"><a name="1001176">Noisy tests can result from making analog in-circuit tests while a system ground is connected to the DUT.</a></div>
+          </td>
+        </tr>
+      </table>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

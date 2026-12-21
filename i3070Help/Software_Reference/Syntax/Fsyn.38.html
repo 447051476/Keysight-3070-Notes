@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>format (VCL)</title>
+    <link rel="StyleSheet" href="css/Fsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Fsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Fsyn.01.html#">F</a> &gt; format (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001217">format (VCL)</a></div>
+      <div class="Syntax_title"><a name="1001218">Title: ESTABLISH FORMAT FOR THE SET TO STATEMENTS </a></div>
+      <div class="Body"><a name="1001219">The </a><span class="Code">format</span> function determines the format of the pin states assigned to specified groups of pins by the <span class="Code">set to</span> (VCL) statements used to define vectors. Possible formats are binary (each state applies to one pin), octal (each state applies to three pins), or hexadecimal (each state applies to four pins).</div>
+      <div class="Body"><a name="1001220">Any given </a><span class="Code">format</span> function affects only the <span class="Code">set to</span> statements which are located after it in the test. Later <span class="Code">format</span> statements can override the earlier <span class="Code">format</span> statements. The <span class="Code">format</span> function can be used in the Declaration and Vector Definition sections of the test. However, if the test uses timing sets (allowed on Mux systems), the function can be located only in the Declaration section.</div>
+      <div class="Body"><a name="1001224">The </a><span class="Code">format</span> function does not affect the default pin states optionally included in the <span class="Code">assign to</span> (VCL) function. Neither does it affect the PCF vectors, which are always binary.</div>
+      <div class="Body"><a name="1001225">Each time a pin group has states assigned to it, the group has the format established by the latest </a><span class="Code">format</span> function that specifies that group. If a <span class="Code">format</span> function is located in a vector block, that format also applies to any later defined vectors which reference its pin groups. Groups which are not specified by any format function default to binary. Refer to the <span class="Code">set to</span> function for a description of the way in which the formats affect the vector definitions. </div>
+      <div class="Body"><a name="1001226">There can be any number of </a><span class="Code">format</span> statements in a test.</div>
+      <div class="Head_4"><a name="1001227">Syntax</a></div>
+      <div class="Code"><a name="1001228">&nbsp;&nbsp;format &lt;number base&gt; &lt;group id&gt; </a></div>
+      <div class="Code"><a name="1001229">&nbsp;&nbsp;format &lt;number base&gt; &lt;group id&gt;,&lt;group id&gt; </a></div>
+      <div class="Code"><a name="1001230">&nbsp;&nbsp;format &lt;number base&gt; &lt;group id&gt;,&lt;group id&gt;, . . .&lt;group id&gt; </a></div>
+      <div class="Code"><a name="1001231">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;number base&gt; can be:&nbsp;&nbsp;&nbsp;binary </a></div>
+      <div class="Code"><a name="1001232">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;octal </a></div>
+      <div class="Code"><a name="1001233">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hexadecimal </a></div>
+      <div class="Code"><a name="1001234">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt; is a &lt;label&gt; </a></div>
+      <div class="Head_4"><a name="1001244">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 115.19928pt">
+            <div class="Body"><a name="1001237">&lt;number base&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 367.19928pt">
+            <div class="Body"><a name="1001239">The format of the characters in the state specification strings in the </a><span class="Code">set to</span> statements which reference the listed pin groups. The default is binary format (i.e., one pin per state). </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001241">&lt;group id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001243">The identifier of a group of pins which is to have the specified format.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001245">Examples</a></div>
+      <div class="Code"><a name="1001246">&nbsp;&nbsp;(See also the "set to" function) </a></div>
+      <div class="Code"><a name="1001247">&nbsp;&nbsp;format hexadecimal Bus_out </a></div>
+      <div class="Code"><a name="1001248">&nbsp;&nbsp;format octal Inputs_1, Inputs_2 </a></div>
+      <div class="Code"><a name="1001249">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001250">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Bus_Out to "9"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! same as binary "1001"</a></div>
+      <div class="Code"><a name="1001251">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Inputs_1 to "5"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! same as binary "101"</a></div>
+      <div class="Head_4"><a name="1001252">General Information</a></div>
+      <div class="Body"><a name="1001253">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

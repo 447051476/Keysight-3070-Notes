@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("diagrams","prerequisites");
+x.t("introduction","troubleshooting");
+x.t("pin","card");
+x.t("relay","locator");
+x.t("card","relay");
+x.t("testing","replacing");
+x.t("guide","formal");
+x.t("relays","introduction");
+x.t("relays","testing");
+x.t("relays","troubleshooting");
+x.t("relays","replacing");
+x.t("relays","hybrid");
+x.t("test","systems");
+x.t("prerequisites","guide");
+x.t("formal","service");
+x.t("locator","diagrams");
+x.t("troubleshooting","testing");
+x.t("troubleshooting","relays");
+x.t("board","test");
+x.t("i3070","board");
+x.t("replacing","relays");
+x.t("training","i3070");
+x.t("service","training");
+x.t("hybrid","pin");
+}

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Undetectable Short Examples</title>
+    <link rel="StyleSheet" href="css/AnalogTesting01.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting01.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting01.01.html#">Shorts and Opens Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting01.07.html#">Detecting and Isolating Shorts</a> &gt; Undetectable Short Examples</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1000934">Undetectable Short Examples</a></div>
+      <div class="Body"><a name="1000935">When the value of two series resistances are both less than the threshold, a short across both of them may not be detected. </a></div>
+      <div class="Body"><a name="1000938">In </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting01.11.html#1000949', '');" title="Undetectable Short Examples">Figure&nbsp;1-14</a></span>, nodes A, B, and C are tested with an opens test because the resistances between them are less than the 12 ohm threshold.</div>
+      <div class="Body"><a name="1000940">The opens test from A to B will pass because the resistance value is the parallel combination of the two 10 ohm resistances, or 5 ohms. For the same reason, an opens test of nodes B and C will also pass. </a></div>
+      <div class="Body"><a name="1000943">The unexpected short remains undetected during the shorts section of the shorts and opens testing. This is because all nodes that are known to be shorted (less than or equal to the threshold) are sourced together and the detector is placed on any other nodes, represented here by node D. See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting01.07.html#', '');" title="Detecting and Isolating Shorts">Detecting and Isolating Shorts</a></span>.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 1-14	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1000949">Undetected short</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1000972"><img class="Default" src="images/AnalogTesting01.11.1.png" width="270" height="163" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Head_4"><a name="1000974">Resolving Undetectable Shorts</a></div>
+      <div class="Body"><a name="1000975">You can resolve undetectable shorts by adjusting the threshold value so that it is less than the value of each resistor. This ensures that a shorts test is performed on the nodes. Another solution is to add a shorts and opens test for each similar case on the board under test. This test performs a shorts test on nodes A and C.</a></div>
+      <div class="Body"><a name="1000976">For example, if the original </a><span class="Code">shorts</span> file contains the following statements:</div>
+      <div class="Code"><a name="1000977">&nbsp;&nbsp;threshold 12</a></div>
+      <div class="Code"><a name="1000978">&nbsp;&nbsp;short "A" to "B"</a></div>
+      <div class="Code"><a name="1000979">&nbsp;&nbsp;short "B" to "C"</a></div>
+      <div class="Body"><a name="1000980">Then to adjust the threshold values, modify the test statements as follows:</a></div>
+      <div class="Code"><a name="1000981">&nbsp;&nbsp;threshold 8</a></div>
+      <div class="Code"><a name="1000982">&nbsp;&nbsp;nodes "A"</a></div>
+      <div class="Code"><a name="1000983">&nbsp;&nbsp;nodes "B"</a></div>
+      <div class="Code"><a name="1000984">&nbsp;&nbsp;nodes "C"</a></div>
+      <div class="Code"><a name="1000985">&nbsp;&nbsp;nodes "D"</a></div>
+      <div class="Body"><a name="1000986">To add a shorts test for nodes A and C:</a></div>
+      <div class="Code"><a name="1000987">&nbsp;&nbsp;threshold 12</a></div>
+      <div class="Code"><a name="1000988">&nbsp;&nbsp;failure "Short from node "A" to node "C"</a></div>
+      <div class="Code"><a name="1000989">&nbsp;&nbsp;nodes "A"</a></div>
+      <div class="Code"><a name="1000990">&nbsp;&nbsp;nodes "C"</a></div>
+      <div class="Body"><a name="1000991">If a short is undetected during shorts testing, the resistor tests will fail during in-circuit testing. Although the defects are found, failure messages will not be clear.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

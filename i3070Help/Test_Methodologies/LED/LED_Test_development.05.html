@@ -1,0 +1,625 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Develop LED Tests</title>
+    <link rel="StyleSheet" href="css/LED_Test_development.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "LED_Test_development.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="LED_Test_toc.html#">i3070 LED Test</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="LED_Test_development.01.html#">LED Test Development</a> &gt; Develop LED Tests</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="999899">Develop LED Tests</a></div>
+      <div class="Body"><a name="1013722">To include LED tests during the test development process, follow the procedure below. Note that some steps depend on your LED Test hardware; these will be highlighted.</a></div>
+      <div class="Body"><a name="1013768">If you are adding LED tests after test development is already completed and the testplan has been generated, see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FLED\u002FLED_Test_development.06.html#', '');" title="Add LED Tests After Testplan is Generated">Add LED Tests After Testplan is Generated</a></span>.</div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="999904">Create and compile the board file.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><span class="Emphasis"><a name="999907">Utility Card only:</a></span> Ensure the Utility Card and LED Test Measurement Card are declared in the config files. See <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FLED\u002FLED_Test_development.04.html#999869', '');" title="Getting Started">Verify config files (Utility Card only)</a></span>.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999918">Specify the LEDs to be tested.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="999919">Create a file </a><span class="Code">led.txt</span> in the board directory.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="999920">From the board file, obtain the device designators of the LEDs to be tested and define them in </a><span class="Code">led.txt</span> according to the format in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FLED\u002FLED_Test_development.05.html#999926', '');" title="Develop LED Tests">Example&nbsp;1-2</a></span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="999924">You can control LEDs in groups by assigning them a group number from 1 to 128. Subroutines will then be generated to turn on and test each group of LEDs in turn, starting with group 1. </a></div>
+      <table class="Note" style="text-align: left; width: 374.40000000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1002913"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1002915">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 291.6pt">
+            <div class="Note_text"><a name="1002917">Assign group numbers to the LEDs according to the order in which you want to test them.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 1-2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="999926">led.txt statements</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="999927">Syntax</a></div>
+      <div class="Code"><a name="999928">&nbsp;&nbsp;&nbsp;&lt;designator&gt;,&lt;group #&gt;,[&lt;color&gt;]</a></div>
+      <div class="Code"><a name="999929">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group #&gt; is a number from 1 to 128</a></div>
+      <div class="Code"><a name="999930">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;color&gt; is an optional string to be displayed in error messages</a></div>
+      <div class="Code"><a name="1003046">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;only</a></div>
+      <div class="Body"><a name="999932">Examples</a></div>
+      <div class="Code"><a name="999933">&nbsp;&nbsp;&nbsp;D101,1,Green</a></div>
+      <div class="Code"><a name="999934">&nbsp;&nbsp;&nbsp;D102,1</a></div>
+      <div class="Code"><a name="999935">&nbsp;&nbsp;&nbsp;D103,1</a></div>
+      <div class="Bottom_line"><a name="999936">&nbsp;</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999937">Run addledtxt.exe:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1003870">Copy </a><span class="Code">addledtxt.exe</span> to the board directory.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1004218">Double-click </a><span class="Code">addledtxt.exe</span>. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">c	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1004233">Select the options in the dialog box that appears and click </a><span class="k_regular">Execute</span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <table class="Invisible" style="text-align: left; width: 388.79856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top; width: 17.99928pt">
+            <div class="Table_-_row"><a name="1004221">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top; width: 370.79928pt">
+            <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                      <span class="x_gray">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_2_inner"><span class="k_regular"><a name="1004223">Create LED Box routines</a></span> – Generate test files and subroutines for the LED Test Box.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                      <span class="x_gray">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_2_inner"><span class="k_regular"><a name="1004226">Create LED Util Card routines</a></span> – Generate test files and subroutines for the Utility Card.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                      <span class="x_gray">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_2_inner"><span class="k_regular"><a name="1004228">Auto-add changes into board directory</a></span> – Automatically add LED test information and files to the board file and directories </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="anchor_to_column"><a name="1004232"><img class="Default" src="images/add_led_test.png" width="411" height="214" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1004234">On clicking </a><span class="k_regular">Execute</span>, the software generates the files listed in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FLED\u002FLED_Test_development.06.html#1004407', '');" title="Add LED Tests After Testplan is Generated">Table&nbsp;1-1</a></span>, and saves them to a folder named <span class="Code">led_tst</span>.</div>
+      <div class="Head_4"><a name="1014210">Auto-add Changes is Selected</a></div>
+      <div class="Body"><a name="1013553">If </a><span class="k_regular">Auto-add changes into board directory</span> was selected (recommended), the software also does the following: </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1013514">A new board file, </a><span class="Code">board_ledtst</span>, is generated.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1013524">The LED safeguard parameters are added to the safeguard file in the </a><span class="Code">custom_lib</span> folder. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1013563">The files and sections listed in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FLED\u002FLED_Test_development.06.html#1004407', '');" title="Add LED Tests After Testplan is Generated">Table&nbsp;1-1</a></span> are saved in the appropriate locations.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1014472">When generation is completed, do the following:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1013682">Review the </a><span class="Code">NODE LIBRARY</span> information in <span class="Code">board_ledtst</span>. Delete the original board file (or backup with a different name), then rename <span class="Code">board_ledtst</span> to <span class="Code">board</span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1014161">Recompile the </a><span class="Code">board</span> and <span class="Code">board_xy</span> files.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1014201">Continue with the final steps in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FLED\u002FLED_Test_development.05.html#1003526', '');" title="Develop LED Tests">Complete the Test Development</a></span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4_top"><a name="1014245">Auto-add Changes is Not Selected</a></div>
+      <div class="Body"><a name="1013629">If the </a><span class="k_regular">Auto-add changes</span> option was <span class="Emphasis">not</span> selected, edit and move files manually as described below:</div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="999955">Navigate to the </a><span class="Code">led_tst</span> folder and copy all the files to the <span class="Code">custom_lib</span> folder.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003347">Modify the board file as follows, then recompile it:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1003431">Copy the </a><span class="Code">FAMILY OPTIONS</span>, <span class="Code">CARD OPTIONS</span>, and <span class="Code">NODE LIBRARY</span> information from <span class="Code">LEDdev_board</span> into the board file. (See <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FLED\u002FLED_Test_development.05.html#999956', '');" title="Develop LED Tests">Example&nbsp;1-3</a></span>).</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1003445">If the </a><span class="Code">custom_lib</span> option is not specified, add it to the library options.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 1-3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="999956">Information from LEDdev_board</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003367">FAMILY OPTIONS</a></div>
+      <div class="Code"><a name="1003368">LED</a></div>
+      <div class="Code"><a name="1003369">Drive High&nbsp;&nbsp;&nbsp;&nbsp; 3.0;</a></div>
+      <div class="Code"><a name="1003370">Drive Low&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0;</a></div>
+      <div class="Code"><a name="1003371">Receive High&nbsp;&nbsp;&nbsp;&nbsp; 4;</a></div>
+      <div class="Code"><a name="1003372">Receive Low&nbsp;&nbsp;&nbsp;&nbsp;0.8;</a></div>
+      <div class="Code"><a name="1003373">Edge Speed&nbsp;&nbsp;&nbsp;&nbsp; 275;</a></div>
+      <div class="Code"><a name="1003374">Open Input Default&nbsp;&nbsp;X;</a></div>
+      <div class="Code"><a name="1003375">&nbsp;&nbsp;Load&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UP;</a></div>
+      <div class="Code"><a name="1003376">&nbsp;</a></div>
+      <div class="Code"><a name="1003377">CARD OPTIONS</a></div>
+      <div class="Code"><a name="1003378">LED</a></div>
+      <div class="Code"><a name="1003379">&nbsp;&nbsp;&nbsp;&nbsp;HYBRID;</a></div>
+      <div class="Code"><a name="1003380">&nbsp;</a></div>
+      <div class="Code"><a name="1003381">LIBRARY OPTIONS</a></div>
+      <div class="Code"><a name="1003382">&nbsp;&nbsp;"custom_lib";</a></div>
+      <div class="Code"><a name="1003383">&nbsp;</a></div>
+      <div class="Code"><a name="1003384">NODE LIBRARY</a></div>
+      <div class="Code"><a name="1003385">LED_ALL NS PN"LED_ALL" "LED all test";</a></div>
+      <div class="Code"><a name="1003386">LED_ALL_DIG NS PN"LED_ALL_DIG" "LED dig drive for all test";</a></div>
+      <div class="Code"><a name="1003387">LED_D101 NS PN"LED_D101" "LED -Grp 1 -";</a></div>
+      <div class="Code"><a name="1003388">LED_D102 NS PN"LED_D102" "LED -Grp 1 -";</a></div>
+      <div class="Code"><a name="1003389">LED_D103 NS PN"LED_D103" "LED -Grp 1 -GREEN";</a></div>
+      <div class="Code"><a name="1003390">LED_DIG_GRP01 NS PN"LED_DIG_GRP01" "LED Drivers -Dig_Grp01";</a></div>
+      <div class="Bottom_line"><a name="1003356">&nbsp;</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003478">Copy the safeguard information:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003479">Copy the contents of </a><span class="Code">LEDdev_safeguard</span> into the <span class="Code">safeguard</span> file in <span class="Code">custom_lib</span>.</div>
+      <div class="Body_indented"><a name="1003480">If there is no </a><span class="Code">safeguard</span> file in <span class="Code">custom_lib</span>, copy the entire file and rename it <span class="Code">safeguard</span>.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999960">Run the script </a><span class="Code">leddev_tst_conv_com.ksh</span>. It converts files in custom_lib from text to analog/digital format and compiles them into object files. The script also compiles the safeguard file.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <table class="Note" style="text-align: left; width: 374.40000000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1003539"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1003541">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 291.6pt">
+            <div class="Note_text"><a name="1003543">If any errors are encountered, troubleshoot by running the conversion and compilation scripts separately (</a><span class="Code">leddev_tst_conv</span> and <span class="Code">leddev_tst_com</span> respectively). </div>
+          </td>
+        </tr>
+      </table>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1013920">Continue with the final steps in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FLED\u002FLED_Test_development.05.html#1003526', '');" title="Develop LED Tests">Complete the Test Development</a></span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4"><a name="1003526">Complete the Test Development</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1013882">Generate test and fixture files.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><span class="Emphasis"><a name="1003629">On Mux systems:</a></span> </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1003714">Launch </a><span class="k_regular">Test Consultant</span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1003715">Select </a><span class="k_regular">Actions</span> &gt; <span class="k_regular">Develop Board Test</span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">c	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1003716">In the Dependencies Calculation window, select </a><span class="k_regular">Actions</span> &gt; <span class="k_regular">Begin Interactive Development</span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">d	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1003732">Complete the tasks in the test development process.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><span class="Emphasis"><a name="1003576">On UnMux systems:</a></span> <br />Use the Developer Interface to complete the tasks in the test development process.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1003749">Copy the LED test subroutines to the testplan. The subroutines, which depend on whether you require the tests for production or learning, and for which hardware setup, can be found in the following files:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_inner"><span class="Code"><a name="1003750">LEDdev_testplan</a></span> contain subroutines for the LED Test Box.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_inner"><span class="Code"><a name="1004303">LEDdev_testplan_uc</a></span> contain subroutines for the Utility Card.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

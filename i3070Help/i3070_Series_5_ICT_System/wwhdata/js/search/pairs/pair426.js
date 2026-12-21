@@ -1,0 +1,21 @@
+function FileData_Pairs(x)
+{
+x.t("diagrams","system");
+x.t("relay","locator");
+x.t("card","relays");
+x.t("testing","replacing");
+x.t("relays","relay");
+x.t("relays","i-system");
+x.t("relays","troubleshooting");
+x.t("relays","figure");
+x.t("relays","system");
+x.t("i-system","card");
+x.t("locator","diagrams");
+x.t("troubleshooting","testing");
+x.t("figure","6-4");
+x.t("figure","6-5");
+x.t("replacing","relays");
+x.t("system","card");
+x.t("6-4","i-system");
+x.t("6-5","system");
+}

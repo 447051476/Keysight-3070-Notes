@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Configuring an N6751 Supply</title>
+    <link rel="StyleSheet" href="css/SystemConfig_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "SystemConfig_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_toc.html#">System Configuration</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_02.01.html#">Power Supply Configuration</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_02.02.html#">DUT Power Supplies</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_02.06.html#">Configuring N67xx Supplies</a> &gt; Configuring an N6751 Supply</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1008536">Configuring an N6751 Supply</a></div>
+      <div class="Body"><a name="1007863">All the power outputs from an N6751 power supply can be routed to a single module or the outputs can be split across two modules in the same bank. </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fconfig\u002FSystemConfig_02.07.html#1005160', '');" title="Configuring an N6751 Supply">Figure&nbsp;2-3</a></span> illustrates how the supply’s outputs can be configured in the testhead. In most applications, you should route all the outputs to the first four channels in the same module.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1005160">ASRU channel routing for the N6751 power supply</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1005233"><img class="Default" src="images/SystemConfig_02.07.1.png" width="495" height="396" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1005234">If additional power is needed in a module, you can add another N6751 or other power supply, and route its outputs through ASRU channels 5 and 6.</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fconfig\u002FSystemConfig_02.07.html#1005240', '');" title="Configuring an N6751 Supply" name="1005237">Example&nbsp;2-2</a></span> shows how two N6751 supplies can be configured for Module 3 in a system or board config file. In the example, logical supplies 1 to 4 reference output S1 to S4 respectively of the first N6751 supply. For the second N6751 supply, logical supply 17 references output S2 and supply 18 references output S4.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1005240">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1005241">module 3 </a></div>
+      <div class="Code_full"><a name="1005242">&nbsp;&nbsp;supplies ps6751 1 to 4 asru channels 1 to 4 &nbsp;&nbsp;&nbsp;&nbsp;! Route all four outputs. </a></div>
+      <div class="Code_full"><a name="1005243">&nbsp;&nbsp;supplies ps6751 17 to 18 asru channels 5 to 6 &nbsp;&nbsp;! Route outputs S2 and S4. </a></div>
+      <div class="Code_full"><a name="1005244">end module </a></div>
+      <div class="Bottom_line_full"><a name="1005245">&nbsp;</a></div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1005246">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1005247">module 3 </a></div>
+      <div class="Code_full"><a name="1005248">&nbsp;&nbsp;supplies ps6751 5 to 8 asru channels 1 to 4 &nbsp;&nbsp;&nbsp;! Route all four outputs. </a></div>
+      <div class="Code_full"><a name="1005249">&nbsp;&nbsp;supplies ps6751 19 to 20 asru channels 5 to 6 &nbsp;! Route outputs S1 and S3. </a></div>
+      <div class="Code_full"><a name="1005250">end module </a></div>
+      <div class="Bottom_line_full"><a name="1005251">&nbsp;</a></div>
+      <div class="Body"><a name="1008589">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("included","list");
+x.t("alternates","extras");
+x.t("alternates","(other)");
+x.t("locations","associated");
+x.t("formats","board_xy");
+x.t("items","included");
+x.t("file","board_xy");
+x.t("file","syntax");
+x.t("list","alternates");
+x.t("list","x-y");
+x.t("beginning","list");
+x.t("board_xy","file");
+x.t("device.pin","items");
+x.t("syntax","keyword");
+x.t("keyword","parameters");
+x.t("keyword","marks");
+x.t("marks","beginning");
+x.t("data","formats");
+x.t("x-y","locations");
+x.t("associated","device.pin");
+x.t("extras","alternates");
+x.t("extras","(other)");
+x.t("(other)","syntax");
+x.t("(other)","extras");
+}

@@ -1,0 +1,21 @@
+function FileData_Pairs(x)
+{
+x.t("localization","localizing");
+x.t("instructions","chapter");
+x.t("objectives","instructions");
+x.t("user","interface");
+x.t("interface","localization");
+x.t("interface","objectives");
+x.t("interface","user");
+x.t("interface","steps");
+x.t("interface","localizing");
+x.t("interface","localizable");
+x.t("features","operator");
+x.t("localize","operator");
+x.t("chapter","describe");
+x.t("steps","localizing");
+x.t("localizing","operator");
+x.t("localizable","features");
+x.t("operator","interface");
+x.t("describe","localize");
+}

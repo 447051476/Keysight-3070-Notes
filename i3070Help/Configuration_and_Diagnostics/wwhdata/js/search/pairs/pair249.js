@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("timing","interval");
+x.t("timing","measurement");
+x.t("sequencer","test");
+x.t("comparator","timing");
+x.t("comparator","arming");
+x.t("card","tests");
+x.t("counter","test");
+x.t("test","verifies");
+x.t("test","1262");
+x.t("tests","sequencer");
+x.t("verifies","sync");
+x.t("control","card");
+x.t("sync","comparator");
+x.t("tic","subtest");
+x.t("made","tic");
+x.t("interval","counter");
+x.t("arming","tic");
+x.t("1262","test");
+x.t("1262","sync");
+x.t("1262","diagnostics");
+x.t("diagnostics","module");
+x.t("module","control");
+x.t("measurement","made");
+x.t("subtest","timing");
+}

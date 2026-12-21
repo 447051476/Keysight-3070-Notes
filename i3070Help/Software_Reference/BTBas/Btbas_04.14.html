@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Outputting Data in Free-Field Format</title>
+    <link rel="StyleSheet" href="css/Btbas_04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Btbas_04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BT-Basic_toc.html#">BT-Basic Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_04.01.html#">Input / Output</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_04.11.html#">Data Formatting</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_04.12.html#">Free-Field Formatting</a> &gt; Outputting Data in Free-Field Format</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1001853">Outputting Data in Free-Field Format</a></div>
+      <div class="Body"><a name="1001855">For output, free‑field format divides an 80-character line into four 20‑character fields. Each item in a list of data is then left‑justified within its field. After four items are output, an EOL (End Of Line) is sent and a new line is started.</a></div>
+      <div class="Body"><a name="1001856">A number is output with a leading space for the sign. If the number is negative, the minus sign is printed in that space. Leading zeros (after the sign space) are suppressed. The number (with the sign space) is left‑justified in its field, and the rest of the twenty spaces in that field remain blank. An output string is also left‑justified in its field, with any remaining spaces left blank.</a></div>
+      <div class="Code"><a name="1001857">&nbsp;&nbsp;&nbsp;T = 53 | print "Boards Passed =", T</a></div>
+      <div class="Body"><a name="1001858">prints:</a></div>
+      <div class="Code"><a name="1001859">&nbsp;&nbsp;&nbsp;Boards Passed =&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;53</a></div>
+      <div class="Code"><a name="1001860">&nbsp;&nbsp;&nbsp;&lt;‑‑‑‑‑20 spaces‑‑‑‑&gt;&lt;‑‑‑‑‑20 spaces‑‑‑‑&gt;</a></div>
+      <div class="Body"><a name="1001861">If a string, or a number, requires more than twenty characters, it takes as many fields (multiples of 20 characters) as it needs. See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_04.14.html#1001866', '');" title="Outputting Data in Free-Field Format">Example&nbsp;5-7</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1001866">Example of a string requiring more than twenty characters</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1001867">&nbsp;&nbsp;&nbsp;print "This string is much longer than 20 characters.", 46</a></div>
+      <div class="Code"><a name="1001868">prints:</a></div>
+      <div class="Code"><a name="1001869">&nbsp;&nbsp;&nbsp;This string is much longer than 20 characters.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;46</a></div>
+      <div class="Code"><a name="1001870">&nbsp;&nbsp;&nbsp;&lt;‑‑‑‑20 spaces‑‑---&gt;&lt;‑‑‑‑20 spaces‑‑‑--&gt;&lt;‑‑‑‑20 spaces‑‑---&gt;&lt;--‑‑‑</a></div>
+      <div class="Code"><a name="1001871">&nbsp;&nbsp;&nbsp;print 12345678.9765e‑18, 24</a></div>
+      <div class="Code"><a name="1001872">prints:</a></div>
+      <div class="Code"><a name="1001873">&nbsp;&nbsp;&nbsp;.0000000000123456789765&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;24</a></div>
+      <div class="Code"><a name="1001874">&nbsp;&nbsp;&nbsp;&lt;‑‑‑‑‑20 spaces‑‑‑‑&gt;&lt;‑‑‑‑‑20 spaces‑‑‑‑&gt;&lt;‑‑‑‑‑20 spaces‑‑‑‑&gt;&lt;‑‑‑‑‑</a></div>
+      <div class="Bottom_line"><a name="1001875">&nbsp;</a></div>
+      <div class="Body"><a name="1001876">The items to be output in the preceding example are separated from each other by a comma, referred to as a delimiter. If a semicolon follows a data item instead of a comma, that item is packed. When an item is packed, its field is shortened. If the item is a number, the field is just long enough to include the number and one trailing space. If the item is a string, the field is exactly the same length as that string. The next field then starts immediately after the shortened field (assuming there is sufficient room on that line). Commas and semicolons can both be used in the same list, if required.</a></div>
+      <div class="Body"><a name="1001879">In the example in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_04.14.html#1001882', '');" title="Outputting Data in Free-Field Format">Example&nbsp;5-8</a></span>, two fields are packed. The first field is shortened to fifteen spaces, and the second to only four.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1001882">Example of 2 packed fields</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1001883">&nbsp;&nbsp;&nbsp;T = 53 \ print "Boards Passed ="; T; ‑10, 45</a></div>
+      <div class="Body"><a name="1001884">prints:</a></div>
+      <div class="Code"><a name="1001885">&nbsp;&nbsp;&nbsp;Boards Passed = 53 ‑10&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;45</a></div>
+      <div class="Code"><a name="1001886">&nbsp;&nbsp;&nbsp;‑‑‑15 spaces‑‑&gt;‑4‑&gt;‑‑‑‑‑‑21 spaces‑‑‑‑‑&gt;&lt;‑‑‑‑20 spaces‑‑‑‑‑‑&gt;</a></div>
+      <div class="Bottom_line"><a name="1001887">&nbsp;</a></div>
+      <div class="Body"><a name="1001888">Notice that, after a packed field, the next regular field is not necessarily 20 characters long. It can be longer or shorter, depending on its contents and on where the preceding packed field ended. This is because (unless a </a><span class="Code">tab</span> function lengthens it) a regular field always ends in one of four specific columns, which are columns 20, 40, 60, and 80 (the left most column is #1).</div>
+      <div class="Body"><a name="1001889">The fields can also be moved by means of the </a><span class="Code">tab</span> function. In <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_04.14.html#1001894', '');" title="Outputting Data in Free-Field Format">Example&nbsp;5-9</a></span>, the second field starts at column #25.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-9	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1001894">Example of fields being moved by </a><span class="Code">tab</span> function</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1001895">&nbsp;&nbsp;&nbsp;T = 53 \ print "Boards Passed =", tab(25), T, ‑10</a></div>
+      <div class="Body"><a name="1001896">prints:</a></div>
+      <div class="Code"><a name="1001897">&nbsp;&nbsp;&nbsp;Boards Passed =&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;53&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;‑10</a></div>
+      <div class="Code"><a name="1001898">&nbsp;&nbsp;&nbsp;&lt;‑‑‑‑‑‑‑24 spaces‑‑‑‑‑‑&gt;&lt;‑‑16 spaces‑‑‑&gt;&lt;‑‑‑‑‑20 spaces‑‑‑‑&gt;</a></div>
+      <div class="Bottom_line"><a name="1001899">&nbsp;</a></div>
+      <div class="Body"><a name="1001900">If a tab function specifies a column that is in, or is to the left of, the previous field—that is, it tabs backwards—then the EOL occurs and the tab is made to the specified column on the next line as in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_04.14.html#1001905', '');" title="Outputting Data in Free-Field Format">Example&nbsp;5-10</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-10	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1001905">Example of backwards tab</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1001906">&nbsp;&nbsp;&nbsp;T = 53 \ print "Boards Passed =", T, tab(9), "Total =", 300</a></div>
+      <div class="Body"><a name="1001907">prints:</a></div>
+      <div class="Code"><a name="1001908">&nbsp;&nbsp;&nbsp;Boards Passed =&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;53</a></div>
+      <div class="Code"><a name="1001909">&nbsp;&nbsp;&nbsp;Total =&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;300</a></div>
+      <div class="Code"><a name="1001910">&nbsp;&nbsp;&nbsp;‑‑‑‑‑‑20 spaces‑‑‑‑&gt;‑‑‑‑‑‑20 spaces‑‑‑‑&gt;</a></div>
+      <div class="Code"><a name="1001911">&nbsp;&nbsp;&nbsp;‑‑8 sp‑&gt;‑12 spaces‑&gt;‑‑‑‑‑‑20 spaces‑‑‑‑&gt;</a></div>
+      <div class="Bottom_line"><a name="1001912">&nbsp;</a></div>
+      <div class="Body"><a name="1001913">The </a><span class="Code">tab</span> can also be used to add extra linefeeds by specifying a column number greater than 80. One linefeed will occur for every multiple of 80, and the remainder will then be the number of the column to which the tab is made.</div>
+      <div class="Body"><a name="1001916">The example in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_04.14.html#1001919', '');" title="Outputting Data in Free-Field Format">Example&nbsp;5-11</a></span> prints three lines. The first string starts at column 20. The second string starts at column 25 after two linefeeds; i.e., 185/80&nbsp;=&nbsp;2, with a remainder of 25.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-11	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1001919">Example of using the </a><span class="Code">tab</span> function to add extra linefeeds</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1001920">&nbsp;&nbsp;&nbsp;print tab(20), "The End", tab(185), "NEW SECTION"</a></div>
+      <div class="Body"><a name="1001921">prints:</a></div>
+      <div class="Code"><a name="1001922">&nbsp;&nbsp;&nbsp;&lt;‑‑‑‑19 spaces‑‑‑‑&gt;&lt;‑‑‑‑‑‑21 spaces‑‑‑‑&gt;</a></div>
+      <div class="Code"><a name="1001923">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The End</a></div>
+      <div class="Code"><a name="1001924">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NEW SECTION</a></div>
+      <div class="Code"><a name="1001925">&nbsp;&nbsp;&nbsp;&lt;‑‑‑‑‑‑‑24 spaces‑‑‑‑‑‑&gt;&lt;‑‑‑16 spaces‑‑&gt;</a></div>
+      <div class="Bottom_line"><a name="1001926">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+function FileData_Pairs(x)
+{
+x.t("shorts","opens");
+x.t("functional","mixed");
+x.t("testing","shorts");
+x.t("testing","using");
+x.t("testing","analog");
+x.t("tests","reference");
+x.t("speedup","feature");
+x.t("opens","testing");
+x.t("reference","analog");
+x.t("asru","speedup");
+x.t("in-circuit","testing");
+x.t("mixed","testing");
+x.t("using","asru");
+x.t("analog","functional");
+x.t("analog","testing");
+x.t("analog","tests");
+x.t("analog","in-circuit");
+}

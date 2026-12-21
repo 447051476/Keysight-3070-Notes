@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Defining a Single Set of PCF Pins</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.29.html#">PCF (Pattern Capture Format) Vectors</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.34.html#">Integrating PCF Vectors into the Test</a> &gt; Defining a Single Set of PCF Pins</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3_top"><a name="1005055">Defining a Single Set of PCF Pins</a></div>
+      <div class="Body"><span class="Code"><a name="1005056">pcf order is </a></span>(Declaration) </div>
+      <div class="Body"><a name="1005060">When the VCL test is executed, the PCF vectors drive states to, and receive states from, one or more predefined sets of PCF pins. In the Declaration section of the test, the </a><span class="Code">pcf order is</span> statements specify which groups of pins are included in which sets of PCF pins. When a PCF vector is executed, its states are applied, from left to right, to the pins in the PCF set in the order that the pins were assigned to that set. Each set of vectors must be associated with a set of PCF pins.</div>
+      <div class="Body"><a name="1005061">The PCF vectors which use any one set of PCF pins must all be the same length, and they must include one state for every PCF pin declared in that set. The pin/state order remains the same throughout the complete VCL test.</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.35.html#1005067', '');" title="Defining a Single Set of PCF Pins" name="1005064">Example&nbsp;3-10</a></span> shows how PCF pins are assigned in a test which is to have only one set of PCF pins. In this case, two groups of pins (<span class="Code">P_in</span> and <span class="Code">P_out</span>) are included in the set.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-10	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005067">Example of the pcf order is statement</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005068">! in the Declaration section</a></div>
+      <div class="Code"><a name="1005069">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1005070">&nbsp;&nbsp;assign Data_Strobe to nodes "U8-11"</a></div>
+      <div class="Code"><a name="1005071">&nbsp;&nbsp;assign P_in to nodes "U17-14", "U17-18", "U17-16" </a></div>
+      <div class="Code"><a name="1005072">&nbsp;&nbsp;assign P_in to nodes "U17-7", "U17-8", "U17-9"</a></div>
+      <div class="Code"><a name="1005073">&nbsp;&nbsp;assign P_out to nodes "U21-2", "U21-4", "U21-8", "U21-9"</a></div>
+      <div class="Code"><a name="1005074">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1005075">&nbsp;&nbsp;outputs P_out </a></div>
+      <div class="Code"><a name="1005076">&nbsp;&nbsp;inputs Data_Strobe, P_in </a></div>
+      <div class="Code"><a name="1005077">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1005078">&nbsp;&nbsp;pcf order is P_in, P_out </a></div>
+      <div class="Code"><a name="1005079">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1005080">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! PCF pins, in order, are:</a></div>
+      <div class="Code"><a name="1005081">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!  U17 pins 14, 18, 16, 7, 8, 9, and U21 pins 2, 4, 8, 9</a></div>
+      <div class="Code"><a name="1005082">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Bottom_line"><a name="1005084">&nbsp;</a></div>
+      <div class="Body"><a name="1005087">Notice that not all of the groups have to be included in the set of PCF pins. Those that are not, are set to their default states when the PCF vectors are executed. </a></div>
+      <div class="Body"><a name="1005088">The states in the vectors are assigned in order, from left to right, to the pins as they are listed in the groups named in the </a><span class="Code">pcf order is</span> statement; the order of the groups in that statement is also significant.</div>
+      <div class="Body"><a name="1005089">Assume that the vector 011001HHLH is to be applied; as can be seen from the states in the vector, or from the </a><span class="Code">assign</span> statements above, the first 6 pins in this example are inputs, and the next 4 are outputs. The states will be assigned as follows:</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005090">U17 pins 14, 18, 16, 7, 8, 9 have, respectively, 011001 </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005091">U21 pins 2, 4, 8, 9 have, respectively, HHLH </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1005092">Every PCF vector in this VCL test will be applied to the same pins in the same order. </a></div>
+      <div class="Body"><a name="1005093">More than one </a><span class="Code">pcf order is</span> statement can be used to define the same set of PCF pins. The statements are additive, in the order in which they appear in the test. For example:</div>
+      <div class="Code"><a name="1005094">&nbsp;&nbsp;&nbsp;pcf order is P_in</a></div>
+      <div class="Code"><a name="1005095">&nbsp;&nbsp;&nbsp;pcf order is P_Out</a></div>
+      <div class="Body"><a name="1005096">is the same as:</a></div>
+      <div class="Code"><a name="1005097">&nbsp;&nbsp;&nbsp;pcf order is P_in, P_Out</a></div>
+      <div class="Body"><a name="1005098">PCF pins (and subsequently, the vectors) do not have to be arranged in any particular order; however, it enhances readability of the vectors if you can arrange the pins according to some convention. For example, a convention used in this chapter is all input pins first, then all bidirectional pins, and then all output pins.</a></div>
+      <div class="Body"><a name="1005099">You should note that pins declared in PCF groups can still be referenced by standard vectors in the test. PCF pins that are not referenced are set to their default states when a standard vector is executed.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

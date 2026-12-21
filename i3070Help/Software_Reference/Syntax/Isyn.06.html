@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>&lt;alpha spec&gt;</title>
+    <link rel="StyleSheet" href="css/Isyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Isyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Isyn.01.html#">I</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Isyn.05.html#">image (BT-Basic)</a> &gt; &lt;alpha spec&gt;</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1000217">&lt;alpha spec&gt;</a></div>
+      <div class="Code"><a name="1000218">&nbsp;&nbsp;&nbsp;a <br />&nbsp;&nbsp;&nbsp;aa <br />&nbsp;&nbsp;&nbsp;aa . . . . a</a></div>
+      <div class="Body"><a name="1000219">An &lt;alpha spec&gt; specifies the length of the field, i.e., the number of character spaces, to be occupied by a string from the I/O function. Each </a><span class="Code">a</span> (or <span class="Code">A</span>) represents one character space (for one ASCII character).</div>
+      <div class="Head_4"><a name="1000220">INPUT using &lt;alpha spec&gt;</a></div>
+      <div class="Body"><a name="1000221">When an &lt;alpha spec&gt; is used to input data, the following usage rules apply:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1000222">If the field is larger than the maximum length of the string variable into which the input is to be read, then an I/O error occurs and the contents of the variable remain unchanged.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000223">If the field is not larger than the maximum length of the string variable, characters are read into the variable until field‑length characters have been read. The length of the variable is then the same as the field‑length specified in the </a><span class="Code">image</span> spec. If an EOL (End Of Line) is read before field‑length characters have been read, the characters are read into the variable and then, after the EOL, spaces are input. The length of the variable is then the same as the field‑length specified in the <span class="Code">image</span> spec.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1000224">Input then continues to the next variable, assuming that one is specified.</a></div>
+      <div class="Head_4"><a name="1000225">Example of data input with &lt;alpha spec&gt;</a></div>
+      <div class="Code"><a name="1000226">&nbsp;&nbsp;dim A$[25], B$[6]</a></div>
+      <div class="Code"><a name="1000227">&nbsp;&nbsp;Name1 : image&nbsp;&nbsp;12a</a></div>
+      <div class="Code"><a name="1000228">&nbsp;&nbsp;Name2 : image 10a</a></div>
+      <div class="Code"><a name="1000229">&nbsp;&nbsp;enter "/dev/tape" using Name1 ; A$</a></div>
+      <div class="Code"><a name="1000230">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Assuming tape contains string</a></div>
+      <div class="Code"><a name="1000231">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! "New Test", then string "New Test"</a></div>
+      <div class="Code"><a name="1000232">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! is stored in A$; A$ is now</a></div>
+      <div class="Code"><a name="1000233">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 12 characters long as</a></div>
+      <div class="Code"><a name="1000234">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! specified in the image (12a)</a></div>
+      <div class="Code"><a name="1000235">&nbsp;&nbsp;enter "/dev/tape" using Name2 ; B$</a></div>
+      <div class="Code"><a name="1000236">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! error: image field (10a) too long </a></div>
+      <div class="Code"><a name="1000237">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! for B$</a></div>
+      <div class="Head_4"><a name="1000239">OUTPUT using &lt;alpha spec&gt;</a></div>
+      <div class="Body"><a name="1000240">When an &lt;alpha spec&gt; is used to output data, the following usage rules apply:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1000241">If the field is larger than the string to be output, the string is left‑justified in the field and the remaining space is output as blanks.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000242">If the field is too small for the string, then the extra characters in the string are truncated. This does not cause an I/O error.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000243">If the item being output is not a string, i.e., it is numeric, an I/O error occurs.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4"><a name="1000245">Example of data output with &lt;alpha spec&gt;</a></div>
+      <div class="Code"><a name="1000246">&nbsp;&nbsp;&nbsp;&nbsp;L10 : image aaaaaa, 5x, 12a, 5a</a></div>
+      <div class="Code"><a name="1000247">&nbsp;&nbsp;&nbsp;&nbsp;! 5x = leave 5 spaces</a></div>
+      <div class="Code"><a name="1000248">&nbsp;&nbsp;&nbsp;&nbsp;print using L10 ; "Test #","PASSED","FAILED"</a></div>
+      <div class="Code"><a name="1000249">&nbsp;&nbsp;&nbsp;&nbsp;! prints&nbsp;&nbsp;&nbsp;&nbsp;Test #&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PASSED&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FAILE</a></div>
+      <div class="Code"><a name="1000250">&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;‑‑6‑‑&gt;‑5‑‑&gt;‑‑‑‑‑12‑‑‑‑&gt;‑5‑‑&gt;</a></div>
+      <div class="Body"><a name="1000254">In the above example, </a><span class="Code">Test #</span> exactly fills its field and <span class="Code">PASSED</span> is left‑justified. The D in <span class="Code">FAILED</span> is lost because the word is too long for a five‑character field.</div>
+      <div class="Body"><a name="1000256">To output a character that is not printable, use chr$, the integer‑to‑character function:</a></div>
+      <div class="Code"><a name="1000257">Send_Char : image A</a></div>
+      <div class="Code"><a name="1000258">output "Counter" using Send_Char ; chr$(233)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

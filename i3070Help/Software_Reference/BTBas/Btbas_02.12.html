@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Bit Manipulation Functions</title>
+    <link rel="StyleSheet" href="css/Btbas_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Btbas_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BT-Basic_toc.html#">BT-Basic Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_02.01.html#">Operators and Functions</a> &gt; Bit Manipulation Functions</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1002358">Bit Manipulation Functions</a></div>
+      <div class="Body"><a name="1002361">The functions in this group perform bit‑operations on the binary representation of decimal numbers. In all cases the arguments and the results of the functions are decimal integers. Values assume twos‑complement representation using either 16 bits or 32 bits—selectable by the </a><span class="Code">option&nbsp;bit</span> statement.</div>
+      <div class="Body"><a name="1002362">The bit‑manipulation functions can operate on decimal integers in the following range:</a></div>
+      <div class="Code"><a name="1002363">16-bit operation:&nbsp;‑2^15 &lt;= integer &lt;= 2^15‑1</a></div>
+      <div class="Code"><a name="1002364">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2^15 = 32768)</a></div>
+      <div class="Code"><a name="1002365">32-bit operation:&nbsp;-2^31 &lt;= integer &lt;= 2^31-1</a></div>
+      <div class="Code"><a name="1002366">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2^31 = 2147483648)</a></div>
+      <div class="Body"><a name="1002370">The functions in this group are shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_02.12.html#1002376', '');" title="Bit Manipulation Functions">Table&nbsp;3-9</a></span>.</div>
+      <table class="Ruled_with_title" style="text-align: left; width: 272.16216pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table 3-9	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1002376">Bit manipulation functions&nbsp;</a></div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002381">Function</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002383">Description</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002385">binand</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002388">binary‑AND of two integers</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002390">bincmp</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002393">binary complement of an integer</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002395">bineor</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002398">binary exclusive‑OR of two integers</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002400">binior</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002402">binary inclusive‑OR of two integers</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002404">bit</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002406">read a bit from an integer</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002408">rotate</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002410">binary rotate an integer</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1002412">shift</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002415">binary shift an integer</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1002417">Following are some examples illustrating the concept of bit‑manipulation using the </a><span class="Code">binand</span> and <span class="Code">bineor</span> functions. The examples show 16-bit operation but the same principles apply to 32-bit operation. (For complete details on the functions, refer to <span class="Emphasis">Syntax Reference</span>.)</div>
+      <div class="Head_4"><a name="1002418">Example 1</a></div>
+      <div class="Body"><a name="1002419">This example uses the </a><span class="Code">binand</span> function; in this case both values in the argument are positive. The function converts both numbers to binary, AND's the bits, and converts the binary result back to decimal. The function then returns that decimal number as the result of the operation. </div>
+      <div class="Code"><a name="1002420">&nbsp;&nbsp;&nbsp;binand (22, 15)&nbsp;&nbsp;&nbsp;! returns 6</a></div>
+      <div class="Body"><a name="1002421">The function calculates the result as follows:</a></div>
+      <div class="Code"><a name="1002422">&nbsp;&nbsp;&nbsp;22(dec)&nbsp;=&nbsp;0000000000010110(binary)</a></div>
+      <div class="Code"><a name="1002423">&nbsp;&nbsp;&nbsp;15(dec)&nbsp;=&nbsp;0000000000001111(binary)</a></div>
+      <div class="Code"><a name="1002424">&nbsp;&nbsp;&nbsp;----------------------------------</a></div>
+      <div class="Code"><a name="1002425">&nbsp;&nbsp;&nbsp;&nbsp;6(dec)&nbsp;=&nbsp;0000000000000110(binary)</a></div>
+      <div class="Head_4_top"><a name="1002427">Example 2</a></div>
+      <div class="Body"><a name="1002428">The </a><span class="Code">bineor</span> function performs an exclusive‑OR operation on each pair of bits; however, in this example one of the values is negative, so more steps are necessary than in the first example. In twos‑complement representation a positive decimal value is represented by its binary equivalent; a negative decimal value is represented by the twos‑complement of the binary equivalent of the (absolute) value. With 16‑bit operation, if a binary number has sixteen bits and a 1 as its most significant bit, then it must represent a negative, decimal value. If the binary number has less than sixteen bits (i.e., leading zeros are assumed), or if the most significant bit is a zero, then that number must represent a positive, decimal value. </div>
+      <div class="Code"><a name="1002429">&nbsp;&nbsp;&nbsp;bineor (‑11, 19)&nbsp;&nbsp;! returns ‑26</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1002430">Calculate the 2’s complement of the absolute value of&nbsp;‑11:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002431">&nbsp;&nbsp;&nbsp;&nbsp;11(dec)&nbsp;=&nbsp;0000000000001011&nbsp;(binary)</a></div>
+      <div class="Code"><a name="1002432">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1111111111110100&nbsp;1's complement</a></div>
+      <div class="Code"><a name="1002433">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+1</a></div>
+      <div class="Code"><a name="1002434">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-----------------</a></div>
+      <div class="Code"><a name="1002435">&nbsp;&nbsp;&nbsp;‑11(dec)&nbsp;=&nbsp;1111111111110101&nbsp;2's complement</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002436">Exclusive‑OR the bits:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002437">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-11(dec)&nbsp;=&nbsp;1111111111110101</a></div>
+      <div class="Code"><a name="1002438">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;9(dec)&nbsp;=&nbsp;0000000000010011</a></div>
+      <div class="Code"><a name="1002439">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-----------------</a></div>
+      <div class="Code"><a name="1002440">&nbsp;&nbsp;&nbsp;&nbsp;exclusive‑OR&nbsp;&nbsp;1111111111100110 — result</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002441">Because the 16th (most significant) bit is a 1, the result must represent a negative decimal value, so this step converts the (2's) result to binary:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002442">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1111111111100110</a></div>
+      <div class="Code"><a name="1002443">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;‑1</a></div>
+      <div class="Code"><a name="1002444">&nbsp;&nbsp;&nbsp;&nbsp;-----------------</a></div>
+      <div class="Code"><a name="1002445">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1111111111100101</a></div>
+      <div class="Code"><a name="1002446">&nbsp;</a></div>
+      <div class="Code"><a name="1002447">&nbsp;&nbsp;&nbsp;&nbsp;Do a 1's complement:</a></div>
+      <div class="Code"><a name="1002448">&nbsp;&nbsp;&nbsp;&nbsp;0000000000011010&nbsp;(binary)&nbsp;=&nbsp;26&nbsp;(dec)</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002449">Because a conversion had to be made in Step 3, a negative, decimal number is returned as the value of the function:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002450">&nbsp;&nbsp;&nbsp;&nbsp;returns ‑26</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

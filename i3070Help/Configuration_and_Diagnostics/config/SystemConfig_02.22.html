@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Using Power Supply as Multiplexing Channels</title>
+    <link rel="StyleSheet" href="css/SystemConfig_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "SystemConfig_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_toc.html#">System Configuration</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_02.01.html#">Power Supply Configuration</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_02.21.html#">Flexible Power Supply Output (Utility Card)</a> &gt; Using Power Supply as Multiplexing Channels</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1005997">Using Power Supply as Multiplexing Channels</a></div>
+      <div class="Head_4"><a name="1005998">Board config file</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1006001">The Utility Card must be declared.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1006005">(On the UnMux platform, use the </a><span class="k_regular">Testhead Cards</span> task in the Developer Interface.)</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1006007">Use the </a><span class="Code">supplies utility</span> statement to configure the power supply as muxed. See <span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fconfig\u002FSystemConfig_02.22.html#1006016', '');" title="Using Power Supply as Multiplexing Channels">Example&nbsp;2-22</a></span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1006013">(On the UnMux platform, use the </a><span class="k_regular">Power Supplies</span> task in the Developer Interface.)</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-22	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1006016">Configure power supply as muxed</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1006017">module 3</a></div>
+      <div class="Code"><a name="1006018">&nbsp;&nbsp;&nbsp;cards 1 asru c revision</a></div>
+      <div class="Code"><a name="1006019">&nbsp;&nbsp;&nbsp;cards 2 to 5 hybrid standard double density</a></div>
+      <div class="Code"><a name="1006020">&nbsp;&nbsp;&nbsp;cards 6 control xtp</a></div>
+      <div class="Code"><a name="1006021">&nbsp;&nbsp;&nbsp;cards 7 to 10 hybrid standard double density</a></div>
+      <div class="Code"><a name="1006022">&nbsp;&nbsp;&nbsp;cards 11 utility</a></div>
+      <div class="Code"><a name="1006023">&nbsp;&nbsp;&nbsp;supplies utility hp6621.1 25 channels 7 mux</a></div>
+      <div class="Code"><a name="1006024">&nbsp;&nbsp;&nbsp;supplies hp6624 1 to 4&nbsp;&nbsp;&nbsp;&nbsp;! asru channels 1 to 4</a></div>
+      <div class="Code"><a name="1006025">&nbsp;&nbsp;&nbsp;ports ext1, ext2</a></div>
+      <div class="Code"><a name="1006026">end module</a></div>
+      <div class="Bottom_line"><a name="1006027">&nbsp;</a></div>
+      <div class="Head_4"><a name="1006028">Board statements</a></div>
+      <div class="Body"><a name="1006031">In the board file, declare the power nodes as needed (see the syntax in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fconfig\u002FSystemConfig_02.22.html#1006037', '');" title="Using Power Supply as Multiplexing Channels">Example&nbsp;2-23</a></span>). The restrictions are as follows</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1006033">Only one Power_Node_Name can be used for each power supply Logic_id.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1006034">Different sub-channels from the same power supply Logic_id can be defined in more than one statement.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1006035">When </a><span class="Code">to sub</span> is specified, board file statements with the same logical ID and fixed node cannot be collapsed into a single statement. That means there can only be one board specified after the <span class="Code">ON&nbsp;BOARDS</span> keyword.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-23	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1006037">Configure power nodes</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1006038">Syntax</a></div>
+      <div class="Code"><a name="1006039">"&lt;Power_Node_Name&gt;" Supply &lt;Logic_id&gt; At &lt;Voltage_value&gt; Volts, &lt;Current_value&gt; Amps to sub &lt;sub-channel ID range&gt;</a></div>
+      <div class="Body"><a name="1006040">Example</a></div>
+      <div class="Code"><a name="1006041">"VCC1" supply 25 At 3.3 Volts, 1 Amps ON BOARDS 1 to sub 1;</a></div>
+      <div class="Code"><a name="1006042">"VCC1" supply 25 At 3.3 Volts, 1 Amps ON BOARDS 2 to sub 2;</a></div>
+      <div class="Code"><a name="1006043">"VCC1" supply 25 At 3.3 Volts, 1 Amps ON BOARDS 3 to sub 3;</a></div>
+      <div class="Code"><a name="1006044">"VCC1" supply 25 At 3.3 Volts, 1 Amps ON BOARDS 4 to sub 4;</a></div>
+      <div class="Bottom_line"><a name="1006045">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

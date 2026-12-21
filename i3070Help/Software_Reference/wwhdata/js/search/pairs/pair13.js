@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("consists","number");
+x.t("element","array");
+x.t("array","consists");
+x.t("array","array");
+x.t("array","contain");
+x.t("array","syntax");
+x.t("array","behaves");
+x.t("string","data");
+x.t("arranged","matrix");
+x.t("contain","either");
+x.t("syntax","reference");
+x.t("syntax","conventions");
+x.t("number","elements");
+x.t("reference","syntax");
+x.t("variable","array");
+x.t("matrix","element");
+x.t("behaves","variable");
+x.t("data","string");
+x.t("numeric","data");
+x.t("elements","arranged");
+x.t("either","numeric");
+x.t("definitions","array");
+x.t("definitions","definitions");
+x.t("conventions","definitions");
+}

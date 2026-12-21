@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Adding and Deleting Vectors</title>
+    <link rel="StyleSheet" href="css/Debug_07.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Debug_07.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Debug_toc.html#">Using the Engineer Test Interface</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.01.html#">Debugging Digital Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.22.html#">Debugging Tests by Changing Parameters</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.26.html#">Changing Vectors</a> &gt; Adding and Deleting Vectors</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3_top"><a name="1001080">Adding and Deleting Vectors</a></div>
+      <div class="Body"><a name="1001082">The </a><span class="Code">add vector at</span> statement adds vectors to the digital test being debugged by duplicating the specified machine vector a number of times. Initially the vector states for all added vectors are set to <span class="Code">K</span>, which keeps the state from the previous vector. After adding the vectors, you can use the <span class="Code">set driver state on</span> and <span class="Code">set receiver state on</span> statements to create a desired waveform. Alternatively, you may want to keep the states on a vector to allow for propagation delays through a device. For example:</div>
+      <div class="Code"><a name="1001083">&nbsp;&nbsp;&nbsp;add vector at 35, 5</a></div>
+      <div class="Body"><a name="1001084">adds five </a><span class="Code">keep</span> vectors after machine vector 35. Vectors cannot be added immediately after a <span class="Code">no-op</span> vector or after a vector which causes a branch (in a loop, for example). Any disable information for the digital test is retained during the execution of the added vectors.</div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1001090"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1001092">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1001094">The </a><span class="Code">add vector at</span> statement requires free space in the directory RAM, sequence RAM and pin RAM. Use the <span class="Code">debug status</span> statement to determine how much RAM space is available.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1001097">The </a><span class="Code">delete vector at</span> statement deletes the specified machine vector, or sequence of machine vectors, from the execution section of the digital test. For example:</div>
+      <div class="Code"><a name="1001098">&nbsp;&nbsp;&nbsp;delete vector at 25,3</a></div>
+      <div class="Code"><a name="1001099">&nbsp;&nbsp;&nbsp;delete vector at 22</a></div>
+      <div class="Body"><a name="1001100">first deletes machine vectors 25, 26, and 27, and then deletes vector 22 (the reason the higher numbered vectors must be deleted first is explained below).</a></div>
+      <div class="Body"><a name="1001101">No-op vectors cannot be deleted. Neither can any machine vector executed immediately before a no-op vector be deleted. Digital debug generates an error if you try to delete a machine vector executed before a no-op vector. See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.44.html#', '');" title="The Pipe">The Pipe</a></span> in <span class="Emphasis">Digital Testing </span>for an explanation of no-op vectors. For digital tests which have been translated into machine vectors using the paired mode strategy, only an even number of machine vectors should be deleted, otherwise a warning is generated. </div>
+      <div class="Body"><a name="1001105">When machine vectors are added or deleted, the numbering of the machine vectors is updated to reflect the change. For instance, if the order of the statements in the example above is reversed:</a></div>
+      <div class="Code"><a name="1001106">&nbsp;&nbsp;&nbsp;delete vector at 22</a></div>
+      <div class="Code"><a name="1001107">&nbsp;&nbsp;&nbsp;delete vector at 25,3</a></div>
+      <div class="Body"><a name="1001108">a different group of machine vectors are deleted. Machine vector 22 is deleted, which shifts the number of all the following machine vectors down one. Machine vector 25 becomes machine vector 24, and so forth for all machine vectors following the deleted vector. Be aware of the renumbering that occurs when vectors are added or deleted. The </a><span class="Code">display user vectors</span> statement does not correlate the machine vector numbers to the user vector numbers correctly for vectors following either a deleted or an added vector.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

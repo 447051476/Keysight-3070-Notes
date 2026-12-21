@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>System Clock Generator</title>
+    <link rel="StyleSheet" href="css/hardware3_cards.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "hardware3_cards.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="hardware_toc.html#">Hardware&nbsp;Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware3_cards.01.html#">Cards (Non-Pin Cards)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware3_cards.17.html#">Module Control Card</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware3_cards.23.html#">Sequencer</a> &gt; System Clock Generator </div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1001575">System Clock Generator </a></div>
+      <div class="Body"><a name="1001578">The system clock generator (</a><span class="CrossRef"><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fhardware\u002Fhardware3_cards.25.html#1001582', '');" title="System Clock Generator">Figure&nbsp;3-17</a></span>) generates the sequencer clock, SCLK, and two formatter clocks, FCLK1 and FCLK2. The system clock generator itself is clocked by TCLK from the TCLK generator.</div>
+      <div class="Body"><a name="1001580">The CPU downloads the clock parameters into the SCLK, FCLK, and timing RAMs. The vector address generator addresses this data via the vector address bus. Clock data passes through registers, counters, and logic circuits to generate SCLK and FCLK. SCLK and FCLK go to the pin cards (via the Mother Card) and to the sequencer. The timing register outputs several control signals to the sequencer and time interval counter (TIC).</a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 3-17	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1001582">System clock generator</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1001586"><img class="Default" src="images/03_sysclk_generator.png" width="458" height="283" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Head_4"><a name="1001589">Vector Address Generator </a></div>
+      <div class="Body"><a name="1001593">The purpose of the vector address generator (</a><span class="CrossRef"><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fhardware\u002Fhardware3_cards.25.html#1001606', '');" title="System Clock Generator">Figure&nbsp;3-18</a></span>) is to address the data in RAM on the pin cards in a programmed sequence for digital testing. </div>
+      <div class="Body"><a name="1001595">In the default mode the vector address generator operates like the ControlXT Card: RAM bank B is not used.</a></div>
+      <div class="Body"><a name="1001597">In the push-pull mode, both RAM banks are used. While one bank is pushing (outputting) addresses to the output registers, the other bank is pulling (down-loading) new addresses from the CPU. Thus, the banks alternate back and forth throughout a test. </a></div>
+      <div class="Body"><a name="1001598">Not having to wait for the RAM to re-load means that long tests do not need to be broken up into shorter tests and the speed at which vector addresses are generated is greatly increased and test time is greatly decreased. </a></div>
+      <div class="Body"><a name="1001599">The address accelerator is a decoder that off-loads the task of decoding addresses from the CPU, thus freeing the CPU for other processing chores. </a></div>
+      <div class="Head_4"><a name="1001600">Boundary-Scan MINT Pins</a></div>
+      <div class="Body"><a name="1001603">These pins, coming from the FPGA in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fhardware\u002Fhardware3_cards.25.html#1001606', '');" title="System Clock Generator">Figure&nbsp;3-18</a></span>, provide a high-speed boundary-scan interface.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 3-18	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1001606">Vector address generator</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1001610"><img class="Default" src="images/03_vector_addr_generator.png" width="469" height="282" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

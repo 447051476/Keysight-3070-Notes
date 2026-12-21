@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Hierarchy of Log Records</title>
+    <link rel="StyleSheet" href="css/DataFormats_logrecords.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DataFormats_logrecords.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DataFormats_toc.html#">Data Formats</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DataFormats_logrecords.01.html#">Log Record Format</a> &gt; Hierarchy of Log Records</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1010434">Hierarchy of Log Records</a></div>
+      <div class="Body"><a name="1010435">This section shows how groups of log records are arranged to form log data files. To keep the examples simple, each record is represented by its prefix and not by the actual data it contains. The internal structure of each log record is explained later in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FFormats\u002FDataFormats_logrecords.05.html#', '');" title="Interpreting the Log Records">Interpreting the Log Records</a></span>.</div>
+      <div class="Body"><a name="1010441">Log records are arranged in a hierarchy of records and subrecords, where a subrecord is simply an additional record which further describes whatever precedes it. For example, a group of log records (presumably a log data file) might begin with an </a><span class="Code">@BATCH</span> record containing information to identify a batch of boards that were tested:</div>
+      <div class="Code"><a name="1010442">@BATCH</a></div>
+      <div class="Body"><a name="1010443">And the </a><span class="Code">@BATCH</span> record might be followed by an <span class="Code">@BTEST</span> record to identify the testing of an individual board:</div>
+      <div class="Code"><a name="1010444">&nbsp;&nbsp;&nbsp;@BATCH</a></div>
+      <div class="Code"><a name="1010445">&nbsp;&nbsp;&nbsp;@BTEST</a></div>
+      <div class="Body"><a name="1010446">Because the </a><span class="Code">@BTEST</span> record further describes the <span class="Code">@BATCH</span> record by identifying a unique board within the batch, it is a subrecord of, or subordinate to, the <span class="Code">@BATCH</span> record. The <span class="Code">@BATCH</span> record by itself is incomplete; it becomes complete only when followed by an <span class="Code">@BTEST</span> record.</div>
+      <div class="Body"><a name="1010447">Suppose the board described in the </a><span class="Code">@BTEST</span> subrecord had a resistor test performed on it (by a <span class="Code">resistor</span> statement). The results of the resistor test appear in an <span class="Code">@A-RES</span> record (which is preceded by an <span class="Code">@BLOCK</span> record to identify the beginning of a block of tests), like this:</div>
+      <div class="Code"><a name="1010448">&nbsp;&nbsp;&nbsp;@BATCH</a></div>
+      <div class="Code"><a name="1010449">&nbsp;&nbsp;&nbsp;@BTEST</a></div>
+      <div class="Code"><a name="1010450">&nbsp;&nbsp;&nbsp;@BLOCK</a></div>
+      <div class="Code"><a name="1010451">&nbsp;&nbsp;&nbsp;@A-RES</a></div>
+      <div class="Body"><a name="1010452">Thus, the </a><span class="Code">@A-RES</span> record appears as a subrecord of an <span class="Code">@BLOCK</span> record, which is a subrecord of an <span class="Code">@BTEST</span> record, which is a subrecord of an <span class="Code">@BATCH</span> record.</div>
+      <div class="Body"><a name="1010453">To make the structure of records and subrecords more obvious, we will begin indenting the examples, like this:</a></div>
+      <div class="Code"><a name="1010454">&nbsp;&nbsp;&nbsp;@BATCH</a></div>
+      <div class="Code"><a name="1010455">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BTEST</a></div>
+      <div class="Code"><a name="1010456">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BLOCK</a></div>
+      <div class="Code"><a name="1010457">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@A-RES</a></div>
+      <div class="Body"><a name="1010458">This way of presenting examples clearly shows the hierarchy of records and subrecords. Note that these indents are for illustration purposes only; they do </a><span class="Emphasis">not </span>appear within actual log data files.</div>
+      <div class="Body"><a name="1010459">Suppose we test two more boards, each with one resistor test. The log data file now looks like this:</a></div>
+      <div class="Code"><a name="1010460">&nbsp;&nbsp;&nbsp;@BATCH</a></div>
+      <div class="Code"><a name="1010461">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BTEST</a></div>
+      <div class="Code"><a name="1010462">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BLOCK</a></div>
+      <div class="Code"><a name="1010463">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@A-RES</a></div>
+      <div class="Code"><a name="1010464">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BTEST</a></div>
+      <div class="Code"><a name="1010465">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BLOCK</a></div>
+      <div class="Code"><a name="1010466">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@A-RES</a></div>
+      <div class="Code"><a name="1010467">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BTEST</a></div>
+      <div class="Code"><a name="1010468">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BLOCK</a></div>
+      <div class="Code"><a name="1010469">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@A-RES</a></div>
+      <div class="Body"><a name="1010470">Completing the current batch of boards and beginning a new one gives us:</a></div>
+      <div class="Code"><a name="1010471">&nbsp;&nbsp;&nbsp;@BATCH</a></div>
+      <div class="Code"><a name="1010472">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BTEST</a></div>
+      <div class="Code"><a name="1010473">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BLOCK</a></div>
+      <div class="Code"><a name="1010474">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@A-RES</a></div>
+      <div class="Code"><a name="1010475">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BTEST</a></div>
+      <div class="Code"><a name="1010476">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BLOCK</a></div>
+      <div class="Code"><a name="1010477">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@A-RES</a></div>
+      <div class="Code"><a name="1010478">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BTEST</a></div>
+      <div class="Code"><a name="1010479">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BLOCK</a></div>
+      <div class="Code"><a name="1010480">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@A-RES</a></div>
+      <div class="Code"><a name="1010481">&nbsp;&nbsp;&nbsp;@BATCH</a></div>
+      <div class="Code"><a name="1010482">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BTEST</a></div>
+      <div class="Code"><a name="1010483">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@BLOCK</a></div>
+      <div class="Code"><a name="1010484">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@A-RES</a></div>
+      <div class="Body"><a name="1010485">In a similar fashion, other records and subrecords can be assembled into files of log data describing how boards were tested.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

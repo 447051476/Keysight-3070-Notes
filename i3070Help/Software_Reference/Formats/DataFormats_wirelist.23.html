@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>wire</title>
+    <link rel="StyleSheet" href="css/DataFormats_wirelist.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DataFormats_wirelist.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DataFormats_toc.html#">Data Formats</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DataFormats_wirelist.01.html#">The Wirelist File</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DataFormats_wirelist.03.html#">The Wirelist Syntax</a> &gt; wire</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1010550">wire</a></div>
+      <div class="Body"><a name="1010551">The </a><span class="Code">wire</span> statement describes a wire for a test or subtest. Each <span class="Code">wire</span> statement identifies a node and a brc that are wired together. It also indicates the resource type used. A wire that is specified within a wirelist test block is used for that test and all subtests. A wire that is specified within a subtest is only used for that subtest. The <span class="Code">general</span> resource is allowed only inside a block delimited by the <span class="Code">relay</span> and <span class="Code">end relay</span> statements.</div>
+      <div class="Body"><a name="1010552">Each &lt;brc&gt; can be connected to one of two X-bus paths on double-density pin cards if the resource type used is s, i, l, a, b, aux, detector high, detector low, or source. One path is called the primary X-bus, which typically is the path used. The other path is called the alternate X-bus, which can be used if the primary X-bus path is not available. Each primary X-bus has one alternate. The following list shows the primary X-bus and its corresponding alternate in the form (primary, alternate): (X1,&nbsp;X3), (X2,&nbsp;X4), (X3,&nbsp;X5), (X4,&nbsp;X6), (X5,&nbsp;X7), (X6,&nbsp;X8), (X7,&nbsp;X1), (X8,&nbsp;X2). Specifying </a><span class="Code">alternate</span> changes the signal path from using the primary X-bus to using its alternate X-bus.</div>
+      <div class="Body"><a name="1010553">Adding </a><span class="Code">via &lt;group brc&gt; to &lt;via brc&gt;</span> in the wiring statement specifies an extended path using an external connection in the fixture or fixture adapter between two brcs. Both brcs must previously be defined in a <span class="Code">tie</span> statement. The extended signal path is as follows: &lt;node&gt; to &lt;brc&gt;, &lt;brc&gt; to &lt;group brc&gt;, &lt;group&nbsp;brc&gt; to external connection, external connection to &lt;via brc&gt;, &lt;via brc&gt; to pin card resource. The &lt;group brc&gt; must be in the same channel as the &lt;brc&gt; to use this extended path. If <span class="Code">alternate</span> is specified when the statement contains <span class="Code">via &lt;group brc&gt; to &lt;via brc&gt;</span>, the alternate X-bus applies only to the &lt;via&nbsp;brc&gt;, not &lt;brc&gt;. </div>
+      <div class="Body"><a name="1010561">The </a><span class="Code">in module &lt;x&gt;</span> syntax is used in conjunction with the ControlXTPA/XTP card, to instruct the i3070 In-Circuit Test Software to assign brc’s in the same testhead module. See <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FSyntax\u002FIsyn.23.html#', '');" title="in module &lt;x&gt; (DIGITAL)">in module &lt;x&gt; (DIGITAL)</a></span>.</div>
+      <table class="Caution" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1010573"><img class="Default" src="images/02-CAUTION.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1010575">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #fcc207; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1010579">Do </a><span class="Emphasis">not</span> add <span class="Code">in module &lt;x&gt;</span> syntax to wire syntax. Program errors will result. The i3070 In-Circuit Test Software will automatically add these statements for on-board programming tests.</div>
+          </td>
+        </tr>
+      </table>
+      <table class="Invisible" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top; width: 482.39856pt">
+            <div class="Head_4"><a name="1012933">wire Syntax</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Code_full"><a name="1010583">wire &lt;node&gt; to &lt;brc&gt; &lt;resource&gt;</a></div>
+      <div class="Code_full"><a name="1010584">wire &lt;node&gt; to &lt;brc&gt; &lt;resource&gt; in module &lt;x&gt;</a></div>
+      <div class="Code_full"><a name="1010585">&nbsp;&nbsp;&nbsp;&lt;node&gt; is a string constant</a></div>
+      <div class="Code_full"><a name="1010586">&nbsp;&nbsp;&nbsp;&lt;brc&gt; and &lt;group brc&gt; are numeric constants</a></div>
+      <div class="Code_full"><a name="1010587">&nbsp;&nbsp;&nbsp;&lt;resource&gt; can be:&nbsp;s&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! ASRU S bus</a></div>
+      <div class="Code_full"><a name="1010588">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! ASRU A (sense) bus</a></div>
+      <div class="Code_full"><a name="1010589">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sa&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Scanner sense on A bus</a></div>
+      <div class="Code_full"><a name="1010590">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! ASRU I bus</a></div>
+      <div class="Code_full"><a name="1010591">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! ASRU B (sense) bus</a></div>
+      <div class="Code_full"><a name="1010592">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ib&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Scanner sense on B bus</a></div>
+      <div class="Code_full"><a name="1010593">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;g&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! ASRU G bus</a></div>
+      <div class="Code_full"><a name="1010594">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! ASRU L (sense) bus</a></div>
+      <div class="Code_full"><a name="1010595">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gl&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Scanner sense on L bus</a></div>
+      <div class="Code_full"><a name="1010596">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;aux&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Auxillary source connection</a></div>
+      <div class="Code_full"><a name="1010597">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;detector high&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Analog functional detector high side</a></div>
+      <div class="Code_full"><a name="1010598">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;detector low&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Analog functional detector low side</a></div>
+      <div class="Code_full"><a name="1010599">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;source&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Analog functional source</a></div>
+      <div class="Code_full"><a name="1010600">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;drive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Digital driver</a></div>
+      <div class="Code_full"><a name="1010601">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;drive dynamic&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Defines a dynamic resource for OBP</a></div>
+      <div class="Code_full"><a name="1010602">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;none&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Reserves BRC for future use</a></div>
+      <div class="Code_full"><a name="1010603">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;receive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Digital receiver</a></div>
+      <div class="Code_full"><a name="1010604">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;receive &lt;class&gt;&nbsp;&nbsp;&nbsp;! Digital receiver for mixed tests</a></div>
+      <div class="Code_full"><a name="1010605">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clock&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Clock output for Control card</a></div>
+      <div class="Code_full"><a name="1010606">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clock receive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Clock input for Control card (sync-to-clk)</a></div>
+      <div class="Code_full"><a name="1010608">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clock receive frequency ! Clock input for Analog functional</a></div>
+      <div class="Code_full"><a name="1010609">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fast clock&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! </a></div>
+      <div class="Code_full"><a name="1010610">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;any&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code_full"><a name="1010611">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trigger&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Wait line for Control card</a></div>
+      <div class="Code_full"><a name="1010612">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ext &lt;ext#&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! External port connection</a></div>
+      <div class="Code_full"><a name="1010613">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;general&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! GP relay connection defined in test</a></div>
+      <div class="Code_full"><a name="1010614">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ground&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Ground connection defined in test</a></div>
+      <div class="Code_full"><a name="1010615">&nbsp;&nbsp;&nbsp;&lt;x&gt; can be: letter from A to Z - always at the end of specified wire &lt;node&gt;</a></div>
+      <div class="Code_full"><a name="1010616">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in module &lt;x&gt; statement</a></div>
+      <div class="Code_full"><a name="1010617">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;ext#&gt; can be: 1, 2, 3, 4, 5, 6, 7, or 8</a></div>
+      <div class="Code_full"><a name="1010618">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;class&gt; can be:&nbsp;&nbsp;fixed&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! For digital test types.</a></div>
+      <div class="Code_full"><a name="1010619">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;frequency&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! For mixed and analog functional test types.</a></div>
+      <div class="Code_full"><a name="1010620">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;interval &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! For mixed and analog functional test types.</a></div>
+      <div class="Code_full"><a name="1010621">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;internal</a></div>
+      <div class="Code_full"><a name="1010622">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dynamic</a></div>
+      <div class="Head_4"><a name="1010624">Examples</a></div>
+      <div class="Code"><a name="1010625">&nbsp;&nbsp;&nbsp;test digital "X"</a></div>
+      <div class="Code"><a name="1010626">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;timing module 1</a></div>
+      <div class="Code"><a name="1010627">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clock external</a></div>
+      <div class="Code"><a name="1010628">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "X1" to 20606 trigger</a></div>
+      <div class="Code"><a name="1010629">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "X3" to 11867 trigger</a></div>
+      <div class="Code"><a name="1010630">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "X0" to 11876 clock receive</a></div>
+      <div class="Code"><a name="1010631">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "X4" to 21816 fast clock</a></div>
+      <div class="Code"><a name="1010632">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "X0" to 21401 drive</a></div>
+      <div class="Code"><a name="1010633">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "X1" to 21410 drive</a></div>
+      <div class="Code"><a name="1010634">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "X3" to 21430 drive</a></div>
+      <div class="Code"><a name="1010635">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "X2" to 21421 receive</a></div>
+      <div class="Code"><a name="1010636">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "X3" to 21430 receive</a></div>
+      <div class="Code"><a name="1010637">&nbsp;&nbsp;&nbsp;end test</a></div>
+      <table class="Ruled_with_title" style="text-align: left; width: 389.50919999999996pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table 4-4	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1010644">wire options&nbsp;</a></div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010649">Option</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010651">Description</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010653">&lt;node_name&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1010655">The name of the node specified in the </a><span class="Code">board</span> file.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010657">&lt;brc&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1010659">The bank-row-column designation of the module interface pin connected to a node.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010661">&lt;group brc&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1010663">A brc located in the same channel as &lt;brc&gt;. The &lt;group brc&gt; allows the signal to be routed to an external connection in the fixture which is then tied to another resource of the same card or another double-density pin card.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010665">&lt;resource&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1010667">The type of resource the wire connects to for the test or global block. Some resources can be specified to use a different bus with the </a><span class="Code">on</span> keyword. Available only to the L resource is an alternate bus called the XL-bus, which can be specified by adding <span class="Code">on&nbsp;xl</span> after the <span class="Code">l</span> resource syntax. In digital or mixed signal tests, the drive resource can be routed through the receive bus. Similarly, the receive resource can be routed through the drive bus. Typically these types of assignments are used for fixture adapter applications.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010669">in module &lt;x&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1010671">&lt;x&gt; can have a value from </a><span class="Code">A</span> to <span class="Code">Z. </span>All wires (brc) with the same letter are placed by the i3070 In-Circuit Test Software in the same module (0 or 1 or 2 or 3)<span class="Code">.</span></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1010678">Refer to the </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FFormats\u002FDataFormats_wirelist.31.html#', '');" title="Sample Wirelist File">Sample Wirelist File</a></span> for additional examples of <span class="Code">wire</span> statements.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

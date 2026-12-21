@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("line","(vcl)");
+x.t("trigger","(analog)");
+x.t("start","(bt-basic)");
+x.t("wait","line");
+x.t("wait","trigger");
+x.t("wait","start");
+x.t("wait","terminated");
+x.t("wait","(analog)");
+x.t("wait","(vcl)");
+x.t("wait","(bt-basic)");
+x.t("syntax","reference");
+x.t("terminated","(vcl)");
+x.t("(itl)","wirelist");
+x.t("reference","wait");
+x.t("(analog)","wait");
+x.t("(vcl)","wait");
+x.t("(vcl)","(itl)");
+x.t("(vcl)","warning");
+x.t("warning","(vcl)");
+x.t("wirelist","(edit)");
+x.t("(bt-basic)","wait");
+}

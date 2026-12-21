@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Overvoltage Protection (Mux Systems)</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.102.html#">i3070 System Protection</a> &gt; Overvoltage Protection (Mux Systems)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1010213">Overvoltage Protection (Mux Systems)</a></div>
+      <div class="Body"><a name="1010215">Overvoltage protection enhances the reliability of your test system by protecting the test system drivers and receivers from unexpected high voltages on the board under test. If overvoltage occurs, it automatically disconnects the system drivers and receivers from the board under test and stops the test.</a></div>
+      <div class="Body"><a name="1010216">However, the physical characteristics of some devices on PC boards cause ringing or oscillations that can result in spurious overvoltage conditions. These conditions can stop the test and prevent you from testing good boards. In the test system, the problem of spurious overvoltage has been solved for most circuits by adding programmable termination diodes to the receiver inputs on the HybridPlus Cards. See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.028.html#', '');" title="Changing Driver and Receiver Parameters (Mux Systems)">Changing Driver and Receiver Parameters (Mux Systems)</a></span> and the description of the VCL <span class="Code">set terminators</span> statement, for more information about these diodes. We recommend that you use the diodes (terminators) in your VCL tests if you encounter spurious overvoltage conditions.</div>
+      <div class="Body"><a name="1010220">The purpose of this discussion is to explain briefly how the overvoltage feature works, how devices cause the spurious overvoltage condition, and some of the things that you can do if you see this condition.</a></div>
+      <div class="Head_4"><a name="1010221">How Overvoltage Operates</a></div>
+      <div class="Body"><a name="1010222">Each pin‑card has an RC circuit to trigger an overvoltage condition. Each driver and receiver on a card connects through diodes to the RC circuit on that same card. Overvoltage protection works as follows:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1010223">If the voltage to any one of those diodes exceeds a given (positive or negative) threshold level, that diode conducts current to the RC circuit. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1010224">If the RC circuit charges to the overvoltage level, it triggers an overvoltage condition. Spikes from rapidly changing signals do not usually cause an overvoltage condition, because the RC circuit discharges if it is not being charged.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1010225">When overvoltage occurs, it stops the test, opens all the relays to the drivers and receivers on the pin‑card on which the condition occurred, and sets the drivers on all pin‑cards to the high‑impedance state.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1010226">The voltage threshold levels vary depending on the design of the pin‑cards. The thresholds on the original HybridPlus Cards are +6.1V and ‑4.5V. At revision C of the cards, the upper threshold was raised to +9.5V. (In the future, other cards may have different threshold levels.)</a></div>
+      <div class="Head_4"><a name="1010227">Spurious Overvoltage Conditions</a></div>
+      <div class="Body"><a name="1010228">Spurious overvoltage (that is, overvoltage on good boards) occurs mostly with high‑speed logic and can be caused by oscillations, or by ringing at the inputs to the system receivers. It can also be caused by many nodes switching states at once, as often occurs in high‑speed, tests.</a></div>
+      <div class="Body"><a name="1010229">The test system receivers have high input impedances; therefore, when the rise time of a device is shorter than the round trip delay to the receivers, ringing occurs. In practice, slew rates in excess of 700 to 1000&nbsp;V/µs (5&nbsp;ns rise time for a 5&nbsp;V swing) may ring above 6.0&nbsp;V at the receiver. Slew rates of these magnitudes are common in today's high‑speed CMOS logic.</a></div>
+      <div class="Body"><a name="1010230">Oscillations often occur when a device has several inputs that are allowed to float while just one input is driven for testing. As the input voltages float up and down, they can cause the outputs to switch states; feedback to the inputs through ground paths, or other paths on the board, then cause high‑frequency oscillations on the output nodes. Devices that have floating nodes (for example, those connected only to the edge‑connector on the board) can start oscillating and cause an overvoltage condition even before the first test vector is applied.</a></div>
+      <div class="Body"><a name="1010231">PLAs (Programmable Logic Arrays) can oscillate when their outputs are overdriven, which can also result in an overvoltage condition.</a></div>
+      <div class="Body"><a name="1010232">Another cause of spurious overvoltage is having a digital device connected to an analog circuit that can go to higher voltages.</a></div>
+      <div class="Head_4"><a name="1010233">Preventing Spurious Overvoltage Conditions</a></div>
+      <div class="Body"><a name="1010234">There are several ways to solve the problem of spurious overvoltage:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1010235">Lower the slew rate on the system drivers (see the VCL </a><span class="Code">set slew rate</span> statement). This is the easiest solution; however, this is not always possible with high‑speed logic. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1010238">Use the programmable termination diodes on the inputs to the system receivers. These diodes are standard on the pin‑cards. These diodes are automatically enabled for VCL tests that require them; we recommend that you do not turn these diodes off.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1010240">Connect pullup/pulldown loads to the receivers (see the VCL </a><span class="Code">set load</span> statement) to solve the ringing. Alternatively, if other terminating impedances are needed, you can add resistors of the required value to the fixture.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1010241">If a device oscillates when its inputs are allowed to float, set the system drivers on those inputs to 1s or 0s, instead of turning the drivers off, by setting them to the high‑impedance state. If this is not practical, then, before turning off the drivers, set the inputs to the states to which they normally float. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1010242">For example, if the inputs float high, set them to 1 before turning off the drivers. Then the voltages on the inputs remains relatively steady when they are allowed to float. If you leave these inputs low and then turn the drivers off, the inputs drift high. In doing so, the inputs pass through the switching level, causing the outputs to try to switch states. However, the problem with this method is that it does not give you any control over the device, because it relies on the floating inputs remaining relatively steady: if possible, set the inputs to a 1 or 0 state.</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1010243">In the case of a device that oscillates when its outputs are overdriven, arrange for the device to be preconditioned in some way, rather than overdriven. For more information, see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.083.html#', '');" title="Preconditioning (Disabling and Conditioning)">Preconditioning (Disabling and Conditioning)</a></span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1010247">For nodes connected to analog circuits that can go to higher voltages, do not connect system drivers or receivers to those nodes.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

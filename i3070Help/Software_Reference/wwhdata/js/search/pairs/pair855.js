@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("line","line");
+x.t("line","bt-basic");
+x.t("line","top");
+x.t("line","status");
+x.t("line","used");
+x.t("bt-basic","window");
+x.t("bt-basic","environment");
+x.t("bt-basic","programming");
+x.t("top","part");
+x.t("status","line");
+x.t("status","error");
+x.t("part","bt-basic");
+x.t("window","status");
+x.t("display","messages");
+x.t("error","information");
+x.t("messages","describing");
+x.t("describing","system");
+x.t("environment","bt-basic");
+x.t("programming","bt-basic");
+x.t("used","system");
+x.t("system","status");
+x.t("system","display");
+}

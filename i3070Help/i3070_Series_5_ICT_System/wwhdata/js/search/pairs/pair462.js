@@ -1,0 +1,21 @@
+function FileData_Pairs(x)
+{
+x.t("miscellaneous","miscellaneous");
+x.t("miscellaneous","parts");
+x.t("miscellaneous","support");
+x.t("parts","miscellaneous");
+x.t("support","bay");
+x.t("support","kit");
+x.t("customer","support");
+x.t("pin","verification");
+x.t("verification","fixture");
+x.t("bay","pin");
+x.t("kit","re-shipping");
+x.t("kits","strip");
+x.t("fixture","fixture");
+x.t("fixture","accessories");
+x.t("accessories","customer");
+x.t("strip","printer");
+x.t("re-shipping","kits");
+x.t("printer","miscellaneous");
+}

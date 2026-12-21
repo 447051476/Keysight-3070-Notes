@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Fetching the Data</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.041.html#">Vector Execution Section</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.062.html#">Data Capture</a> &gt; Fetching the Data</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1006771">Fetching the Data</a></div>
+      <div class="Body"><a name="1006773">As data is captured, it is saved in the capture RAM. A </a><span class="Code">fetch</span> statement in the Vector Execution section of the digital test then transfers that data to a variable. For example:</div>
+      <div class="Code"><a name="1006774">&nbsp;&nbsp;&nbsp;fetch A(*)</a></div>
+      <div class="Body"><a name="1006775">transfers the data from the RAM to array </a><span class="Code">A</span>. The data is then available for access by BT-Basic in the testplan. </div>
+      <div class="Body"><a name="1030343">For example, if bits 1001010 were saved by the digital test in variable </a><span class="Code">Serial_Number</span>, then this statement in the testplan would interpret that as the number 74 (1001010 = 4A hexadecimal = 74 decimal):</div>
+      <div class="Code"><a name="1006776">&nbsp;&nbsp;&nbsp;Q = Board_Id</a></div>
+      <div class="Body"><a name="1006777">Exactly what that number would represent is determined by the board under test, and by how the data was formatted (formatting is described later in the section).</a></div>
+      <div class="Body"><a name="1006778">If you are using serial capture, you can have only one </a><span class="Code">fetch</span> statement in a test and it must be the last statement executed in the test.</div>
+      <div class="Body"><a name="1006779">With parallel capture, you can have more than one </a><span class="Code">fetch</span>. Once data has been fetched to a variable, you cannot append new data: the new data writes over the existing data. However, the following statements show one way of using the same array twice:</div>
+      <div class="Code"><a name="1006780">&nbsp;&nbsp;! capture first set of data</a></div>
+      <div class="Code"><a name="1006781">&nbsp;&nbsp;&nbsp;&nbsp;fetch A(*)</a></div>
+      <div class="Code"><a name="1006782">&nbsp;&nbsp;&nbsp;&nbsp;pause&nbsp;&nbsp;! the testplan processes the data</a></div>
+      <div class="Code"><a name="1006783">&nbsp;&nbsp;! capture second set of data</a></div>
+      <div class="Code"><a name="1006784">&nbsp;&nbsp;&nbsp;&nbsp;fetch A(*)</a></div>
+      <div class="Code"><a name="1006785">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Body"><a name="1006786">Each </a><span class="Code">fetch</span> statement resets the capture RAM. Consequently, the same data cannot be fetched by more than one <span class="Code">fetch</span> statement. After the data has been fetched, any new captured data then writes over that old data. Therefore, capturing must be segmented appropriately. </div>
+      <div class="Body"><a name="1012955">The following example illustrates this with parallel capture.</a></div>
+      <div class="Code"><a name="1006787">&nbsp;&nbsp;&nbsp;test digital; A, B(*), C(*)</a></div>
+      <div class="Code"><a name="1006788">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1006789">&nbsp;&nbsp;&nbsp;execute V12 capture</a></div>
+      <div class="Code"><a name="1006790">&nbsp;&nbsp;&nbsp;fetch A</a></div>
+      <div class="Code"><a name="1006791">&nbsp;&nbsp;&nbsp;capture</a></div>
+      <div class="Code"><a name="1006792">! some number of vector execution statements</a></div>
+      <div class="Code"><a name="1006793">&nbsp;&nbsp;&nbsp;end capture</a></div>
+      <div class="Code"><a name="1006794">&nbsp;&nbsp;&nbsp;fetch B(*)</a></div>
+      <div class="Code"><a name="1006795">&nbsp;&nbsp;&nbsp;capture</a></div>
+      <div class="Code"><a name="1006796">! some more vector execution statements</a></div>
+      <div class="Code"><a name="1006797">&nbsp;&nbsp;&nbsp;end capture</a></div>
+      <div class="Code"><a name="1006798">&nbsp;&nbsp;&nbsp;fetch C(*)</a></div>
+      <div class="Body"><a name="1006799">Because each fetch takes some time, test execution pauses while the </a><span class="Code">fetch</span> statement is executed. During the pause, the states from the last vector executed are held on the drivers. Because the time for each fetch cannot be predetermined, a <span class="Code">test time</span> statement is required in the test or the Safeguard safety analysis routines prohibits the test from running. If there is a very large amount of data to be fetched, you can use the <span class="Code">delay for cooling</span> option. For example,</div>
+      <div class="Code"><a name="1006801">&nbsp;&nbsp;&nbsp;fetch A(*) with delay for cooling</a></div>
+      <div class="Body"><a name="1006802">During the delay, the drivers are set to the high impedance state.</a></div>
+      <div class="Body"><a name="1006803">Capture cannot be used in nondeterministic structures, such as homing loops. However, capture can be used in a repeat loop, which is executed a known number of times.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

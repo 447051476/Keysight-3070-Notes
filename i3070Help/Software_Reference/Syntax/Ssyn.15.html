@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>segment (VCL)</title>
+    <link rel="StyleSheet" href="css/Ssyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Ssyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Ssyn.01.html#">S</a> &gt; segment (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000482">segment (VCL)</a></div>
+      <div class="Syntax_title"><a name="1000483">Title: SEGMENT A TEST THAT USES VARIABLE VECTORS</a></div>
+      <div class="Body"><a name="1000484">The </a><span class="Code">segment</span> statement appears in the Vector Execution section of a test to segment tests that contain variable vectors that must be executed many times. The segmented section is terminated by the <span class="Code">end segment</span> statement. This feature is designed to aid in testing FlashRAM devices.</div>
+      <div class="Body"><a name="1000485">Variable vectors are not compressed because they are loaded into the vector RAM at runtime. Each variable vector is treated as a unique vector each time that it is executed. Each unique vectors require one location in the vector RAM, which has 8192 locations. Segmenting prevents overflowing the RAM by allowing the test vectors to be downloaded and executed in segments without exiting the test.</a></div>
+      <div class="Body"><a name="1000486">There can be only one segmented portion in the test and it must contain a </a><span class="Code">repeat</span> loop. The variable vectors in the segmented part will be downloaded to the vector RAM each time the segment is executed. All other vectors in the test will be downloaded at the beginning of the test and will remain there until the test ends.<span class="Code">Other vectors</span> includes all fixed vectors, in or out of the segmented part, and variable vectors that are located before or after the segmented part.</div>
+      <div class="Body"><a name="1000487">When the test is executed, all vectors in the vector RAM are executed for each download of segmented vectors. All drivers are set to their high-impedance state while the next set of vectors are downloaded. This enables you to structure the test in three parts, all of which are executed each time a segment is downloaded:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1000488">Initialize the device.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000489">Program and test the device (segmented part of the test).</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000490">Cleanup to shut the device down while the next segment is downloaded.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4"><a name="1000491">Syntax</a></div>
+      <div class="Code"><a name="1000492">&nbsp;&nbsp;segment &lt;number of vectors&gt;</a></div>
+      <div class="Code"><a name="1000493">&nbsp;&nbsp;&lt;number of vectors&gt; is an &lt;integer constant&gt;</a></div>
+      <div class="Head_4"><a name="1000499">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.40000000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 136.8pt">
+            <div class="Body"><a name="1000496">&lt;number of vectors&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 345.6pt">
+            <div class="Body"><a name="1000498">The number of times each variable vector will be saved during each download. Refer to the description of segments in </a><span class="Emphasis">Digital Testing </span>for an explanation of this value and how to select it.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000500">Example</a></div>
+      <div class="Code"><a name="1000501">&nbsp;&nbsp;! in the Declaration section</a></div>
+      <div class="Code"><a name="1000502">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000503">&nbsp;&nbsp;data S_Record_Address to groups Address1</a></div>
+      <div class="Code"><a name="1000504">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file "S_records" 32768 s record address</a></div>
+      <div class="Code"><a name="1000505">&nbsp;&nbsp;end data</a></div>
+      <div class="Code"><a name="1000506">&nbsp;&nbsp;data S_Record_Data to groups Data1</a></div>
+      <div class="Code"><a name="1000507">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file "S_records" 32768 s record data</a></div>
+      <div class="Code"><a name="1000508">&nbsp;&nbsp;end data&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000509">&nbsp;&nbsp;! in the Vector Execution section</a></div>
+      <div class="Code"><a name="1000510">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000511">&nbsp;&nbsp;segment 2048</a></div>
+      <div class="Code"><a name="1000512">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;repeat 32768 times&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! program and test FlashRAM</a></div>
+      <div class="Code"><a name="1000513">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;homingloop 25 times</a></div>
+      <div class="Code"><a name="1000514">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000515">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Write</a></div>
+      <div class="Code"><a name="1000516">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Data_Write drive data S_Record_Address &nbsp;&nbsp;&nbsp;! variable vector</a></div>
+      <div class="Code"><a name="1000517">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute End_Cycle</a></div>
+      <div class="Code"><a name="1000518">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000519">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Write</a></div>
+      <div class="Code"><a name="1000520">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Data_Write drive data S_Record_Data&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! variable vector</a></div>
+      <div class="Code"><a name="1000521">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute End_Cycle</a></div>
+      <div class="Code"><a name="1000522">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000523">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Verify</a></div>
+      <div class="Code"><a name="1000524">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Data_Read receive data S_Record_Data&nbsp;&nbsp;exit if pass </a></div>
+      <div class="Code"><a name="1000525">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! variable vector</a></div>
+      <div class="Code"><a name="1000526">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute End_Cycle</a></div>
+      <div class="Code"><a name="1000527">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000528">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end homingloop</a></div>
+      <div class="Code"><a name="1000529">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Address1</a></div>
+      <div class="Code"><a name="1000530">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Data1</a></div>
+      <div class="Code"><a name="1000531">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end repeat</a></div>
+      <div class="Code"><a name="1000532">&nbsp;&nbsp;end segment</a></div>
+      <div class="Code"><a name="1000533">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Head_4"><a name="1000534">General Information</a></div>
+      <div class="Body"><a name="1000535">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

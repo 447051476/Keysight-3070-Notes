@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>tab (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Tsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Tsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Tsyn.01.html#">T</a> &gt; tab (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000076">tab (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1000077">Title: TAB</a></div>
+      <div class="Body"><a name="1000078">The </a><span class="Code">tab</span> statement can be invoked by the <span class="Code">print</span>, <span class="Code">output</span>, and <span class="Code">report</span> statements, all of which output data using free‑field format. The statement can be included in the list of data items to be output by those statements. The statement causes the field for the next data item to start at the column specified by the statement’s argument, instead of immediately after the previous field.</div>
+      <div class="Body"><a name="1000079">If the column specified by the statement is to the left of the current print position, then the next field starts at the specified column, but on a new line—i.e., a line‑feed occurs. The </a><span class="Code">current print position</span> is the next column to the right of the previous field. If no data has yet been output, or if an EOL (End Of Line) was output, then the current position is at the first column of the current line. If the column number specified is greater than 80, then one or more line feeds occur.</div>
+      <div class="Head_4"><a name="1000080">Syntax</a></div>
+      <div class="Code"><a name="1000081">&nbsp;&nbsp;tab (&lt;column&gt;)</a></div>
+      <div class="Code"><a name="1000082">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;column&gt; is a &lt;numeric expression&gt;</a></div>
+      <div class="Head_4"><a name="1000090">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 93.59928pt">
+            <div class="Body"><span style="color: #000000; font-family: &quot;Keysight Sans Light&quot;; font-size: 11.0pt; font-style: normal; font-variant: normal; font-weight: normal; text-transform: none; vertical-align: baseline"><a name="1000085">&lt;column&gt;</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 388.79928pt">
+            <div class="Body"><a name="1000087">The column in which the first character of the next field is to be located. Columns are numbered, from left to right, 1 through 80. To determine the column number, the value of the numeric expression is rounded to an integer and then taken mod 80, that is, it takes the remainder after dividing the integer value by 80.</a></div>
+            <div class="Body"><a name="1000088">To determine the number of line feeds, the value of the expression is divided by 80, and the integer of the result is taken.</a></div>
+            <div class="Body"><a name="1000089">The value of the expression must be positive.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000091">Example</a></div>
+      <div class="Code"><a name="1000092">&nbsp;&nbsp;print "&nbsp;&nbsp;NAME", tab(25), "ID", tab(3), "===="; tab(25), "=="</a></div>
+      <div class="Code"><a name="1000093">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! </a></div>
+      <div class="Code"><a name="1000094">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Prints&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NAME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ID</a></div>
+      <div class="Code"><a name="1000095">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;====&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;==</a></div>
+      <div class="Code"><a name="1000096">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;‑‑‑‑‑‑‑1 thru 24‑‑‑‑‑‑‑&gt;‑‑‑25 thru 44‑‑‑‑</a></div>
+      <div class="Code"><a name="1000097">&nbsp;&nbsp;print "Line 1:", tab(165), "Line 3:"</a></div>
+      <div class="Code"><a name="1000098">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! </a></div>
+      <div class="Code"><a name="1000099">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Prints&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Line 1:</a></div>
+      <div class="Code"><a name="1000100">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! </a></div>
+      <div class="Code"><a name="1000101">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Line 3:</a></div>
+      <div class="Code"><a name="1000102">&nbsp;&nbsp;tab (18)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! These three tab statements all specify column #18; </a></div>
+      <div class="Code"><a name="1000103">&nbsp;&nbsp;tab (177.7)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! the second and third statements also cause two line feeds</a></div>
+      <div class="Code"><a name="1000104">&nbsp;&nbsp;tab (178.2)</a></div>
+      <div class="Head_4"><a name="1000105">General Information</a></div>
+      <div class="Body"><a name="1000106">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

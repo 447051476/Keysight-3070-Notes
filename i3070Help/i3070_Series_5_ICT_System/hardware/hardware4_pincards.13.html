@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Overhead Chip</title>
+    <link rel="StyleSheet" href="css/hardware4_pincards.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "hardware4_pincards.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="hardware_toc.html#">Hardware&nbsp;Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware4_pincards.01.html#">Pin Cards</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware4_pincards.11.html#">Hybrid Pin Card (Mux System)</a> &gt; Overhead Chip </div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1002023">Overhead Chip </a></div>
+      <div class="Body"><a name="1002027">The overhead chip, shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fhardware\u002Fhardware4_pincards.13.html#1002030', '');" title="Overhead Chip">Figure&nbsp;4-7</a></span>, is a custom 84-pin device that performs several “overhead” functions as described below. There are two overhead chips on a double-density card.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 4-7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1002030">Overhead chip</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1002034"><img class="Default" src="images/04_overhead_chip.png" width="411" height="241" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1002035">The overhead chip responds to control signals from the Module Control Card. The overhead chips are enabled by card select signals CRDA/ and CRDB/ from the Mother Card. It also responds to the overvoltage (OV) line from the overvoltage protection circuit (single-density card) or the overtemperature (OT) lines from the driver/receiver module (double-density card). The OV line is asserted when excessive voltage is detected on the drive or receive lines from the driver/receiver chip. The OT line is invoked when a driver/receiver module is dissipating excessive power. Either overvoltage or overtemperature will invoke fatal error (FATER/).</a></div>
+      <div class="Body"><a name="1002037">Fatal error goes back to the Module Control Card and stops the sequencer. (The board test must be restarted from the beginning after a fatal error.) If fatal error is invoked from an overvoltage condition, two things will happen:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002038">all drivers on all pin cards in the module will be three-stated via the three-state drive line (TSD) to the driver hybrids, and</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002039">all relays will be opened via the open all relays line (OPREL/), which clears the relay drivers. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1002040">If fatal error is invoked from an overtemperature condition on any driver/receiver, all drivers on all pin cards in the module will be three-stated as above, but the relays will not be opened.</a></div>
+      <div class="Body"><a name="1002041">The HybridPlus Pin Card does not generate soft error (SFTER/).</a></div>
+      <div class="Body"><a name="1002042">The open all relays line (OPREL/) resets the logic in all driver/receiver chips, resulting in all drivers being three-stated. This line is asserted between each device test, when downloading voltage reference data to the RAM in the overhead chip.</a></div>
+      <div class="Body"><a name="1002043">The overhead chip generates chip selects and enables for the various chips on the card (format chips, relay drivers, etc.). It also controls driver slew rates, receiver pull-up and pull-down functions, status registers, and other functions.</a></div>
+      <div class="Body"><a name="1002044">And finally, the overhead chip controls the voltage reference (VRef) generator. The overhead chip contains RAM (12 bits wide, 64 bits deep) for storing the data used to program the voltage levels of the VRef generator. The overhead chip also generates the enable lines for the VRef generator.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

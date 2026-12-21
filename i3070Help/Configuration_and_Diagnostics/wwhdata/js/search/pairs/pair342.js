@@ -1,0 +1,21 @@
+function FileData_Pairs(x)
+{
+x.t("card","tests");
+x.t("moa","moa");
+x.t("moa","test");
+x.t("moa","diagnostics");
+x.t("test","2120");
+x.t("test","2121");
+x.t("test","2122");
+x.t("test","2123");
+x.t("test","2124");
+x.t("test","2125");
+x.t("tests","moa");
+x.t("2120","test");
+x.t("2121","test");
+x.t("2122","test");
+x.t("2123","test");
+x.t("2124","test");
+x.t("asru","card");
+x.t("diagnostics","asru");
+}

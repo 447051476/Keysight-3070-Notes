@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>frame/end frame (VCL)</title>
+    <link rel="StyleSheet" href="css/Fsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Fsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Fsyn.01.html#">F</a> &gt; frame/end frame (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001256">frame/end frame (VCL)</a></div>
+      <div class="Syntax_title"><a name="1001257">Title: IDENTIFY THE BEGINNING OF A FRAME BLOCK</a></div>
+      <div class="Body"><a name="1001258">The </a><span class="Code">frame</span> function identifies the beginning of a block of pcf vectors used in testing boundary-scan devices. The binary values of each vector are shifted into the boundary-scan device via the Test Data In (TDI) port. When the frame bits have been captured by chain receivers, they are shifted out the Test Data Out (TDO) port, and stored in deep-capture RAM until all frames have been executed. The bits are then reassembled into signatures and compared to determine if a node passes or fails a test.</div>
+      <div class="Body"><a name="1001259">The </a><span class="Code">frame</span> function can have two parameters. The <span class="Code">offset</span> parameter tells the test system how many vectors to skip before starting to capture data. The <span class="Code">skip</span> parameter tells the test system how many vectors to skip between captured vectors. A frame that uses no parameters tells the test system to capture every vector. </div>
+      <div class="Body"><a name="1001260">The </a><span class="Code">offset</span> parameter is typically used to skip vectors that were used to set up the frame.</div>
+      <div class="Body"><a name="1001261">The </a><span class="Code">skip</span> parameter is typically used to tell the test system to capture every other vector. Because two vectors are required for each shift of data into or out of the boundary-scan chain (a rising and falling edge on TCK), pertinent data in the vector would be duplicated if every vector were captured.</div>
+      <div class="Body"><a name="1001262">Frames can be used inside a </a><span class="Code">compress</span> block to have the test system check for a failure. If the sum of the compress value is zero (0), the test system knows that it does not have to examine the data in the deep-capture RAM. If the sum is greater that zero, the test system invokes the Results Analysis Routine, which examines the data in the deep-capture RAM to diagnose the failure(s).</div>
+      <div class="Head_4"><a name="1001263">Syntax</a></div>
+      <div class="Code"><a name="1001264">&nbsp;&nbsp;frame &lt;offset&gt; &lt;skip&gt;</a></div>
+      <div class="Code"><a name="1001265">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;offest&gt; and &lt;skip&gt; are &lt;integers&gt;</a></div>
+      <div class="Code"><a name="1001266">&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001267">&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001268">&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001269">&nbsp;&nbsp;end frame</a></div>
+      <div class="Head_4"><a name="1001279">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 93.59928pt">
+            <div class="Body"><a name="1001272">&lt;offset&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 388.79928pt">
+            <div class="Body"><a name="1001274">Tells the test system how many vectors to skip at the beginning of the frame before capturing data and storing it in deep-capture RAM.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001276">&lt;skip&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001278">Tell the test system how many vectors to skip between captured vectors.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="1001280">Examples</a></div>
+      <div class="Code"><a name="1001281">&nbsp;&nbsp;compress&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! compression used</a></div>
+      <div class="Code"><a name="1001282">&nbsp;&nbsp;frame</a></div>
+      <div class="Code"><a name="1001283">&nbsp;&nbsp;pcf</a></div>
+      <div class="Code"><a name="1001284">&nbsp;&nbsp;use pcf order Scan</a></div>
+      <div class="Code"><a name="1001285">&nbsp;&nbsp;"00ZX"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! captured for diagnostics</a></div>
+      <div class="Code"><a name="1001286">&nbsp;&nbsp;"10ZX"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! captured for diagnostics</a></div>
+      <div class="Code"><a name="1001287">&nbsp;&nbsp;"00ZX"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! captured for diagnostics</a></div>
+      <div class="Code"><a name="1001288">&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001289">&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001290">&nbsp;&nbsp;"01ZX"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! captured for diagnostics</a></div>
+      <div class="Code"><a name="1001291">&nbsp;&nbsp;"11ZX"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! captured for diagnostics</a></div>
+      <div class="Code"><a name="1001292">&nbsp;&nbsp;end pcf</a></div>
+      <div class="Code"><a name="1001293">&nbsp;&nbsp;end frame</a></div>
+      <div class="Code"><a name="1001294">&nbsp;&nbsp;end compress</a></div>
+      <div class="Code"><a name="1001295">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compress</a></div>
+      <div class="Code"><a name="1001296">&nbsp;&nbsp;frame 1 1</a></div>
+      <div class="Code"><a name="1001297">&nbsp;&nbsp;pcf</a></div>
+      <div class="Code"><a name="1001298">&nbsp;&nbsp;use pcf order Scan</a></div>
+      <div class="Code"><a name="1001299">&nbsp;&nbsp;"00ZX"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! skipped because of offset specified</a></div>
+      <div class="Code"><a name="1001300">&nbsp;&nbsp;"10ZX"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! captured for diagnostics</a></div>
+      <div class="Code"><a name="1001301">&nbsp;&nbsp;"01ZX"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! skipped</a></div>
+      <div class="Code"><a name="1001302">&nbsp;&nbsp;"11ZX"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! captured for diagnostics</a></div>
+      <div class="Code"><a name="1001303">&nbsp;&nbsp;"00ZX"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! skipped</a></div>
+      <div class="Code"><a name="1001304">&nbsp;&nbsp;"10ZX"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! captured for diagnostics</a></div>
+      <div class="Code"><a name="1001305">&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001306">&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001307">&nbsp;&nbsp;"01ZX"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! skipped</a></div>
+      <div class="Code"><a name="1001308">&nbsp;&nbsp;"11ZX"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! captured for diagnostics</a></div>
+      <div class="Code"><a name="1001309">&nbsp;&nbsp;end pcf</a></div>
+      <div class="Code"><a name="1001310">&nbsp;&nbsp;end frame</a></div>
+      <div class="Code"><a name="1001311">&nbsp;&nbsp;end compress</a></div>
+      <div class="Head_4"><a name="1001312">General Information</a></div>
+      <div class="Body"><a name="1001313">If multiple frames are used in one VCL file, they must have identical structure.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

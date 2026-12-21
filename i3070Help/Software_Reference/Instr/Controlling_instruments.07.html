@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Controlling Instruments</title>
+    <link rel="StyleSheet" href="css/Controlling_instruments.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Controlling_instruments.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Section_InstrControl.html#">Instrument Control</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Controlling_instruments.01.html#">Controlling Instruments</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Controlling_instruments.05.html#">Modifying the Testplan to Control Instruments</a> &gt; Controlling Instruments</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="999975">Controlling Instruments</a></div>
+      <div class="Body"><a name="999976">Once an instrument server has been started from the testplan, </a><span class="Code">rcall</span> statements are used to execute the functions, and if required, to pass parameters to them (see details about parameter passing for each type of instrument server later in this chapter). In <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FControlling_instruments.07.html#999981', '');" title="Controlling Instruments">Example&nbsp;3</a></span>, the statement calls a function that initializes a frequency counter and instructs the counter to make a measurement and place the result in a variable named <span class="Code">F</span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="999981">Calling a function using rcall</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="999982">&nbsp;&nbsp;&nbsp;rcall FREQ_CNTR_READ(F)&nbsp;&nbsp;&nbsp;&nbsp;! Make a measurement, put result in "F".</a></div>
+      <div class="Bottom_line"><a name="999984">&nbsp;</a></div>
+      <div class="Body"><a name="999985">You can control instruments in this way from either BT-Basic or ATL. Using ATL gives you the advantage of being able to substitute tests more easily. Use of an ATL subroutine is shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FControlling_instruments.07.html#1000000', '');" title="Controlling Instruments">Example&nbsp;4</a></span> (note that this example contains the program lines shown in an earlier example).</div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FControlling_instruments.07.html#1000000', '');" title="Controlling Instruments" name="999993">Example&nbsp;4</a></span> uses a high-frequency coaxial port ("FREQ_CNTR_HIGH" and "FREQ_CNTR_LOW") on the ASRU Card to connect a frequency counter, FREQ_CNTR, to two nodes ("Node1" and "Node2") on the DUT and then make a measurement. BT-Basic starts the instrument server program and then executes an analog functional test ("measure1") that does the following:</div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="999995">Executes a user function that presets the frequency counter to a known condition.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999996">Sets up connections on the ASRU Card that connect the frequency counter to the DUT.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999997">Executes a user function that makes a frequency measurement and stores the result in variable "F".</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="999998">Uses a "report analog" statement to evaluate the results.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1000000">Using rcall from an analog test source file</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1000001">! IN THE BT-Basic TESTPLAN:</a></div>
+      <div class="Code_full"><a name="1000870">!&nbsp;&nbsp;&nbsp;&gt;&gt;&gt; Near the beginning of the testplan &lt;&lt;&lt;</a></div>
+      <div class="Code_full"><a name="1000871">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000872">if nrun = 1 then</a></div>
+      <div class="Code_full"><a name="1000005">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000006">&nbsp;&nbsp;&nbsp;call Initialize_IServer&nbsp;&nbsp;&nbsp;! Start instrument server once</a></div>
+      <div class="Code_full"><a name="1000007">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! when the testplan is run.</a></div>
+      <div class="Code_full"><a name="1000008">end if</a></div>
+      <div class="Code_full"><a name="1000009">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000010">!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt;&gt;&gt; In the main body of the testplan &lt;&lt;&lt;</a></div>
+      <div class="Code_full"><a name="1000011">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000012">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . (other tests)</a></div>
+      <div class="Code_full"><a name="1000013">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000014">&nbsp;&nbsp;&nbsp;test "measure1";  F&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Do the analog functional test.</a></div>
+      <div class="Code_full"><a name="1000015">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000016">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . (other tests)</a></div>
+      <div class="Code_full"><a name="1000017">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000018">!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt;&gt;&gt; With subroutines near the end of the testplan &lt;&lt;&lt;</a></div>
+      <div class="Code_full"><a name="1000019">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000020">sub Initialize_IServer</a></div>
+      <div class="Code_full"><a name="1000021">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! NOTE: Use the appropriate "rinit" to start the type of</a></div>
+      <div class="Code_full"><a name="1000022">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! instrument server you are using.</a></div>
+      <div class="Code_full"><a name="1000023">&nbsp;&nbsp;&nbsp;rinit "C_Server"; program btgetenv$("AgilentICT_ROOT")&amp;"boards/my_brd/workfile.uci", servicetype "UCI"</a></div>
+      <div class="Code_full"><a name="1000024">subend</a></div>
+      <div class="Code_full"><a name="1000025">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code_full"><a name="1000026">&nbsp;</a></div>
+      <div class="Code_full"><a name="1000027">! IN AN ANALOG FUNCTIONAL TEST CALLED "measure1":</a></div>
+      <div class="Code_full"><a name="1000028">!</a></div>
+      <div class="Code_full"><a name="1000029">&nbsp;&nbsp;&nbsp;test powered analog; F</a></div>
+      <div class="Code_full"><a name="1000030">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rcall FREQ_CNTR_SETUP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Initialize the frequency counter.</a></div>
+      <div class="Code_full"><a name="1000031">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connect "FREQ_CNTR_HIGH" high to "Node1"&nbsp;&nbsp;&nbsp;! Make connections between </a></div>
+      <div class="Code_full"><a name="1000032">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!  frequency counter and DUT</a></div>
+      <div class="Code_full"><a name="1000033">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rcall FREQ_CNTR_SETUP_READ(F)&nbsp;&nbsp;&nbsp;&nbsp;! Make a measurement, put result in "F".</a></div>
+      <div class="Code_full"><a name="1000034">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report analog 10, 5, F&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Evaluate the measurement.</a></div>
+      <div class="Code_full"><a name="1000035">&nbsp;&nbsp;&nbsp;end test</a></div>
+      <div class="Bottom_line_full"><a name="1000036">&nbsp;</a></div>
+      <div class="Body"><a name="1000037">In this analog test, the connections are made after the counter is initialized so that the instrument input is not overloaded while it is switching scales.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

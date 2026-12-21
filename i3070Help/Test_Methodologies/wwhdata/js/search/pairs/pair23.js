@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("debugging","shorts");
+x.t("shorts","debugging");
+x.t("shorts","file");
+x.t("shorts","testing");
+x.t("shorts","opens");
+x.t("functional","shorts");
+x.t("detecting","isolating");
+x.t("file","shorts");
+x.t("file","reporting");
+x.t("testing","shorts");
+x.t("testing","overview");
+x.t("testing","analog");
+x.t("overview","shorts");
+x.t("test","works");
+x.t("reporting","shorts");
+x.t("opens","functional");
+x.t("opens","testing");
+x.t("opens","test");
+x.t("works","detecting");
+x.t("isolating","shorts");
+x.t("analog","testing");
+}

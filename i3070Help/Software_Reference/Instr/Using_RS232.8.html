@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>BT-Basic Statements for RS‑232 Communication</title>
+    <link rel="StyleSheet" href="css/Using_RS232.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Using_RS232.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Section_InstrControl.html#">Instrument Control</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Using_RS232.1.html#">Using RS-232</a> &gt; BT-Basic Statements for RS‑232 Communication</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000315">BT-Basic Statements for RS‑232 Communication</a></div>
+      <div class="Body"><a name="1000319">BT-Basic provides several statements for using the RS‑232 ports for communication. These statements enable the system to open and configure a port for RS‑232 use.</a></div>
+      <div class="Body"><a name="1000320">In order to transfer data using RS‑232 protocol, an I/O port must be established and configured for RS‑232 data transfer. This port is a physical connection to a serial device (such as a printer), from a port on the mux card.</a></div>
+      <div class="Body"><a name="1000321">A pseudo-device file handles the actual transfer of data to and from the physical device. Thus, when you communicate via RS‑232 you are actually accessing a pseudo-device file that the operating system maps to a physical device.</a></div>
+      <div class="Body"><a name="1000323">Once an RS‑232 file is created, the </a><span class="Code">assign to</span> statement allows the port (file) to be opened and accessed by the system for data transfer. Then the parameters associated with the RS‑232 port are set with one or more <span class="Code">control</span> statements.</div>
+      <div class="Body"><a name="1000326">The example program shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FUsing_RS232.8.html#1000329', '');" title="BT-Basic Statements for RS‑232 Communication">Example&nbsp;1</a></span> demonstrates a data transfer using these statements.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1000329">Example of a data transfer</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000330">assign @Terminal to "/dev/com/5"&nbsp;&nbsp;&nbsp;! Associates @Terminal with port "COM5"</a></div>
+      <div class="Code"><a name="1000331">control @Terminal, 3; oti ("411")&nbsp;&nbsp;! Sets the baud rate to 1200, EVEN parity</a></div>
+      <div class="Code"><a name="1000332">output @Terminal; Com$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Sends string Com$ sequentially to @Terminal</a></div>
+      <div class="Code"><a name="1000333">assign @Terminal to *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Cancels the @&lt;IDname&gt; association and </a></div>
+      <div class="Code"><a name="1000334">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! closes the device "COM5"</a></div>
+      <div class="Bottom_line"><a name="1000335">&nbsp;</a></div>
+      <div class="Body"><a name="1000336">If desired, you can use the </a><span class="Code">status</span> statement to interrogate an RS‑232 register and return its current value. See <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FUsing_RS232.8.html#1000341', '');" title="BT-Basic Statements for RS‑232 Communication">Example&nbsp;2</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1000341">Example of using the </a><span class="Code">status</span> statement to interrogate an RS-232 register</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000342">assign @Terminal to "/dev/com/5"&nbsp;&nbsp;&nbsp;! Associates @Terminal with port "COM5"</a></div>
+      <div class="Code"><a name="1000343">control @Terminal, 3; oti ("411")&nbsp;&nbsp;! Sets the baud rate to 1200, EVEN parity</a></div>
+      <div class="Code"><a name="1001869">status @Terminal, 3; Status&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Interrogates Register 3</a></div>
+      <div class="Code"><a name="1001870">print ito$ (Status)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Prints 4611 (The WN system forced the </a></div>
+      <div class="Code"><a name="1000346">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! additional settings 4000 (CLOCAL) and 0200 (CREAD)</a></div>
+      <div class="Bottom_line"><a name="1000347">&nbsp;</a></div>
+      <div class="Body"><a name="1000349">The </a><span class="Code">ito$</span> function converts the octal number retrieved by the <span class="Code">status</span> statement into a string containing its octal equivalent.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

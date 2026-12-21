@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("diagrams","led");
+x.t("diagrams","figure");
+x.t("diagrams","i3070");
+x.t("led","test");
+x.t("introduction","i3070");
+x.t("high-level","block");
+x.t("card","option");
+x.t("block","diagrams");
+x.t("block","diagram");
+x.t("test","led");
+x.t("test","block");
+x.t("test","box");
+x.t("test","development");
+x.t("box","option");
+x.t("option","figure");
+x.t("figure","1-2");
+x.t("figure","1-3");
+x.t("diagram","led");
+x.t("diagram","utility");
+x.t("i3070","led");
+x.t("utility","card");
+x.t("development","introduction");
+x.t("1-2","high-level");
+x.t("1-3","high-level");
+}

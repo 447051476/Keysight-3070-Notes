@@ -1,0 +1,19 @@
+function FileData_Pairs(x)
+{
+x.t("program","complete");
+x.t("3458a","run");
+x.t("complete","process");
+x.t("autocal","dmm");
+x.t("calibration","program");
+x.t("calibration","process");
+x.t("calibration","system");
+x.t("process","calibration");
+x.t("process","system");
+x.t("process","run");
+x.t("diagnostics","equipment");
+x.t("dmm","3458a");
+x.t("system","calibration");
+x.t("run","calibration");
+x.t("run","diagnostics");
+x.t("equipment","autocal");
+}

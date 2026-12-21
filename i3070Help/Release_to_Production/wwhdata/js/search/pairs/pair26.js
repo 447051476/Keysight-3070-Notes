@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("looks","changes");
+x.t("localization","localizing");
+x.t("user","interface");
+x.t("interface","looks");
+x.t("interface","localization");
+x.t("interface","user");
+x.t("interface","start");
+x.t("interface","next");
+x.t("interface","step");
+x.t("interface","steps");
+x.t("default","operator");
+x.t("start","operator");
+x.t("settings","windows");
+x.t("next","step");
+x.t("step","start");
+x.t("step","step");
+x.t("step","regional");
+x.t("changes","figure");
+x.t("regional","settings");
+x.t("steps","localizing");
+x.t("figure","1-3");
+x.t("localizing","operator");
+x.t("operator","interface");
+x.t("1-3","default");
+}

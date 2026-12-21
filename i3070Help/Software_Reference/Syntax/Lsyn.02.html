@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>learn (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Lsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Lsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Lsyn.01.html#">L</a> &gt; learn (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="999961">learn (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="999962">Title: THE LEARN FLAG</a></div>
+      <div class="Body"><a name="1001625">The </a><span class="Code">learn</span> function is used to turn on or off a program flag. The flag is used with digital tests using CRCs and with Connect Check tests on Mux systems. Once set on, the flag remains on until it is turned off or until the user logs off the system. If the flag is not turned on, it defaults to off.</div>
+      <div class="Body"><a name="999970">The </a><span class="Code">learn</span> flag is used in conjunction with the <span class="Code">test</span> function to learn and store data from a known good board.</div>
+      <div class="Body"><a name="999971">In digital testing (see the </a><span class="Code">test</span> function), only those statements which request a CRC (Cyclic Redundancy Check) must be run with <span class="Code">learn</span> on, to learn CRCs. If a VCL test runs with the <span class="Code">learn</span> flag on, the test learns data from the board and saves it in the object file (the source file is not updated) for the test. When the test runs with <span class="Code">learn</span> off, the test compares data read from the board with the data saved in the object file. If the two are the same, the test passes; if they are different, the test fails.</div>
+      <div class="Body"><a name="999972">The &lt;number of&gt; parameter in the </a><span class="Code">learn</span> function determines the number of times the test reads each set of data when the <span class="Code">learn</span> flag is on. Each time the data is reread, it is compared with what was previously read. If there is any inconsistency, then an error message is generated and the data is not stored. If all readings of the data are the same, then it is assumed to be good data and is stored for future testing purposes.</div>
+      <div class="Body"><a name="999975">For Connect Check tests on Mux systems, the stimulus pins and measurement values are learned. Both the source file and the object file are updated. See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fother\u002Fconnect_check_devel.1.html#', '');" title="Developing Connect Check Tests">Developing Connect Check Tests</a></span> for more information about learning Connect Check tests. </div>
+      <div class="Head_4"><a name="999980">Syntax</a></div>
+      <div class="Code"><a name="999981">&nbsp;&nbsp;learn on</a></div>
+      <div class="Code"><a name="999982">&nbsp;&nbsp;learn &lt;number of&gt; times</a></div>
+      <div class="Code"><a name="999983">&nbsp;&nbsp;learn off</a></div>
+      <div class="Code"><a name="999984">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;number of&gt; is a &lt;numeric expression&gt;</a></div>
+      <div class="Head_4"><a name="999991">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 107.99928pt">
+            <div class="Body"><span style="color: #000000; font-family: &quot;Keysight Sans Light&quot;; font-size: 11.0pt; font-style: normal; font-variant: normal; font-weight: normal; text-transform: none; vertical-align: baseline"><a name="999987">&lt;number of&gt;</a></span></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 374.39928pt">
+            <div class="Body"><a name="999989">Number of times the data is to be read before it is stored:<br />1 </a><span class="Symbol">≥</span> value <span class="Symbol">≥</span> 32767</div>
+            <div class="Body"><a name="999990">If the data is not exactly the same for each reading then it is not stored. If not specified, the value defaults to 1 (</a><span class="Code">learn on</span>) and the data is stored as read.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="999992">Examples</a></div>
+      <div class="Code"><a name="999993">&nbsp;&nbsp;learn 10 times&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! data is read 10 times</a></div>
+      <div class="Code"><a name="999994">&nbsp;&nbsp;learn A times</a></div>
+      <div class="Code"><a name="999995">&nbsp;&nbsp;learn on&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! same as — learn 1 times</a></div>
+      <div class="Code"><a name="999996">&nbsp;&nbsp;learn off&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! don't learn—used for testing</a></div>
+      <div class="Head_4"><a name="999997">General Information </a></div>
+      <div class="Body"><a name="999998">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

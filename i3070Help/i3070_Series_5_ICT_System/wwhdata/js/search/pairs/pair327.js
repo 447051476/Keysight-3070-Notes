@@ -1,0 +1,21 @@
+function FileData_Pairs(x)
+{
+x.t("volt","supplies");
+x.t("clamshell","assembly");
+x.t("pdu","clamshell");
+x.t("24v","volt");
+x.t("24v","supplies");
+x.t("24v","power");
+x.t("supplies","pdu");
+x.t("supplies","5v/");
+x.t("supplies","troubleshooting");
+x.t("supplies","system");
+x.t("5v/","24v");
+x.t("troubleshooting","5v/");
+x.t("troubleshooting","power");
+x.t("power","supplies");
+x.t("power","subsystem");
+x.t("subsystem","troubleshooting");
+x.t("system","card");
+x.t("assembly","5v/");
+}

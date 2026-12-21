@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>spoll (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Ssyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Ssyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Ssyn.01.html#">S</a> &gt; spoll (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1002590">spoll (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1002591">Title: SERIAL POLL (READ STATUS)</a></div>
+      <div class="Body"><a name="1002592">The </a><span class="Code">spoll</span> (serial poll) statement performs a serial poll of the GPIB bus and returns a value which indicates the status of the selected device.</div>
+      <div class="Body"><a name="1002593">The returned value is a (decimal) integer whose lower eight bits are the status byte of the device addressed. The actual interpretation of the bit‑states is device‑dependent.</a></div>
+      <div class="Head_4"><a name="1002594">Syntax</a></div>
+      <div class="Code"><a name="1002595">&nbsp;&nbsp;spoll (&lt;GPIB device&gt;)</a></div>
+      <div class="Code"><a name="1002596">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;GPIB device&gt; is a &lt;file id&gt; or an @&lt;name&gt;</a></div>
+      <div class="Code"><a name="1002597">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1002598">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;name&gt; is a &lt;label&gt;</a></div>
+      <div class="Head_4"><a name="1002604">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 115.19928pt">
+            <div class="Body"><a name="1002601">&lt;GPIB device&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 367.19928pt">
+            <div class="Body"><a name="1002603">The address of the selected GPIB device. The value returned is a (decimal) integer whose lower eight bits are the status byte from the device.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1002605">Example</a></div>
+      <div class="Body"><a name="1002606">Shortcut Method:</a></div>
+      <div class="Code"><a name="1002607">&nbsp;&nbsp;A = spoll ( "/dev/dmm")</a></div>
+      <div class="Code"><a name="1002608">&nbsp;&nbsp;assign @DVM to "/dev/dmm"</a></div>
+      <div class="Code"><a name="1002609">&nbsp;&nbsp;Q = spoll ( @DVM )</a></div>
+      <div class="Code"><a name="1002610">&nbsp;&nbsp;print Q&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! If Q = 41, the byte was 00101001</a></div>
+      <div class="Code"><a name="1002611">&nbsp;</a></div>
+      <div class="Body"><a name="1002612">Absolute Path Method:</a></div>
+      <div class="Code"><a name="1002615">&nbsp;&nbsp;Bus$ = btgetenv$("AgilentICT_ROOT")</a></div>
+      <div class="Code"><a name="1002617">&nbsp;&nbsp;A = spoll ( Bus$&amp;"/dev/dmm")</a></div>
+      <div class="Code"><a name="1002618">&nbsp;&nbsp;assign @DVM to Bus$&amp;"/dev/dmm"</a></div>
+      <div class="Code"><a name="1002619">&nbsp;&nbsp;Q = spoll ( @DVM )</a></div>
+      <div class="Code"><a name="1002620">&nbsp;&nbsp;print Q&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! If Q = 41, the byte was 00101001</a></div>
+      <div class="Head_4"><a name="1002621">General Information</a></div>
+      <table class="Note" style="text-align: left; width: 467.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: none; border-bottom-style: none; border-bottom-width: 0.0pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1002627"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="border-bottom-color: none; border-bottom-style: none; border-bottom-width: 0.0pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1002629">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 385.19856pt">
+            <div class="Note_text"><a name="1002631">These examples assume the dev file </a><span class="Code">hpib1</span> contains the SICL interface name <span class="Code">hpib7</span>. </div>
+          </td>
+        </tr>
+      </table>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

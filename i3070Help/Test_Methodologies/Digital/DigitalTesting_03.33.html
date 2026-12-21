@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Changing the Direction of Bidirectional Pins</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.29.html#">PCF (Pattern Capture Format) Vectors</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.31.html#">Defining Test Patterns in PCF</a> &gt; Changing the Direction of Bidirectional Pins</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1005018">Changing the Direction of Bidirectional Pins</a></div>
+      <div class="Body"><a name="1005021">In VCL, every vector which sets states on bidirectional pins must specify whether those pins are drivers or receivers for that vector; the </a><span class="Code">drive</span> and <span class="Code">receive</span> statements are used for this purpose. These statements are not used with the PCF vectors. In PCF the changes of direction are automatic and are based on the type of character used to indicate the state of the bidirectional pin (see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.31.html#1004948', '');" title="Defining Test Patterns in PCF">Rules Applying to PCF Vectors</a></span>).</div>
+      <div class="Body"><a name="1005025">PCF uses different types of characters for the driven states than for the received states; this enables the test compiler to determine when a bidirectional pin is to be driven and when it is to be received. During the test, the direction of a bidirectional pin automatically changes whenever its state is represented by a different type of character.</a></div>
+      <div class="Body"><a name="1005026">In the following example PCF block, the pins in the fifth and sixth columns are bidirectional. They are used as drivers in the first vector, receivers in the second and third, and drivers in the fourth vector. The example uses spaces in the vectors, to enhance readability.</a></div>
+      <div class="Code"><a name="1005027">&nbsp;&nbsp;&nbsp;"0000 01 HHHH" </a></div>
+      <div class="Code"><a name="1005028">&nbsp;&nbsp;&nbsp;"0111 HL LLHL" </a></div>
+      <div class="Code"><a name="1005029">&nbsp;&nbsp;&nbsp;"00.. .. ..LL" </a></div>
+      <div class="Code"><a name="1005030">&nbsp;&nbsp;&nbsp;"1ZZ0 00 HLXX" </a></div>
+      <div class="Body"><a name="1005031">Notice that the direction can be switched for individual bidirectional pins. (This is different from the operation of the ordinary vectors, where the direction of a complete group of pins must be changed at the same time — see the </a><span class="Code">drive</span> and <span class="Code">receive</span> statements.)</div>
+      <div class="Body"><a name="1005032">Only the character-types for the bidirectional pins can be changed. Pins which are declared as fixed inputs or outputs must always receive the appropriate character-type; otherwise, a compile error will occur.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

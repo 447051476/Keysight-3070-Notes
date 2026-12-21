@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Multiple Measurement Test Blocks</title>
+    <link rel="StyleSheet" href="css/AnalogTesting02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting02.01.html#">Analog In-Circuit Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting02.20.html#">Analog Test Blocks</a> &gt; Multiple Measurement Test Blocks</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1004033">Multiple Measurement Test Blocks</a></div>
+      <div class="Body"><a name="1004036">The i3070 In-Circuit Test Software writes implicit test blocks containing one measurement per block. This is the way all analog in-circuit test blocks should be written, including blocks for elements of a package, such as a resistor pack. The only exception is a test that requires more than one measurement, where one measurement depends on the results of one prior to it. Such is the case for a potentiometer or switch test. In this case, all measurements are included in one test block. Each measurement must have a unique sub-designator.</a></div>
+      <div class="Head_4"><a name="1004040">Potentiometer Test Block</a></div>
+      <div class="Body"><a name="1004041">This is an example of an analog test block for a potentiometer. The 10K ohm potentiometer is measured twice. The first measurement checks the resistance from one leg to the wiper using the </a><span class="Code">ad</span> (adjust) option to allow the operator to center the wiper. The second measurement checks the resistance from the other leg to the wiper without the <span class="Code">ad</span> option. The result of both measurements are compared to half the nominal value. The second measurement wider tolerances to accommodate any inaccuracy in the adjustment.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-14	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004042">Potentiometer test block</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004043">clear connect s to "Pin_1"; i to "Wiper"</a></div>
+      <div class="Code"><a name="1004044">potentiometer "Leg_1", 5k, 13.2, 12.5, wb, ad</a></div>
+      <div class="Code"><a name="1004045">clear connect s to "Wiper"; i to "Pin_3"</a></div>
+      <div class="Code"><a name="1004046">potentiometer "Leg_2", 5k, 26.3, 24.4, wb, ed</a></div>
+      <div class="Bottom_line"><a name="1004047">&nbsp;</a></div>
+      <div class="Body"><a name="1004048">Notice that each measurement has a unique sub-designator.</a></div>
+      <div class="Head_4"><a name="1004049">Switch Test Block</a></div>
+      <div class="Body"><a name="1004050">This is an example of a switch test for a dual single-pole-double-throw switch. One side of each switch is measured for less than 5 ohms with the </a><span class="Code">ad</span> option to allow the operator to set the switch. The other side of each switch is measured to be greater than 100K ohms.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-15	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004051">Switch test block</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004052">clear connect s to "Node_A"; i to "Node_B"</a></div>
+      <div class="Code"><a name="1004053">switch "Pos_A", 5, ad1</a></div>
+      <div class="Code"><a name="1004054">clear connect s to "Node_A"; i to "Node_C"</a></div>
+      <div class="Code"><a name="1004055">switch "Pos_B", 100K, op</a></div>
+      <div class="Code"><a name="1004056">clear connect s to "Node_D"; i to "Node_E"</a></div>
+      <div class="Code"><a name="1004057">switch "Pos_C", 5, ad1</a></div>
+      <div class="Code"><a name="1004058">clear connect s to "Node_D"; i to "Node_F"</a></div>
+      <div class="Code"><a name="1004059">switch "Pos_D", 100K, op</a></div>
+      <div class="Bottom_line"><a name="1004060">&nbsp;</a></div>
+      <div class="Body"><a name="1004061">Notice that each measurement has a unique sub-designator.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

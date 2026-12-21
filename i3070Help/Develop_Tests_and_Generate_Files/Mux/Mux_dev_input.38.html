@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Custom Mixed Library Tests</title>
+    <link rel="StyleSheet" href="css/Mux_dev_input.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Mux_dev_input.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Mux_dev_toc.html#">Developing Tests on Mux Platform</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Mux_dev_input.01.html#">Create Board Information</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Mux_dev_input.34.html#">Enter Library Data</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Mux_dev_input.35.html#">Create Custom Library Tests</a> &gt; Custom Mixed Library Tests</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1019180">Custom Mixed Library Tests</a></div>
+      <div class="Body"><a name="1019183">Use mixed tests for devices that are part digital and part analog, such as digital-to-analog converters.</a></div>
+      <div class="Body"><a name="1019185">Custom mixed library tests include an analog library source (analog) and a digital library source (digital). The mixed library test directory is compiled to create </a><span class="Code">analog.o</span> and <span class="Code">digital.o</span> library object files.</div>
+      <div class="Body"><a name="1019186">The mixed library test must consist of an analog source file called </a><span class="Code">analog</span> and a digital source file called <span class="Code">digital</span>. These files must be placed under the test directory in the custom library.</div>
+      <div class="Body"><a name="1019187">Unlike the digital portion of mixed library tests, the analog portion must be written specifically for the device and topology of the board under test. IPG does not edit the analog portion of mixed tests. IPG treats the digital portion of mixed tests just as it does digital tests.</a></div>
+      <div class="Body"><a name="1019188">The analog portion of a mixed setup-only test consists of </a><span class="Code">disconnect</span>, <span class="Code">clear connect</span>, and <span class="Code">connect</span> statements inside an analog functional test block. A mixed test block is delimited by the <span class="Code">test powered mixed</span> and <span class="Code">end test</span> statements.</div>
+      <div class="Body"><a name="1019189">IPG places mixed tests in the </a><span class="Code">mixed</span> directory under the local board directory. If the <span class="Code">mixed</span> directory does not exist, IPG creates it.</div>
+      <div class="Body"><a name="1019193">For specific information on mixed tests see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.01.html#', '');" title="Analog Functional and Mixed Testing">Analog Functional and Mixed Testing</a></span> in <span class="Emphasis">Analog Testing</span>.</div>
+      <div class="Body"><a name="1002075">To create custom library tests, do the following:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1002079">Create a custom library directory for the custom library tests that you plan to write.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1002080">In a BT-Basic window, execute:</a></div>
+      <div class="Code"><a name="1002081">&nbsp;&nbsp;&nbsp;&nbsp;create dir "&lt;path&gt;/custom_lib"</a></div>
+      <div class="Body_indented"><a name="1002082">You can use whichever naming convention fits your needs. A common convention is to place custom library tests in a directory called </a><span class="Code">custom_lib</span>. You can use more than one custom library directory.</div>
+      <div class="Body_indented"><a name="1002083">If the custom library tests are used for only one board, create the directory inside the local board directory. Whenever the entire board directory is backed up or moved, the library is maintained. </a></div>
+      <div class="Body_indented"><a name="1002084">If the library tests are used for more than one board, create the directory one level higher than the individual board directories so that multiple board tests can use the library directory.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002086">Create the library test files.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1002087">You can write complete tests or setup-only tests. The setup-only tests include just enough information for the fixture generation software to assign testhead resources.</a></div>
+      <div class="Body_indented"><a name="1002088">Sometimes you can find a standard library test for a device that is similar to the device you want to test, then modify a copy of it to meet your needs. This simplifies the process and helps you maintain the structure of the library tests. In addition to the standard libraries, there are analog functional test templates under </a><span class="Code">$AgilentICT_ROOT/library/templates</span>. </div>
+      <div class="Body_indented"><a name="1002092">Copy the appropriate standard library tests and templates to your custom library test directory and edit them to test your particular devices. </a></div>
+      <div class="Body_indented"><a name="1002093">If you copy a test from the standard libraries to your custom library, be sure to name it differently from the standard library test name, or be sure the library pathnames are listed (in the Library Paths Entry Form) with the custom version before the standard version.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002095">Create the SAFEGUARD file.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1002096">You need to create an SAFEGUARD file, </a><span class="Code">safeguard</span>, in the custom library directory. The <span class="Code">safeguard</span> file must reference all library tests for devices that you entered in Board Consultant with SAFEGUARD turned on (<span class="k_regular">SAFEGUARD Y</span>). </div>
+      <div class="Body_indented"><a name="1002099">We recommend that you use SAFEGUARD for each digital test or digital portion of a mixed test. </a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1002101">Compile the library tests and SAFEGUARD file</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1002103">Board Consultant compiles the custom library tests and the </a><span class="Code">safeguard</span> file. </div>
+      <div class="Body_indented"><a name="1002106">If you are not using Board Consultant, manually compile all library tests and the </a><span class="Code">safeguard</span> file:</div>
+      <div class="Body_indented"><span class="Code"><a name="1002107">compile "custom_lib/&lt;device_name&gt;"; library<br />compile "custom_lib/&lt;mixed_dev_dir&gt;"; library<br />compile "custom_lib/safeguard"</a></span> </div>
+      <div class="Body_indented"><a name="1002108">Note that for mixed tests, you compile the mixed test directory name.</a></div>
+      <div class="Body_indented"><a name="1002109">After compilation there should be a </a><span class="Code">&lt;device_name&gt;.o</span> for each test and a <span class="Code">safeguard.o</span> under <span class="Code">custom_lib</span>. If any warnings are generated, you should evaluate them, make any needed corrections, and re-compile.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

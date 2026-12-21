@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Compiling a UCI Server Program</title>
+    <link rel="StyleSheet" href="css/UCIserver_C++.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "UCIserver_C++.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Section_InstrControl.html#">Instrument Control</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="UCIserver_C++.01.html#">A UCI Instrument Server Using C/C++</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="UCIserver_C++.04.html#">Creating the Executable UCI Server Program</a> &gt; Compiling a UCI Server Program</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1000205">Compiling a UCI Server Program</a></div>
+      <div class="Body"><a name="1000206">The UCI server program is a C/C++ program and must be compiled. However, the program contains API calls that call precompiled code supplied as part of the system software. This code resides in a library in file </a><span class="Code">$AgilentICT_ROOT/standard/libuciapi.lib</span>. When you compile your program you must also link the precompiled code to it. The easiest way to do this is to compile your program using a single <span class="Code">cc</span> command. See <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FUCIserver_C++.09.html#1000214', '');" title="Compiling a UCI Server Program">Example&nbsp;3</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1000214">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><span class="Code"><a name="1000217">cl myserver.c </a></span>&lt;$AgilentICT_ROOT&gt;<span class="Code">/standard/libuciapi.lib -o workfile.uci</span></div>
+      <div class="Bottom_line"><a name="1000219">&nbsp;</a></div>
+      <div class="Body"><a name="1000220">This command line uses the </a><span class="Code">-Aa</span> option to request standard ANSI&nbsp;C compilation. It then uses the users <span class="Code">.c</span> program file and the <span class="Code">libuciapi.lib</span> file. It then specifies the name of the resulting executable program as <span class="Code">workfile.uci</span> using the <span class="Code">-o</span> option.</div>
+      <div class="Body"><a name="1000221">If you compile your C/C++ programs using </a><span class="Code">makefiles</span>, you can also incorporate the <span class="Code">libuciapi.lib</span> library in a makefile and compile your UCI server programs using that makefile.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

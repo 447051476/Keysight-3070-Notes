@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Triggering in Analog Functional Tests</title>
+    <link rel="StyleSheet" href="css/AnalogTesting04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.01.html#">Analog Functional and Mixed Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.02.html#">Analog Functional Testing</a> &gt; Triggering in Analog Functional Tests</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1002641">Triggering in Analog Functional Tests</a></div>
+      <div class="Body"><a name="1002642">You can control the timing of the analog test from the device under test with the </a><span class="Code">trigger analog from rcva</span> form of the <span class="Code">trigger</span> statement. The test must connect the rcva bus to the specified node, the trigger must be armed with the <span class="Code">arm</span> statement, and the <span class="Code">wait for trigger</span> statement causes the test to wait for a falling edge on the rcva signal. </div>
+      <div class="Code"><a name="1002646">&nbsp;&nbsp;trigger analog from rcva</a></div>
+      <div class="Code"><a name="1002647">&nbsp;&nbsp;arm trigger</a></div>
+      <div class="Code"><a name="1002648">&nbsp;&nbsp;wait for trigger 5</a></div>
+      <div class="Body"><a name="1002649">You can set up cross triggering of sources and detectors between the system and external instrumentation. You can use cross triggering to decrease the amount of time devices are overdriven.</a></div>
+      <div class="Body"><a name="1002651">Use the </a><span class="Code">initiate</span> statement to turn on sources, instruct detectors to make measurement, and send trigger pulses. The sources, detectors, and triggers must have been previously set up.</div>
+      <div class="Code"><a name="1002652">&nbsp;&nbsp;initiate source&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initiate auxiliary</a></div>
+      <div class="Code"><a name="1002653">&nbsp;&nbsp;initiate detector&nbsp;&nbsp;&nbsp;&nbsp;initiate trigger</a></div>
+      <div class="Body"><a name="1002654">Use the </a><span class="Code">trigger</span> statement to set up triggers between the analog test and external instruments.</div>
+      <table class="Note" style="text-align: left; width: 467.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1002660"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1002662">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 377.99856pt">
+            <div class="Note_text"><a name="1002664">The external instruments must be declared in the </a><span class="Code">config</span> file.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Code"><a name="1002666">&nbsp;&nbsp;trigger &lt;instrument name&gt; from analog</a></div>
+      <div class="Code"><a name="1002667">&nbsp;&nbsp;trigger analog from &lt;instrument name&gt;</a></div>
+      <div class="Body"><a name="1002669">You can also use the </a><span class="Code">trigger</span> statement to set up and send a trigger pulse to an external instrument.</div>
+      <div class="Code"><a name="1002670">&nbsp;&nbsp;trigger &lt;instrument name&gt;</a></div>
+      <div class="Body"><a name="1002671">This is the same as executing two statements: </a></div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1002672">trigger &lt;instrument name&gt; from analog</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1002673">initiate trigger</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

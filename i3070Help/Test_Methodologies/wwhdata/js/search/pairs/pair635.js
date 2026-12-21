@@ -1,0 +1,20 @@
+function FileData_Pairs(x)
+{
+x.t("sample","boundary\u2011scan");
+x.t("sample","circuit");
+x.t("boundary\u2011scan","device");
+x.t("chain","sample");
+x.t("chain","boundary-scan");
+x.t("chain","click");
+x.t("testing","testing");
+x.t("testing","boundary-scan");
+x.t("referred","examples");
+x.t("device","chain");
+x.t("device","chains");
+x.t("chains","sample");
+x.t("boundary-scan","testing");
+x.t("boundary-scan","device");
+x.t("click","sample");
+x.t("circuit","referred");
+x.t("examples","chapter");
+}

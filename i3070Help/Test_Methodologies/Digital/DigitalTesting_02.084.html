@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Overview of Preconditioning</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.083.html#">Preconditioning (Disabling and Conditioning)</a> &gt; Overview of Preconditioning</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1008730">Overview of Preconditioning</a></div>
+      <div class="Body"><a name="1008731">In the test system, preconditioning addresses the problem of the surrounding devices that interfere with the device under test.  Preconditioning turns off the surrounding devices, or sets them to known states, to minimize their effect on the test for the device being tested.  Preconditioning may also be used for other reasons, such as turning off an upstream device that might otherwise be damaged if it was overdriven for the length of time required to test the device under test.</a></div>
+      <div class="Body"><a name="1008734">Preconditioning is implemented automatically by the i3070 In-Circuit Test Software. The digital program generator adds preconditioning vectors to the executable version of the VCL test for the device under test.  When the test runs, these vectors are executed first, to precondition the surrounding devices to suitable states.  These devices are then held in their preconditioned states while the device under test is being tested.</a></div>
+      <div class="Body"><a name="1008736">The digital program generator obtains the preconditioning information it requires from two places: from the </a><span class="Code">board</span> file for the board being tested, and from the VCL library files for the devices surrounding the device under test.  When you enter the board data, you can turn on, or off, various aspects of preconditioning.  You can also optionally specify particular nodes or devices that are to be preconditioned.  </div>
+      <div class="Body"><a name="1008737">The VCL library test for a device contains statements, if appropriate, that tell the digital program generator how to precondition that device when it (the device) is a surrounding device (the digital program generator ignores these statements when it generates the executable test for that device).</a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-10	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1008739">Two devices must be preconditioned before U8 can be tested</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1008790"><img class="Default" src="images/DigitalTesting_02.084.1.png" width="424" height="188" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.084.html#1008739', '');" title="Overview of Preconditioning" name="1008796">Figure&nbsp;2-10</a></span> shows an example circuit where two devices may have to be preconditioned while another device is being tested. U8 is the device under test, U7 is an upstream device connected to its inputs, and U2 is a busable device connected to an output of U8. Somehow, the effects of U2 and U7 have to be removed while U8 is being tested.</div>
+      <div class="Body"><a name="1008798">Because U2 has a busable output, that output is disabled by being set to its high impedance (Z) state. To do this, the digital program generator adds one or more preconditioning vectors to the test for U8. These vectors are executed first, before any test vectors are executed. The preconditioning vectors apply the appropriate states to the inputs of U2 to set its output to the Z state. All test vectors, by default, then continue to drive the inputs of U2 to hold the output at its disabled state.</a></div>
+      <div class="Body"><a name="1008799">What happens to U7 depends on what type of device it is and on other circumstances. If there is no preconditioning information in the library test for U7, the digital program generator assumes that the device is not preconditionable and that its outputs are simply to be overdriven. If the library test for U7 does have preconditioning information, then the digital program generator preconditions U7. The preconditioning states to be driven to U7 are combined with the states to be driven to U2 in the set of preconditioning vectors placed in the executable test for U8.</a></div>
+      <div class="Body"><a name="1008801">There are many reasons why U7 might have to be preconditioned. The following five reasons, listed in arbitrary order, are some of the more important ones.</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1008802">If U7 is a Programmable Logic Array (PLA) — Plans can oscillate when their outputs are overdriven. If the oscillations are large enough, they can result in an overvoltage error on the drivers to U8.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1008805">If U7 has floating inputs (they connect only to the edge‑connector on the board, for instance), U7 can oscillate. This can result in an overvoltage error on the drivers to U8, even before testing actually starts.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1008806">If excessive current is required to overdrive all of the outputs of U7 — if the device is delicate (for example, a CMOS part), excessive current could damage the device. Alternatively, even if U7 is sufficiently robust, the system drivers may not be able to supply the necessary current, resulting in and overpower error.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1008807">If there is an oscillator upstream from U7, or perhaps feedback from the outputs of U8 — changing states on the inputs of an overdriven device causes voltage spikes and noise on the overdriven outputs.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1008808">The digital program generator often has to work with complex situations and some of the preconditioning requirements may conflict with each other. In addition, the amount of preconditioning information in the VCL library tests can vary from nothing at all to perhaps several different ways to precondition a device. Given the situation, the digital program generator does what it can to precondition the surrounding devices. However, it is not always successful. In these cases, you may have to edit the executable test for a device, to change, or even implement, the preconditioning in that test.</a></div>
+      <div class="Body"><a name="1008809">With complex boards, the digital program generator may have to consider so many requirements that it could take too long (hours or even days) to resolve them. However, you may know intuitively what the solution to the problem should be. In these cases you can use a board‑level preconditioning feature to bypass the digital program generator's algorithm and tell it specifically what it must do.</a></div>
+      <div class="Body"><a name="1008810">Whenever you use preconditioning, you increase the time that the digital program generator needs to generate the board test. You also increase the number of pin‑channel resources required to test the board. A smaller system, especially if the testhead has just one module, may not have sufficient resources to run your test if you specify unnecessary preconditioning.</a></div>
+      <div class="Body"><a name="1008811">Busable disabling is always on. It automatically is implemented in a digital test if a busable device is connected to one or more of the outputs of the device under test. Otherwise, you would not be able to test that device.</a></div>
+      <div class="Body"><a name="1008812">Upstream disabling is normally off. However, because many device tests need it, you can turn it on, or off, for the board. You can also turn it on for individual device tests, or off for those tests that do not need it because the upstream devices can be overdriven. Similarly, you should not use multi-level preconditioning unless it is needed, as it can dramatically increase the resources needed for the board test.</a></div>
+      <div class="Body"><a name="1008813">Upstream conditioning is normally off because it is rarely needed, and then only for specific situations. Conditioning can be turned on for specific device tests but not globally, for the complete board. It is most likely needed for board level preconditioning, in situations like those shown in the examples given later (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.098.html#', '');" title="Board‑Level Preconditioning">Board‑Level Preconditioning</a></span>).</div>
+      <div class="Body"><a name="1008819">For more information, refer to </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.101.html#', '');" title="Optimizing Preconditioning Resources">Optimizing Preconditioning Resources</a></span>. The subsection discusses what the digital program generator does and how you can interact with it to properly implement preconditioning for the board test.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

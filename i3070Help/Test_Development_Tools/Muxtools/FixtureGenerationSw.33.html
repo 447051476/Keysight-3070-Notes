@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>MPA for the XG-50 Fixture</title>
+    <link rel="StyleSheet" href="css/FixtureGenerationSw.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FixtureGenerationSw.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Mux_system_tools_toc.html#">Development Tools on the Mux System</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FixtureGenerationSw.01.html#">Fixture Generation Software</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FixtureGenerationSw.28.html#">Special Considerations for XG-50 Fixtures</a> &gt; MPA for the XG-50 Fixture</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1007404">MPA for the XG-50 Fixture</a></div>
+      <div class="Body"><a name="1007405">MPA has three guidelines it follows when assigning a critical node to a module interface pin. MPA tries to assign critical nodes to module interface pins according to the following guidelines:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1007408">Assign a critical node to a pin within three pins of an unblocked switched ground pin.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1007409">Maintain a buffer area around each pin assigned to a critical node; that is, signals involved in the same test as the critical node, cannot be assigned to pins within this buffer.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1007410">Do not assign critical nodes or other connections in the test to cards that have an unacceptable number of extended ground pins blocked.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1007411">Besides the 38 extended ground pins on the high-accuracy pin cards, each pin card has six switched ground pins. The 38 extended ground pins on each high-accuracy pin card also operate as switched grounds. MPA must assign a critical node to a pin within three pins of an unblocked switched ground pin.</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Development_Tools', '..\u002FTest_Development_Tools\u002FMuxtools\u002FFixtureGenerationSw.33.html#1007431', '');" title="MPA for the XG-50 Fixture" name="1007414">Figure&nbsp;9</a></span> represents the row of module interface pins on a pin card. In this example, the critical pin is assigned to pin 36, which is three pins from ground pin 39.</div>
+      <div class="Body"><a name="1007416">If MPA cannot satisfy the first guideline, a fixture overflow occurs. A fixture overflow occurs when there are not enough resources available in the testhead. If this happens, MPA assumes that cards were added to your board configuration file and generates a warning message. In this case, the warning message lists the critical nodes that caused the fixture overflow and the cards that were added. The warning message indicates that because an XG‑50 fixture was specified and the guideline could not be satisfied, the critical node assignment could not be made. MPA also generates an error message, and stops the test development process.</a></div>
+      <div class="Body"><a name="1007417">Similarly, if the second guideline cannot be satisfied, a fixture overflow occurs, and MPA generates warning and error messages. Starting at the switched ground pin associated with a critical node, and extending four pins beyond the critical signal pin, no other pins should be assigned. This provides a buffer between the critical signal and all other signals. The buffer is desirable only for tests that use the critical signal. If a test makes no connection to the critical signal pin, the pins within the buffer can be assigned for that test. </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Development_Tools', '..\u002FTest_Development_Tools\u002FMuxtools\u002FFixtureGenerationSw.33.html#1007853', '');" title="MPA for the XG-50 Fixture">Figure&nbsp;10</a></span> shows an example of the minimum buffer desired. In this example, the buffer extends from pin 33 to pin 38.</div>
+      <div class="Body"><a name="1007421">To resolve a fixture overflow caused by one of these two cases, you can take one of the following actions:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1007422">Add the necessary cards to your testhead and board configuration file.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1007423">Consider removing the CRITICAL attribute on the nodes causing the fixture overflow.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1007424">The third guideline prevents assignment of critical nodes or other connections in the test to cards with:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1007426">more than 15 extended ground pins blocked, or</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1007427">three consecutive extended ground pins blocked</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1007428">Probe Select detects this problem first and generates warnings. Information about the blocked pins is added to the Details Report. If this guideline cannot be satisfied, MPA does not use the affected cards to provide resources for tests with critical signals. Adding cards to the testhead helps this problem also.</a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 54pt; white-space: nowrap">Figure 9	</div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1007431">Critical node assignment (within three pins of an unblocked ground pin)</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1007849"><img class="Default" src="images/critical_node.png" width="269" height="356" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 54pt; white-space: nowrap">Figure 10	</div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1007853">Critical node assignment (maintaining a buffer)</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1008270"><img class="Default" src="images/critical_node_buffer.png" width="269" height="356" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

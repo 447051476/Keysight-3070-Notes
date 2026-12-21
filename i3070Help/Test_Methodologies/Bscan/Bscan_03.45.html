@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>VCL Source Code Explained</title>
+    <link rel="StyleSheet" href="css/Bscan_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_03.01.html#">Scan Port Driver</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_03.44.html#">Sample VCL Source Code File</a> &gt; VCL Source Code Explained</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1003874">VCL Source Code Explained</a></div>
+      <div class="Head_4"><a name="1003875">Lines 1-17 </a></div>
+      <div class="Body"><a name="1003876">These lines contain header information and the device description. They tell you what entity and tester the code was written for. They also tell you if a library or an executable source code was written.</a></div>
+      <div class="Body"><a name="1003877">If any design warnings were included in the BSDL input file, they will also appear in this section. Design warnings appear just before the </a><span class="Code">Writing code for xxx</span> line (line 5). <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_03.44.html#1003679', '');" title="Sample VCL Source Code File">Example&nbsp;3-3</a></span> does not include a warning. If your device does include a warning, it will appear in the VCL source code in this format:</div>
+      <div class="Code"><a name="1003881">!!!</a></div>
+      <div class="Code"><a name="1003882">!!!&nbsp;Design Warning found in BSDL description</a></div>
+      <div class="Code"><a name="1003883">!!!</a></div>
+      <div class="Code"><a name="1003884">!!!&nbsp;Design warning text body</a></div>
+      <div class="Code"><a name="1003885">!!!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1003886">!!!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1003887">!!!</a></div>
+      <div class="Code"><a name="1003888">!!!&nbsp;End of Design Warning</a></div>
+      <div class="Code"><a name="1003889">!!!</a></div>
+      <div class="Head_4"><a name="1003890">Lines 18-53 </a></div>
+      <div class="Body"><a name="1003891">These lines contain the normal VCL declaration statements where pins, power, inputs, and outputs are assigned.</a></div>
+      <div class="Head_4"><a name="1003892">Lines 55-61 </a></div>
+      <div class="Body"><a name="1003893">These lines contain the PCF order statements that describe how the signals are organized in a PCF vector. The PCF order can be </a><span class="k_regular">parallel</span> for TAP signals, and device inputs and outputs, or <span class="k_regular">scan</span> for TAP signals only.</div>
+      <div class="Head_4"><a name="1003894">Lines 63-71 </a></div>
+      <div class="Body"><a name="1003895">These lines contain comments that, when read vertically, tell you the names of the signals; the lines are a column-to-signal map. You can copy and move this map as you like, so that you can read another part of the code more easily.</a></div>
+      <div class="Head_4"><a name="1003896">Lines 72-85</a></div>
+      <div class="Body"><a name="1003897">These lines contain ten vectors that initialize the device and place the device in the TEST-LOGIC-RESET state. The current instruction is BYPASS and is loaded by the device hardware. Note that if the device features an identification register, the current instruction will be IDCODE.</a></div>
+      <div class="Head_4"><a name="1003898">Lines 87-88 </a></div>
+      <div class="Body"><a name="1003899">These lines contain the TAP signals to move the device to the RUN-TEST/IDLE state. Note the TMS sequence: on the rising edge of TCK (logic 1 on line 88) TMS is a logic 0, which moves the TAP Controller to the RUN-TEST/IDLE state.</a></div>
+      <div class="Head_4"><a name="1003900">Lines 89-97 </a></div>
+      <div class="Body"><a name="1003901">These lines contain the code that moves the TAP controller to the CAPTURE-IR state. The IEEE Standard mandates that a bit pattern be loaded into the Instruction Register by the IC each time you pass through CAPTURE-IR. The data found in the devices BSDL source code, under the Instruction_Capture attribute, provide the code (10000001 or BYPASS in this case) to be loaded by the device into the Instruction Register.</a></div>
+      <div class="Body"><a name="1003904">If you look at the BSDL source code for the sample device (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_02.47.html#', '');" title="Sample BSDL Description">Sample BSDL Description</a></span>), you will see this bit pattern in the Instruction_Capture attribute. This pattern is also shown as a comment in the VCL source code (line 97). </div>
+      <div class="Head_4"><a name="1003906">Lines 98-118 </a></div>
+      <div class="Body"><a name="1003907">These lines contain the code that loads the EXTEST instruction and shifts out the BYPASS instruction 10000001. Notice that TMS is a logic 0 all during the SHIFT phase. </a></div>
+      <div class="Body"><a name="1003908">At lines 116-118, TCK goes high and with TMS a logic&nbsp;1, which moves the TAP Controller to EXIT1-IR and then to UPDATE-IR where the instruction bits latch onto the instruction decode part of the Instruction Register and become the current instruction.</a></div>
+      <div class="Head_4"><a name="1003909">Lines 119-129 </a></div>
+      <div class="Body"><a name="1003910">These lines contain code that sets up the pcf order for the data to be applied to the inputs and captured, that was defined by the test developer. EXTEST is in effect, and the instruction targets the Boundary Register. These bits are latched onto the input cells of the Boundary Register in this example.</a></div>
+      <div class="Body"><a name="1003911">Notice that the drivers are off at lines 120 and 122, turned on at lines 127 and 128 to drive in the data bits, then turned off again at line 130, for a total duration of two vectors. This reduces the overdrive time on upstream devices. </a></div>
+      <div class="Head_4"><a name="1003912">Lines 130-168 </a></div>
+      <div class="Body"><a name="1003913">These lines contain the code that shifts the data bits through the target register. You can see how the data is shifted through the register by looking at the code on line 129 and comparing it to the bits shifted out at each line. </a></div>
+      <div class="Body"><a name="1003914">For example, at line 130 you see the first "X" bit "001XZZZZZZZZZZXXXXXXXX" that is shifted out TDO. TCK is low (0) and TMS is low (0). You can follow the shifting of all subsequent bits line by line.</a></div>
+      <div class="Body"><a name="1003915">The lines commented from ! 0 to ! 17 show the bits shifted out TDO. If you look at </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_03.46.html#1003939', '');" title="Sample Device 74bct8374">Figure&nbsp;3-7</a></span> you can see that these comments (0-17) map directly to the cells in the Boundary Register for this device.</div>
+      <div class="Body"><a name="1003919">At line 132, you see the first 1 bit 001X that is shifted in TDI to the register. TCK is high (1) when these bits are shifted in. Because the instruction in effect here is EXTEST, the test developer specified the bits when the interface asked for eight states to be received from the outputs.</a></div>
+      <div class="Body"><a name="1003920">If you examine the TDI bit starting at line 132, you will see when you reach line 147 that the pattern entered was 10101010. Remember that the TDI data is valid for two vectors, and the TDO data is valid for one vector, as illustrated by the timing diagram in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_03.35.html#1002938', '');" title="TAP Signal Changes">Figure&nbsp;3-4</a></span>, but that TDI data is only shifted in when TCK is high (1) and TDO data is only shifted out when TCK is low (0). In subsequent vectors, shown by lines 150-167, this bit pattern is shifted out TDO and measured at line 175.</div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_03.46.html#1003939', '');" title="Sample Device 74bct8374" name="1003926">Figure&nbsp;3-7</a></span> shows cell 16 is a control cell. If you look at line 166 of the VCL code you see that 0 is shifted in; before this point, Zs have been shifted in. The 0 shifted in here enables the output drivers so the data present at the outputs can be sent out in parallel as shown by lines 169-175.</div>
+      <div class="Head_4"><a name="1003928">Lines 169-175</a></div>
+      <div class="Body"><a name="1003929">These lines contain the code that tells the tester what should be measured on the parallel outputs of the device. The data bits are loaded onto the parallel outputs of the target register (Boundary Register for this example), then latched out for examination. Note that the bits in the example code (see lines 169 and 175) appear to be ordered. You should understand that these bits might be scrambled for other devices, depending on the construction of the Boundary Register and its mapping to I/O pins.</a></div>
+      <div class="Head_4"><a name="1003930">Lines 176-184 </a></div>
+      <div class="Body"><a name="1003931">These lines contain the code that places the TAP controller back into the TEST-LOGIC-RESET state.</a></div>
+      <div class="Head_4"><a name="1003932">Lines 186-187 </a></div>
+      <div class="Body"><a name="1003933">These lines mark the end of the pcf block and unit.</a></div>
+      <div class="Head_4"><a name="1003934">Lines 189-191 </a></div>
+      <div class="Body"><a name="1003935">These lines contain information that tells you how often and for how long TDI is held at high and low states for this device test. You can use this information to manually modify your safeguard files to safely run this test when you overdrive an upstream device’s TDO signal.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

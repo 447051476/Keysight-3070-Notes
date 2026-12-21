@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("hardware","reference");
+x.t("describes","i3070");
+x.t("pin","cards");
+x.t("pinouts","guide");
+x.t("guide","describes");
+x.t("products","connector");
+x.t("test","system");
+x.t("i317x","i327x");
+x.t("testhead","cards");
+x.t("reference","hardware");
+x.t("reference","i3070");
+x.t("connector","pinouts");
+x.t("non-pin","cards");
+x.t("power","products");
+x.t("i3070","series");
+x.t("i3070","subsystems");
+x.t("in-circuit","test");
+x.t("cards","pin");
+x.t("cards","non-pin");
+x.t("cards","power");
+x.t("system","i307x");
+x.t("series","in-circuit");
+x.t("i307x","i317x");
+x.t("subsystems","testhead");
+}

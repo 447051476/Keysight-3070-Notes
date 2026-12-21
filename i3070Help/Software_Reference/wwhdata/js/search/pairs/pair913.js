@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("unconditional","program");
+x.t("unconditional","branching");
+x.t("program","option");
+x.t("bt-basic","programming");
+x.t("branch","unconditional");
+x.t("branch","(goto)");
+x.t("branch","section");
+x.t("simple","branch");
+x.t("(goto)","computed");
+x.t("deals","two");
+x.t("subprograms","unconditional");
+x.t("computed","branch");
+x.t("branching","unconditional");
+x.t("branching","bt-basic");
+x.t("branching","branch");
+x.t("branching","simple");
+x.t("branching","looping");
+x.t("looping","subprograms");
+x.t("section","deals");
+x.t("types","unconditional");
+x.t("option","branch");
+x.t("programming","branching");
+x.t("two","types");
+}

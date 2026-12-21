@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>assign to (VCL)</title>
+    <link rel="StyleSheet" href="css/Asyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Asyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Asyn.01.html#">A</a> &gt; assign to (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1005167">assign to (VCL)</a></div>
+      <div class="Syntax_title"><a name="1005168">Title: ASSIGN PINS TO GROUPS</a></div>
+      <div class="Body"><a name="1005169">The </a><span class="Code">assign to</span> function appears in the Declaration section of the test to assign device pins or circuit pins to groups, and to name the groups. Other statements then refer to the pins by their group names. </div>
+      <div class="Body"><a name="1005170">In library tests, the </a><span class="Code">assign to</span> function can reference pins either by pin numbers or by node names. In device tests, pins are usually referenced by the pin numbers shown in the manufacturer's specifications. In cluster tests, the pins are usually referenced by the node names from the board under test.</div>
+      <div class="Body"><a name="1005171">In executable tests, pins can be referenced as device‑pins, as nodes on the PC board, or as relays. Relays are 5‑character designators in </a><span class="Code">brrcc</span> format (bank, row, row, column, column) representing interface pins in the testhead.</div>
+      <div class="Body"><a name="1005172">A VCL test can have any number of </a><span class="Code">assign to</span> statements and they must precede all other statements which reference group names (see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.016.html#', '');" title="Order of Statements">Order of Statements</a></span> in <span class="Emphasis">Digital Testing</span>).</div>
+      <div class="Body"><a name="1005176">The </a><span class="Code">assign to</span> function looks complicated because of all of its options, but the general use of the function is relatively straightforward. Therefore, we recommend that you look at the examples before reading this material.</div>
+      <div class="Body"><a name="1005177">Except for the pins that are not to be tested, pins assigned to any one group must all be of the same type: types are inputs (system drivers) to the device, outputs (system receivers) from the device, and bidirectional pins. Pins to be tied to a power node—VCC, or GND, for example—must also be assigned to their own group(s).</a></div>
+      <div class="Body"><a name="1005180">When you are deciding how to group pins in library tests, you should consider how the test development software might treat the test when there are topology conflicts. It is better to have many small groups rather than a few large groups, and to reference as few groups as possible in each vector. This gives the software more flexibility in arranging the test to suit the topology of the specific device being tested (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.078.html#', '');" title="Resolving Topology Conflicts">Resolving Topology Conflicts</a></span> in <span class="Emphasis">Digital Testing</span>).</div>
+      <div class="Body"><a name="1005185">All of the pins that a test uses must be assigned to a group. Any one pin may be assigned to more than one group; however, you must be careful to avoid generating conflicting vectors as a result. Assignment statements which reference the same group are cumulative; this allows any number of pins to be assigned to the same group. However, any one pin must not be assigned to the same group more than once.</a></div>
+      <div class="Body"><a name="1005186">The &lt;group list&gt; parameter allows you to consolidate several groups into one larger group and assign a name to that group. Other statements can then reference the consolidated groups either singly, using their individual group names, or all at once, using the consolidated‑group name. Any one pin can be assigned to only one of the groups which were consolidated.</a></div>
+      <div class="Body"><a name="1005187">Relays are used only in executable tests because those tests can reference a specific PC board. Device designators cannot be used in library tests because they reference specific devices (e.g., U43) on the PC board. The device designator must be used in the executable test, either in the </a><span class="Code">assign to</span> statements or in a default device function. If more than one device designator is required, then the appropriate designator must appear in each <span class="Code">assign to</span> function.</div>
+      <div class="Body"><a name="1005188">The </a><span class="Code">assign to</span> function also has an optional <span class="Code">default</span> parameter which can be used to assign default pin states to the pins in a group. During test execution, when a vector is executed, if that vector does not reference that pin group, then the pins in that group have these default states. Pins not referenced in a vector, and not assigned default states, automatically default to X (off) when that vector is executed. Typically, you would not use the <span class="Code">default</span> option: its purpose is to enable the test development software to adapt the program to some specific board topology.</div>
+      <div class="Head_4"><a name="1005192">Syntax</a></div>
+      <div class="Code"><a name="1005193">&nbsp;&nbsp;assign &lt;group id&gt; to &lt;group spec&gt; </a></div>
+      <div class="Code"><a name="1005194">&nbsp;&nbsp;assign &lt;group id&gt; to &lt;group spec&gt; default &lt;set specification&gt; </a></div>
+      <div class="Code"><a name="1005195">&nbsp;&nbsp;assign &lt;group id&gt; to groups &lt;group list&gt;</a></div>
+      <div class="Code"><a name="1005196">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt; is a &lt;label&gt; </a></div>
+      <div class="Code"><a name="1005197">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;set specification&gt; is a &lt;string constant&gt; </a></div>
+      <div class="Code"><a name="1005198">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the format of &lt;group list&gt; is:</a></div>
+      <div class="Code"><a name="1005199">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt;</a></div>
+      <div class="Code"><a name="1005200">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt;,&lt;group id&gt;</a></div>
+      <div class="Code"><a name="1005201">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt;,&lt;group id&gt;, . . . . &lt;group id&gt;</a></div>
+      <div class="Code"><a name="1005202">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group spec&gt; can be:</a></div>
+      <div class="Code"><a name="1005203">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device &lt;designator&gt; pins &lt;pin list&gt; </a></div>
+      <div class="Code"><a name="1005204">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pins &lt;pin list&gt; </a></div>
+      <div class="Code"><a name="1005205">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nodes &lt;node list&gt; </a></div>
+      <div class="Code"><a name="1005206">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;relays &lt;relay list&gt; </a></div>
+      <div class="Code"><a name="1005207">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;designator&gt; is a &lt;string constant&gt; </a></div>
+      <div class="Code"><a name="1005208">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the format of the &lt;list&gt;s is: </a></div>
+      <div class="Code"><a name="1005209">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;item&gt; </a></div>
+      <div class="Code"><a name="1005210">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;item&gt;,&lt;item&gt; </a></div>
+      <div class="Code"><a name="1005211">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;item&gt;,&lt;item&gt;, . . . . &lt;item&gt; </a></div>
+      <div class="Code"><a name="1005212">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;item&gt;s can be: </a></div>
+      <div class="Code"><a name="1005213">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a. for &lt;pin list&gt; — &lt;pin id&gt; </a></div>
+      <div class="Code"><a name="1005214">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;pin id&gt; can be:&nbsp;&nbsp;&nbsp;&lt;numeric constant&gt; </a></div>
+      <div class="Code"><a name="1005215">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;string constant&gt; </a></div>
+      <div class="Code"><a name="1005216">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*</a></div>
+      <div class="Code"><a name="1005217">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b. for &lt;node list&gt; — &lt;node id&gt; </a></div>
+      <div class="Code"><a name="1005218">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;node id&gt; is a &lt;string constant&gt; </a></div>
+      <div class="Code"><a name="1005219">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c. for &lt;relay list&gt; — &lt;relay id&gt; </a></div>
+      <div class="Code"><a name="1005220">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;relay id&gt; is a 5‑digit numeric constant (brrcc) </a></div>
+      <div class="Head_4_top"><a name="1005221">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 115.19928pt">
+            <div class="Body"><a name="1005224">&lt;group id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 367.19928pt">
+            <div class="Body"><a name="1005226">The identifier (see the definition of &lt;label&gt;) assigned to a group of pins. Each of the &lt;group ids&gt; assigned in the VCL test must be unique. The identifier </a><span class="Code">Disablegroup</span> cannot be used in a library test: it is reserved for use by the test development software.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005231">&lt;group spec&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005233">The pins to be included in a specific group. The &lt;group spec&gt; is composed of the following parameters: <br />– </a><span class="Code">&lt;designator&gt;</span> <br />– <span class="Code">&lt;pin id&gt;</span> <br />– <span class="Code">&lt;node id&gt;</span> <br />– <span class="Code">&lt;relay id&gt;</span></div>
+            <div class="Body"><a name="1005234">Refer to the syntax, to the examples, and to the descriptions (below) of the listed parameters, to see how these items fit into the &lt;group spec&gt;.</a></div>
+            <div class="Body"><a name="1005235">Pins can be assigned to the group in any order; all statements that subsequently reference that group assume the same pin‑order. </a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005237">&lt;group list&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005239">A list of previously assigned &lt;group ids&gt;, designating pin groups which are to be consolidated into one group. The pin groups in a consolidated group can then be referenced either all at once, by the name of the consolidated group, or individually, by their individual group names.</a></div>
+            <div class="Body"><a name="1005240">The groups can be listed in any order; all statements that subsequently reference that consolidated group assume the same group‑order. Note that the order of the pins in the consolidated group are, therefore, determined first by the order of the groups, and secondly by the order of the pins in each individual group.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005242">&lt;set specification&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005244">A string of characters indicating the default states to be assigned to the pins. The pin states are the same as those used by the </a><span class="Code">set to</span> (VCL) function, except that only the binary format (i.e., one state per pin) can be used; see the description of the <span class="Code">set to</span> function for details. The assigned states must be consistent with the type and direction of the pins—driver, receiver, and bidirectional—as they are referenced in the vectors.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005246">&lt;designator&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005248">The string constant containing the reference designator of the device to be tested. This is the same as the designator entered into the test development software; it can contain up to forty‑eight printable characters, except a space. The designator must not be used in a library test. </a></div>
+            <div class="Body"><a name="1005252">The designator must appear in executable tests, either in the </a><span class="Code">assign to</span> statements or in <span class="Code">default device</span> statements. The designator must be unique on the PC board under test. </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005254">&lt;pin id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005256">Identifier of a device pin to be assigned to the group. The &lt;id&gt; can have three forms: </a></div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Bold"><a name="1005257">&lt;numeric constant&gt;</a></span> – Pin numbers can be used in either library or executable tests. But they cannot be used in an executable test unless the device designator is specified (see &lt;designator&gt;, above). A pin number must be a positive integer, and it can have up to eight digits. Leading zeros are ignored, so that pin numbers 01 and 1 are the same. (Note that, internally, the software converts pin numbers to strings so that pin 01, pin 1 and pin 1 are all the same pin—see &lt;string constant&gt;, next.)</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Bold"><a name="1005258">&lt;string constant&gt;</a></span> – This form can have up to eight printable characters, with no spaces. Note that, because they are strings, pin id 01 is not the same as pin id 1 (also see &lt;numeric constant&gt; above). The &lt;string constant&gt; can be used only in executable tests.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1005259"> </a><span class="Bold">* (asterisk)</span> – This form is not used by the programmer. In executable tests, the development software replaces the pin identifier with an asterisk if the pin is connected to a power node or is not used. They do not assign drivers or receivers to unused pins, but they do assign them to pins that are connected to power nodes. </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005261">&lt;node id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005263">This is a string constant representing a specific node on the PC board; each node in a VCL test must be unique. The &lt;id&gt; has the same form as the &lt;designator&gt;, described above, except that &lt;node&nbsp;id&gt; can have up to forty characters, with no spaces.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005265">&lt;relay id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1005267">Five numeric digits identify specific interface pins in the testhead; this format can be used only in executable tests.</a></div>
+            <div class="Body"><a name="1005268">The &lt;id&gt; has the form brrcc (bank row row column column), to identify the pin by its coordinates, for example, 10625 is in bank&nbsp;1, row 6, column&nbsp;25:</a></div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1005269">fourth and fifth digits represent the vertical column, from right to left in each bank—01 through 78; the leading zeros are required.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="1005272">Examples</a></div>
+      <div class="Code"><a name="1005273">&nbsp;&nbsp;assign Reset to pins 7, 2, 13&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! used in a library test</a></div>
+      <div class="Code"><a name="1005274">&nbsp;&nbsp;assign Flag to device "U45" pins 2, 3&nbsp;&nbsp;&nbsp;&nbsp;! used in an executable test</a></div>
+      <div class="Code"><a name="1005275">&nbsp;&nbsp;assign Cntl to pins 1, "01"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! two different pins </a></div>
+      <div class="Code"><a name="1005276">&nbsp;&nbsp;assign Control to pins 1, 01, "1"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! error — all the same pin designator</a></div>
+      <div class="Code"><a name="1005277">&nbsp;&nbsp;assign Databus to device "U6" pins 3, 4, 5, 6&nbsp;&nbsp;&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1005278">&nbsp;&nbsp;assign Databus to device "U6" pins 12, 13, 14&nbsp;&nbsp;&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1005279">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! two statements assign pins to the same group; </a></div>
+      <div class="Code"><a name="1005280">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! order is 3, 4, 5, 6, 12, 13, 14</a></div>
+      <div class="Code"><a name="1005281">&nbsp;&nbsp;assign CLEAR to nodes "Reset1", "Reset2" </a></div>
+      <div class="Code"><a name="1005282">&nbsp;&nbsp;assign ET10 to relays 12102, 12202, 12105, 12205 </a></div>
+      <div class="Code"><a name="1005283">&nbsp;&nbsp;assign Data to pins "D0", "D1", 6, "D2", "D3" , "D4", 15</a></div>
+      <div class="Code"><a name="1005284">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! types of ids can be mixed</a></div>
+      <div class="Code"><a name="1005285">&nbsp;&nbsp;assign Enable to pins 12, 13 default "10"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! default states </a></div>
+      <div class="Code"><a name="1005286">&nbsp;&nbsp;assign Presets to pins 6, 5, *, 3</a></div>
+      <div class="Code"><a name="1005287">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! asterisk inserted by the development software because of a topology conflict</a></div>
+      <div class="Body"><a name="1005289">The following example shows how to consolidate groups, and how the groups can then be referenced by other statements.</a></div>
+      <div class="Code"><a name="1005290">&nbsp;&nbsp;! in the Declaration section</a></div>
+      <div class="Code"><a name="1005291">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . .</a></div>
+      <div class="Code"><a name="1005292">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Clock to nodes "U1-3"</a></div>
+      <div class="Code"><a name="1005293">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Preset to nodes "U1-4" ,"U1-6" </a></div>
+      <div class="Code"><a name="1005294">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Cntl to nodes "U1-1", "U1-5"</a></div>
+      <div class="Code"><a name="1005295">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1005296">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! the next function consolidates all three groups into one group </a></div>
+      <div class="Code"><a name="1005297">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1005298">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Control to groups Cntl, Clock, Preset</a></div>
+      <div class="Code"><a name="1005299">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . .</a></div>
+      <div class="Code"><a name="1005300">&nbsp;&nbsp;! in the Vector Definition section</a></div>
+      <div class="Code"><a name="1005301">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . . </a></div>
+      <div class="Code"><a name="1005302">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Preset to "00"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! sets states on U1, pins 4,6 </a></div>
+      <div class="Code"><a name="1005303">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . .</a></div>
+      <div class="Code"><a name="1005304">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Control to "11010"&nbsp;&nbsp;&nbsp;! sets states on U1, pins</a></div>
+      <div class="Code"><a name="1005305">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 1,5,3,4,6 — in that order</a></div>
+      <div class="Code"><a name="1005306">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . .</a></div>
+      <div class="Head_4"><a name="1005308">General Information</a></div>
+      <div class="Body"><a name="1005309">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

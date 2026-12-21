@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Manipulating GP Relays from the Testplan</title>
+    <link rel="StyleSheet" href="css/AnalogTesting04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.01.html#">Analog Functional and Mixed Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.02.html#">Analog Functional Testing</a> &gt; Manipulating GP Relays from the Testplan</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1002715">Manipulating GP Relays from the Testplan</a></div>
+      <div class="Body"><a name="1002716">Unlike bus connections, GP relay connections are not automatically cleared at the start of an analog test. </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.25.html#1002721', '');" title="Manipulating GP Relays from the Testplan">Example&nbsp;4-11</a></span> shows how GP relay connections are set between the <span class="Code">test</span> statements in a testplan.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-11	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1002721">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002722">&nbsp;&nbsp;test "ana_func_1"</a></div>
+      <div class="Code"><a name="1002723">&nbsp;&nbsp;test "ana_func_2"</a></div>
+      <div class="Code"><a name="1002724">&nbsp;&nbsp;gpconnect "NODE_1" to "NODE_2"</a></div>
+      <div class="Code"><a name="1002725">&nbsp;&nbsp;test "ana_func_3"</a></div>
+      <div class="Code"><a name="1002726">&nbsp;&nbsp;gpdisconnect all</a></div>
+      <div class="Code"><a name="1002727">&nbsp;&nbsp;test "ana_func_4"</a></div>
+      <div class="Bottom_line"><a name="1002728">&nbsp;</a></div>
+      <div class="Body"><a name="1002729">If you need to change a GP relay connection during an analog test, use a </a><span class="Code">pause</span> statement to return to BT-Basic (the testplan). After you change the GP relay connections, use a <span class="Code">test cont</span> statement to return to the analog test. For example:</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-12	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1002731">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1002732">In the testplan:</a></div>
+      <div class="Code"><a name="1002733">&nbsp;&nbsp;test "ana_func_1"</a></div>
+      <div class="Code"><a name="1002734">&nbsp;&nbsp;gpconnect "node_1" to "node_2"</a></div>
+      <div class="Code"><a name="1002735">&nbsp;&nbsp;test cont</a></div>
+      <div class="Code"><a name="1002736">&nbsp;&nbsp;test "ana_func_2"</a></div>
+      <div class="Body"><a name="1002737">In the analog test:</a></div>
+      <div class="Code"><a name="1002738">test powered analog</a></div>
+      <div class="Code"><a name="1002739">&nbsp;&nbsp;clear connect i to "node_1"</a></div>
+      <div class="Code"><a name="1002740">&nbsp;&nbsp;detector dcv, expect 5.1</a></div>
+      <div class="Code"><a name="1002741">&nbsp;&nbsp;measure 5.1, 4.9</a></div>
+      <div class="Code"><a name="1002742">&nbsp;&nbsp;pause</a></div>
+      <div class="Code"><a name="1002743">&nbsp;&nbsp;measure .5, -.5</a></div>
+      <div class="Code"><a name="1002744">end test</a></div>
+      <div class="Bottom_line"><a name="1002745">&nbsp;</a></div>
+      <div class="Body"><a name="1002746">If you are making or changing GP relay connections for a single test, it is usually easier and faster to change the GP connection within the analog test, as explained in the next section.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

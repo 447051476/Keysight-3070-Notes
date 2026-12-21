@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Fixture Tooling in New Mode</title>
+    <link rel="StyleSheet" href="css/FixtureGenerationSw.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FixtureGenerationSw.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Mux_system_tools_toc.html#">Development Tools on the Mux System</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FixtureGenerationSw.01.html#">Fixture Generation Software</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FixtureGenerationSw.23.html#">Fixture Tooling</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FixtureGenerationSw.24.html#">How to Run Fixture Tooling</a> &gt; Fixture Tooling in New Mode</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1007113">Fixture Tooling in New Mode</a></div>
+      <div class="Body"><a name="1007114">In new mode, Fixture Tooling writes the fixture wiring and building instructions, and assigns power and ground connections to the board under test. </a></div>
+      <div class="Body"><a name="1007115">The main tasks executed by Fixture Tooling include:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1007116">Assign the wiring connections to the fixture probes from all resources as listed in the </a><span class="Code">wirelist.o</span> file. This includes pin-to-probe and pin‑to‑pin wiring. Fixture Tooling also produces the files and reports that instruct you how to build the fixture.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1007117">100-mil and 75-mil receptacles hold three wirewraps; 50-mil receptacles hold one wire. If more wires need to be attached to the receptacle than can fit, Fixture Tooling calls for pin-to-pin wiring. That is, instead of wiring every personality pin to the probe receptacle, some of the personality pins are wired to each other (daisy‑chained), then to the probe receptacle.</a></div>
+      <div class="Body_indented"><a name="1007118">For the AccessPlus Card, Fixture Tooling avoids pin-to-pin wiring by assigning all AccessPlus Card connections prior to assigning other pin card connections. Fixture Tooling assigns the same length, color, and gauge wires to both nodes specified in a group. Fixture Tooling lists the wires that are assigned to groups in the Summary and Wires Reports.</a></div>
+      <div class="Body_indented"><a name="1007119">For the SimPlate fixture, Fixture Tooling allows only one wire (two wires for remote sensing) to be wrapped to the probe receptacle. This minimizes the number of wires crossing the fixture hinge.</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1007120">Assign power and ground resources (through module interface pins and test probes) to nodes. Assign and record the DUT power supply wires. Assign resources from the ground nodes to Pin Card and AccessPlus Card grounds, and ASRU and Module Control Card switched grounds and safety disables.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1007121">Fixture Tooling provides at least one power wire for each amp of expected current required by the board under test, up to a maximum of six power wires for the 6624 power supply, 12 for the 6621 power supply, plus one power sense wire.</a></div>
+      <div class="Body_indented"><a name="1007122">Because high-speed digital testing might require short ground wires, Fixture Tooling tries to promote short ground wires on the pin cards connected to nodes labeled as CRITICAL. It does this by assigning ground wires in the following order:</a></div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1007123">Power supply grounds</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1007124">Pin card grounds for pin cards connected to CRITICAL nodes</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_Tight_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_Tight_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_Tight_inner"><a name="1007125">All other pin card grounds</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1007126">If there is more than one pin card connected to CRITICAL nodes, Fixture Tooling assigns a ground wire to each card in a rotating manner until all unblocked ground pins on each card are connected. This gives each card the best possibility of having one ground wire that is no longer than 2.00 inches (60mm).</a></div>
+      <div class="Body_indented"><a name="1007127">Fixture Tooling adds a table of ground-wire lengths, for each pin card that is connected to a CRITICAL node, to the </a><span class="Code">details</span> file. Each ground wire length greater than 2.00 inches (60mm) is marked with a percent sign (%). Fixture Tooling provides this table only in the new mode, not in the incremental mode.</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1007128">Assign and record the wires for the fixture autofile pins and fixture enable pins. If you specified an autofile in Board Consultant, Fixture Tooling uses it; otherwise, it assigns the first available autofile starting with 4094 and working toward 11. When choosing an autofile, be sure you do not specify one that is already used.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1007129">Assign and record the wires for connecting the G bus and L bus across modules. These are the only buses that can be connected across modules.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1007130">Determine and record the extra personality pins to be drilled (or partially drilled), and receptacles inserted.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1007131">Produce a series of fixturing reports and files. The reports generated depend on the type of fixture you are using. For more information about the fixture building reports and files, refer to </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Development_Tools', '..\u002FTest_Development_Tools\u002FMuxtools\u002FFixtureGenerationSw.36.html#', '');" title="Reading the Fixture Files and Reports">Reading the Fixture Files and Reports</a></span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

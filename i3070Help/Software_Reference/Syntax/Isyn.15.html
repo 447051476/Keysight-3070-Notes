@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>&lt;string spec&gt;</title>
+    <link rel="StyleSheet" href="css/Isyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Isyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Isyn.01.html#">I</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Isyn.05.html#">image (BT-Basic)</a> &gt; &lt;string spec&gt;</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1000627">&lt;string spec&gt;</a></div>
+      <div class="Code"><a name="1000628">&nbsp;&nbsp;&nbsp;&lt;string constant&gt;</a></div>
+      <div class="Body"><a name="1000629">The &lt;string spec&gt; consists of text enclosed in quotation marks. To use a &lt;repeat factor&gt; with this spec, the spec must be enclosed in parentheses; i.e., a replication spec with just one item in its &lt;spec list&gt; must be used.</a></div>
+      <div class="Head_4"><a name="1000630">INPUT using &lt;string spec&gt;</a></div>
+      <div class="Body"><a name="1000631">When a &lt;string spec&gt; is used to input data, the &lt;input spec&gt; skips, i.e., reads and discards, one input character for each character in the string (spec). Note that this is similar to the &lt;space spec&gt; (x).</a></div>
+      <div class="Head_4"><a name="1000632">Example of data input with &lt;string spec&gt;</a></div>
+      <div class="Code"><a name="1000633">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! assume tape contains abcdefghi</a></div>
+      <div class="Code"><a name="1000634">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BS1 : image 3a, "QQQ", 3a</a></div>
+      <div class="Code"><a name="1000635">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;enter "/dev/tape" using BS1; T$, K$</a></div>
+      <div class="Code"><a name="1000636">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print T$, K$</a></div>
+      <div class="Code"><a name="1000637">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! </a></div>
+      <div class="Code"><a name="1000638">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! prints&nbsp;&nbsp;&nbsp;&nbsp;abc&nbsp;&nbsp;&nbsp;ghi</a></div>
+      <div class="Head_4"><a name="1000640">OUTPUT using &lt;string spec&gt;</a></div>
+      <div class="Body"><a name="1000641">When a &lt;string spec&gt; is used to output data, the text is output when the &lt;spec&gt; is executed.</a></div>
+      <div class="Head_4"><a name="1000642">Example of data output with &lt;string spec&gt;</a></div>
+      <div class="Code"><a name="1000643">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;F6: image 14x, 25("*")</a></div>
+      <div class="Code"><a name="1000644">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;F5: image 14x, "*", 23x, "*"</a></div>
+      <div class="Code"><a name="1000645">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;F10: image 14x, "*", 6x, 11a, 6x, "*"</a></div>
+      <div class="Code"><a name="1000646">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print using F6</a></div>
+      <div class="Code"><a name="1000647">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print using F5</a></div>
+      <div class="Code"><a name="1000648">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print using F10; "TEST REPORT"</a></div>
+      <div class="Code"><a name="1000649">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print using F5</a></div>
+      <div class="Code"><a name="1000650">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print using F6</a></div>
+      <div class="Code"><a name="1000651">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1000652">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;‑‑‑14 spaces‑&gt;‑‑‑‑‑‑‑‑‑‑25‑‑‑‑‑‑‑‑‑‑‑‑&gt;</a></div>
+      <div class="Code"><a name="1000653">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! prints:</a></div>
+      <div class="Code"><a name="1000654">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*************************</a></div>
+      <div class="Code"><a name="1000655">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*</a></div>
+      <div class="Code"><a name="1000656">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TEST REPORT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*</a></div>
+      <div class="Code"><a name="1000657">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*</a></div>
+      <div class="Code"><a name="1000658">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*************************</a></div>
+      <div class="Code"><a name="1000659">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! </a></div>
+      <div class="Code"><a name="1000660">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Note that "TEST REPORT" could be used in place of</a></div>
+      <div class="Code"><a name="1000661">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! "11a" in F10, instead of in the "print" function.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

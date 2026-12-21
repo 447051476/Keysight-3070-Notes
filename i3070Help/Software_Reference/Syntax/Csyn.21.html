@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>check wait at event (VCL)</title>
+    <link rel="StyleSheet" href="css/Csyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Csyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Csyn.01.html#">C</a> &gt; check wait at event (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001218">check wait at event (VCL)</a></div>
+      <div class="Syntax_title"><a name="1001219">Title: HARDWARE WAIT IN A TIMING SET</a></div>
+      <div class="Body"><a name="1001222">(Mux systems only)</a></div>
+      <div class="Body"><a name="1001224">The </a><span class="Code">check wait at event</span> function appears in a timing set to indicate at which event number in that set a hardware wait is to occur. At the start of the wait, the wait lines are checked to determine if the trigger states specified in a <span class="Code">wait terminated when</span> function are set. If the states are not set, the wait lines are then checked on every subsequent TCLK until the states are received. There is then a delay of approximately 550&nbsp;ns before the test resumes, at the event number following the event at which the wait started. If the specified states are already met when the wait starts, then the wait lasts for approximately 550&nbsp;ns.</div>
+      <div class="Body"><a name="1001225">During the wait, all drivers hold their current states, except the DUT clock, if any, which continues to run.</a></div>
+      <div class="Body"><a name="1001226">If other activities are scheduled for the same event as the wait, those activities occur at the end of the wait. Any offsets (positive or negative) applied to those activities, are also implemented with respect to the end of the wait.</a></div>
+      <div class="Head_4"><a name="1001227">Syntax</a></div>
+      <div class="Code"><a name="1001228">&nbsp;&nbsp;&nbsp;check wait at event &lt;event#&gt; </a></div>
+      <div class="Code"><a name="1001229">&nbsp;&nbsp;&nbsp;check wait at event &lt;event#&gt; offset &lt;time&gt;</a></div>
+      <div class="Code"><a name="1001230">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;event#&gt; is an &lt;integer constant&gt; </a></div>
+      <div class="Code"><a name="1001231">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;time&gt; is a &lt;numeric constant&gt;</a></div>
+      <div class="Head_4"><a name="1001241">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 89.99928pt">
+            <div class="Body"><a name="1001234">&lt;event#&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 392.39928pt">
+            <div class="Body"><a name="1001236">The number of the event where the wait is to start. The wait can start on any event in the timing set except the last event.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001238">&lt;time&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001240">The offset, in seconds to be applied to the checks on the wait lines. The value can range from –30&nbsp;ns to 100&nbsp;ns.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001242">Examples</a></div>
+      <div class="Code"><a name="1001243">&nbsp;&nbsp;! in the Declaration section</a></div>
+      <div class="Code"><a name="1001244">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1001245">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assign Go to pins 5</a></div>
+      <div class="Code"><a name="1001246">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait line Go</a></div>
+      <div class="Code"><a name="1001247">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait terminated when Go is "1"</a></div>
+      <div class="Code"><a name="1001248">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1001249">&nbsp;&nbsp;! in the Timing section</a></div>
+      <div class="Code"><a name="1001250">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001251">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;timing set T1 is 12 events</a></div>
+      <div class="Code"><a name="1001252">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;at event 0 set Strobe1 to "1"</a></div>
+      <div class="Code"><a name="1001253">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;drive vector at event 4</a></div>
+      <div class="Code"><a name="1001254">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;at event 7 set Strobe1 to "0"</a></div>
+      <div class="Code"><a name="1001255">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;check wait at event 8&nbsp;&nbsp;&nbsp;! after the wait, the test resumes at event 8</a></div>
+      <div class="Code"><a name="1001256">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;receive vector at event 11</a></div>
+      <div class="Code"><a name="1001257">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end timing set</a></div>
+      <div class="Head_4"><a name="1001258">General Information</a></div>
+      <div class="Body"><a name="1001259">If waits are used in a VCL test, there should be a </a><span class="Code">test time</span> function in the Declaration section of that test because the SAFEGUARD safety analysis routines cannot know how long a wait lasts.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

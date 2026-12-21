@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>uciCreateServer</title>
+    <link rel="StyleSheet" href="css/UCIserver_C++.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "UCIserver_C++.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Section_InstrControl.html#">Instrument Control</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="UCIserver_C++.01.html#">A UCI Instrument Server Using C/C++</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="UCIserver_C++.12.html#">UCI Library Syntax Reference</a> &gt; uciCreateServer</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1000322">uciCreateServer</a></div>
+      <div class="Head_4"><a name="1000323">Title: CREATE UCI SERVER OBJECT</a></div>
+      <div class="Body"><a name="1000324">The </a><span class="Code">uciCreateServer( )</span> function creates a UCI server object that coordinates the process of handling <span class="Code">rcall</span> requests from the BT-Basic testplan. The UCISERVERHANDLE value that it generates is then used in all further operations on the server object. It is important to remember to call the <span class="Code">uciShutdownServer( )</span> function after operations are completed so that the server can shut down gracefully.</div>
+      <div class="Head_4"><a name="1006271">Syntax</a></div>
+      <div class="Code"><a name="1006272">UCIRESULT uciCreateServer(UCISERVERHANDLE * phServer, int argc, char* argv[]);</a></div>
+      <div class="Head_4"><a name="1005785">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 388.79856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top; width: 53.99928pt">
+            <div class="Table_-_row"><a name="1000341">phServer</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top; width: 334.79928pt">
+            <div class="Table_-_row"><a name="1000343">A pointer to a variable of type UCISERVERHANDLE that is to receive the server handle. This handle value is then passed to other functions during further operations involving the server. If the return value of this function is any value other than UCI_SUCCESS, the location pointed to by phServer is unchanged.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000345">argc, argv</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000347">The standard</a><span class="Code"> argument count </span>and <span class="Code">list of arguments</span> parameters to a main C/C++ program. The UCI server program’s <span class="Code">main</span> procedure should be declared in the standard main (<span class="Code">int argc, char * argv[]</span> ) style to gain access to the argc and argv values, which then must be passed to <span class="Code">uciCreateServer</span>.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1005798">Return values</a></div>
+      <table class="Parameters" style="text-align: left; width: 388.79855999999995pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top; width: 93.59928pt">
+            <div class="Table_-_row"><a name="1000363">UCI_SUCCESS</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top; width: 295.19928pt">
+            <div class="Table_-_row"><a name="1000365">The server object was successfully created.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000367">UCI_EMEMALLOC</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000369">Error — the server object could not be created due to a lack of available memory.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000371">UCI_EINITINFO</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000373">Error — information was not received properly from the argc and argv parameters. This can happen either because the values were not properly declared and passed on from the main procedure parameters, or because the UCI server program was run manually and did not receive the information it expected from BT-Basic.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000375">Example</a></div>
+      <div class="Code"><span class="Code"><a name="1000378">&nbsp;&nbsp;#include "</a></span>&lt;$AgilentICT_ROOT&gt;<span class="Code">/standard/uciapi.h"</span></div>
+      <div class="Code"><a name="1000380">&nbsp;</a></div>
+      <div class="Code"><a name="1000381">&nbsp;&nbsp;int main(int argc, char * argv[])</a></div>
+      <div class="Code"><a name="1000382">&nbsp;&nbsp;{</a></div>
+      <div class="Code"><a name="1000383">&nbsp;&nbsp;&nbsp;&nbsp;UCISERVERHANDLE hServer;</a></div>
+      <div class="Code"><a name="1000384">&nbsp;</a></div>
+      <div class="Code"><a name="1000385">&nbsp;&nbsp;&nbsp;&nbsp;if (UCI_SUCCESS != uciCreateServer(&amp;hServer, argc, argv)) {</a></div>
+      <div class="Code"><a name="1000386">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt; error handling &gt;</a></div>
+      <div class="Code"><a name="1000387">&nbsp;&nbsp;&nbsp;&nbsp;}</a></div>
+      <div class="Code"><a name="1000388">&nbsp;&nbsp;}</a></div>
+      <div class="Code"><a name="1000390">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Head_4"><a name="1000392">General Information</a></div>
+      <div class="Body"><a name="1000393">You do not have to write the server object that is referenced above. It is created and used by the </a><span class="Code">libuciapi.lib</span> library provided as part of the system software. You must link the library into the UCI server program when you build it. The library works behind the scenes, directed by the UCI API calls.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

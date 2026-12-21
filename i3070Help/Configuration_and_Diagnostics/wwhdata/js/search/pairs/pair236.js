@@ -1,0 +1,20 @@
+function FileData_Pairs(x)
+{
+x.t("sequencer","test");
+x.t("5-pin","port");
+x.t("verification","pass/fail");
+x.t("card","tests");
+x.t("1204","5-pin");
+x.t("1204","test");
+x.t("1204","diagnostics");
+x.t("test","1204");
+x.t("test","verifies");
+x.t("tests","sequencer");
+x.t("verifies","5-pin");
+x.t("control","card");
+x.t("diagnostics","module");
+x.t("module","control");
+x.t("port","verification");
+x.t("port","functionality");
+x.t("pass/fail","test");
+}

@@ -1,0 +1,21 @@
+function FileData_Pairs(x)
+{
+x.t("0503","test");
+x.t("0504","test");
+x.t("test","0503");
+x.t("test","0504");
+x.t("test","0600");
+x.t("test","0500");
+x.t("test","0501");
+x.t("test","0502");
+x.t("tests","test");
+x.t("tests","fixture");
+x.t("tests","diagnostics");
+x.t("manipulation","tests");
+x.t("fixture","manipulation");
+x.t("diagnostics","system");
+x.t("system","tests");
+x.t("0500","test");
+x.t("0501","test");
+x.t("0502","test");
+}

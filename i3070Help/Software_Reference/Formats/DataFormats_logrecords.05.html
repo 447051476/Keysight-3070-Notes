@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Interpreting the Log Records</title>
+    <link rel="StyleSheet" href="css/DataFormats_logrecords.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DataFormats_logrecords.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DataFormats_toc.html#">Data Formats</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DataFormats_logrecords.01.html#">Log Record Format</a> &gt; Interpreting the Log Records</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1010487">Interpreting the Log Records</a></div>
+      <div class="Body"><a name="1010488">Up until now, all of the examples have shown only the record prefixes, and not the test data each record contains. This section describes the format of data as it appears within log records and then expands upon the preceding section by showing how actual log records are grouped into log data files.</a></div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1010496"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1010498">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1010500">Although the following examples illustrate the structure of actual log records, the samples shown are not necessarily complete. Refer to the descriptions of the individual log records for complete details.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1010502">Each log record is enclosed in braces. The record begins with </a><span class="Code">{ </span>immediately followed by the prefix, and ends with <span class="Code">}</span>. For example, the <span class="Code">@A-CAP</span> record, which describes a capacitor test, looks like this when simplified:</div>
+      <div class="Code"><a name="1010503">&nbsp;&nbsp;&nbsp;{@A-CAP. . . data fields . . .}</a></div>
+      <div class="Body"><a name="1010504">The prefix is followed by one or more variable length data fields containing descriptive information. A vertical bar, </a><span class="Code">|</span>, is used as a separator between fields. Adding the names of the fields to the example above gives us:</div>
+      <div class="Code"><a name="1010505">&nbsp;&nbsp;&nbsp;{@A-CAP|test status|measured value|subtest designator}</a></div>
+      <table class="Note" style="text-align: left; width: 375.1092pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1010511"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1010513">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 292.3092pt">
+            <div class="Note_text"><a name="1010515">Look in the descriptions of the individual log records for the names of the fields associated with each log record.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1010517">If we replace the names of the fields with typical data, an </a><span class="Code">@A-CAP</span> record might look like this:</div>
+      <div class="Code"><a name="1010518">&nbsp;&nbsp;&nbsp;{@A-CAP|1|1.246700E+01|C1}</a></div>
+      <div class="Body"><a name="1010519">If a field is optional, the separator character must still appear as a place holder. For example, if the @A-CAP record above had no value assigned to the </a><span class="Code">measured value</span> field, it would look like this:</div>
+      <div class="Code"><a name="1010520">&nbsp;&nbsp;&nbsp;{@A-CAP|1||C1}</a></div>
+      <div class="Body"><a name="1010521">Notice that the vertical bars still reserve a space between the contents of the </a><span class="Code">test status</span> and <span class="Code">subtest designator</span> fields for the empty <span class="Code">measured value</span> field.</div>
+      <div class="Body"><a name="1010522">Each field must contain a certain type of information. The log record descriptions denote these beneath </a><span class="Code">TYPE</span> as shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FFormats\u002FDataFormats_logrecords.05.html#1010531', '');" title="Interpreting the Log Records">Table&nbsp;8-2</a></span>.</div>
+      <table class="Ruled_with_title" style="text-align: left; width: 388.51488pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table 8-2	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1010531">Log record types&nbsp;</a></div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010536">Type</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010538">Description</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010540">bool</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1010542">a boolean, which can have either a </a><span class="Code">true</span> value (1 or Y) or a <span class="Code">false</span> value (0 or N)</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010544">fp</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1010546">floating point number, which is an integer optionally followed by a decimal point and any number of consecutive digits, all optionally followed by the letter E (upper- or lowercase) and an integer</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010548">int</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1010550">integer number, which is an optional sign character (+ or -) followed by one or more consecutive digits</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010552">str</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1010554">string value, which is any number of characters of any type (unless otherwise noted)</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1010556">If left empty, most fields default to some predefined value. The log record descriptions denote these beneath </a><span class="Code">DEFAULT</span> as:</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1010557">0, 1, etc. a default numeric value</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1010558">"" a null string</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1010559">Fields for which a default value would be meaningless - that is, fields in which a reported value is mandatory - have a question mark (?) beneath </a><span class="Code">DEFAULT</span>.</div>
+      <div class="Body"><a name="1010560">Some log records contain a data list. In this case, the initial separator character (to indicate that a list follows) is a backslash, \, and individual items within the list are separated by a vertical bar. For example, the </a><span class="Code">@NODE</span> log record contains a list of node identifiers:</div>
+      <div class="Code"><a name="1010561">&nbsp;&nbsp;&nbsp;{@NODE\node list|item 1|item 2| . . etc.}</a></div>
+      <div class="Body"><a name="1010562">Substituting values in place of the field names gives us:</a></div>
+      <div class="Code"><a name="1010563">&nbsp;&nbsp;&nbsp;{@NODE\2|Node53|+5Volts}</a></div>
+      <div class="Body"><a name="1010564">The first entry in a list tells how many items appear in the list. Thus, the 2 following the \ indicates there are two items in the list: </a><span class="Code">Node53</span> and <span class="Code">+5Volts</span>.</div>
+      <div class="Body"><a name="1010565">Some log records are followed by one or more subrecords containing additional information. For example, the </a><span class="Code">@PF</span> record can be followed by an <span class="Code">@PIN</span> record which contains a list of pins:</div>
+      <div class="Code"><a name="1010566">&nbsp;&nbsp;&nbsp;{@PF|2</a></div>
+      <div class="Code"><a name="1010567">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{@PIN\2|11434|22216}</a></div>
+      <div class="Code"><a name="1010568">&nbsp;&nbsp;&nbsp;}</a></div>
+      <div class="Body"><a name="1010569">In other words, the </a><span class="Code">@PF</span> record is further described by the <span class="Code">@PIN</span> record that follows it.</div>
+      <div class="Body"><a name="1010570">Notice the hierarchy of braces - the </a><span class="Code">@PIN</span> record has its own pair of beginning and ending braces (<span class="Code">{</span> and <span class="Code">}</span>) within the <span class="Code">@PF</span> record's overall pair of braces. Also notice that the closing brace for the <span class="Code">@PF</span> record was dropped onto a new line, and the <span class="Code">@PIN</span> record was indented, to make the structure of the overall record more obvious. Indents and new lines are shown here for illustration purposes only; they do not necessarily appear within actual log data files.</div>
+      <div class="Body"><a name="1010573">If you examine actual log data produced by the i3070 In-Circuit Test System, you will see that in some cases subrecords appear on the same line as the records with which they are associated, and in other cases they do not. The important thing to keep in mind is that log records must appear in the correct order and that they must be accurately defined by braces.</a></div>
+      <div class="Body"><a name="1010575">Without the indents and new lines, the actual log record looks like this:</a></div>
+      <div class="Code"><a name="1010576">&nbsp;&nbsp;&nbsp;{@PF|2{@PIN\2|11434|22216}}</a></div>
+      <div class="Body"><a name="1010577">This same hierarchy of braces and indents also applies to more complex, nested groups of log records. Consider the following example:</a></div>
+      <div class="Code"><a name="1010578">&nbsp;&nbsp;&nbsp;{@TS|1|2|1|1|</a></div>
+      <div class="Code"><a name="1010579">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{@TS-S|2|0|Node12</a></div>
+      <div class="Code"><a name="1010580">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{@TS-D|Node25|1.678850E+00}</a></div>
+      <div class="Code"><a name="1010581">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{@TS-D|Node26|2.543211E+00}</a></div>
+      <div class="Code"><a name="1010582">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</a></div>
+      <div class="Code"><a name="1010583">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{@TS-O|Node43|Node14|-1.500000E+00}</a></div>
+      <div class="Code"><a name="1010584">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{@TS-S|0|1|Node38</a></div>
+      <div class="Code"><a name="1010585">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{@TS-P|-1.243853E+02}</a></div>
+      <div class="Code"><a name="1010586">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</a></div>
+      <div class="Code"><a name="1010587">&nbsp;&nbsp;&nbsp;}</a></div>
+      <div class="Body"><a name="1010588">In this case an overall </a><span class="Code">@TS</span> log record contains three subrecords, one each to report shorts, opens, and phantoms associated with the shorts test reported by the entire <span class="Code">@TS</span> log record. Two of the <span class="Code">@TS</span> record's subrecords contain subrecords which further describe them. Notice the pairing of braces; for each opening brace, there is a closing brace.</div>
+      <div class="Body"><a name="1010589">So far we have mentioned four special characters which can appear in log records: </a><span class="Code">{</span>, <span class="Code">}</span>, <span class="Code">|</span>, and <span class="Code">\</span>. But suppose that one or more of these characters must appear within a data field and not be interpreted as data field delimiters. Another special character, the tilde (<span class="Code">~</span>), is used to identify a data field that should be interpreted literally, that is, a literal field. Unlike a normal field, which is variable length, this literal field must have its length precisely defined. For example:</div>
+      <div class="Code"><a name="1010590">&nbsp;&nbsp;&nbsp;~12|!$%(test)|!|</a></div>
+      <div class="Body"><a name="1010591">The actual data in this field is </a><span class="Code">!$%(test)|!|</span>. The <span class="Code">~</span> identifies the field as a special case, the 12 denotes the field's length as twelve characters, and the <span class="Code">|</span> immediately following the 12 delimits the length specification from the data.</div>
+      <div class="Body"><a name="1010592">If this field appeared in a log record, it might look like this:</a></div>
+      <div class="Code"><a name="1010593">&nbsp;&nbsp;&nbsp;{@RPT~12|!$%(test)|!|}</a></div>
+      <div class="Body"><a name="1010594">Notice that the </a><span class="Code">~</span> at the beginning of the literal field replaces the usual <span class="Code">|</span> delimiter; do not use both delimiters.</div>
+      <div class="Body"><a name="1010595">If you generate custom log records containing the line feed character, an ASCII 10 (CTRL-J), you must put the line feed character in a literal field; if you do not, it will be misinterpreted as an optional delimiter between a record and a subrecord.</a></div>
+      <div class="Body"><a name="1010596">If you need to manipulate log records with BT-Basic, you should use free-field formatting to input a record's individual fields into variables.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

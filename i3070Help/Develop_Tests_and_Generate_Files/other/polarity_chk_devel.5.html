@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Generate Tests and Fixture Files</title>
+    <link rel="StyleSheet" href="css/polarity_chk_devel.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "polarity_chk_devel.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Develop_other_tests.html#">Using Other Test Methodologies</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="polarity_chk_devel.1.html#">Developing Polarity Check Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="polarity_chk_devel.3.html#">Polarity Check Tests on Mux Systems</a> &gt; Generate Tests and Fixture Files</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1005726">Generate Tests and Fixture Files</a></div>
+      <div class="Body"><a name="1005727">In this step, there are special considerations for Polarity Check tests. </a></div>
+      <div class="Body"><a name="1005730">When you run IPG Test Consultant to generate the device tests, IPG also generates the Polarity Check tests. It creates a test file called </a><span class="Code">polarity </span>and places it under the board directory. (See <span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fother\u002Fpolarity_chk_devel.7.html#', '');" title="The polarity File">The polarity File</a></span>.)</div>
+      <div class="Body"><a name="1005734">IPG checks the accessibility and effective series resistance for each capacitor to be tested. If either node is not accessible or if the effective series resistance is too low, IPG comments the test for that device and adds an explanatory message. IPG also adds a </a><span class="Code">test polarity</span> statement to the <span class="Code">testorder</span> file:</div>
+      <div class="Code"><a name="1005735">&nbsp;&nbsp;&nbsp;test polarity "polarity"</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1005737">In IPG Test Consultant, generate .requirements files.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1005738">When IPG Test Consultant compiles the test files to generate requirements, it includes the</a><span class="Code"> polarity</span> file. The requirements file for <span class="Code">polarity</span> is <span class="Code">polarity.r</span>. If you are not using IPG Test Consultant, you must compile the <span class="Code">polarity</span> file manually with the following statement:</div>
+      <div class="Code"><a name="1005739">&nbsp;&nbsp;&nbsp;compile "polarity"</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1005741">Generate fixture files and reports.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_inner"><a name="1005743">Probe select assigns two separate probing locations for each node of a capacitor to be tested with Polarity Check. If there are not two separate locations available, Probe Select issues a warning. When this occurs, you can:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="1005744">– delete the Polarity Check test in Board Consultant.<br />– add more probing locations.<br />– ignore the warning and plan to manually delete the test later if it does not work.</a></div>
+      <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_inner"><a name="1005745">MPA adds one </a><span class="Code">wirelist</span> block for all Polarity Check tests, as shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fother\u002Fpolarity_chk_devel.5.html#1005750', '');" title="Generate Tests and Fixture Files">Example&nbsp;1</a></span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="1008024">When MPA assigns a mux card port, it never uses that port again. If you are running MPA incrementally and do not have sufficient mux card ports, you must manually remove unused mux ports from the </a><span class="Code">wirelist</span> file and re-run MPA. </div>
+      <div class="List_-_Bullet_2_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_2_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="x_gray">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_2_inner"><a name="1008025">Fixture tooling software assigns the correct wiring for the nodes with dual probes for Polarity Check. Fixture Tooling issues a warning if there is not a dual probe available on either side of the capacitor.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005750">wirelist statements in a Polarity Check test</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005751">&nbsp;&nbsp;&nbsp;test polarity "polarity"</a></div>
+      <div class="Code"><a name="1005752">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;timing module 1</a></div>
+      <div class="Code"><a name="1005753">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device "c1"; top mux 1 port 1</a></div>
+      <div class="Code"><a name="1005754">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "node_1" to 22321 s</a></div>
+      <div class="Code"><a name="1005755">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "node_1" to 22322 a</a></div>
+      <div class="Code"><a name="1005756">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "node_2" to 22365 i</a></div>
+      <div class="Code"><a name="1005757">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "node_2" to 22366 b</a></div>
+      <div class="Code"><a name="1005758">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end device</a></div>
+      <div class="Code"><a name="1005759">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device "c2"; bottom mux 2 port 1</a></div>
+      <div class="Code"><a name="1005760">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "node_3" to 22421 s</a></div>
+      <div class="Code"><a name="1005761">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "node_3" to 22422 a</a></div>
+      <div class="Code"><a name="1005762">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "node_4" to 22465 i</a></div>
+      <div class="Code"><a name="1005763">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "node_4" to 22466 b</a></div>
+      <div class="Code"><a name="1005764">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end device</a></div>
+      <div class="Code"><a name="1005765">&nbsp;&nbsp;&nbsp;end test</a></div>
+      <div class="Bottom_line"><a name="1005766">&nbsp;</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1005770">Generate the TestJet probe drill information.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1005771">Because Polarity Check uses TestJet probes, you need to generate the drill information for the TestJet probes. You must perform this step once for all TestJet probes in the test fixture. See </a><span class="Emphasis">Building Board Test Fixtures</span> for drill information for all types of TestJet probes.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1005772">Examine the fixture files and reports for any problems.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1005774">Generate object files.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1005775">When IPG Test Consultant compiles the test files to generate object files, it includes the </a><span class="Code">polarity</span> file. The object file for <span class="Code">polarity</span> is <span class="Code">polarity.o</span>. If you are not using IPG Test Consultant, you must compile the <span class="Code">polarity </span>file manually with the following statement:</div>
+      <div class="Code"><a name="1005776">&nbsp;&nbsp;&nbsp;&nbsp;compile "polarity"</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1005778">Generate the test program.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1005779">When IPG Test Consultant generates the testplan, a subroutine is added for the Polarity Check tests. For example:</a></div>
+      <div class="Code"><a name="1005780">&nbsp;&nbsp;&nbsp;&nbsp;sub Polarity</a></div>
+      <div class="Code"><a name="1005781">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test "polarity"</a></div>
+      <div class="Code"><a name="1005782">&nbsp;&nbsp;&nbsp;&nbsp;subend</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1005784">Re-calculate dependencies when all the tests and fixture files and reports are complete.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1005785">Exit IPG Test Consultant.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">9	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1005787">Examine the polarity source file.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1005788">If IPG determines that the series resistance of capacitors or capacitor networks is too low, it comments those devices in the Polarity Check test. The fixture generation software will not assign any resources for those devices. If you want to try to test those devices, you need to edit the </a><span class="Code">polarity </span>file to remove the comments, mark the test <span class="Code">permanent</span> in the <span class="Code">testorder</span> file, and run Develop Board Test in incremental mode.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

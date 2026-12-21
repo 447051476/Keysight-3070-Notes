@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("miscellaneous","high-speed");
+x.t("lock","modules");
+x.t("card","tests");
+x.t("link","test");
+x.t("test","verifies");
+x.t("test","1340");
+x.t("tclk","lock");
+x.t("tests","miscellaneous");
+x.t("verifies","high-speed");
+x.t("control","card");
+x.t("modules","test");
+x.t("diagnostics","module");
+x.t("module","control");
+x.t("high-speed","link");
+x.t("high-speed","link's");
+x.t("link's","inputs");
+x.t("1340","test");
+x.t("1340","tclk");
+x.t("1340","diagnostics");
+x.t("inputs","tclk");
+}

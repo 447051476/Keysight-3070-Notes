@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("files","overview");
+x.t("files","board");
+x.t("files","data");
+x.t("objectives","finish");
+x.t("formats","board");
+x.t("contents","board");
+x.t("file","objectives");
+x.t("file","edge_board_defaults");
+x.t("able","understand");
+x.t("overview","board_defaults");
+x.t("defaults","files");
+x.t("understand","contents");
+x.t("edge_board_defaults","file");
+x.t("chapter","able");
+x.t("board","defaults");
+x.t("board_defaults","file");
+x.t("data","formats");
+x.t("finish","reading");
+x.t("reading","chapter");
+}

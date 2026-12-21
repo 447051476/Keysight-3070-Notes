@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("outputs","check");
+x.t("outputs","troubleshooting");
+x.t("outputs","power");
+x.t("disconnect","switch");
+x.t("fuses","terminal/fuse");
+x.t("check","mains");
+x.t("pdu","power");
+x.t("disconnected","check");
+x.t("switch","10-amp");
+x.t("unswitched","outputs");
+x.t("terminal/fuse","block");
+x.t("troubleshooting","power");
+x.t("troubleshooting","e1135c");
+x.t("power","unswitched");
+x.t("power","subsystem");
+x.t("power","switched");
+x.t("subsystem","troubleshooting");
+x.t("switched","disconnected");
+x.t("mains","disconnect");
+x.t("mains","power");
+x.t("10-amp","fuses");
+x.t("e1135c","pdu");
+}

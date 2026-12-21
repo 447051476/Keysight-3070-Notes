@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>pcf (ITL)</title>
+    <link rel="StyleSheet" href="css/Psyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Psyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Psyn.01.html#">P</a> &gt; pcf (ITL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000271">pcf (ITL)</a></div>
+      <div class="Syntax_title"><a name="1000272">Title: START PCF BLOCK </a></div>
+      <div class="Body"><a name="1000273">The </a><span class="Code">pcf</span> (Pattern Capture Format) function is used to start a PCF block either in the disables section of any ITL test or in a <span class="Code">unit</span> block within the <span class="Code">nodes</span> block of a silicon nail test; the end of the block is marked by the <span class="Code">end pcf</span> function. The block contains a series of PCF strings, representing a series of vectors and their execution statements.</div>
+      <div class="Body"><a name="1000274">PCF blocks cannot be nested: that is, one block cannot be located within another. In addition to the PCF strings, only the </a><span class="Code">message</span> and <span class="Code">! (comment) </span>statements are allowed inside a PCF block. </div>
+      <div class="Body"><a name="1000275">These statements can be located anywhere in the block, except that only the comment can be inserted between two strings which define a single vector.</a></div>
+      <div class="Head_4"><a name="1000276">Syntax</a></div>
+      <div class="Code"><a name="1000277">&nbsp;&nbsp;silicon nail "U6"</a></div>
+      <div class="Code"><a name="1000278">&nbsp;&nbsp;chain "chain_tc"</a></div>
+      <div class="Code"><a name="1000279">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...</a></div>
+      <div class="Code"><a name="1000280">&nbsp;&nbsp;end chain</a></div>
+      <div class="Code"><a name="1000281">&nbsp;&nbsp;disables</a></div>
+      <div class="Code"><a name="1000284">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;node "oc_2" hybrid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! For UnMux systems</a></div>
+      <div class="Code"><a name="1000288">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;node "oc_4", hybrid default "1"&nbsp;&nbsp;&nbsp;! For UnMux systems</a></div>
+      <div class="Code"><a name="1000292">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;node "oc_2" bybrid, channel&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! For Mux systems</a></div>
+      <div class="Code"><a name="1000296">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;node "oc_4", channel default "1"&nbsp;&nbsp;! For Mux systems</a></div>
+      <div class="Code"><a name="1000298">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf order is nodes "oc_2", "oc_4"</a></div>
+      <div class="Code"><a name="1000299">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unit "Disable"</a></div>
+      <div class="Code"><a name="1000300">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf </a></div>
+      <div class="Code"><a name="1000301">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"11"</a></div>
+      <div class="Code"><a name="1000302">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end pcf</a></div>
+      <div class="Code"><a name="1000303">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end unit</a></div>
+      <div class="Code"><a name="1000304">&nbsp;&nbsp;end disables</a></div>
+      <div class="Head_4"><a name="1000305">Parameters</a></div>
+      <div class="Body"><a name="1000306">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

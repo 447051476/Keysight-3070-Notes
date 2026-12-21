@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>vector cycle (VCL) (ITL)</title>
+    <link rel="StyleSheet" href="css/Vsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Vsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Vsyn.01.html#">V</a> &gt; vector cycle (VCL) (ITL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000782">vector cycle (VCL) (ITL)</a></div>
+      <div class="Syntax_title"><a name="1000783">Title: SET VECTOR CYCLE TIME </a></div>
+      <div class="Body"><a name="1000784">The </a><span class="Code">vector cycle</span> function appears in the Declaration section of the test to establish the vector cycle time; that is, the time between starting each vector. Once established, the cycle time remains the same for all vectors throughout the VCL test. The <span class="Code">vector cycle</span> function cannot be used with tests which have timing sets (on Mux systems only).</div>
+      <div class="Body"><a name="1000788">If the </a><span class="Code">pll</span> parameters are included, the test timing is synchronized to an external clock. If those parameters are not included, the test timing is synchronized to an internal clock in the test system.</div>
+      <div class="Head_4"><a name="1000789">Syntax</a></div>
+      <div class="Code"><a name="1000790">&nbsp;&nbsp;vector cycle &lt;time&gt; </a></div>
+      <div class="Code"><a name="1000791">&nbsp;&nbsp;vector cycle &lt;time&gt; pll &lt;clock time&gt; period edge &lt;polarity&gt;</a></div>
+      <div class="Code"><a name="1000792">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;time&gt; and &lt;clock time&gt; are &lt;numeric constants&gt;</a></div>
+      <div class="Code"><a name="1000793">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;polarity&gt; can be:&nbsp;&nbsp;&nbsp;rising</a></div>
+      <div class="Code"><a name="1000794">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;falling</a></div>
+      <div class="Head_4"><a name="1000810">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 111.59928pt">
+            <div class="Body"><a name="1000797">&lt;time&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 370.79928pt">
+            <div class="Body"><a name="1000799">The vector cycle time, in seconds. The range of the time is from 80 nsec (50&nbsp;nsec in a 20 MHz system) to 1.59375 msec. If the &lt;clock time&gt; parameter is specified, then:<br />&lt;clock time&gt; &lt;= &lt;time&gt; &lt;= (255 * &lt;clock time&gt;)</a></div>
+            <div class="Body"><a name="1000800">If not specified the vector cycle time defaults to 500 nsec.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000802">&lt;clock time&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000804">The period, in seconds, of the external clock. The range of the external clock depends on which test system is being used.</a></div>
+            <div class="Body"><a name="1000805">&lt;time&gt; / 255) &lt;= &lt;clock time&gt; &lt;= &lt;time&gt; </a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000807">&lt;polarity&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000809">Specifies the external clock edge to which the reference clock will be synchronized.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000811">Example</a></div>
+      <div class="Code"><a name="1000812">&nbsp;&nbsp;vector cycle 450n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 450 nsec </a></div>
+      <div class="Code"><a name="1000813">&nbsp;&nbsp;vector cycle 0.0015&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 1.5 msec</a></div>
+      <div class="Code"><a name="1000814">&nbsp;&nbsp;vector cycle 3u&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! 3 msec </a></div>
+      <div class="Code"><a name="1000815">&nbsp;&nbsp;vector cycle 500n pll 100n period edge falling</a></div>
+      <div class="Head_4"><a name="1000816">General Information</a></div>
+      <div class="Body"><a name="1000817">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

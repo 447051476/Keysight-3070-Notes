@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Testing Single-Byte Devices with Data Records</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.45.html#">Tools for Testing Non-Volatile Memories</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.48.html#">Data Blocks</a> &gt; Testing Single-Byte Devices with Data Records</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1005631">Testing Single-Byte Devices with Data Records</a></div>
+      <div class="Body"><a name="1005634">The data block can also be used with the formatted Flash&nbsp;RAM records. Either Intel Hex Format or Motorola S-Records can be used. These records have an address part and a data part. The file name is specified in the data block definition, as shown in the example below. Single‑byte programming is used when no more than eight bits are to be programmed at a time.</a></div>
+      <div class="Body"><a name="1005637">This example creates two data blocks that use formatted data. The first block reads only the addresses from the file. These are the addresses where the data belongs in the device under test. The second block reads only the data to be written to, or read from, those addresses. The data type (</a><span class="Code">address</span> or <span class="Code">data</span>) is specified in the <span class="Code">file</span> statement in each block. At runtime, the test reads the data from the specified file and selects either the addresses or the data from each record, as specified by the last parameter in the <span class="Code">file</span> statement. In this example, 128 addresses and 128 bytes of data, are read from the file. </div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-23	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005639">Example of an S-Record data block for Flash device programming</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005640">data S_Record_Address to groups Address1</a></div>
+      <div class="Code"><a name="1005641">&nbsp;&nbsp;&nbsp;file "S_records" 128 s record address </a></div>
+      <div class="Code"><a name="1005642">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! selects "address" part of each record</a></div>
+      <div class="Code"><a name="1005643">end data</a></div>
+      <div class="Code"><a name="1005644">&nbsp;</a></div>
+      <div class="Code"><a name="1005645">data S_Record_Data to groups Data1</a></div>
+      <div class="Code"><a name="1005646">&nbsp;&nbsp;&nbsp;file "S_records" 128 s record data</a></div>
+      <div class="Code"><a name="1005647">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! selects "data" part of each record</a></div>
+      <div class="Code"><a name="1005648">end data</a></div>
+      <div class="Bottom_line"><a name="1005649">&nbsp;</a></div>
+      <div class="Body"><a name="1005650">Blocks for the Intel Hex Format would be similar except that keyword </a><span class="Code">hex</span> is substituted for keyword <span class="Code">s</span> in the <span class="Code">file</span> statement. For example:</div>
+      <div class="Code"><a name="1005651">file "Hex_Format_Data" 128 hex record address</a></div>
+      <div class="Body"><a name="1005652">These data blocks are referenced in the vectors in exactly the same way as the data blocks that contain numeric data, described earlier. </a></div>
+      <div class="Body"><a name="1009096">The following example is a loop that uses the two data blocks defined above. It assumes pins 8 — 1 were assigned to group </a><span class="Code">Data1</span>:</div>
+      <div class="Code"><a name="1005653">repeat 128 times</a></div>
+      <div class="Code"><a name="1005654">&nbsp;&nbsp;&nbsp;execute Read drive data S_Record_Address receive data S_Record_Data</a></div>
+      <div class="Code"><a name="1005655">&nbsp;&nbsp;&nbsp;next S_Record_Address</a></div>
+      <div class="Code"><a name="1005656">&nbsp;&nbsp;&nbsp;next S_Record_Data</a></div>
+      <div class="Code"><a name="1005657">end repeat</a></div>
+      <div class="Body"><a name="1005658">On each pass through the loop, eight bits (one byte) would be read from group Data1, with the least significant bit read from pin 1.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

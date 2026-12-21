@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("lean","inline");
+x.t("overview","i3070");
+x.t("controller","pod");
+x.t("pod","figure");
+x.t("testhead","pod");
+x.t("starting","system");
+x.t("figure","controller");
+x.t("figure","testhead");
+x.t("figure","i3070");
+x.t("figure","rear");
+x.t("view","components");
+x.t("view","figure");
+x.t("i3070","series");
+x.t("inline","system");
+x.t("system","overview");
+x.t("system","starting");
+x.t("system","figure");
+x.t("series","lean");
+x.t("rear","view");
+}

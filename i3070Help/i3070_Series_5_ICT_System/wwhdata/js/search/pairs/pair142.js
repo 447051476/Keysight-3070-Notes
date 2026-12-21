@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("hardware","reference");
+x.t("shown","figure");
+x.t("controlled","via");
+x.t("card","figure");
+x.t("via","gpib");
+x.t("via","lan");
+x.t("functions","controlled");
+x.t("mostly","controlled");
+x.t("control","subsystem");
+x.t("testhead","modules");
+x.t("reference","i3070");
+x.t("gpib","system");
+x.t("modules","mostly");
+x.t("figure","1-2");
+x.t("subsystem","hardware");
+x.t("subsystem","shown");
+x.t("subsystem","control");
+x.t("i3070","subsystems");
+x.t("system","card");
+x.t("1-2","control");
+x.t("1-2","testhead");
+x.t("subsystems","control");
+x.t("lan","functions");
+}

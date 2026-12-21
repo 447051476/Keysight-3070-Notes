@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>The Pipe</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; The Pipe</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1005296">The Pipe</a></div>
+      <div class="Body"><a name="1005300">The digital hardware in the test system uses a piped architecture. This feature speeds up program execution by always keeping the next few vector states in a pipe. Vectors in the pipe can be executed immediately, instead of having to be fetched and then executed.</a></div>
+      <div class="Body"><a name="1005301">Normally you are not aware of the pipe and you cannot affect its operation. However, you may have to consider the effect of the pipe when you are writing homing loops.</a></div>
+      <div class="Body"><a name="1005303">The pipe imposes a fixed number of states between the execution of a vector and the time at which the result of the execution is available to determine if a failure occurred. This fixed number of states corresponds to the pipe-depth of your system. For UnMux systems, the pipe-depth is 12 vector states. For systems with a maximum vector rate of 6.25 MHz or 12.5 MHz, the pipe-depth is 12 vector states. For systems with a maximum vector rate of 20 MHz, the pipe-depth is 14 vector states.</a></div>
+      <div class="Body"><a name="1005307">After the </a><span class="Code">exit if pass</span> vector is executed, the system must execute one pipe-full of vectors before it can determine whether or not to exit the homing loop. As previously mentioned, the pipe-depth varies with the maximum vector rate of your system.</div>
+      <div class="Body"><a name="1005311">In the homing loops as described in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.001.html#', '');" title="Vector Control Language (VCL)">Vector Control Language (VCL)</a></span>, the software automatically ensures that the <span class="Code">exit if pass</span> vector will determine the state of the device after the exit from the loop. To do this, it fills the pipe with one pipe-full of <span class="Code">no‑ops</span> (no operations) after the <span class="Code">exit if pass</span> statement. No-op vectors keep the states of the previous vector. The no‑ops are executed for every pass of the loop, including immediately before the exit is made. On the first pass through the loop, the no‑op vectors are counted as actual test vectors.</div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1005319"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1005321">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1005323">In debug, you will see one vector less than the number of vectors the pipe can hold. This is because the vector counter is turned off at the same time that the last vector in the pipe is being executed.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1005325">However, you may be testing a circuit, such as a clock or a memory refresh, which cannot tolerate the stretch in its normal activity. In this case, you can use a </a><span class="Code">piped</span> parameter to specify which vectors you want executed in the pipe instead of the no‑op vectors. The <span class="Code">piped</span> keyword can be used with any statement which can execute a vector (<span class="Code">execute</span>, <span class="Code">count</span> and <span class="Code">preset counter</span>). PCF vectors cannot be piped.</div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.44.html#1005332', '');" title="The Pipe" name="1005329">Example&nbsp;3-16</a></span> shows an example of a homing loop, with four piped vectors which will be executed in place of the no‑ops. The <span class="Code">piped</span> keyword is added to the vector execution statements to inform the compiler that these vectors are to be placed in the pipe and will be executed before the exit from the loop. In this example, the fourth piped vector is the last piped vector. Because no-op vectors keep the states of the previous vector, the last piped vector determines the states of the device after the exit from the loop.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-16	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005332">Example of using the piped keyword in a homingloop</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005333">&nbsp;&nbsp;&nbsp;homingloop  </a></div>
+      <div class="Code"><a name="1005334">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vec0 </a></div>
+      <div class="Code"><a name="1005335">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vec1 exit if pass</a></div>
+      <div class="Code"><a name="1005336">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vec2 piped </a></div>
+      <div class="Code"><a name="1005337">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vec3 piped</a></div>
+      <div class="Code"><a name="1005338">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vec4 piped</a></div>
+      <div class="Code"><a name="1005339">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vec_Home piped&nbsp;&nbsp;&nbsp;&nbsp;! determines the device's </a></div>
+      <div class="Code"><a name="1005340">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! final states</a></div>
+      <div class="Code"><a name="1005341">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Vec1</a></div>
+      <div class="Code"><a name="1005342">&nbsp;&nbsp;&nbsp;end homingloop </a></div>
+      <div class="Bottom_line"><a name="1005343">&nbsp;</a></div>
+      <div class="Body"><a name="1005344">The piped statements must follow immediately after the </a><span class="Code">exit if pass</span> vector and cannot be used anywhere else in the loop. If required, they can be followed by non‑piped execution statements. Other than the fact that the piped statements will be in the pipe, there is nothing special about them; therefore, they are executed like any other vector for each pass through the loop.</div>
+      <div class="Body"><a name="1009189">If you are using standard vector timing, one pipe-depth of vector executions (12 or 14, depending on your system) fills the pipe. If you are using timing sets on the Mux system, then anything from one to one pipe-depth of executions fill the pipe, depending on the complexity of the timing sets. </a></div>
+      <div class="Body"><a name="1005349">The following rules apply:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005350">If the </a><span class="Code">piped</span> statements are equivalent to the pipe-depth, then they are executed just like any other statements.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005351">If the </a><span class="Code">piped</span> statements are equivalent to less than the pipe-depth, then the remaining space in the pipe is filled with <span class="Code">no‑ops</span> and the statements and <span class="Code">no‑ops</span> are executed.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1005352">If the </a><span class="Code">piped</span> statements are equivalent to more than the pipe-depth, a compiler error occurs. When a homing loop is being used with timing sets, the <span class="Code">exit if pass</span> vector is translated into several machine vectors. If the exit would occur before all of these machine vectors had been executed, the remaining vectors are added to the <span class="Code">piped</span> vectors. If this would result in too many (more than one pipe-depth) vectors in the pipe, a compiler error occurs.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

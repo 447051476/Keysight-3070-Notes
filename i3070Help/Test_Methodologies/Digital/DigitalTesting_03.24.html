@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Setting Offsets on Drivers and Receivers</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.14.html#">Timing Sets (Mux Systems)</a> &gt; Setting Offsets on Drivers and Receivers</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1004576">Setting Offsets on Drivers and Receivers</a></div>
+      <div class="Body"><a name="1004584">Any driver, receiver or bidirectional pin can have an offset. All activities on an offset pin are then scheduled to occur either before or after the normal time. Offsets can be applied to pins either in the Declaration section of the test or in timing sets. The three statements which can be used in the Declaration section are:</a></div>
+      <div class="Code"><a name="1004586">&nbsp;&nbsp;set driver offset</a></div>
+      <div class="Code"><a name="1004588">&nbsp;&nbsp;set receiver offset</a></div>
+      <div class="Code"><a name="1004589">&nbsp;&nbsp;set wait line offset</a></div>
+      <div class="Body"><a name="1004590">These statements set offsets on individual pins, or on groups of pins. For example:</a></div>
+      <div class="Code"><a name="1004591">&nbsp;&nbsp;set driver offset on pins "In_1", "In_2" to 40n</a></div>
+      <div class="Body"><a name="1004592">specifies that the two pins will always be driven 40&nbsp;ns after the time they would normally be driven. This statement can apply both to input pins and to bidirectional pins whenever they are declared as inputs. Similarly, the </a><span class="Code">set receiver offset</span> statement can apply both to output pins and to bidirectional pins whenever they are declared as outputs.</div>
+      <div class="Body"><a name="1004593">The </a><span class="Code">set driver/receiver offset</span> statements can apply both to formatted and unformatted pins. Therefore, they can be used in tests which do, or do not, have timing sets.</div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1004599"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1004601">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1004603">If the test has timing sets, offsets established on pins by the </a><span class="Code">set driver/receiver offset</span> statements override any offsets set on the same pins in the timing sets. In timing sets, the <span class="Code">at event set to</span> statement sets offsets on pins; it is described later in this section. </div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1004608">The </a><span class="Code">set wait line offset</span> statement, unlike the driver and receiver offset statements, applies to all wait line groups. For example:</div>
+      <div class="Code"><a name="1004609">&nbsp;&nbsp;wait line Continue, Wait_bar</a></div>
+      <div class="Code"><a name="1004610">&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1004611">&nbsp;&nbsp;set wait line offset 20n </a></div>
+      <div class="Body"><a name="1004612">applies to both groups </a><span class="Code">Continue</span> and <span class="Code">Wait_bar</span>.</div>
+      <div class="Body"><a name="1004613">Five statements in the timing sets have optional </a><span class="Code">offset</span> parameters:</div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1004615">at event set to</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1004617">at event wait</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1004619">check wait at event</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1004621">drive vector at event</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1004623">receive vector at event</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1004624">For example,</a></div>
+      <div class="Code"><a name="1004625">at event 7 offset 25n set Data_Strobe to "10"</a></div>
+      <div class="Body"><a name="1004626">specifies that the two pins in group </a><span class="Code">Data_Strobe</span> will be set to “10” 25&nbsp;ns after event 7. The other statements use a similar format; for example:</div>
+      <div class="Code"><a name="1004627">&nbsp;&nbsp;drive vector at event 3 offset 10n</a></div>
+      <div class="Code"><a name="1004628">&nbsp;&nbsp;receive vector at event 9 offset -10n</a></div>
+      <div class="Body"><a name="1004629">Notice in the example of the </a><span class="Code">receive vector</span> statement that the offset is negative, which means that the receive strobe will occur 10&nbsp;ns before the referenced event, in this case 10&nbsp;ns before event 9. (For information about using offsets with the <span class="Code">at event wait</span> and <span class="Code">check wait at event</span> statements, see the heading <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.25.html#', '');" title="Wait During a Timing Set (Cycle Stretching)">Wait During a Timing Set (Cycle Stretching)</a></span>).</div>
+      <div class="Body"><a name="1004633">The offset range is -30&nbsp;ns to +100&nbsp;ns, inclusive. However, you cannot specify an offset on one pin that would cause two activities on that pin to be closer than the minimum event spacing allowed on your board test system. Refer to your system's specifications for this value. For example, suppose the minimum event spacing allowed on your system is 50 nanoseconds. If the activities for a pin are scheduled for two consecutive events in a timing set, and the events are 70&nbsp;ns apart, then an offset of 40&nbsp;ns on the first of the two events would cause an error. The error results because the next activity on that pin would have occurred only 30&nbsp;ns later. However, an offset of 20&nbsp;ns would be acceptable.</a></div>
+      <div class="Body"><a name="1004634">As a general rule, when an offset is applied to a pin, that offset is global and applies to all statements which reference that pin. The offset applies throughout the complete test, no matter where in the test the offset is first referenced. For instance, using the offset of 25&nbsp;ns set on group </a><span class="Code">Data_Strobe</span> in one of the examples above, <span class="Code">at event 3 set Data_Strobe to "01" </span>will be executed in the test as if it had been written as <span class="Code">at event 3 offset 25n set Data_Strobe to "01".</span></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 3-9	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1004636">Receiver offsets in vector cycle/receive delay tests</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1004673"><img class="Default" src="images/DigitalTesting_03.24.2.png" width="477" height="188" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1004675">In tests which do not use timing sets, the receive delay time may not coincide with a TCLK (the reference clock). In this case, the receive strobe is offset with respect to a TCLK so that the strobe occurs at the time specified in the VCL test. In the example shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.24.html#1004636', '');" title="Setting Offsets on Drivers and Receivers">Figure&nbsp;3-9</a></span> the receive strobe is offset 25 nanoseconds from the fourth event (that is, fourth TCLK) to generate a receive delay of 225 nanoseconds. Normally, you need not be aware of this offset. However, if you then specify additional offsets on any of the receivers, you must be aware that offsets are not additive. That is, they are made with respect to the TCLK pulse and not with respect to any existing offset. For the example shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.24.html#1004636', '');" title="Setting Offsets on Drivers and Receivers">Figure&nbsp;3-9</a></span>, additional offsets on receivers are with respect to the fourth event, not with respect to the receive strobe. In this example, if you specify an offset of 10&nbsp;nanoseconds on an output signal, it will be received at 210&nbsp;nanoseconds. You can use the debug software to determine what TCLK pulse offsets are with respect to.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

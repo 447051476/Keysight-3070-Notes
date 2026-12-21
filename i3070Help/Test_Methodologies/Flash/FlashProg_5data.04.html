@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Data Grouping to Reduce First-Run-Time and Mature-Test-Time</title>
+    <link rel="StyleSheet" href="css/FlashProg_5data.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FlashProg_5data.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="FlashProgramming_toc.html#">Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_5data.01.html#">Data Sources for Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_5data.02.html#">Data Blocks and OBP</a> &gt; Data Grouping to Reduce First-Run-Time and Mature-Test-Time</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1003223">Data Grouping to Reduce First-Run-Time and Mature-Test-Time</a></div>
+      <div class="Body"><a name="1003224">When examining a flash device test for possible performance improvement, pay attention to the number of data groups used by the test. Data groups are defined as a vector, the dynamic data assigned to the vector, and the order in which the dynamic data is applied. Changing the vector, the dynamic data, or the order in which dynamic data is applied, creates a new data group. The following vectors represent several unique data groups.</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003225">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003226">&nbsp;&nbsp;&nbsp;execute Write_Block_Cmd&nbsp;&nbsp;drive data Address</a></div>
+      <div class="Code"><a name="1003227">&nbsp;&nbsp;&nbsp;execute Write&nbsp;&nbsp;drive data Address drive data Data</a></div>
+      <div class="Code"><a name="1003228">&nbsp;&nbsp;&nbsp;execute Write_2&nbsp;&nbsp;drive data Address drive data Data</a></div>
+      <div class="Code"><a name="1003229">&nbsp;&nbsp;&nbsp;execute Write&nbsp;&nbsp;drive data Data drive data Address</a></div>
+      <div class="Code"><a name="1003230">&nbsp;&nbsp;&nbsp;execute Read&nbsp;&nbsp;drive data Address receive data Data</a></div>
+      <div class="Code"><a name="1003231">&nbsp;&nbsp;&nbsp;execute Read_Data&nbsp;&nbsp;receive data Data</a></div>
+      <div class="Bottom_line"><a name="1003232">&nbsp;</a></div>
+      <div class="Body"><a name="1003233">The following, while containing two dynamic vectors, contains a single data group.</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003234">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003235">&nbsp;&nbsp;&nbsp;execute Write&nbsp;&nbsp;drive data Address drive data Data</a></div>
+      <div class="Code"><a name="1003236">&nbsp;&nbsp;&nbsp;execute End_Cycle</a></div>
+      <div class="Code"><a name="1003237">&nbsp;&nbsp;&nbsp;execute Write&nbsp;&nbsp;drive data Address drive data Data</a></div>
+      <div class="Code"><a name="1003238">&nbsp;&nbsp;&nbsp;execute End_Cycle</a></div>
+      <div class="Bottom_line"><a name="1003239">&nbsp;</a></div>
+      <div class="Body"><a name="1003240">The amount of sequencer RAM allocated for dynamic vectors is directly proportional to the number of data groups. Reducing the number of data groups used by a flash test reduces the amount of sequencer RAM used by the test. Reducing the amount of sequencer RAM used by a test reduces first-run-time, mature-run-time, and the amount of testhead controller memory and testhead memory consumed by the test.</a></div>
+      <div class="Body"><a name="1003243">A typical block oriented flash device test is shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_5data.04.html#1003246', '');" title="Data Grouping to Reduce First-Run-Time and Mature-Test-Time">Example&nbsp;5-5</a></span>:</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003246">Typical block oriented flash device test</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003247">segment 128</a></div>
+      <div class="Code"><a name="1003248">&nbsp;&nbsp;&nbsp;repeat 16384 times</a></div>
+      <div class="Code"><a name="1003249">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute&nbsp;&nbsp;Write_Block_Cmd drive data Address</a></div>
+      <div class="Code"><a name="1003250">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute&nbsp;&nbsp;End_Cycle</a></div>
+      <div class="Code"><a name="1003251">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;repeat 128 times</a></div>
+      <div class="Code"><a name="1003252">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute&nbsp;&nbsp;Write&nbsp;&nbsp; drive data Address drive data Data</a></div>
+      <div class="Code"><a name="1003253">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute&nbsp;&nbsp;End_Cycle</a></div>
+      <div class="Code"><a name="1003254">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Address</a></div>
+      <div class="Code"><a name="1003255">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Data</a></div>
+      <div class="Code"><a name="1003256">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end repeat</a></div>
+      <div class="Code"><a name="1003257">&nbsp;&nbsp;&nbsp;end repeat</a></div>
+      <div class="Code"><a name="1003258">end segment</a></div>
+      <div class="Bottom_line"><a name="1003259">&nbsp;</a></div>
+      <div class="Body"><a name="1003260">While the test worked correctly, it used two data groups. The test was rewritten, as shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_5data.04.html#1003265', '');" title="Data Grouping to Reduce First-Run-Time and Mature-Test-Time">Example&nbsp;5-6</a></span>, to use only one data group instead of two.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003265">Block oriented flash device test using one data group instead of two</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003266">segment 128</a></div>
+      <div class="Code"><a name="1003267">&nbsp;&nbsp;&nbsp;repeat 16384 times</a></div>
+      <div class="Code"><a name="1003268">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Write&nbsp;&nbsp;&nbsp;&nbsp; drive data Address drive data Data</a></div>
+      <div class="Code"><a name="1003269">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Drive_Data_Block_Cmd</a></div>
+      <div class="Code"><a name="1003270">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute End_Cycle</a></div>
+      <div class="Code"><a name="1003271">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;repeat 128 times</a></div>
+      <div class="Code"><a name="1003272">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Write&nbsp;&nbsp;&nbsp;&nbsp; drive data Address drive data Data</a></div>
+      <div class="Code"><a name="1003273">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute End_Cycle</a></div>
+      <div class="Code"><a name="1003274">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Address</a></div>
+      <div class="Code"><a name="1003275">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Data</a></div>
+      <div class="Code"><a name="1003276">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end repeat</a></div>
+      <div class="Code"><a name="1003277">&nbsp;&nbsp;&nbsp;end repeat</a></div>
+      <div class="Code"><a name="1003278">end segment</a></div>
+      <div class="Bottom_line"><a name="1003279">&nbsp;</a></div>
+      <div class="Body"><a name="1003280">Conversion of the vector Write_Block_Cmd to the vectors Write and Drive_Data_Block_Cmd relied on the fact that most memory devices tend to latch the address on the falling edge of the write enable signal (WE_bar) and data is latched on the rising edge. The vector Write drives the address and data intended for the first memory cell on their respective buses, the vector Drive_Data_Block_Cmd replaces the data with the block write command, and vector End_Cycle latches the command into the device. By using a dynamic vector belonging to the same data group as the dynamic vector in the innermost repeat loop, then modifying the applied data before latching it with the write enable, the total number of data groups was reduced to one.</a></div>
+      <div class="Body"><a name="1003281">These modifications to the flash device test reduced the memory required to run the test for both the testhead controller and the testhead by almost 33%. It reduced the first-run-time for four 32 Mbit flash device tests by 60% and it reduced the mature-run-time for the four flash device tests by over 25%.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

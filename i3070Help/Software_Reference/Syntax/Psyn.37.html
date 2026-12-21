@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>print using (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Psyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Psyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Psyn.01.html#">P</a> &gt; print using (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001544">print using (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1001545">Title: PRINT IMAGED DATA</a></div>
+      <div class="Body"><a name="1001546">The </a><span class="Code">print using</span> function outputs data, using the image format, to the default output device, which is established by a <span class="Code">printer is</span> function. Except that it uses image‑formatting, <span class="Code">print using</span> is the same as the <span class="Code">print</span> function.</div>
+      <div class="Body"><a name="1001547">The data to be printed is contained in the function's &lt;print list&gt;. The specifications to format the data are referenced by the function’s &lt;image data&gt; parameter. This parameter can itself contain the formatting specifications, or it can reference an </a><span class="Code">image</span> function which contains the specifications.</div>
+      <div class="Body"><a name="1001548">The primary purpose of the </a><span class="Code">print using</span> function is to format messages for the workstations’s screen, or to generate a hardcopy of data on the printer. However, the data can also be output to other devices and to files. The <span class="Code">printer is</span> function selects the file or device which is to be the new default. <span class="Code">printer is</span> also opens the file or device for the exclusive use of the test developer who executed that function.</div>
+      <div class="Body"><a name="1001549">Data is output to a file or device sequentially, record by record. The maximum length a record can have is 2044 characters; attempting to generate a longer record results in an error when the program is run. </a></div>
+      <div class="Body"><a name="1001550">The actual length of each record is determined by the EOL (End Of Line) sequences generated. An EOL is generated each time a line spec (/) is encountered in the image specifications, or, if the last specification is not a line spec, when all data items have been output.</a></div>
+      <div class="Body"><a name="1001551">Each time an EOL occurs, an appropriate sequence is sent to the file or device. The system automatically sends the proper sequence to all of the recognized standard and optional devices. For example, if the data is being printed, the printer executes a CR/LF (Carriage Return/Line Feed). If the data is being written to a file, an EOR (end of record) is sent. The end of the current record is marked and, if there is more data, a new record is started. However, if the image specifications include an &lt;inhibit EOL spec&gt; (#), then the EOL is not generated (this spec applies only to GPIB or RS‑232 operations).</a></div>
+      <div class="Body"><a name="1001552">During the output, the system tracks its position in the file or device by means of a pointer. Provided that the file or device is not closed, the pointer remains at the current position when the output operation is completed. The next output operation then starts where the previous one stopped. The pointer can be returned to the beginning of the file or device by closing and reopening it.</a></div>
+      <div class="Head_4"><a name="1001553">Syntax</a></div>
+      <div class="Code"><a name="1001554">&nbsp;&nbsp;print using &lt;image data&gt;</a></div>
+      <div class="Code"><a name="1001555">&nbsp;&nbsp;print using &lt;image data&gt;;&lt;print list&gt;</a></div>
+      <div class="Code"><a name="1001556">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;image data&gt; can be:</a></div>
+      <div class="Code"><a name="1001557">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;image id&gt;</a></div>
+      <div class="Code"><a name="1001558">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;image specifications&gt;</a></div>
+      <div class="Code"><a name="1001559">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;image id&gt; is a &lt;label&gt;</a></div>
+      <div class="Code"><a name="1001560">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;image specifications&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1001561">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;print list&gt; can be:</a></div>
+      <div class="Code"><a name="1001562">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;expression&gt;</a></div>
+      <div class="Code"><a name="1001563">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;expression&gt;,&lt;expression&gt;</a></div>
+      <div class="Code"><a name="1001564">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;expression&gt;,&lt;expression&gt;, . . . &lt;expression&gt;</a></div>
+      <div class="Code"><a name="1001565">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;expression&gt; can be numeric or string</a></div>
+      <div class="Code"><a name="1001566">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[If &lt;expression&gt; is an array, use &lt;array id&gt;(*)]</a></div>
+      <div class="Head_4"><a name="1001581">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.40000000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 136.8pt">
+            <div class="Body"><a name="1001569">&lt;image id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 345.6pt">
+            <div class="Body"><a name="1001571">The identifier of the </a><span class="Code">image</span> function containing the specifications to be used to format the print list.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001573">&lt;image specifications&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001575">The list of specifications to be used to format the print list. Refer to the description of the </a><span class="Code">image</span> function for a complete description of these specifications.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001577">&lt;print list&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001579">The list of data items to be output. These will be formatted by the specifications referenced in the &lt;image data&gt; parameter. If the list contains nothing, the image specifications will determine the output.</a></div>
+            <div class="Body"><a name="1001580">To output a complete array of data, use &lt;array id&gt;(*).</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001582">Example</a></div>
+      <div class="Code"><a name="1001583">&nbsp;&nbsp;A = 6</a></div>
+      <div class="Code"><a name="1001584">&nbsp;&nbsp;print using Test; "Test Number " , A</a></div>
+      <div class="Code"><a name="1001585">&nbsp;&nbsp;Test: image 12a, dd</a></div>
+      <div class="Code"><a name="1001586">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Prints&nbsp;&nbsp;&nbsp;&nbsp;Test Number&nbsp;&nbsp;6</a></div>
+      <div class="Code"><a name="1001587">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;‑12 spaces‑&gt;‑&gt;</a></div>
+      <div class="Code"><a name="1001588">&nbsp;&nbsp;print using "12a, dd"; "Test Number " , A</a></div>
+      <div class="Code"><a name="1001589">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Prints same as above</a></div>
+      <div class="Code"><a name="1001590">&nbsp;&nbsp;F$ = "12a, dd"</a></div>
+      <div class="Code"><a name="1001591">&nbsp;&nbsp;print using F$; "Test Number ", A</a></div>
+      <div class="Code"><a name="1001592">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Prints same as above</a></div>
+      <div class="Code"><a name="1001593">&nbsp;&nbsp;K6: image 3(ddd.d),/</a></div>
+      <div class="Code"><a name="1001594">&nbsp;&nbsp;print using K6; Results(*)</a></div>
+      <div class="Code"><a name="1001595">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Prints all values from array Results, arranges the printout into three columns,</a></div>
+      <div class="Code"><a name="1001596">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! each column is 5 characters wide.</a></div>
+      <div class="Head_4"><a name="1001597">General Information</a></div>
+      <div class="Body"><a name="1001598">Refer to the description of the </a><span class="Code">image</span> function for examples showing how the image specifications format the input data.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

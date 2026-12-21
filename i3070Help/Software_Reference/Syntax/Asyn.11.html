@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>add sync at (DEBUG)</title>
+    <link rel="StyleSheet" href="css/Asyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Asyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Asyn.01.html#">A</a> &gt; add sync at (DEBUG)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000784">add sync at (DEBUG)</a></div>
+      <div class="Syntax_title"><a name="1000785">Title: ADD A SYNC PULSE TO A VECTOR</a></div>
+      <div class="Body"><a name="1000786">The </a><span class="Code">add sync at</span> function associates the debug sync signal with a specific vector. There is only one debug sync. This function does not affect the syncs programmed into the test using the VCL <span class="Code">sync</span> keyword. The debug sync is cancelled by the <span class="Code">remove sync</span> function; alternatively, executing another <span class="Code">add sync at</span> function removes the sync from the current vector and associates it with the new one.</div>
+      <div class="Body"><a name="1000787">Use the </a><span class="Code">dbconnect</span> function to connect the pulse to the debug <span class="Code">sync</span> port on the side of the testhead. </div>
+      <div class="Head_4"><a name="1000788">Syntax</a></div>
+      <div class="Code"><a name="1000789">&nbsp;&nbsp;add sync at &lt;vector number&gt;</a></div>
+      <div class="Code"><a name="1000790">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;vector number&gt; is a &lt;numeric expression&gt;</a></div>
+      <div class="Head_4"><a name="1000796">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 125.99928pt">
+            <div class="Body"><a name="1000793">&lt;vector number&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 356.39928pt">
+            <div class="Body"><a name="1000795">The number of the vector where the sync is to occur.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000797">Examples</a></div>
+      <div class="Code"><a name="1000798">&nbsp;&nbsp;add sync at 125&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! associates sync with vector 125</a></div>
+      <div class="Code"><a name="1000799">&nbsp;&nbsp;dbconnect sync to debug sync</a></div>
+      <div class="Code"><a name="1000800">&nbsp;&nbsp;execute to end</a></div>
+      <div class="Code"><a name="1000801">&nbsp;&nbsp;add sync at 69&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! moves sync from vector 125 to vector 69</a></div>
+      <div class="Code"><a name="1000802">&nbsp;&nbsp;remove sync&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! cancels sync from vector 69</a></div>
+      <div class="Code"><a name="1000803">&nbsp;&nbsp;add sync at Fail_Vector</a></div>
+      <div class="Head_4"><a name="1000804">General Information</a></div>
+      <div class="Body"><a name="1000805">The sync pulse is the same as the sync in the VCL test. The pulse does not occur if the test is executed by the debug </a><span class="Code">display</span> <span class="Code">failure</span> function.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

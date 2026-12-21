@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("launching","applications");
+x.t("interface","launching");
+x.t("interface","common");
+x.t("interface","engineer");
+x.t("interface","applications");
+x.t("found","launch");
+x.t("menu","information");
+x.t("test","interface");
+x.t("test","applications");
+x.t("common","tasks");
+x.t("tasks","engineer");
+x.t("launch","menu");
+x.t("launch","board");
+x.t("engineer","test");
+x.t("board","test");
+x.t("information","board");
+x.t("applications","launching");
+x.t("applications","found");
+x.t("applications","launch");
+x.t("applications","engineer");
+x.t("applications","using");
+x.t("using","engineer");
+}

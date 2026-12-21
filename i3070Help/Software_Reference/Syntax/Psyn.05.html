@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>parameters (SAFEGUARD)</title>
+    <link rel="StyleSheet" href="css/Psyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Psyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Psyn.01.html#">P</a> &gt; parameters (SAFEGUARD)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000081">parameters (SAFEGUARD)</a></div>
+      <div class="Syntax_title"><a name="1000082">Title: MARK THE START OF A PARAMETER BLOCK</a></div>
+      <div class="Body"><a name="1000083">The </a><span class="Code">parameters</span> function marks the beginning of a parameter block in a SAFEGUARD file; the end of the block is marked by the <span class="Code">end parameters</span> function. A SAFEGUARD file can have any number of parameter blocks.</div>
+      <div class="Body"><a name="1000084">A parameter block contains all of the SAFEGUARD parameters for a specific class of digital devices. These parameters are used by the safety analysis routines to calculate the safe test time and the necessary cooldown delays for those devices. Devices are associated with a specific parameter block by the </a><span class="Code">use parameters</span> function.</div>
+      <div class="Body"><a name="1000085">Parameters which are not included in a block, are automatically assigned their default values for that block.</a></div>
+      <div class="Head_4"><a name="1000086">Syntax</a></div>
+      <div class="Code"><a name="1000087">&nbsp;&nbsp;parameters &lt;block name&gt;</a></div>
+      <div class="Code"><a name="1000088">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;block name&gt; is a &lt;string constant&gt;</a></div>
+      <div class="Head_4"><a name="1000094">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 107.99928pt">
+            <div class="Body"><a name="1000091">&lt;block name&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 374.39928pt">
+            <div class="Body"><a name="1000093">The name of the block must contain at least one non‑space character and must be unique. Any leading or trailing spaces in the string will not be considered as part of the name when evaluating that name's uniqueness.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000095">Example</a></div>
+      <div class="Code"><a name="1000096">&nbsp;&nbsp;parameters "TTL_custom_devices"</a></div>
+      <div class="Code"><a name="1000097">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;backdrive current of 125m for "0", 270m for "1"</a></div>
+      <div class="Code"><a name="1000098">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000099">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;thermal resistance 60</a></div>
+      <div class="Code"><a name="1000100">&nbsp;&nbsp;end parameters</a></div>
+      <div class="Code"><a name="1000101">&nbsp;&nbsp;!&nbsp;&nbsp;in this block, all parameters have their default values</a></div>
+      <div class="Code"><a name="1000102">&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1000103">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;parameters "defaults"</a></div>
+      <div class="Code"><a name="1000104">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end parameters</a></div>
+      <div class="Head_4"><a name="1000105">General Information</a></div>
+      <div class="Body"><a name="1000106">If a parameter appears more than once in a block, only the last value(s) assigned to that parameter are valid. If a parameter does not appear in a block, then its defaults are automatically assumed for that block.</a></div>
+      <div class="Body"><a name="1000107">The SAFEGUARD statements that set the parameters are listed below:</a></div>
+      <div class="Code"><a name="1000108">backdrive current&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;package</a></div>
+      <div class="Code"><a name="1000109">bond wire&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;thermal resistance</a></div>
+      <div class="Code"><a name="1000110">heat source</a></div>
+      <div class="Code"><a name="1000111">operating temperature</a></div>
+      <div class="Code"><a name="1000112">overdrive power</a></div>
+      <div class="Body"><a name="1000113">Refer to the descriptions of the individual statements for details.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

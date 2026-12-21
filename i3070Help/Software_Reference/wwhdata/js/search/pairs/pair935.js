@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("statements","i/o");
+x.t("files","devices");
+x.t("describes","general\u2011purpose");
+x.t("formatting","chapter");
+x.t("bt-basic","programming");
+x.t("(i/o)","data");
+x.t("manipulation","files");
+x.t("input","output");
+x.t("control","manipulation");
+x.t("chapter","describes");
+x.t("programming","input");
+x.t("output","bt-basic");
+x.t("output","(i/o)");
+x.t("output","input");
+x.t("output","i/o");
+x.t("data","formatting");
+x.t("data","control");
+x.t("i/o","statements");
+x.t("i/o","operations");
+x.t("operations","data");
+x.t("general\u2011purpose","input");
+}

@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("available","placeholder");
+x.t("variables","needed");
+x.t("user","variables");
+x.t("user","variable");
+x.t("needed","define");
+x.t("converter","special");
+x.t("add","user");
+x.t("features","add");
+x.t("define","globalconfig");
+x.t("section","[globalconfig]");
+x.t("uservar=","variable_name");
+x.t("$usrini$","template");
+x.t("variable","available");
+x.t("variable","user");
+x.t("variable","add");
+x.t("variable","data");
+x.t("data","log");
+x.t("placeholder","$usrini$");
+x.t("variable_name","user");
+x.t("special","features");
+x.t("globalconfig","section");
+x.t("[globalconfig]","uservar=");
+x.t("log","converter");
+}

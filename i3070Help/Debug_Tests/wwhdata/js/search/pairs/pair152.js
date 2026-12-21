@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("permanent","changes");
+x.t("menu","faon/faoff");
+x.t("tests","autodebug");
+x.t("tests","using");
+x.t("autodebug","menu");
+x.t("autodebug","tool");
+x.t("autodebug","(adb)");
+x.t("faon/faoff","macros");
+x.t("macros","macros");
+x.t("macros","comments");
+x.t("options","autodebug");
+x.t("comments","permanent");
+x.t("pushbutton","debug");
+x.t("changes","output");
+x.t("assumptions","model");
+x.t("output","format");
+x.t("tool","assumptions");
+x.t("debug","autodebug");
+x.t("model","options");
+x.t("using","autodebug");
+x.t("using","pushbutton");
+x.t("vtep","tests");
+x.t("(adb)","vtep");
+}

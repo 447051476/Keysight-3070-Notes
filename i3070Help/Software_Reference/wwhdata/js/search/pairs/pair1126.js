@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("probe","fixture");
+x.t("files","fixture");
+x.t("files","syntax");
+x.t("pin","fixture");
+x.t("formats","fixture");
+x.t("file","fixture");
+x.t("file","syntax");
+x.t("kit","component");
+x.t("component","files");
+x.t("component","file");
+x.t("fixture","files");
+x.t("fixture","kit");
+x.t("fixture","component");
+x.t("syntax","fixture");
+x.t("syntax","section");
+x.t("syntax","data");
+x.t("syntax","tooling");
+x.t("section","probe");
+x.t("data","formats");
+x.t("tooling","pin");
+}

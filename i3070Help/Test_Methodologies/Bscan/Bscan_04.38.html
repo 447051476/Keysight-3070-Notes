@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Fixed Node Considerations</title>
+    <link rel="StyleSheet" href="css/Bscan_04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.01.html#">Testing Boundary-Scan Device Chains</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.28.html#">Generating Tests for Boundary-Scan Chains</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.37.html#">Conventional Disabling of Boundary-Scan Devices</a> &gt; Fixed Node Considerations</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1023108">Fixed Node Considerations</a></div>
+      <div class="Body"><a name="1023109">If you know that your board has fixed nodes - tied to power or ground - use the software to define them in your </a><span class="Code">board</span> file. The software will add this information to the ITL source file. The example below shows an ITL source file for a connect test that includes fixed node information.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1023110">ITL source file with fixed node information</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1023111">&nbsp;&nbsp;connect "u44"</a></div>
+      <div class="Code"><a name="1023112">&nbsp;&nbsp;chain "u57_u44"</a></div>
+      <div class="Code"><a name="1023113">&nbsp;&nbsp;&nbsp;&nbsp;tdi&nbsp;&nbsp;&nbsp;&nbsp;"TDI"</a></div>
+      <div class="Code"><a name="1023114">&nbsp;&nbsp;&nbsp;&nbsp;tdo&nbsp;&nbsp;&nbsp;&nbsp;"TDO"</a></div>
+      <div class="Code"><a name="1023115">&nbsp;&nbsp;&nbsp;&nbsp;tms&nbsp;&nbsp;&nbsp;&nbsp;"TMS"</a></div>
+      <div class="Code"><a name="1023116">&nbsp;&nbsp;&nbsp;&nbsp;tck&nbsp;&nbsp;&nbsp;&nbsp;"TCK"</a></div>
+      <div class="Code"><a name="1023117">&nbsp;&nbsp;&nbsp;&nbsp;trst&nbsp;&nbsp;&nbsp;&nbsp;"TRST"</a></div>
+      <div class="Code"><a name="1023118">&nbsp;&nbsp;&nbsp;&nbsp;devices</a></div>
+      <div class="Code"><a name="1023119">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"u44", "users/scan_brd/digital/74bct8374", "FK_PACKAGE", no</a></div>
+      <div class="Code"><a name="1023120">&nbsp;&nbsp;&nbsp;&nbsp;end devices</a></div>
+      <div class="Code"><a name="1023121">&nbsp;&nbsp;end chain</a></div>
+      <div class="Code"><a name="1023122">&nbsp;&nbsp;nodes</a></div>
+      <div class="Code"><a name="1023123">&nbsp;&nbsp;&nbsp;&nbsp;fixed high "+5V" test "u44.7"</a></div>
+      <div class="Code"><a name="1023124">&nbsp;&nbsp;&nbsp;&nbsp;node&nbsp;&nbsp;&nbsp;&nbsp;"u44-8" hybrid test "u44.8"</a></div>
+      <div class="Code"><a name="1023125">&nbsp;&nbsp;end nodes</a></div>
+      <div class="Code"><a name="1023126">&nbsp;&nbsp;end connect</a></div>
+      <div class="Bottom_line"><a name="1023127">&nbsp;</a></div>
+      <div class="Body"><a name="1023128">You should understand that if the software cannot identify a fixed node as being high or low, it will still add this information to the ITL source file, but the line will be commented out, and the state will be labeled unknown. You will have to edit the ITL source file to describe the state as high or low, then uncomment the line. </a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

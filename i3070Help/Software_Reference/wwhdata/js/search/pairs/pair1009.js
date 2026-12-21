@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("table","device");
+x.t("pin","mapping");
+x.t("formats","board");
+x.t("file","pin");
+x.t("file","board");
+x.t("file","structure");
+x.t("parameters","commands");
+x.t("device","options");
+x.t("commands","follow");
+x.t("options","parameters");
+x.t("ignored","system");
+x.t("keyword","ignored");
+x.t("keyword","marks");
+x.t("marks","end");
+x.t("end","keyword");
+x.t("end","end");
+x.t("end","board");
+x.t("end","data");
+x.t("follow","end");
+x.t("board","file");
+x.t("data","formats");
+x.t("structure","end");
+x.t("mapping","table");
+}

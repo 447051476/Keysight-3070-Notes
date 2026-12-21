@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>exit test (ANALOG)</title>
+    <link rel="StyleSheet" href="css/Esyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Esyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Esyn.01.html#">E</a> &gt; exit test (ANALOG)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001570">exit test (ANALOG)</a></div>
+      <div class="Syntax_title"><a name="1001571">Title: EXIT AN ANALOG TEST BLOCK</a></div>
+      <div class="Body"><a name="1001572">The </a><span class="Code">exit test</span> function is used within an analog test block to quit the test block and return to the testplan. After exiting an analog test block, testplan execution continues at the function following the <span class="Code">test</span> (BT-Basic) function that executed that analog test block. <span class="Code">exit test</span> (ANALOG) is functionally similar to BT-Basic's <span class="Code">subexit</span> function.</div>
+      <div class="Body"><a name="1001573">The </a><span class="Code">exit test</span> function is most useful within an <span class="Code">on failure</span> loop. The <span class="Code">on&nbsp;failure</span> loop can be part of an analog test block. </div>
+      <div class="Body"><a name="1001574">It is similar to BT-Basic's </a><span class="Code">if‑then</span> loop. For example, when a test block contains more than one measurement, such as for a potentiometer, you could stop the test if the first measurement fails. This would avoid the unnecessary second measurement.</div>
+      <div class="Body"><a name="1001575">The </a><span class="Code">exit test</span> function opens all relays including GP relays. This is important to note because relays are not normally opened at the end of analog tests.</div>
+      <div class="Head_4"><a name="1001576">Syntax</a></div>
+      <div class="Code"><a name="1001577">&nbsp;&nbsp;exit test</a></div>
+      <div class="Head_4"><a name="1001578">Parameters</a></div>
+      <div class="Body"><a name="1001579">(none)</a></div>
+      <div class="Head_4"><a name="1001580">Example</a></div>
+      <div class="Code"><a name="1001581">&nbsp;&nbsp;on failure</a></div>
+      <div class="Code"><a name="1001582">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report "Part Number: 2100-0165--Location: J5"</a></div>
+      <div class="Code"><a name="1001583">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit test</a></div>
+      <div class="Code"><a name="1001584">&nbsp;&nbsp;end on failure</a></div>
+      <div class="Code"><a name="1001585">&nbsp;&nbsp;clear connect s to "ADJ"; i to "R16_N"; g to "GND"</a></div>
+      <div class="Code"><a name="1001586">&nbsp;&nbsp;potentiometer "LEG1", 5k, 13.2, 12.5, ad, Val</a></div>
+      <div class="Code"><a name="1001587">&nbsp;&nbsp;clear connect s to "ADJ"; i to "R16_S"; g to "+5V"</a></div>
+      <div class="Code"><a name="1001588">&nbsp;&nbsp;potentiometer "LEG2", 10k-Val, 15.5, 14.3</a></div>
+      <div class="Head_4"><a name="1001589">General Information</a></div>
+      <div class="Body"><a name="1001590">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

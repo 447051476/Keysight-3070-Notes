@@ -1,0 +1,20 @@
+function FileData_Pairs(x)
+{
+x.t("hardware","reference");
+x.t("card","block");
+x.t("block","diagram");
+x.t("3-21","asru");
+x.t("3-22","asru");
+x.t("revision","card");
+x.t("reference","cards");
+x.t("asru","card");
+x.t("asru","revision");
+x.t("non-pin","cards");
+x.t("figure","3-21");
+x.t("figure","3-22");
+x.t("diagram","hardware");
+x.t("diagram","block");
+x.t("diagram","figure");
+x.t("cards","asru");
+x.t("cards","non-pin");
+}

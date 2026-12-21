@@ -1,0 +1,20 @@
+function FileData_Pairs(x)
+{
+x.t("last","asru");
+x.t("card","calibration");
+x.t("4396","test");
+x.t("4396","display");
+x.t("4396","diagnostics");
+x.t("test","4396");
+x.t("test","returns");
+x.t("tests","system");
+x.t("display","calibration");
+x.t("autoadjust","tests");
+x.t("asru","card");
+x.t("calibration","date");
+x.t("diagnostics","autoadjust");
+x.t("date","test");
+x.t("date","screen");
+x.t("system","test");
+x.t("returns","last");
+}

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>nodes (ITL)</title>
+    <link rel="StyleSheet" href="css/Nsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Nsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Nsyn.01.html#">N</a> &gt; nodes (ITL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000196">nodes (ITL)</a></div>
+      <div class="Syntax_title"><a name="1000197">Title: BEGINNING OF NODE BLOCK</a></div>
+      <div class="Body"><a name="1000198">The </a><span class="Code">nodes</span> statement marks the beginning of a nodes block. This block can be empty, but it must be present in every ITL source file (even if it is empty) to satisfy the syntactic requirements of the parser. </div>
+      <div class="Body"><a name="1000199">For powered shorts tests, this block identifies the adjacency of the 100-percent boundary-scan node (silicon node) to the nailed nodes of any other type. You should notice in the ITL file for a powered shorts test that a </a><span class="Code">silicon node</span> entry is followed by one or more <span class="Code">node</span> entries.</div>
+      <div class="Head_4"><a name="1000200">Syntax</a></div>
+      <div class="Code"><a name="1000201">nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! marks the start of a nodes block</a></div>
+      <div class="Code"><a name="1000202">&nbsp;&nbsp;fixed &lt;state&gt; &lt;node name&gt; test &lt;device.pin&gt;, &lt;device.pin&gt;,...&lt;device.pin&gt;</a></div>
+      <div class="Code"><a name="1000203">&nbsp;&nbsp;node &lt;node name&gt; test &lt;device.pin&gt;, &lt;device.pin&gt;,...&lt;device.pin&gt;</a></div>
+      <div class="Code"><a name="1000204">&nbsp;&nbsp;node &lt;node name&gt; &lt;card list&gt; test &lt;device.pin&gt;, &lt;device.pin&gt;,...&lt;device.pin&gt;</a></div>
+      <div class="Code"><a name="1000205">&nbsp;&nbsp;silicon node &lt;node name&gt; test &lt;device.pin&gt;, &lt;device.pin&gt;,...&lt;device.pin&gt;</a></div>
+      <div class="Code"><a name="1000206">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;state&gt; can be:&nbsp;&nbsp;&nbsp;high</a></div>
+      <div class="Code"><a name="1000207">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;low</a></div>
+      <div class="Code"><a name="1000208">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unknown</a></div>
+      <div class="Code"><a name="1000209">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;node name&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1000210">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;device.pin&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1000211">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;card list&gt; can be:&nbsp;&nbsp;&nbsp;hybrid</a></div>
+      <div class="Code"><a name="1000212">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inputs &lt;node name&gt;, &lt;node name&gt;,...&lt;node name&gt;</a></div>
+      <div class="Code"><a name="1000213">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;outputs &lt;node name&gt;, &lt;node name&gt;,...&lt;node name&gt;</a></div>
+      <div class="Code"><a name="1000214">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bidirectionals &lt;node name&gt;, &lt;node name&gt;,...&lt;node name&gt;</a></div>
+      <div class="Code"><a name="1000215">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf order is nodes &lt;node name&gt;, &lt;node name&gt;,...&lt;node name&gt;</a></div>
+      <div class="Code"><a name="1000216">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;node name&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1000217">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unit &lt;unit name&gt;</a></div>
+      <div class="Code"><a name="1000218">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pcf</a></div>
+      <div class="Code"><a name="1000219">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;drive vector&gt;</a></div>
+      <div class="Code"><a name="1000220">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end pcf</a></div>
+      <div class="Code"><a name="1000221">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end unit</a></div>
+      <div class="Code"><a name="1000222">end nodes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! marks the end of a nodes block</a></div>
+      <div class="Head_4"><a name="1000223">Parameters</a></div>
+      <div class="Body"><a name="1000224">(none)</a></div>
+      <div class="Head_4"><a name="1000225">Examples</a></div>
+      <div class="Body"><a name="1000226">Example of a nodes section for a powered shorts test</a></div>
+      <div class="Code"><a name="1000227">&nbsp;&nbsp;nodes</a></div>
+      <div class="Code"><a name="1000228">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;silicon node "U1_2" test "u1.2","u2.23"</a></div>
+      <div class="Code"><a name="1000229">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;node "IN_05" test "u1.1"</a></div>
+      <div class="Code"><a name="1000230">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;node "IN_04" test "u2.24"</a></div>
+      <div class="Code"><a name="1000231">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;silicon node "U3_2" test "u3.2","u4.23", "u5.8"</a></div>
+      <div class="Code"><a name="1000232">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;node "IN_18" hybrid test "u3.1"</a></div>
+      <div class="Code"><a name="1000233">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;node "IN_17" hybrid test "u4.24"</a></div>
+      <div class="Code"><a name="1000234">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;node "IN_25" test "u5.9"</a></div>
+      <div class="Code"><a name="1000235">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;silicon node "U3_3" test "u3.3","u4.22", "u5.11"</a></div>
+      <div class="Code"><a name="1000236">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;node "IN_27" hybrid test "u5.12"</a></div>
+      <div class="Code"><a name="1000237">&nbsp;&nbsp;end nodes</a></div>
+      <div class="Body"><a name="1000238">Example of a nodes section for an interconnect test</a></div>
+      <div class="Code"><a name="1000239">&nbsp;&nbsp;nodes</a></div>
+      <div class="Code"><a name="1000240">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;silicon node "U1_2" test "u1.2","u2.23"</a></div>
+      <div class="Code"><a name="1000241">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;silicon node "U1_3" test "u1.3","u2.22"</a></div>
+      <div class="Code"><a name="1000242">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;silicon node "U1_4" test "u1.4","u2.21"</a></div>
+      <div class="Code"><a name="1000243">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;silicon node "U1_5" test "u1.5","u2.20","u4.20"</a></div>
+      <div class="Code"><a name="1000244">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;silicon node "U1_U3_7" test "u1.7","u2.19","u3.7","u4.19"</a></div>
+      <div class="Code"><a name="1000245">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;silicon node "U1_U3_8" test "u1.8","u2.17","u3.8","u4.17"</a></div>
+      <div class="Code"><a name="1000246">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;silicon node "U1_U3_9" test "u1.9","u2.16","u3.9","u4.16"</a></div>
+      <div class="Code"><a name="1000247">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;silicon node "U1_U3_10" test "u1.10","u2.15","u3.10","u4.15"</a></div>
+      <div class="Code"><a name="1000248">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;silicon node "U3_2" test "u3.2","u4.23"</a></div>
+      <div class="Code"><a name="1000249">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;silicon node "U3_3" test "u3.3","u4.22"</a></div>
+      <div class="Code"><a name="1000250">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;silicon node "U3_4" test "u3.4","u4.21"</a></div>
+      <div class="Code"><a name="1000251">&nbsp;&nbsp;end nodes</a></div>
+      <div class="Head_4"><a name="1000252">General Information</a></div>
+      <div class="Body"><a name="1000253">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

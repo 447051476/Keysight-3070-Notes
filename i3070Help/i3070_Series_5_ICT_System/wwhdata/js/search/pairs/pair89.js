@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("building","board");
+x.t("simplate","fixturing");
+x.t("trace","report");
+x.t("overview","report");
+x.t("fixturing","reports");
+x.t("test","fixtures");
+x.t("wiring","report");
+x.t("fixtures","using");
+x.t("fixture","trace");
+x.t("fixture","wiring");
+x.t("fixture","insertion");
+x.t("fixture","tooling");
+x.t("headers","fixture");
+x.t("insertion","report");
+x.t("report","simplate");
+x.t("report","fixture");
+x.t("report","headers");
+x.t("reports","building");
+x.t("reports","overview");
+x.t("reports","using");
+x.t("board","test");
+x.t("tooling","report");
+x.t("using","fixturing");
+}

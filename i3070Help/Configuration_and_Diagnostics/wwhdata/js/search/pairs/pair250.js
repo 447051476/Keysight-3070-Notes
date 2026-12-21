@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("sequencer","test");
+x.t("sequencer","run");
+x.t("card","tests");
+x.t("status","log");
+x.t("test","sequencer");
+x.t("test","1263");
+x.t("tests","sequencer");
+x.t("rams","test");
+x.t("rams","rams");
+x.t("rams","read");
+x.t("control","card");
+x.t("srp","status");
+x.t("verify","contents");
+x.t("1263","test");
+x.t("1263","srp");
+x.t("1263","diagnostics");
+x.t("diagnostics","module");
+x.t("read","verify");
+x.t("module","control");
+x.t("run","load");
+x.t("load","rams");
+x.t("log","rams");
+}

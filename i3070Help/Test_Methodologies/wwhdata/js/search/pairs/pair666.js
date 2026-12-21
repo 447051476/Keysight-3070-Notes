@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("vcl","source");
+x.t("source","code");
+x.t("sample","vcl");
+x.t("getting","source");
+x.t("testing","multichip");
+x.t("overview","mspd");
+x.t("features","using");
+x.t("test","sample");
+x.t("test","development");
+x.t("multichip","scan");
+x.t("scan","port");
+x.t("code","file");
+x.t("code","board");
+x.t("mspd","getting");
+x.t("mspd","features");
+x.t("mspd","test");
+x.t("boundary-scan","testing");
+x.t("board","test");
+x.t("port","driver");
+x.t("using","mspd");
+x.t("development","mspd");
+x.t("driver","overview");
+x.t("driver","multichip");
+x.t("driver","boundary-scan");
+}

@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("debugging","polarity");
+x.t("debugging","connect");
+x.t("device\u2011level","debug");
+x.t("cover-extend","tests");
+x.t("menu","autodebug");
+x.t("check","tests");
+x.t("overview","board-level");
+x.t("tests","debugging");
+x.t("tests","autodebug");
+x.t("autodebug","(adb)");
+x.t("macros","menu");
+x.t("customizing","macros");
+x.t("pushbutton","debug");
+x.t("board-level","debug");
+x.t("polarity","check");
+x.t("debug","device\u2011level");
+x.t("debug","overview");
+x.t("debug","customizing");
+x.t("debug","using");
+x.t("using","pushbutton");
+x.t("connect","check");
+x.t("vtep","tests");
+x.t("(adb)","cover-extend");
+x.t("(adb)","vtep");
+}

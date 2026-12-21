@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Using Chain Override</title>
+    <link rel="StyleSheet" href="css/Bscan_04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.01.html#">Testing Boundary-Scan Device Chains</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.03.html#">Introduction to Testing Device Chains</a> &gt; Using Chain Override</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3_top"><a name="1004609">Using Chain Override</a></div>
+      <table class="Note" style="text-align: left; width: 374.39856000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1004615"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1004617">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 291.59856pt">
+            <div class="Note_text"><a name="1004619">When possible, it is preferable to use TAP overrides rather than chain override.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1004621">The following examples can and should all be addressed via TAP override. The examples are merely used to explain the concepts of chain overrides and do not show the typical cases in which it is the better choice (e.g. when TAP overrides are not available with PDLs). </a></div>
+      <div class="Body"><a name="1004625">Multiple TMS and TCK connections (</a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.06.html#1004628', '');" title="Using Chain Override">Figure&nbsp;4-7</a></span>), makes the software treat the board as if it had two chains. If you intend a configuration to look like a single chain, you must make it look like one chain for the software. If you have multiple connections, you can connect the TCK and TMS lines together inside the fixture, providing a physical connection. The software allows you to override the board compiler’s view of the chain construction.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 4-7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1004628">Multiple TMS/TCK lines cause multiple chains</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1004801"><img class="Default" src="images/bscan04_d05.png" width="475" height="221" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1004803">When you run the development software, you might discover that there are more tests generated than you have chains existing on the board. On the Mux systems, you can examine a testability report from Board Consultant after data entry to see the chain structures found by the board compiler. If you discover more chains than there actually are, you can edit the chain description portion of the board file by setting the Boundary Scan Chain Override on. </a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.06.html#1004812', '');" title="Using Chain Override" name="1004809">Figure&nbsp;4-8</a></span> is an example showing how the software could assume there were two chains. TCK output from buffer A goes to two devices (U1 and U2) in the chain. Since these outputs are on two different nodes on device TCK/TMS pins, the software assumes two chains. By overriding, you tell the software that there is only one chain.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 4-8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1004812">Logical chain that will be treated as two chains. (A candidate for chain override.)</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1004847"><img class="Default" src="images/Bscan_04.06.3.png" width="519" height="197" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1004851">Consider </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.06.html#1004854', '');" title="Using Chain Override">Example&nbsp;4-1</a></span> where the testability report shows two chains on the board.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004854">Report shows two chains on the board</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004855">&nbsp;&nbsp;BOUNDARY SCAN CHAINS</a></div>
+      <div class="Code"><a name="1004856">&nbsp;&nbsp;&nbsp;&nbsp;U1_U1</a></div>
+      <div class="Code"><a name="1004857">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TDI TDI</a></div>
+      <div class="Code"><a name="1004858">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TDO TDO_TDI</a></div>
+      <div class="Code"><a name="1004859">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TCK TCK1</a></div>
+      <div class="Code"><a name="1004860">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TMS TMS1</a></div>
+      <div class="Code"><a name="1004861">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DEVICES</a></div>
+      <div class="Code"><a name="1004862">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u1;</a></div>
+      <div class="Code"><a name="1004863">&nbsp;&nbsp;&nbsp;&nbsp;u2_u2</a></div>
+      <div class="Code"><a name="1004864">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TDI TDO_TDI</a></div>
+      <div class="Code"><a name="1004865">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TDO TDO</a></div>
+      <div class="Code"><a name="1004866">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TCK TCK2</a></div>
+      <div class="Code"><a name="1004867">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TMS TMS2</a></div>
+      <div class="Code"><a name="1004868">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DEVICES</a></div>
+      <div class="Code"><a name="1004869">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u2;</a></div>
+      <div class="Bottom_line"><a name="1004870">&nbsp;</a></div>
+      <div class="Body"><a name="1004871">In reality, signals TCK1 and TCK2 as well as TMS1 and TMS2 are logically identical buffered signals coming from TCK and TMS. The compiler cannot know this so it splits the logical chain into two chains. To put the two chains together with an override, do the followng:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1004874">UnMux systems: Manually define the chain(s) using the Boundary Scan task in the Developer Interface (select </a><span class="k_regular">Data Input</span> &gt; <span class="k_regular">Board Data</span> &gt; <span class="k_regular">Boundary Scan</span>). </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1004881">Mux systems: First edit the global section of the board file to add the following statement to the global flag section:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004883">&nbsp;&nbsp;&nbsp;Boundary Scan Chain Override ON</a></div>
+      <div class="Body_indented"><a name="1004884">After saving and compiling, you can use </a><span class="Code">list object</span> on <span class="Code">board.o</span> to generate a board file containing the chain(s) that the compiler found. You must then edit the chain descriptions in the board file (found at the end of the file), and describe the actual chain construction.</div>
+      <div class="Body"><a name="1004887">The edited chain looks like </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.06.html#1004890', '');" title="Using Chain Override">Example&nbsp;4-2</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004890">Edited chain</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004891">BOUNDARY SCAN CHAINS&nbsp;&nbsp;&nbsp;! Board key phrase</a></div>
+      <div class="Code"><a name="1004892">&nbsp;&nbsp;u1_u2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! &lt;name of chain&gt; followed by TAP signals</a></div>
+      <div class="Code"><a name="1004893">&nbsp;&nbsp;&nbsp;&nbsp;TDI TDI&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! TDI &lt;node name&gt;</a></div>
+      <div class="Code"><a name="1004894">&nbsp;&nbsp;&nbsp;&nbsp;TDO TDO&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! TDO &lt;node name&gt;</a></div>
+      <div class="Code"><a name="1004895">&nbsp;&nbsp;&nbsp;&nbsp;TCK TCK&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! TCK &lt;node name&gt;</a></div>
+      <div class="Code"><a name="1004896">&nbsp;&nbsp;&nbsp;&nbsp;TMS TMS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! TMS &lt;node name&gt;</a></div>
+      <div class="Code"><a name="1004897">&nbsp;&nbsp;&nbsp;&nbsp;DEVICES&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! now name devices in the chain</a></div>
+      <div class="Code"><a name="1004898">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u1, u2;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! first device nearest TDI</a></div>
+      <div class="Code"><a name="1004899">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! last device nearest TDO, ";" terminated</a></div>
+      <div class="Bottom_line"><a name="1004900">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

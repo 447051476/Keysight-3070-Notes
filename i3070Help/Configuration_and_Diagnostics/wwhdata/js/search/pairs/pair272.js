@@ -1,0 +1,19 @@
+function FileData_Pairs(x)
+{
+x.t("trigger","test");
+x.t("trigger","event");
+x.t("trigger","diagnostics");
+x.t("1310","test");
+x.t("card","tests");
+x.t("1311","test");
+x.t("1312","test");
+x.t("test","1310");
+x.t("test","1311");
+x.t("test","1312");
+x.t("test","1313");
+x.t("tests","event");
+x.t("control","card");
+x.t("event","trigger");
+x.t("diagnostics","module");
+x.t("module","control");
+}

@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>printer is (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Psyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Psyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Psyn.01.html#">P</a> &gt; printer is (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001601">printer is (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1001602">Title: SET DEFAULT OUTPUT DEVICE</a></div>
+      <div class="Body"><a name="1001603">The </a><span class="Code">printer is</span> function changes the default printer, which is the file, device, or window to which data is sent by the <span class="Code">print</span> and <span class="Code">print using</span> statements. At login the default printer is the active window on the workstation's screen, which is opened exclusively; i.e., it cannot be accessed by any other user.</div>
+      <div class="Body"><a name="1001604">If a </a><span class="Code">printer is</span> function selects another printer, then that becomes the default until another <span class="Code">printer is</span> function is executed, or until the user logs out. The function is global, which means it can be executed in any environment (from the keyboard, from the main program, from a subroutine, etc.) and it will then be in effect for all other environments.</div>
+      <div class="Body"><a name="1001605">When </a><span class="Code">printer is</span> is executed, it closes the current printer before opening the new one. If the printer is a file that does not exist, it will be automatically created. If <span class="Code">new</span> is specified and the file already exists, an error occurs. If the open is not successful, the active window (the screen) becomes the default printer.</div>
+      <div class="Body"><a name="1001606">If </a><span class="Code">&lt;printer list&gt;</span> includes <span class="Code">lineprinter</span>, the data is stored in a buffer (spooled) and sent to the line printer when a subsequent <span class="Code">printer is *</span> function is executed; unless a <span class="Code">printer is *</span> function is executed, the data is not sent to the line printer.</div>
+      <div class="Body"><span class="Code"><a name="1001607">&lt;access&gt;</a></span> parameters determine how the printer is opened. These parameters can be omitted and defaulted; see Parameters below.</div>
+      <div class="Head_4"><a name="1001608">Syntax</a></div>
+      <div class="Code"><a name="1001609">&nbsp;&nbsp;printer is &lt;printer list&gt;</a></div>
+      <div class="Code"><a name="1001610">&nbsp;&nbsp;printer is &lt;printer list&gt;;&lt;access&gt;</a></div>
+      <div class="Code"><a name="1001611">&nbsp;&nbsp;printer is *</a></div>
+      <div class="Code"><a name="1001612">&nbsp;&nbsp;printer is &lt;printer list&gt;,&lt;error variable&gt;</a></div>
+      <div class="Code"><a name="1001613">&nbsp;&nbsp;printer is &lt;printer list&gt;,&lt;error variable&gt;;&lt;access&gt;</a></div>
+      <div class="Code"><a name="1001614">&nbsp;&nbsp;printer is *,&lt;error variable&gt;</a></div>
+      <div class="Code"><a name="1001615">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;error variable&gt; is a &lt;numeric variable&gt;</a></div>
+      <div class="Code"><a name="1001616">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;printer list&gt; can be:</a></div>
+      <div class="Code"><a name="1001617">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt;</a></div>
+      <div class="Code"><a name="1001618">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lineprinter</a></div>
+      <div class="Code"><a name="1001619">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;window</a></div>
+      <div class="Code"><a name="1001620">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;window,&lt;file id&gt;</a></div>
+      <div class="Code"><a name="1001621">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt;,window</a></div>
+      <div class="Code"><a name="1001622">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;window,lineprinter</a></div>
+      <div class="Code"><a name="1001623">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lineprinter,window</a></div>
+      <div class="Code"><a name="1001624">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;access&gt; can be:</a></div>
+      <div class="Code"><a name="1001625">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a/n/o&gt;</a></div>
+      <div class="Code"><a name="1001626">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a/n/o&gt;,&lt;e/s&gt;</a></div>
+      <div class="Code"><a name="1001627">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a/n/o&gt;,&lt;e/s&gt;,echo</a></div>
+      <div class="Code"><a name="1001628">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a/n/o&gt;,echo</a></div>
+      <div class="Code"><a name="1001629">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;e/s&gt;</a></div>
+      <div class="Code"><a name="1001630">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;e/s&gt;,echo</a></div>
+      <div class="Code"><a name="1001631">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;echo</a></div>
+      <div class="Code"><a name="1001632">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a/n/o&gt; can be:</a></div>
+      <div class="Code"><a name="1001633">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;append</a></div>
+      <div class="Code"><a name="1001634">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new</a></div>
+      <div class="Code"><a name="1001635">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;over</a></div>
+      <div class="Code"><a name="1001636">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;e/s&gt; can be:</a></div>
+      <div class="Code"><a name="1001637">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exclusive</a></div>
+      <div class="Code"><a name="1001638">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;shared</a></div>
+      <div class="Body"><a name="1001639">Note that the </a><span class="Code">&lt;access&gt;</span> parameters do not have to be in the order shown; they can be arranged in any order; see the examples below.</div>
+      <div class="Head_4"><a name="1001676">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 115.19928pt">
+            <div class="Body"><a name="1001642">&lt;printer list&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 367.19928pt">
+            <div class="Body"><a name="1001644">A list containing the identifier(s) of the new default printer(s). The old printer is closed and the new printer is then opened. If the new printer cannot be opened, the old printer remains as the default. All identifiers in &lt;printer list&gt; share a single set of &lt;access&gt; parameters. &lt;printer list&gt; can contain the following identifiers in the combinations shown in the Syntax section:</a></div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1001645">&lt;file id&gt; – The data is sent to the specified file.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1001646">lineprinter</a></span> – The data is sent to a buffer and from there sent to the line printer when a <span class="Code">printer is *</span> function is executed.<br />When &lt;printer list&gt; includes <span class="Code">lineprinter</span>, the data will <span class="Emphasis">not</span> be printed unless a subsequent <span class="Code">printer is *</span> function is executed.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1001647">window</a></span> – A new window is opened and the data appears in that window.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001649">*</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001651">An asterisk specifies the original default; that is, whichever window is active on the workstation screen.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001653">&lt;error variable&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001655">The identifier of an error variable.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001657">&lt;access&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001659">Determines how the new default printer is opened.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001661">&lt;a/n/o&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001663">Determines how the data is written. If the new printer is a file, the file is created if it does not exist. &lt;a/n/o&gt; can be:</a></div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1001664">append</a></span> – Adds new data at the end of any existing data; if none is present, writes from the beginning.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1001665">new</a></span> – Creates a new file, device, or window and writes from the beginning. An error occurs if the new printer is a file that already exists.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1001666">over</a></span> – Writes from the beginning and destroys any existing data.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Body"><a name="1001667">If none of the above is specified, &lt;a/n/o&gt; defaults to </a><span class="Code">over</span>.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001669">&lt;e/s&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001671">Determines whether the new default printer is for exclusive or shared use. If not specified, defaults to </a><span class="Code">shared</span>.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001673">echo</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001675">The output goes to the new default printer and to the workstation screen (only to the screen, if it is the default). If this parameter is not specified, echoing is not turned on.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="1001677">Example</a></div>
+      <div class="Code"><a name="1001678">&nbsp;&nbsp;printer is "tsdata"; exclusive, over&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Output is sent to file</a></div>
+      <div class="Code"><a name="1001679">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! "tsdata"; echo is off</a></div>
+      <div class="Code"><a name="1001680">&nbsp;&nbsp;T$ = "tsdata"</a></div>
+      <div class="Code"><a name="1001681">&nbsp;&nbsp;printer is T$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Same as above</a></div>
+      <div class="Code"><a name="1001682">&nbsp;&nbsp;printer is "/dev/tape2", Err1; echo, shared, append &nbsp;&nbsp;&nbsp;! function with error variable</a></div>
+      <div class="Code"><a name="1001684">&nbsp;&nbsp;printer is window, "temp_file", Error; echo</a></div>
+      <div class="Code"><a name="1001685">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Data is sent to a new window and to a file. The data is echoed </a></div>
+      <div class="Code"><a name="1001686">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! to the screen, and the function includes an error variable.</a></div>
+      <div class="Code"><a name="1001688">&nbsp;&nbsp;printer is *&nbsp;&nbsp;&nbsp;&nbsp;! Default is the workstation screen. Closes the old printer.</a></div>
+      <div class="Code"><a name="1001689">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Any buffered data sent to "lineprinter" is printed now.</a></div>
+      <div class="Head_4"><a name="1001690">General Information</a></div>
+      <div class="Body"><a name="1001691">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Overvoltage/Undervoltage Protection (UnMux Systems)</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.102.html#">i3070 System Protection</a> &gt; Overvoltage/Undervoltage Protection (UnMux Systems)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1010172">Overvoltage/Undervoltage Protection (UnMux Systems)</a></div>
+      <div class="Body"><a name="1010174">The Overvoltage/Undervoltage protection feature on the UnMux system enhances the reliability of your test system by protecting the test system drivers and receivers from unexpected high or negative voltages on the board under test. If an overvoltage or undervoltage condition occurs, it automatically disconnects the system drivers and receivers from the board under test and stops the test.</a></div>
+      <div class="Body"><a name="1010175">The purpose of this discussion is to explain briefly how the overvoltage/undervoltage protection feature works and some of the things that you can do if you see this condition.</a></div>
+      <div class="Head_4_top"><a name="1010176">How Overvoltage/Undervoltage Protection Operates</a></div>
+      <div class="Body"><a name="1010177">Each unmultiplexed Hybrid card has circuitry to detect an overvoltage or negative voltage condition. This circuitry is is used during the run of the testplan to see if a potentially damaging condition occurs on any pin of the unmultiplexed Hybrid card.</a></div>
+      <div class="Body"><a name="1010178">The Overvoltage/Undervoltage protection works as follows:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1010179">When the BT-Basic commands </a><span class="Code">cps, sps, gpconnect</span>, or <span class="Code">gpdisconnect</span> are executed by the testplan or from the BT-Basic command line, a flag is set in the testhead indicating that a OV-UV scan is required. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1010180">If the testplan or user executes a digital or mixed test and the OV-UV Scan flag is set, then the testhead scans ALL pins on ALL unmultiplexed Hybrid pin cards. This includes pins targetted for the any pin to ground feature and those not listed in the wirelist file of the board directory. Any digital channel that fails the OV-UV scan will be disabled until reset by another OV-UV scan or by any of the commands listed in item 4 below. The safe range of voltages for a channel is from -0.25V to +6.0V. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1010181">Each pin that fails the initial OV-UV scan will be checked every time it is used in a digital or mixed test. If the pin continues to fail, the test halts and and reports a fatal overvoltage/undervoltage error. This second check is to eliminate the chance that a transient voltage could falsely indict a pin.</a></div>
+      <div class="Body_indented"><a name="1010182">This OV-UV scan can be initiated from the BT-Basic command line by using the </a><span class="Code">verify channels</span> command. The <span class="Code">verify channels</span> command is available from the Pushbutton Debug interface as well. This command is not used in the testplan since there is already a mechanism to automatically run the OV-UV scan.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1010183">If any mixed or digital test attempts to use any resource marked as failing the OV-UV scan, the test execution will halt with a fatal error. The test failure message will report an over voltage error condition exists and will also report the BRC, node name and device pin number of the pin that failed the OV-UV scan.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1010184">When the testplan or user executes an </a><span class="Code">unpowered, load board, scratch board,</span> or <span class="Code">testhead is 1</span> command or the system diagnostics is run on the UnMux system, the disabled channels are restored to full functionality.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4"><a name="1010185">How to Correct for Overvoltage/Undervoltage Errors</a></div>
+      <div class="Body"><a name="1010186">The only way to correct for this error is to remove the source of the error. Look for connections to unsafe voltages on the board under test that are connected via analog components (resistors, jumpers, etc.) to the device that you are having the overvoltage or undervoltage errors on. Is some cases, if the pin does not need to be used by the digital test, you can “star” out the pin such that no digital resource is assigned to that pin. If you do this, make sure the wirelist file does have any digital resources assigned to that node. </a></div>
+      <div class="Body"><a name="1031690">To check the wirelist file, follow this procedure:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1010187">Launch a BT-Basic window.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1010188">Do a </a><span class="Code">load "wirelist"</span> at the command line to load the wirelist file into the BT-Basic workspace.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1010189">Use the “find” command to search for the device test name in the wirelist file (e.g., </a><span class="Code">find "u35"</span>).</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1010190">Verify that there are no digital resources assigned to the unsafe node for that test. If there are, remove them from the file</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1010191">Re-save the wirelist file (</a><span class="Code">re-save</span>).</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1010192">Compile the wirelist file (</a><span class="Code">compile "wirelist"</span>).</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1010193">Re-compile the digital or mixed test that you were having the overvoltage or undervoltage error on (</a><span class="Code">compile "digital/u32"</span>).</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1010194">Re-execute the test to make sure that no overvoltage or undervoltage errors occur.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

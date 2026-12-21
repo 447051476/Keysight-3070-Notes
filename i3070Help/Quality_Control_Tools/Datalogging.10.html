@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>User‑Definable Records</title>
+    <link rel="StyleSheet" href="css/Datalogging.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Datalogging.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Datalogging.01.html#">Datalogging</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Datalogging.02.html#">About Datalogging</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Datalogging.07.html#">Data Gathering</a> &gt; User‑Definable Records</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1000161">User‑Definable Records</a></div>
+      <div class="Body"><a name="1000163">Most records are formatted automatically, but it is also possible to produce log records having any prefix, including custom prefixes and data fields which are not included in standard datalogging. User‑definable records are produced by the </a><span class="Code">log</span> and <span class="Code">log using</span> statements, where the <span class="Code">log</span> statement creates records in free‑field format, and <span class="Code">log using</span> creates records in imaged format. These custom records can emulate existing log records, or they can be entirely different. Note that custom records are not normally processed by Pushbutton Q‑STATS, so if you create them you must also create custom routines to process them.</div>
+      <div class="Body"><a name="1000164">User‑definable records can be used to indicate that some special condition occurred; for example, one of a batch of sample components from a new vendor failed. For this type of application, the </a><span class="Code">log</span> or <span class="Code">log using</span> statements can be placed in subprograms which are executed only if the special conditions occur. For example, the tests for the sample components could be followed by this statement:</div>
+      <div class="Code"><a name="1000165">&nbsp;&nbsp;if dutfailed then call New_Vendor</a></div>
+      <div class="Body"><a name="1000166">to call this subroutine:</a></div>
+      <div class="Code"><a name="1000167">&nbsp;&nbsp;&nbsp;&nbsp;sub New_Vendor</a></div>
+      <div class="Code"><a name="1000168">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;global Sample_Failures</a></div>
+      <div class="Code"><a name="1000169">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sample_Failures = Sample_Failures + 1</a></div>
+      <div class="Code"><a name="1000170">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;log"{VENDOR|Vendor‑X failures = |";Sample_Failures;"}"</a></div>
+      <div class="Code"><a name="1000171">&nbsp;&nbsp;&nbsp;&nbsp;subexit | subend</a></div>
+      <div class="Body"><a name="1000174">Some of the general purpose statements and functions listed in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Quality_Control_Tools', '..\u002FQuality_Control_Tools\u002FDatalogging.11.html#', '');" title="General Purpose Statements &amp; Functions for Datalogging Routines">General Purpose Statements &amp; Functions for Datalogging Routines</a></span> can be used to determine when to execute the subprograms.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

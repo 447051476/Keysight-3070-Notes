@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Timing Sets and Subvectors</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.14.html#">Timing Sets (Mux Systems)</a> &gt; Timing Sets and Subvectors</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1004793">Timing Sets and Subvectors</a></div>
+      <div class="Body"><a name="1004797">A timing set can execute more than one vector, provided the vectors within any one timing set are structured as subvectors within a vector. There can be any number of subvectors within a vector.</a></div>
+      <div class="Body"><a name="1004798">Two statements delineate the subvectors:</a></div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1004800">subvector</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1004802">end subvector</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1004803">Any statements which apply to the vector must precede the subvectors in the vector definition. Here is an example of a timing set which executes a vector with two subvectors.</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004806">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004807">! timing section</a></div>
+      <div class="Code"><a name="1004808">timing set A is 10 events</a></div>
+      <div class="Code"><a name="1004809">&nbsp;&nbsp;drive vector at event 0</a></div>
+      <div class="Code"><a name="1004810">&nbsp;&nbsp;drive vector at event 4</a></div>
+      <div class="Code"><a name="1004811">&nbsp;&nbsp;receive vector at event 5</a></div>
+      <div class="Code"><a name="1004812">&nbsp;&nbsp;receive vector at event 9</a></div>
+      <div class="Code"><a name="1004813">&nbsp;&nbsp; at event 3 set Data_High to "0"</a></div>
+      <div class="Code"><a name="1004814">end timing set</a></div>
+      <div class="Code"><a name="1004815">! vector definition section</a></div>
+      <div class="Code"><a name="1004816">vector V4</a></div>
+      <div class="Code"><a name="1004817">use timing set A</a></div>
+      <div class="Code"><a name="1004818">&nbsp;&nbsp;subvector</a></div>
+      <div class="Code"><a name="1004819">&nbsp;&nbsp;&nbsp;&nbsp;set Din to "0011"</a></div>
+      <div class="Code"><a name="1004820">&nbsp;&nbsp;&nbsp;&nbsp;set Dout to "0000"</a></div>
+      <div class="Code"><a name="1004821">&nbsp;&nbsp;end subvector</a></div>
+      <div class="Code"><a name="1004822">&nbsp;&nbsp;subvector</a></div>
+      <div class="Code"><a name="1004823">&nbsp;&nbsp;&nbsp;&nbsp;set Din to "1100"</a></div>
+      <div class="Code"><a name="1004824">&nbsp;&nbsp;&nbsp;&nbsp;set Dout to "1111"</a></div>
+      <div class="Code"><a name="1004825">&nbsp;&nbsp;end subvector</a></div>
+      <div class="Code"><a name="1004826">end vector</a></div>
+      <div class="Code"><a name="1004827">! vector execution section</a></div>
+      <div class="Code"><a name="1004828">. . .</a></div>
+      <div class="Code"><a name="1004829">execute V4</a></div>
+      <div class="Code"><a name="1004830">. . .</a></div>
+      <div class="Bottom_line"><a name="1004831">&nbsp;</a></div>
+      <div class="Body"><a name="1004832">As can be seen from the timing set, the vector drive and receive statements can be in any event order. In this example, the first subvector is executed on event 0 and received on event 5. The second subvector is executed on event 4 and received on event 9. Regardless of the event order of the vector drives and receives, the first vector drive and the first vector receive apply to the first subvector. The second vector drive and the second vector receive apply to the second subvector. </a></div>
+      <div class="Body"><a name="1004833">The next timing set drives two subvectors but has only one vector receive strobe, which, in this example, applies to the first subvector. There is no vector receive strobe in the timing set for the second subvector. In this case the test will strobe the receivers but expect only X (don't care) or the defaults established in the </a><span class="Code">assign to</span> statements.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004834">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004835">timing set B is 10 events</a></div>
+      <div class="Code"><a name="1004836">&nbsp;&nbsp;drive vector at event 2</a></div>
+      <div class="Code"><a name="1004837">&nbsp;&nbsp;drive vector at event 5</a></div>
+      <div class="Code"><a name="1004838">&nbsp;&nbsp;receive vector at event 8</a></div>
+      <div class="Code"><a name="1004839">end timing set</a></div>
+      <div class="Bottom_line"><a name="1004840">&nbsp;</a></div>
+      <div class="Body"><a name="1004841">Although the vector drive and receives in a timing set can be in any order, we recommend that the vector drives and receives in all the timing sets in any one VCL test have the same relative event‑order (the event numbers need not be the same). For example, in the following timing sets, T1 and T2 have the same vector drive/receive order, but timing set T3 does not, because the first receive occurs before the second drive:</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004842">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004843">timing set T1 is 10 events</a></div>
+      <div class="Code"><a name="1004844">&nbsp;&nbsp;drive vector at event 2</a></div>
+      <div class="Code"><a name="1004845">&nbsp;&nbsp;drive vector at event 5</a></div>
+      <div class="Code"><a name="1004846">&nbsp;&nbsp;receive vector at event 8</a></div>
+      <div class="Code"><a name="1004847">&nbsp;&nbsp;receive vector at event 9</a></div>
+      <div class="Code"><a name="1004848">end timing set</a></div>
+      <div class="Code"><a name="1004849">timing set T2 is 15 events</a></div>
+      <div class="Code"><a name="1004850">&nbsp;&nbsp;drive vector at event 0</a></div>
+      <div class="Code"><a name="1004851">&nbsp;&nbsp;drive vector at event 8</a></div>
+      <div class="Code"><a name="1004852">&nbsp;&nbsp;receive vector at event 12</a></div>
+      <div class="Code"><a name="1004853">&nbsp;&nbsp;receive vector at event 14</a></div>
+      <div class="Code"><a name="1004854">end timing set</a></div>
+      <div class="Code"><a name="1004855">timing set T3 is 10 events</a></div>
+      <div class="Code"><a name="1004856">&nbsp;&nbsp;drive vector at event 2</a></div>
+      <div class="Code"><a name="1004857">&nbsp;&nbsp;drive vector at event 5</a></div>
+      <div class="Code"><a name="1004858">&nbsp;&nbsp;receive vector at event 4</a></div>
+      <div class="Code"><a name="1004859">&nbsp;&nbsp;receive vector at event 8</a></div>
+      <div class="Code"><a name="1004860">end timing set</a></div>
+      <div class="Bottom_line"><a name="1004861">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

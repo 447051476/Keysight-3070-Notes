@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Mixed Test with Cross Triggering</title>
+    <link rel="StyleSheet" href="css/AnalogTesting04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.01.html#">Analog Functional and Mixed Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.36.html#">Mixed (Analog and Digital) Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.48.html#">Mixed Test Examples</a> &gt; Mixed Test with Cross Triggering</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1003814">Mixed Test with Cross Triggering</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.51.html#1003820', '');" title="Mixed Test with Cross Triggering" name="1003817">Example&nbsp;4-26</a></span> contains an example of a mixed test that uses cross triggering.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-26	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003820">An example of cross triggering</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003821">&nbsp;&nbsp;default device "u1"</a></div>
+      <div class="Code"><a name="1003822">&nbsp;&nbsp;on failure report "U1 has failed."</a></div>
+      <div class="Code"><a name="1003823">&nbsp;&nbsp;assign In_1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins 1</a></div>
+      <div class="Code"><a name="1003824">&nbsp;&nbsp;assign In_2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins 2</a></div>
+      <div class="Code"><a name="1003825">&nbsp;&nbsp;assign Out_1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins 4</a></div>
+      <div class="Code"><a name="1003826">&nbsp;&nbsp;assign Out_2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins 5</a></div>
+      <div class="Code"><a name="1003827">&nbsp;&nbsp;assign GND&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins *</a></div>
+      <div class="Code"><a name="1003828">&nbsp;&nbsp;assign VCC&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins *</a></div>
+      <div class="Code"><a name="1003829">&nbsp;&nbsp;vector cycle 400n</a></div>
+      <div class="Code"><a name="1003830">&nbsp;&nbsp;receive delay 300n</a></div>
+      <div class="Code"><a name="1003831">&nbsp;&nbsp;inputs In_1, In_2</a></div>
+      <div class="Code"><a name="1003832">&nbsp;&nbsp;outputs Out_1, Out_2</a></div>
+      <div class="Code"><a name="1003833">&nbsp;&nbsp;nondigital GND</a></div>
+      <div class="Code"><a name="1003834">&nbsp;&nbsp;power VCC</a></div>
+      <div class="Code"><a name="1003835">&nbsp;&nbsp;family TTL</a></div>
+      <div class="Code"><a name="1003836">&nbsp;&nbsp;!----------------------------&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1003837">&nbsp;&nbsp;!----------------------------&nbsp;&nbsp;vector DRV_rcv_00</a></div>
+      <div class="Code"><a name="1003838">&nbsp;&nbsp;&nbsp;&nbsp;set In_1 to "0"</a></div>
+      <div class="Code"><a name="1003839">&nbsp;&nbsp;&nbsp;&nbsp;set In_2 to "0"</a></div>
+      <div class="Code"><a name="1003840">&nbsp;&nbsp;&nbsp;&nbsp;set Out_1 to "0"</a></div>
+      <div class="Code"><a name="1003841">&nbsp;&nbsp;&nbsp;&nbsp;set Out_2 to "0"</a></div>
+      <div class="Code"><a name="1003842">&nbsp;&nbsp;end vector</a></div>
+      <div class="Code"><a name="1003843">&nbsp;&nbsp;vector DRV_rcv_01</a></div>
+      <div class="Code"><a name="1003844">&nbsp;&nbsp;&nbsp;&nbsp;set In_1 to "1"</a></div>
+      <div class="Code"><a name="1003845">&nbsp;&nbsp;&nbsp;&nbsp;set In_2 to "0"</a></div>
+      <div class="Code"><a name="1003846">&nbsp;&nbsp;&nbsp;&nbsp;set Out_1 to "1"</a></div>
+      <div class="Code"><a name="1003847">&nbsp;&nbsp;&nbsp;&nbsp;set Out_2 to "0"</a></div>
+      <div class="Code"><a name="1003848">&nbsp;&nbsp;end vector</a></div>
+      <div class="Code"><a name="1003849">&nbsp;&nbsp;vector DRV_rcv_11</a></div>
+      <div class="Code"><a name="1003850">&nbsp;&nbsp;&nbsp;&nbsp;set In_1 to "1"</a></div>
+      <div class="Code"><a name="1003851">&nbsp;&nbsp;&nbsp;&nbsp;set In_2 to "1"</a></div>
+      <div class="Code"><a name="1003852">&nbsp;&nbsp;&nbsp;&nbsp;set Out_1 to "1"</a></div>
+      <div class="Code"><a name="1003853">&nbsp;&nbsp;&nbsp;&nbsp;set Out_2 to "1"</a></div>
+      <div class="Code"><a name="1003854">&nbsp;&nbsp;end vector</a></div>
+      <div class="Code"><a name="1003855">&nbsp;&nbsp;!-----------------------------&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1003856">&nbsp;&nbsp;!-----------------------------&nbsp;&nbsp;unit</a></div>
+      <div class="Code"><a name="1003857">&nbsp;&nbsp;&nbsp;&nbsp;continue analog</a></div>
+      <div class="Code"><a name="1003858">&nbsp;&nbsp;&nbsp;&nbsp;execute Drv_rcv_00&nbsp;&nbsp;arm detector&nbsp;&nbsp;trigger external</a></div>
+      <div class="Code"><a name="1003859">&nbsp;&nbsp;&nbsp;&nbsp;repeat 100 times</a></div>
+      <div class="Code"><a name="1003860">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Drv_rcv_01</a></div>
+      <div class="Code"><a name="1003861">&nbsp;&nbsp;&nbsp;&nbsp;end repeat</a></div>
+      <div class="Code"><a name="1003862">&nbsp;&nbsp;&nbsp;&nbsp;execute Drv_rcv_11</a></div>
+      <div class="Code"><a name="1003863">&nbsp;&nbsp;&nbsp;&nbsp;continue analog</a></div>
+      <div class="Code"><a name="1003864">&nbsp;&nbsp;end unit</a></div>
+      <div class="Code"><a name="1003865">&nbsp;</a></div>
+      <div class="Code"><a name="1003866">The analog source file:</a></div>
+      <div class="Code"><a name="1003867">&nbsp;&nbsp;test powered mixed</a></div>
+      <div class="Code"><a name="1003868">&nbsp;&nbsp;&nbsp;&nbsp;on failure</a></div>
+      <div class="Code"><a name="1003869">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report "test interval detector failed the mixed test"</a></div>
+      <div class="Code"><a name="1003870">&nbsp;&nbsp;&nbsp;&nbsp;end on failure</a></div>
+      <div class="Code"><a name="1003871">&nbsp;&nbsp;&nbsp;&nbsp;clear connect rcva to 22312; rcvb to 22313</a></div>
+      <div class="Code"><a name="1003872">&nbsp;&nbsp;&nbsp;&nbsp;detector interval, a rising 2, b rising 2, digital</a></div>
+      <div class="Code"><a name="1003873">&nbsp;&nbsp;&nbsp;&nbsp;trigger "scope" from digital</a></div>
+      <div class="Code"><a name="1003874">&nbsp;&nbsp;&nbsp;&nbsp;continue digital</a></div>
+      <div class="Code"><a name="1003875">&nbsp;&nbsp;&nbsp;&nbsp;fetch Answer</a></div>
+      <div class="Code"><a name="1003876">&nbsp;&nbsp;&nbsp;&nbsp;report analog 420n, 380n, Answer</a></div>
+      <div class="Code"><a name="1003877">&nbsp;&nbsp;&nbsp;&nbsp;continue digital</a></div>
+      <div class="Code"><a name="1003878">&nbsp;&nbsp;end test</a></div>
+      <div class="Bottom_line"><a name="1003879">&nbsp;</a></div>
+      <div class="Body"><a name="1003880">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

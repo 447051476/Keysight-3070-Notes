@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Units and Topology Conflicts</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.041.html#">Vector Execution Section</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.042.html#">The Digital Unit</a> &gt; Units and Topology Conflicts</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1005766">Units and Topology Conflicts</a></div>
+      <div class="Body"><a name="1005771"> If you are writing a library test, be aware that the structure of the units can affect the way in which the digital program generator resolve topology conflicts in the executable version of the test. A topology conflict occurs if the way the device is connected to the board is different from the connections expected in the library test. For example, a reset pin is connected to ground on the board, but not in the test. (See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.078.html#', '');" title="Resolving Topology Conflicts">Resolving Topology Conflicts</a></span>.)</div>
+      <div class="Body"><a name="1005775">In a test for a sequential device, the digital program generator discards (comments-out) all digital units that contains any statement which executes a vector with a topology conflict.</a></div>
+      <div class="Body"><a name="1005776">In tests for combinatorial devices, the digital program generator discards just the individual execution statements with conflicts; in this case, the structure of the unit is not critical. However, in the test for a combinatorial device, if a unit containing a </a><span class="Code">tied</span> statement has a conflict, then the digital program generator discards that unit. This is the only case where the digital program generator discards a complete unit from a combinatorial test.</div>
+      <div class="Body"><a name="1005778">Because the digital program generator can reject units from the library tests, each unit should be independent from all other units in the test.</a></div>
+      <div class="Body"><a name="1005779">To avoid any dependence between units, the first vectors executed in a digital unit should reset the device; or, if necessary, home it to some known state by a homing loop. It is a good idea to place the homing loop, or the vector execution statements required to reset the device, in a digital subroutine. Each digital unit can then call that subroutine to home or reset the device.</a></div>
+      <div class="Body"><a name="1005782">If a critical vector (that is, one on which other vectors are relying for their keep and toggle states) is discarded, it might result in some unexpected states when subsequent vectors are executed. </a></div>
+      <div class="Body"><a name="1005785">Solve this by defining only absolute vectors (that is, all known states—1, 0, Z, or X). In tests for sequential devices, make sure that at least the first vector in each unit is an absolute vector. Also, the first vectors in each unit should preset the device to some known state—a homing loop in a subroutine can often be used for this. In this way, the vectors in one unit are completely independent from the vectors executed by any other unit. </a></div>
+      <div class="Body"><a name="1005786">A programming technique that might be helpful is to write the Vector Definition and the Vector Execution sections at the same time. Start with the vector execution statements and define the vectors each time you see a need for a new one. This may be easier than trying to first define all of the vectors and then writing all of the vector execution statements. </a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

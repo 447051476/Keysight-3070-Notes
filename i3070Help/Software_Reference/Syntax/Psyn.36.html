@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>print (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Psyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Psyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Psyn.01.html#">P</a> &gt; print (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001488">print (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1001489">Title: PRINT DATA</a></div>
+      <div class="Body"><a name="1001490">The </a><span class="Code">print</span> function outputs in free‑field format data to the default output device, which is established by a <span class="Code">printer is</span> function.</div>
+      <div class="Body"><a name="1001491">The data to be printed is contained in the function's &lt;print list&gt;. Using free‑field format, the listed items which have a comma as a delimiter are output in standard fields containing twenty characters per field. Where a semicolon is used as a delimiter, the corresponding field is packed; i.e., it is lengthened or shortened to suit the length of the data item.</a></div>
+      <div class="Body"><a name="1001492">If the print list contains a tab function, the next field starts at the column indicated by that function.</a></div>
+      <div class="Body"><a name="1001493">Each time a line has been output, an appropriate EOL (End Of Line) sequence is sent to the output device; for example a CR/LF (Carriage Return/Line Feed) is sent to a printer. If there are no items in the list, just the EOL is sent; i.e., the function outputs a blank line.</a></div>
+      <div class="Body"><a name="1001494">Generally, a test developer will use the </a><span class="Code">print</span> function to display messages on the workstation's screen, or to generate a hardcopy of data on a printer. However, the data can also be output to other devices and to files. The <span class="Code">printer is</span> function selects the file or device which is to be the new default. <span class="Code">printer is</span> also opens the file or device for the exclusive use of the test developer who executed that function.</div>
+      <div class="Body"><a name="1001495">Data is output to a file or device sequentially, record by record. A record ends each time an EOL sequence is generated. Records can have a maximum of 2044 characters, although with free‑field format no more than 80 characters (one line) are output before an EOL sequence is generated. During the output, the system keeps track of its position in the file or device by means of a pointer. The pointer remains at the current position when the output is completed, so that the next output operation starts where the previous one stopped. The pointer can be returned to the beginning of the file or device by closing and then reopening it.</a></div>
+      <div class="Head_4"><a name="1001496">Syntax</a></div>
+      <div class="Code"><a name="1001497">&nbsp;&nbsp;print</a></div>
+      <div class="Code"><a name="1001498">&nbsp;&nbsp;print &lt;print list&gt;</a></div>
+      <div class="Code"><a name="1001499">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;print list&gt; can be:</a></div>
+      <div class="Code"><a name="1001500">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;item&gt;</a></div>
+      <div class="Code"><a name="1001501">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;item&gt;&lt;delimiter&gt;&lt;item&gt;</a></div>
+      <div class="Code"><a name="1001502">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;item&gt;&lt;delimiter&gt;&lt;item&gt;&lt;delimiter&gt; . . . &lt;item&gt;</a></div>
+      <div class="Code"><a name="1001503">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;item&gt; can be:</a></div>
+      <div class="Code"><a name="1001504">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;numeric expression&gt;</a></div>
+      <div class="Code"><a name="1001505">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1001506">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;tab function&gt;</a></div>
+      <div class="Code"><a name="1001507">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[If &lt;expression&gt; is an array, use &lt;array id&gt;(*)]</a></div>
+      <div class="Code"><a name="1001508">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;delimiter&gt; can be:</a></div>
+      <div class="Code"><a name="1001509">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,&nbsp;&nbsp;(comma)</a></div>
+      <div class="Code"><a name="1001510">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;(semicolon)</a></div>
+      <div class="Head_4"><a name="1001519">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 97.19928pt">
+            <div class="Body"><a name="1001513">&lt;print list&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 385.19928pt">
+            <div class="Body"><a name="1001515">The list of data items to be output in free‑field format. A data item is output in a standard field if its delimiter is a comma, and it is output in a packed field if its delimiter is a semicolon. If the list contains no items, just the EOL—i.e., a blank line—is output.</a></div>
+            <div class="Body"><a name="1001516">To output a complete array of data, use &lt;array id&gt;(*).</a></div>
+            <div class="Body"><a name="1001517">If the &lt;item&gt; is a tab function, the print position moves to the column indicated, and the next field then starts in that column. If the column indicated is to the left of the current print position, an EOL is output and the next field starts at the indicated column on the next line.</a></div>
+            <div class="Body"><a name="1001518">There is no difference between a comma and a semicolon used as the delimiter after a tab function. Neither affects the format in this case.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001520">Example</a></div>
+      <div class="Code"><a name="1001521">&nbsp;&nbsp;print 14.5, ‑(2*6) , "Example 1" </a></div>
+      <div class="Code"><a name="1001522">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Prints&nbsp;&nbsp;&nbsp;&nbsp;14.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;‑12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Example 1</a></div>
+      <div class="Code"><a name="1001523">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;‑‑‑‑‑‑20 spaces‑‑‑‑&gt;‑‑‑‑‑‑20 spaces‑‑‑‑&gt;‑‑‑‑‑‑20 spaces----&gt;</a></div>
+      <div class="Code"><a name="1001524">&nbsp;&nbsp;print 14.5; ‑(2*6); "Example 1 is"; " (packed)", "on one line."</a></div>
+      <div class="Code"><a name="1001525">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1001526">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Prints&nbsp;&nbsp;&nbsp;&nbsp;14.5 ‑12 Example 1 is (packed)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;on one line.</a></div>
+      <div class="Code"><a name="1001527">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;‑‑6‑‑&gt;‑4‑&gt;‑12 spaces‑&gt;‑‑‑18 spaces‑‑‑‑‑&gt;‑‑‑‑‑‑20 spaces----&gt;</a></div>
+      <div class="Code"><a name="1001528">&nbsp;&nbsp;print 147; tab(10), "This starts in column 10", "Packed"</a></div>
+      <div class="Code"><a name="1001529">&nbsp;&nbsp;print 122, tab(10), "This starts on a new line", "Standard"</a></div>
+      <div class="Code"><a name="1001530">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Prints&nbsp;&nbsp;&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1001531">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;147&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This starts in column 10&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Packed</a></div>
+      <div class="Code"><a name="1001532">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;122</a></div>
+      <div class="Code"><a name="1001533">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This starts on a new line&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Standard</a></div>
+      <div class="Code"><a name="1001534">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;&nbsp;‑‑‑‑9‑‑‑&gt;‑‑‑‑‑‑‑‑‑31 spaces‑‑‑‑‑‑‑‑‑‑‑‑&gt;‑‑‑‑‑‑‑‑20 spaces‑‑&gt;</a></div>
+      <div class="Code"><a name="1001535">&nbsp;&nbsp;print Scores(*)</a></div>
+      <div class="Code"><a name="1001536">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Outputs the entire array named "Scores"</a></div>
+      <div class="Code"><a name="1001537">&nbsp;&nbsp;print Scores(*); ""</a></div>
+      <div class="Code"><a name="1001538">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Including the dummy output (a null string) enables the data from the array </a></div>
+      <div class="Code"><a name="1003199">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! to be packed.</a></div>
+      <div class="Head_4"><a name="1001540">General Information</a></div>
+      <div class="Body"><a name="1001541">For imaged formatting of the data, refer to the </a><span class="Code">print using</span> function.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>gpconnect (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Gsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Gsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Gsyn.01.html#">G</a> &gt; gpconnect (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000408">gpconnect (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1000409">Title: GENERAL-PURPOSE RELAY CONNECT</a></div>
+      <div class="Body"><span class="Code"><a name="1000410">gpconnect</a></span> statements are used to close general purpose (GP) relays. See the corresponding <span class="Code">gpdisconnect</span> (BT-Basic) function for opening GP relays. GP relays are used in powered and in unpowered testing to do things such as: disable clocks, hold an enable line high or low for several tests, connect a load to a motor drive circuit.</div>
+      <div class="Body"><a name="1000411">The BT-Basic </a><span class="Code">gpconnect</span> and <span class="Code">gpdisconnect</span> statements coincide with the ANALOG <span class="Code">gpconnect</span> and <span class="Code">gpdisconnect</span> statements. See the syntax descriptions of these statements for more information.</div>
+      <div class="Body"><a name="1000412">The function verifies that the specified nodes are connected to opposite ends of the same GP relay and then closes that relay.</a></div>
+      <div class="Body"><a name="1000413">GP connections are maintained during testing. Once a GP relay is closed, it remains closed until a corresponding </a><span class="Code">gpdisconnect</span> function occurs. Other statements which open GP relays are: <span class="Code">testhead is</span>, <span class="Code">fixture lock</span>, <span class="Code">fixture unlock</span>, <span class="Code">unpowered</span>, and <span class="Code">powered</span>.</div>
+      <div class="Body"><a name="1000414">GP relay connections on the Module Control Card can be made or changed at any time. GP relay connections on the AccessPlus Card (Mux systems only) or Utility Card can be made or changed at any time except during an active controllerloop.</a></div>
+      <div class="Body"><a name="1000418">The ANALOG </a><span class="Code">gpconnect</span> and <span class="Code">gpdisconnect</span> statements, and the BT-Basic <span class="Code">gpconnect</span> and <span class="Code">gpdisconnect</span> statements are interactive. That is, GP relay connections made with ANALOG statements can be opened with BT-Basic statements and vice versa.</div>
+      <div class="Body"><a name="1000419">Executing the </a><span class="Code">unpowered</span> statement will open all GP relays.</div>
+      <div class="Head_4"><a name="1000423">Syntax</a></div>
+      <div class="Code"><a name="1000424">&nbsp;&nbsp;gpconnect &lt;relay&gt; to &lt;relay&gt;</a></div>
+      <div class="Code"><a name="1000425">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;relay&gt; can be:&nbsp;&nbsp;&nbsp;&lt;node name&gt;</a></div>
+      <div class="Code"><a name="1000426">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;brc&gt;</a></div>
+      <div class="Code"><a name="1000427">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;node name&gt; is a &lt;string constant&gt;</a></div>
+      <div class="Code"><a name="1000428">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;brc&gt; is a &lt;numeric constant&gt;</a></div>
+      <div class="Head_4"><a name="1000444">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.40000000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 136.8pt">
+            <div class="Body"><a name="1000431">&lt;node name&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 345.6pt">
+            <div class="Body"><a name="1000433">A string constant that describes the name of the node to which the GP relay connects. The name must be the one entered for that node in the i3070 In-Circuit Test Software.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000438">&lt;brc&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000440">A numeric constant that describes the physical location (coordinate) of the module interface pin that connects to the specified node and GP relay. A coordinate consists of five numeric characters that are expressed in a brc (bank row column) format:</a></div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1000441">the first numeric character (b) designates the testhead bank, either 1 or 2. Bank 1 covers modules 0 &amp; 1, Bank 2 covers modules 2 &amp; 3.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1000442">the next two characters designate the horizontal row from the bottom of the testhead.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1000443">the last two characters designate the vertical column from the right side of the testhead.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000445">Examples</a></div>
+      <div class="Code"><a name="1000446">&nbsp;&nbsp;gpconnect "Jumper_1" to "Jumper_2"</a></div>
+      <div class="Code"><a name="1000447">&nbsp;&nbsp;gpconnect "Node_2" to 11818</a></div>
+      <div class="Code"><a name="1000448">&nbsp;&nbsp;gpconnect 11816 to 11817</a></div>
+      <div class="Head_4"><a name="1000449">General Information</a></div>
+      <div class="Body"><a name="1000450">BT-Basic uses the </a><span class="Code">wirelist</span> to translate a node name into its brc designation. Since the brc's of GP relays are not included in the <span class="Code">wirelist</span>, you must manually edit the <span class="Code">wirelist</span> to include these brc's.</div>
+      <div class="Body"><a name="1000451">The </a><span class="Code">gpconnect</span> function closes only one relay. To close multiple relays requires multiple statements.</div>
+      <div class="Body"><a name="1000452">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

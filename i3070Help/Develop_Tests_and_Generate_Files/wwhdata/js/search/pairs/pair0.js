@@ -1,0 +1,21 @@
+function FileData_Pairs(x)
+{
+x.t("version","tests");
+x.t("mux","platform");
+x.t("multiple-board","tests");
+x.t("multiple","board");
+x.t("test","methodologies");
+x.t("tests","mux");
+x.t("tests","developing");
+x.t("tests","unmux");
+x.t("tests","using");
+x.t("developing","multiple-board");
+x.t("developing","multiple");
+x.t("developing","tests");
+x.t("unmux","platform");
+x.t("section","developing");
+x.t("section","section");
+x.t("board","version");
+x.t("platform","developing");
+x.t("using","test");
+}

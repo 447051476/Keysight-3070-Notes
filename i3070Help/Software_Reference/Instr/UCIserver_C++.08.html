@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Creating and Naming User Functions</title>
+    <link rel="StyleSheet" href="css/UCIserver_C++.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "UCIserver_C++.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Section_InstrControl.html#">Instrument Control</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="UCIserver_C++.01.html#">A UCI Instrument Server Using C/C++</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="UCIserver_C++.04.html#">Creating the Executable UCI Server Program</a> &gt; Creating and Naming User Functions</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1000185">Creating and Naming User Functions</a></div>
+      <div class="Body"><a name="1000186">The example program has two simple user functions. Except as noted here, there are no special procedures for writing the user functions, except that the various API calls are available to access data and raise errors (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FUCIserver_C++.05.html#', '');" title="Library of API Calls">Library of API Calls</a></span>). Also make sure that the timeout for the BT-Basic <span class="Code">rinit</span> statement is long enough to allow the longest user function to execute and finish.</div>
+      <div class="Body"><a name="1000190">Every user function that is to be registered must have the same signature, of the form:</a></div>
+      <div class="Code"><a name="1000191">&nbsp;&nbsp;void myFunction(UCIPARMHANDLE ph)</a></div>
+      <div class="Body"><a name="1000192">Each function has no return value and a single parameter of type UCIPARMHANDLE. Instead of the normal C practice of listing the parameters and their types in the function declaration, UCI user functions use special routines that allow arbitrary lists of parameters to be passed from BT-Basic and ATL. A UCI user function can look at the number and types of the parameters it gets, see what is there, and handle them properly.</a></div>
+      <div class="Body"><a name="1000193">A user function has two names, which do not necessarily have to be the same: its program name and its registered name. The program name is the name shown in the user function’s code. The registered name is the name given to that user function when it is registered (by the </a><span class="Code">uciRegisterFunction</span> API function) in the main program. In the example program, the statement in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FUCIserver_C++.08.html#1000198', '');" title="Creating and Naming User Functions">Example&nbsp;2</a></span> registers user function <span class="Code">UserFunc1</span> as <span class="Code">Func1</span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1000198">Registering a user function</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000199">UCI_SUCCESS != uciRegisterFunction(sh, "Func1", UserFunc1)</a></div>
+      <div class="Bottom_line"><a name="1000200">&nbsp;</a></div>
+      <div class="Body"><a name="1000201">The </a><span class="Code">rcall</span> statement uses the user function’s registered name, except that, in the <span class="Code">rcall</span>, the name must begin with a capital letter, but is otherwise case‑insensitive. For example, the following statement could be used to call <span class="Code">Func1</span>:</div>
+      <div class="Code"><a name="1000202">&nbsp;&nbsp;rcall FUNC1(Value_1, Value_2, Sum)</a></div>
+      <div class="Body"><a name="1000203">The registered name can have a maximum of 32 characters.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

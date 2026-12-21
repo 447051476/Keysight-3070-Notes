@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("example","resistor");
+x.t("example","package");
+x.t("complex","example");
+x.t("library","simple");
+x.t("description","library");
+x.t("description","libraries");
+x.t("description","language");
+x.t("create","entries");
+x.t("pdl","used");
+x.t("simple","example");
+x.t("libraries","part");
+x.t("libraries","examples");
+x.t("libraries","following");
+x.t("part","description");
+x.t("pack","complex");
+x.t("language","examples");
+x.t("show","pdl");
+x.t("examples","part");
+x.t("examples","show");
+x.t("resistor","pack");
+x.t("package","device");
+x.t("following","examples");
+x.t("used","create");
+x.t("entries","part");
+}

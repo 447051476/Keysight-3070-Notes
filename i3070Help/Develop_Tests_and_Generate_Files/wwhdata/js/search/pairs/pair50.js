@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("keepout","areas");
+x.t("physical","board");
+x.t("pins","board");
+x.t("consists","two");
+x.t("subtasks","board");
+x.t("tests","unmux");
+x.t("completing","data");
+x.t("input","phase");
+x.t("developing","tests");
+x.t("unmux","platform");
+x.t("board","keepout");
+x.t("board","data");
+x.t("board","outline");
+x.t("platform","completing");
+x.t("data","physical");
+x.t("data","consists");
+x.t("data","input");
+x.t("data","developing");
+x.t("phase","board");
+x.t("two","subtasks");
+x.t("tooling","pins");
+x.t("outline","tooling");
+}

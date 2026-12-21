@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("height","against");
+x.t("top","fixture");
+x.t("fixturing","guidelines");
+x.t("guidelines","fixture");
+x.t("component","figure");
+x.t("fixture","height");
+x.t("fixture","specifications");
+x.t("fixture","dimensions");
+x.t("specifications","fixture");
+x.t("front","view");
+x.t("side","view");
+x.t("tallest","bottom");
+x.t("maximum","thickness");
+x.t("against","tallest");
+x.t("thickness","height");
+x.t("figure","top");
+x.t("figure","front");
+x.t("figure","side");
+x.t("figure","maximum");
+x.t("view","figure");
+x.t("dimensions","fixturing");
+x.t("dimensions","fixture");
+x.t("dimensions","figure");
+x.t("bottom","component");
+}

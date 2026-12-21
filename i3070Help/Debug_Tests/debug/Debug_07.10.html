@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Types of States</title>
+    <link rel="StyleSheet" href="css/Debug_07.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Debug_07.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Debug_toc.html#">Using the Engineer Test Interface</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.01.html#">Debugging Digital Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.08.html#">Waveform and Logic Analysis</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.09.html#">Displaying Waveforms</a> &gt; Types of States</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3_top"><a name="1000661">Types of States</a></div>
+      <div class="Body"><a name="1000664">Except for the </a><span class="Code">display probe</span> statement, which always shows actual waveforms, the <span class="Code">display device/groups/nodes/pins</span> statements have parameters that determine what type of states are displayed — that is, actual or expected waveforms, and whether or not failed states are highlighted. For example,</div>
+      <div class="Code"><a name="1000665">&nbsp;&nbsp;&nbsp;display device "u18"</a></div>
+      <div class="Body"><a name="1000666">which has no options, displays actual states for receivers and bidirectional nodes, and expected states for the drivers. Expected states are shown for the drivers because the system does not receive on driver pins. You can tell the difference between expected and actual states in the display: the expected states are white, and the actual states are green.</a></div>
+      <div class="Body"><a name="1000670">If you wish to see which of the actual states have failed, use the </a><span class="Code">f</span> (failures) option in the <span class="Code">display</span> statement. For example,</div>
+      <div class="Code"><a name="1000671">&nbsp;&nbsp;&nbsp;display device "U18" f</a></div>
+      <div class="Body"><a name="1000672">This statement displays expected states, with failed states highlighted in red.</a></div>
+      <div class="Body"><a name="1000673">The recommended way of looking at what the test is doing is to display without the options. However, if you do suspect a problem with a driven node and need to determine what is actually driven, then you can specify the </a><span class="Code">a</span> (actual) option in the display statement. For example:</div>
+      <div class="Code"><a name="1000674">&nbsp;&nbsp;&nbsp;display device "u18" a</a></div>
+      <div class="Body"><a name="1000675">specifies actual waveforms to be displayed for all pins of device U18, including its drivers. In this case, since the system does not receive its own drivers, you are instructed to place the probe on each driver in turn. You also need to program the probe to the correct receive levels before executing the </a><span class="Code">display device</span> statement with the <span class="Code">a</span> option (see the debug <span class="Code">set probe</span> and <span class="Code">set ref</span> statements).</div>
+      <div class="Body"><a name="1000676">If you want to see what the expected states are, then use the </a><span class="Code">e</span> (expected) option, as in:</div>
+      <div class="Code"><a name="1000677">&nbsp;&nbsp;&nbsp;display nodes "U23-8", "U23-6a" e</a></div>
+      <div class="Body"><a name="1000678">This statement displays the waveforms that the test expects to see on the two nodes specified. The statement does not run the test.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

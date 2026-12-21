@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Dealing with Inhibited Tests</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_01.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_01.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_01.01.html#">Digital Theory and Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_01.16.html#">Safeguard Protection</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_01.18.html#">SAFEGUARD Analysis and Implementation</a> &gt; Dealing with Inhibited Tests</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1004002">Dealing with Inhibited Tests</a></div>
+      <div class="Body"><a name="1004004">Even though a test is inhibited, it is still generated and can be executed provided that you, as the test developer, add the appropriate BT-Basic </a><span class="Code">safeguard &lt;type&gt;</span> statements to the testplan. The options for the statement are described in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_01.24.html#1004191', '');" title="SAFEGUARD Statements">Table&nbsp;1-5</a></span>.</div>
+      <div class="Body"><a name="1004008">Unless you fully understand the characteristics of your devices, we recommend that you do not change the SAFEGUARD file for a board test. If you decide to do so, then you must ensure that the device itself, and the surrounding digital and non‑digital devices, are not subject to excessive current. Things to consider are the length of time each test runs, the length of time that a steady 1 or 0 state is maintained over many vectors (drivers are not three‑stated between vectors), and the duration of the vector (VCL </a><span class="Code">vector cycle</span> statement).</div>
+      <div class="Body"><a name="1004009">In the VCL test, device input pins that are not required for a particular vector should not be specified in that vector. This ensures that the drivers to those pins are three‑stated until the pin is required again for testing. However, a pin is not three‑stated if some other default state was specified in the </a><span class="Code">assign</span> statements at the beginning of the VCL test.</div>
+      <div class="Body"><a name="1004015">If a test is inhibited because of an upstream part, and that part cannot be disabled for any reason, try to set that part to states that will at least minimize the possibility of damage. With many device families, one state usually requires less current to overdrive than the opposite state. For example, TTL outputs can be set to the 1 state. When overdriving a TTL device, it takes less current to force a 1 state to a 0 than it takes to force a 0 to 1.</a></div>
+      <div class="Body"><a name="1004016">Many factors combine to affect the time that a device pin might be overdriven. Among other things to consider in the VCL test are the presence of </a><span class="Code">pause</span>, <span class="Code">halt</span>, <span class="Code">delay for cooling</span>, or <span class="Code">disabled</span> statements, the voltage levels on the pins, together with the slew rate, and whether the test is to be recycled, etc.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Software Waits in Timing Sets</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.14.html#">Timing Sets (Mux Systems)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.25.html#">Wait During a Timing Set (Cycle Stretching)</a> &gt; Software Waits in Timing Sets</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1004766">Software Waits in Timing Sets</a></div>
+      <div class="Body"><a name="1004772">The software wait is handled differently in the system from the way the hardware wait is handled. The hardware wait is terminated by a trigger from a group of special wait lines. The software wait can be triggered from any group of receivers, provided they are formatted receivers - this includes formatted bidirectional pins declared as receivers in the timing set in which the wait is to occur. (Note that wait lines are assigned only in VCL tests that use hardware waits; wait lines are not assigned in tests that use software waits.)</a></div>
+      <div class="Body"><a name="1004773">The software wait is controlled by the following statement in the timing set:</a></div>
+      <div class="Code"><a name="1004775">&nbsp;&nbsp;at event wait (Timing)</a></div>
+      <div class="Body"><a name="1004776">This statement contains all of the wait data, including the event at which the wait is to start, the group of pins which is to trigger termination of the wait, the triggering states, and, if required, an offset. There can be more than one software wait in the timing set, but a wait cannot be scheduled to start on the last event in the timing set. As an example, the following statement in a timing set causes that set to wait at event 6 for states 1001 to occur on a formatted pin group named </a><span class="Code">Trigger_Data</span> (the group has four pins):</div>
+      <div class="Code"><a name="1004777">&nbsp;&nbsp;at event 6 wait for Trigger_Data to "1001"</a></div>
+      <div class="Body"><a name="1004780">During the wait, the current states are maintained on all drivers except the DUT clock (if any), which continues to run. When the trigger is received, there will be a delay before the test resumes, at the event on which the wait started (it resumes at event 6 in the example above). This delay is caused by the pipe, which must flush its vectors. See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.44.html#', '');" title="The Pipe">The Pipe</a></span>. </div>
+      <div class="Body"><a name="1004784">Depending on the pipe-depth of your board test system, the delay will last a number of events. With a pipe depth of 14 vectors, the wait will last for at least 16 event spaces no matter when the trigger is received. If the specified triggering states are true when the </a><span class="Code">at event wait</span> statement is executed, the wait lasts for just the 16 event spaces before resuming. If the triggering states are not true when the statement is executed, the wait will last 14 additional event spaces after the trigger is received.</div>
+      <div class="Body"><a name="1004785">With a pipe depth of 12 vectors, the wait will last for at least 14 event spaces no matter when the trigger is received. If the specified triggering states are true when the </a><span class="Code">at event wait</span> statement is executed, the wait lasts for just the 14 event spaces before resuming. If the triggering states are not true when the statement is executed, the wait will last 12 additional event spaces after the trigger is received.</div>
+      <div class="Body"><a name="1004786">If any activities are scheduled to occur on the same event as the start of the wait, those activities will occur at the end of the wait. However if any of those activities has an offset, the offset will be applied as usual.</a></div>
+      <div class="Body"><a name="1004789">If you use an offset in an </a><span class="Code">at event wait</span> statement, then the offset applies to the receive strobe on the formatted pins that are to trigger the end of the wait. </div>
+      <div class="Body"><a name="1009010">For example,</a></div>
+      <div class="Code"><a name="1004790">at event 2 offset 40n wait for ADS_bar to "0"</a></div>
+      <div class="Body"><a name="1004791">sets an offset of 40&nbsp;ns on group </a><span class="Code">ADS_bar</span>. This offset applies to all receiver activities on that group (even if there is no wait currently in effect) throughout the complete test.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Passing Parameters</title>
+    <link rel="StyleSheet" href="css/AnalogTesting02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting02.01.html#">Analog In-Circuit Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting02.20.html#">Analog Test Blocks</a> &gt; Passing Parameters</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1004002">Passing Parameters</a></div>
+      <div class="Body"><a name="1004003">Note that implicit test blocks can only use local variables. If you want to pass parameters either into, or out of, the test block you must use an explicit test block. You might want to pass a parameter into a test block to programmatically control some of the measurement options, or pass a parameter from the test block to the testplan to evaluate the result of a measurement. See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting02.22.html#1004013', '');" title="Passing Parameters">Example&nbsp;2-13</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-13	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004013">Passing a parameter to the test block</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1004014">Testplan:</a></div>
+      <div class="Code"><a name="1004015">&nbsp;&nbsp;Ed_Flag = 0</a></div>
+      <div class="Code"><a name="1004016">&nbsp;&nbsp;test "analog/R1"; Ed_Flag</a></div>
+      <div class="Body"><a name="1004017">Test Block:</a></div>
+      <div class="Code"><a name="1004018">test analog; Ed_Flag</a></div>
+      <div class="Code"><a name="1004019">&nbsp;&nbsp;clear connect s to "R1-1"; i to "R1-2"</a></div>
+      <div class="Code"><a name="1004020">&nbsp;&nbsp;resistor 10K, 1.4, 1.4, re5, wb, ed Ed_Flag</a></div>
+      <div class="Code"><a name="1004021">end test</a></div>
+      <div class="Body"><a name="1004022">Passing a parameter to the testplan:</a></div>
+      <div class="Body"><a name="1004023">Testplan:</a></div>
+      <div class="Code"><a name="1004024">&nbsp;&nbsp;test "analog/R1"; R</a></div>
+      <div class="Code"><a name="1004025">&nbsp;&nbsp;if R &lt; 7000 then print "R1 Failed"</a></div>
+      <div class="Body"><a name="1004026">Test Block:</a></div>
+      <div class="Code"><a name="1004027">&nbsp;&nbsp;test analog; Return</a></div>
+      <div class="Code"><a name="1004028">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clear connect s to "R1-1"; i to "R1-2"</a></div>
+      <div class="Code"><a name="1004029">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resistor 10K, 1.4, 1.4, re5, wb, Return</a></div>
+      <div class="Code"><a name="1004030">&nbsp;&nbsp;end test</a></div>
+      <div class="Bottom_line"><a name="1004031">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

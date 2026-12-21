@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("key","switch");
+x.t("covers","press");
+x.t("press","reset");
+x.t("close","doors");
+x.t("reset","button");
+x.t("testing","release");
+x.t("button","lcd");
+x.t("select","production");
+x.t("setup","testing");
+x.t("maintenance","key");
+x.t("release","production");
+x.t("switch","close");
+x.t("touch","panel");
+x.t("main","page");
+x.t("panel","main");
+x.t("page","select");
+x.t("production","setup");
+x.t("production","release");
+x.t("production","production");
+x.t("production","turn");
+x.t("turn","maintenance");
+x.t("doors","covers");
+x.t("lcd","touch");
+}

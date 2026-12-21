@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>test (ANALOG)</title>
+    <link rel="StyleSheet" href="css/Tsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Tsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Tsyn.01.html#">T</a> &gt; test (ANALOG)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000270">test (ANALOG)</a></div>
+      <div class="Syntax_title"><a name="1000271">Title: EXECUTE A SUBTEST BLOCK</a></div>
+      <div class="Body"><a name="1000272">The </a><span class="Code">test</span> statement executes a subtest block defined by the <span class="Code">subtest</span> and <span class="Code">end subtest </span>statements. The <span class="Code">test</span> statement specifies the name of the subtest.</div>
+      <div class="Head_4"><a name="1000273">Syntax</a></div>
+      <div class="Code"><a name="1000274">&nbsp;&nbsp;test &lt;test id&gt;</a></div>
+      <div class="Code"><a name="1000275">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;test id&gt; is a &lt;string constant&gt;</a></div>
+      <div class="Head_4"><a name="1000276">Parameters</a></div>
+      <div class="Body"><a name="1000277">(none)</a></div>
+      <div class="Head_4"><a name="1000278">Example</a></div>
+      <div class="Code"><a name="1000279">&nbsp;&nbsp;test powered analog</a></div>
+      <div class="Code"><a name="1000280">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clear connect s to "node_1"</a></div>
+      <div class="Code"><a name="1000281">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;source sine, amplitude 6, frequency 100, icompliance 1, offset 2</a></div>
+      <div class="Code"><a name="1000282">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initiate source</a></div>
+      <div class="Code"><a name="1000283">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test "part1"</a></div>
+      <div class="Code"><a name="1000284">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test "part2"</a></div>
+      <div class="Code"><a name="1000285">&nbsp;&nbsp;end test</a></div>
+      <div class="Code"><a name="1000286">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;subtest "part1"</a></div>
+      <div class="Code"><a name="1000287">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;global First_Result</a></div>
+      <div class="Code"><a name="1000288">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connect i to "node_2"; l to "node_3"</a></div>
+      <div class="Code"><a name="1000289">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;detector dcv, expect 2</a></div>
+      <div class="Code"><a name="1000290">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initiate detector</a></div>
+      <div class="Code"><a name="1000291">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fetch First_Result</a></div>
+      <div class="Code"><a name="1000292">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report analog 2.1, 1.9, First_Result</a></div>
+      <div class="Code"><a name="1000293">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end subtest</a></div>
+      <div class="Code"><a name="1000294">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;subtest "part2"</a></div>
+      <div class="Code"><a name="1000295">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;global "First_Result"</a></div>
+      <div class="Code"><a name="1000296">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connect i to "node_4"; l to "GND"</a></div>
+      <div class="Code"><a name="1000297">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;detector dcv, expect 8</a></div>
+      <div class="Code"><a name="1000298">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initiate detector</a></div>
+      <div class="Code"><a name="1000299">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fetch Second_Result</a></div>
+      <div class="Code"><a name="1000300">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report analog 5.1, 4.9, (First_Result + Second_Result) / 2</a></div>
+      <div class="Code"><a name="1000301">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end subtest</a></div>
+      <div class="Head_4"><a name="1000302">General Information</a></div>
+      <div class="Body"><a name="1000303">All variables used in a test are global to that test and its subtests.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

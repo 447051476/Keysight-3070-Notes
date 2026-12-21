@@ -1,0 +1,19 @@
+function FileData_Pairs(x)
+{
+x.t("probe","presence");
+x.t("probe","system");
+x.t("looks","probe");
+x.t("card","test");
+x.t("test","looks");
+x.t("test","4536");
+x.t("tests","asru");
+x.t("autoadjust","tests");
+x.t("presence","test");
+x.t("4536","probe");
+x.t("4536","test");
+x.t("4536","diagnostics");
+x.t("asru","card");
+x.t("configuration","file");
+x.t("diagnostics","autoadjust");
+x.t("system","configuration");
+}

@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("pin","verification");
+x.t("verification","fixture");
+x.t("editing","compiling");
+x.t("needed","diagnostics");
+x.t("compiling","config");
+x.t("installing","fixture");
+x.t("manual","intervention");
+x.t("fixture","installing");
+x.t("fixture","testhead");
+x.t("config","files");
+x.t("testhead","editing");
+x.t("running","diagnostics");
+x.t("tools","needed");
+x.t("diagnostics","manual");
+x.t("diagnostics","running");
+x.t("diagnostics","tools");
+x.t("diagnostics","diagnostics");
+x.t("diagnostics","run");
+x.t("intervention","using");
+x.t("run","diagnostics");
+x.t("using","pin");
+}

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>uciHandleFuncCalls</title>
+    <link rel="StyleSheet" href="css/UCIserver_C++.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "UCIserver_C++.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Section_InstrControl.html#">Instrument Control</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="UCIserver_C++.01.html#">A UCI Instrument Server Using C/C++</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="UCIserver_C++.12.html#">UCI Library Syntax Reference</a> &gt; uciHandleFuncCalls</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1001071">uciHandleFuncCalls</a></div>
+      <div class="Head_4"><a name="1001072">Title: REPEATEDLY DISPATCH RCALL FUNCTION REQUESTS</a></div>
+      <div class="Body"><a name="1001073">The </a><span class="Code">uciHandleFuncCalls( )</span> function services all of the <span class="Code">rcalls</span> to the user functions from the analog tests or from the testplan.</div>
+      <table class="Note" style="text-align: left; width: 467.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1001079"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1001081">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 377.99856pt">
+            <div class="Note_text"><a name="1001083">This function behaves unexpectedly in that it does not execute and then return immediately, as do the other API functions. It is a single call that, once started, continues to wait and service </a><span class="Code">rcalls</span> for as long as the test continues to send them. The function terminates and returns only after receiving an <span class="Code">rexit</span> statement from the testplan. Your UCI server program is then expected to end before the timeout occurs (the timeout has the same period as the timeout set by the <span class="Code">rinit</span> statement that started the server).</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1001085">When the </a><span class="Code">uciHandleFuncCalls</span> function is called, it first establishes communication with the BT-Basic environment and then waits for calls to user functions (<span class="Code">rcalls</span>). In response to each call to a user function, this function looks for the user function’s name in the list of names previously registered by <span class="Code">uciRegisterFunction</span>. <span class="Code">uciHandleFuncCalls</span> then calls the user function and passes back any resulting data to BT-Basic. When each user function ends, the <span class="Code">uciHandleFuncCalls</span> does not return but continues to wait for the next <span class="Code">rcall</span>. When the <span class="Code">rexit</span> statement is received from the testplan, communication with the BT-Basic environment breaks, and the function returns (see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FInstr\u002FUCIserver_C++.22.html#1001164', '');" title="uciHandleFuncCalls">General Information</a></span> below).</div>
+      <div class="Body"><a name="1001089">User functions must be registered (</a><span class="Code">uciRegisterFunction</span> function) before they can be called and before the <span class="Code">uciHandleFuncCalls</span> function is called.</div>
+      <div class="Head_4"><a name="1001090">Syntax</a></div>
+      <div class="Code"><a name="1001091">&nbsp;&nbsp;UCIRESULT uciHandleFuncCalls(UCISERVERHANDLE hServer);</a></div>
+      <div class="Head_4"><a name="1006415">Parameter</a></div>
+      <table class="Parameters" style="text-align: left; width: 389.50919999999996pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top; width: 86.39712pt">
+            <div class="Table_-_row"><a name="1001106">hServer</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top; width: 303.11208pt">
+            <div class="Table_-_row"><a name="1001108">The UCI server handle that was received from uciCreateServer.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1006441">Return values</a></div>
+      <table class="Parameters" style="text-align: left; width: 388.7892pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top; width: 108.71496pt">
+            <div class="Table_-_row"><a name="1001124">UCI_SUCCESS</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top; width: 280.07424pt">
+            <div class="Table_-_row"><a name="1001126">No errors were encountered while handling function requests.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1001128">UCI_EBADHANDLE</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1001130">Error — the server handle was not valid.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1001132">UCI_EMEMALLOC</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1001134">Error — a memory allocation error caused a failure during function call handling.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1001136">UCI_ENETWORK</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1001138">Error — a networking error caused a failure during function call handling.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="1001140">Example</a></div>
+      <div class="Code"><a name="1001141">(Some error handling omitted for clarity)</a></div>
+      <div class="Code"><a name="1001142">&nbsp;</a></div>
+      <div class="Code"><a name="1001145">&nbsp;&nbsp;#include "&lt;$AgilentICT_ROOT&gt;/standard/uciapi.h"</a></div>
+      <div class="Code"><a name="1001147">&nbsp;</a></div>
+      <div class="Code"><a name="1001148">&nbsp;&nbsp;int main(int argc, char * argv[])</a></div>
+      <div class="Code"><a name="1001149">&nbsp;&nbsp;{</a></div>
+      <div class="Code"><a name="1001150">&nbsp;&nbsp;&nbsp;&nbsp;UCISERVERHANDLE hServer;</a></div>
+      <div class="Code"><a name="1001151">&nbsp;</a></div>
+      <div class="Code"><a name="1001152">&nbsp;&nbsp;&nbsp;&nbsp;uciCreateServer(&amp;hServer, argc, argv);</a></div>
+      <div class="Code"><a name="1001153">&nbsp;</a></div>
+      <div class="Code"><a name="1001154">&nbsp;&nbsp;&nbsp;&nbsp;uciRegisterFunc(hServer, "HelloFunc", SayHelloFunc);</a></div>
+      <div class="Code"><a name="1001155">&nbsp;&nbsp;&nbsp;&nbsp;uciRegisterFunc(hServer, "GoodbyeFunc", SayGoodbyeFunc);</a></div>
+      <div class="Code"><a name="1001156">&nbsp;</a></div>
+      <div class="Code"><a name="1001157">&nbsp;&nbsp;&nbsp;&nbsp;if (UCI_SUCCESS != uciHandleFuncCalls(hServer)) {</a></div>
+      <div class="Code"><a name="1001158">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt; error handling &gt;</a></div>
+      <div class="Code"><a name="1001159">&nbsp;&nbsp;&nbsp;&nbsp;}</a></div>
+      <div class="Code"><a name="1001160">&nbsp;</a></div>
+      <div class="Code"><a name="1001161">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Head_4"><a name="1001164">General Information</a></div>
+      <div class="Body"><a name="1001165">The </a><span class="Code">uciHandleFuncCalls</span> function returns when the <span class="Code">rexit</span> statement is received from the testplan. The C/C++ UCI Server program must then clean up and exit before the timeout period occurs. If the program does not end in time, it is aborted by the testplan. The timeout for the <span class="Code">rexit</span> statement is established by the BT-Basic <span class="Code">rinit</span> statement that starts the UCI Server program.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

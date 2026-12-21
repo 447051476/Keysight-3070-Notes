@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Analog-Digital Testing</title>
+    <link rel="StyleSheet" href="css/hardware1_subsystems.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "hardware1_subsystems.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="hardware_toc.html#">Hardware&nbsp;Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware1_subsystems.01.html#">i3070 Subsystems</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware1_subsystems.12.html#">Total System</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware1_subsystems.13.html#">Subsystem Functions During Testing</a> &gt; Analog-Digital Testing </div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1000202">Analog-Digital Testing </a></div>
+      <div class="Body"><a name="1000205">In analog-digital testing, the analog subsystem and the digital subsystem work together to test mixed-signal devices such as analog-to-digital converters. The analog-digital subsystem is made possible by the contributions of both hardware and software. </a></div>
+      <div class="Body"><a name="1000206">The format chip on the ASRU Card allows the analog subsystem to be triggered by the digital subsystem. The format chip receives vectors from the sequencer via the vector address bus, just as the format chips on the Pin Cards do. The ASRU Card’s format chip does not respond to ordinary digital test vectors, but when an analog trigger vector is received, it triggers an analog resource (source or detector or external instrument).</a></div>
+      <div class="Body"><a name="1000207">Software also contributes to the symbiotic relationship between the two subsystems. The analog subsystem is programmed in Analog Test Language and the digital subsystem is programmed in Vector Control Language. Both languages include a branch statement which allows a digital test to branch to the analog program or an analog test to branch to the digital program. Thus, in spite of the fact that separate programs are used, branching between them allows them to run quickly and efficiently as a single program.</a></div>
+      <div class="Body"><a name="1000208">The interaction between the two subsystems is even more tightly coupled when they are operating in the cross-triggered mode. In the cross-triggered mode, the sequencer continues running while a digital vector triggers an analog resource. The cross-triggered mode makes two important contributions to mixed-signal testing:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000209">Since the analog resource is triggered by the digital subsystem (the analog resource having been previously set up by a branch in the software) the measurement is taken very quickly, thereby minimizing the time that potentially damaging overdrive vectors are applied to the device under test.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1000210">Since the sequencer keeps running while the analog resource is triggered, the digital subsystem can supply triggers or keep-alive vectors to dynamic devices that need them to maintain their states.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

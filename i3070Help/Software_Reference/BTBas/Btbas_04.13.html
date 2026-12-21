@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Inputting Data in Free-Field Format</title>
+    <link rel="StyleSheet" href="css/Btbas_04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Btbas_04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BT-Basic_toc.html#">BT-Basic Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_04.01.html#">Input / Output</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_04.11.html#">Data Formatting</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_04.12.html#">Free-Field Formatting</a> &gt; Inputting Data in Free-Field Format</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1001795">Inputting Data in Free-Field Format</a></div>
+      <div class="Body"><a name="1001797">When an </a><span class="Code">enter</span> or <span class="Code">input</span> statement is encountered the system either reads data from the specified source, or, if the input is to be from the keyboard, it waits for you to supply the data. From the system's point of view, reading data from the keyboard or any other source is the same thing, except that input from the keyboard is slower. So if you understand the input rules for the keyboard, you can apply the same rules to other devices—reading a file from a disk drive, for example.</div>
+      <div class="Body"><a name="1001798">During the input, each data item is stored into an appropriate numeric or string variable which is specified in the statement's variable list. The incoming data items must be separated from each other by delimiters, as described in the reference description above. The data items are stored, in the same order that they are input, into the variables in the order that they appear in the variable list, that is, from left to right. Each item must be the same type, numeric or string, as the variable to which it is to be assigned.</a></div>
+      <div class="Body"><a name="1001799">When you input numbers from the keyboard, you can either type one number on a line, with a Return after each number, or you can type several numbers on a line and then give the Return. You can input just one line or several lines, with each line corresponding to a record from a device or file. Here are some examples.</a></div>
+      <div class="Code"><a name="1001800">&nbsp;&nbsp;&nbsp;input "Type three numbers", A, B, C </a></div>
+      <div class="Body"><a name="1001801">In response to the message—i.e., the text from the statement—displayed on the terminal screen, the user could respond by typing the numbers on one line:</a></div>
+      <div class="Code"><a name="1001802">&nbsp;&nbsp;&nbsp;3025,&nbsp;&nbsp;9012,&nbsp;&nbsp;&nbsp;&nbsp; 56</a></div>
+      <div class="Body"><a name="1001803">Or, say, on two lines:</a></div>
+      <div class="Code"><a name="1001804">&nbsp;&nbsp;&nbsp;3025&nbsp;&nbsp;&nbsp;&nbsp;9012</a></div>
+      <div class="Code"><a name="1001805">&nbsp;&nbsp;56</a></div>
+      <div class="Body"><a name="1001806">Notice that the spacing is not critical and either a space or a comma can be used as a delimiter. After the input, the listed variables contain the three numbers:</a></div>
+      <div class="Code"><a name="1001807">&nbsp;&nbsp;&nbsp;print A, B, C &nbsp;&nbsp;&nbsp;! prints&nbsp;&nbsp;3025 9012 56</a></div>
+      <div class="Body"><a name="1001808">If a </a><span class="Code">null</span> input is made to a variable, then that variable retains its original contents. For example, if the above statement is executed a second time, you might want to change only the third number, in variable C. In this case a <span class="Code">null</span> input—a comma only—can be made for any variables which are not to be changed:</div>
+      <div class="Code"><a name="1001809">&nbsp;&nbsp;&nbsp;,,82</a></div>
+      <div class="Body"><a name="1001810">Printing the variables shows that, in this case, only the last one changed:</a></div>
+      <div class="Code"><a name="1001811">&nbsp;&nbsp;&nbsp;print A, B,C&nbsp;&nbsp;&nbsp;! prints&nbsp;&nbsp;&nbsp;&nbsp;3025 9012 82</a></div>
+      <div class="Body"><a name="1001812">When inputting strings from the keyboard, the rule of thumb is always to input only one string on each line. If you do not, then you must carefully count the characters so as to match the dimensioned lengths of the input variables. While you will probably have to arrange inputs from files and devices so that they match the lengths of the variables, it is not practical when entering data from the keyboard.</a></div>
+      <div class="Body"><a name="1001815">For example, consider this statement in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_04.13.html#1001818', '');" title="Inputting Data in Free-Field Format">Example&nbsp;5-4</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1001818">Example of inputting strings from the keyboard</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1001819">&nbsp;&nbsp;&nbsp;dim Name$[25], Title$[30]</a></div>
+      <div class="Code"><a name="1001820">&nbsp;&nbsp;&nbsp;input "Type your Name and Job Title", Name$, Title$</a></div>
+      <div class="Bottom_line"><a name="1001821">&nbsp;</a></div>
+      <div class="Body"><a name="1001822">Provided that you input your name and title on separate lines, you need not be concerned about the length of the variable—that is, as long as your name is not more than twenty‑five letters and your title more than thirty. However, if you make both inputs at once then you must count the characters:</a></div>
+      <div class="Code"><a name="1001823">&nbsp;&nbsp;&nbsp;Peter Smith&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Supervisor</a></div>
+      <div class="Code"><a name="1001824">&nbsp;&nbsp;&nbsp;&lt;‑‑‑‑‑‑--- 25 spaces ‑‑‑‑‑&gt;</a></div>
+      <div class="Body"><a name="1001825">It does not matter if you leave extra spaces — they will be ignored. But </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_04.13.html#1001830', '');" title="Inputting Data in Free-Field Format">Example&nbsp;5-5</a></span> shows what can happen if you do not leave the proper number of spaces.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1001830">Example of not leaving the proper number of spaces</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1001831">&nbsp;&nbsp;&nbsp;! Peter Smith&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Supervisor</a></div>
+      <div class="Code"><a name="1001832">&nbsp;&nbsp;&nbsp;print Name$; len(Name$)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! prints Peter SmithSuperv 25</a></div>
+      <div class="Code"><a name="1001833">&nbsp;&nbsp;&nbsp;print Title$; len(Title$)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! prints isor 4</a></div>
+      <div class="Bottom_line"><a name="1001834">&nbsp;</a></div>
+      <div class="Body"><a name="1001835">The same rules apply if you are inputting both strings and numbers as in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_04.13.html#1001840', '');" title="Inputting Data in Free-Field Format">Example&nbsp;5-6</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1001840">Example of inputting both strings and numbers</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1001841">&nbsp;&nbsp;&nbsp;dim Name$[40]</a></div>
+      <div class="Code"><a name="1001842">&nbsp;&nbsp;&nbsp;input "Type your Number, Name and Age", Num, Name$, Age</a></div>
+      <div class="Code"><a name="1001843">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;Typed:&nbsp;&nbsp;21099,&nbsp;&nbsp;&nbsp;Peter Smith&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;28</a></div>
+      <div class="Code"><a name="1001844">&nbsp;&nbsp;&nbsp;len(Name$)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! returns 40 ‑‑ the maximum length</a></div>
+      <div class="Bottom_line"><a name="1001845">&nbsp;</a></div>
+      <div class="Body"><a name="1001846">But if you had typed:</a></div>
+      <div class="Code"><a name="1001847">&nbsp;&nbsp;&nbsp;21099,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Peter Smith</a></div>
+      <div class="Code"><a name="1001848">&nbsp;&nbsp;&nbsp;28</a></div>
+      <div class="Body"><a name="1001849">then:</a></div>
+      <div class="Code"><a name="1001850">&nbsp;&nbsp;&nbsp;len(Name$)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! returns&nbsp;&nbsp;&nbsp;&nbsp;11</a></div>
+      <div class="Body"><a name="1001851">because the Return truncated any trailing spaces in the string.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

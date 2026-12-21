@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>receive vector at event (VCL)</title>
+    <link rel="StyleSheet" href="css/Rsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Rsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Rsyn.01.html#">R</a> &gt; receive vector at event (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000247">receive vector at event (VCL)</a></div>
+      <div class="Syntax_title"><a name="1000248">Title: SET VECTOR‑RECEIVE IN TIMING SET </a></div>
+      <div class="Body"><a name="1000251">(Mux systems only)</a></div>
+      <div class="Body"><a name="1000253">The </a><span class="Code">receive vector</span> statement is used in a timing set to indicate at what point in the set to strobe the vector receivers (i.e., the receive states specified in the vectors which reference that timing set).</div>
+      <div class="Head_4"><a name="1000254">Syntax</a></div>
+      <div class="Code"><a name="1000255">&nbsp;&nbsp;&nbsp;receive vector at event &lt;event#&gt; </a></div>
+      <div class="Code"><a name="1000256">&nbsp;&nbsp;&nbsp;receive vector at event &lt;event#&gt; offset &lt;time&gt;</a></div>
+      <div class="Code"><a name="1000257">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;event#&gt; is an &lt;integer constant&gt; </a></div>
+      <div class="Code"><a name="1000258">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;time&gt; is a &lt;numeric constant&gt;</a></div>
+      <div class="Head_4"><a name="1000269">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 86.39928pt">
+            <div class="Body"><a name="1000261">&lt;event#&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 395.99928pt">
+            <div class="Body"><a name="1000263">The number of the event where the vector receive is to occur. The event# must be zero (0) or greater, up to the highest event number in the timing set. </a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000265">&lt;time&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000267">The offset, in seconds, from the event on which the vector receive is to occur. The value can range from ‑30&nbsp;ns to 100&nbsp;ns. A value cannot be used if it would place two transitions (state changes) on the same pin closer than 50&nbsp;ns, or if the transition would then occur in the next vector.</a></div>
+            <div class="Body"><a name="1000268">When an offset is specified for a pin, that offset applies to </a><span class="Emphasis">all</span> activities which occur on that pin throughout the VCL test.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000270">Example</a></div>
+      <div class="Code"><a name="1000271">&nbsp;&nbsp;&nbsp;! in the Timing section </a></div>
+      <div class="Code"><a name="1000272">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1000273">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;timing set T4 is 15 events </a></div>
+      <div class="Code"><a name="1000274">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;drive vector at event 0 offset 25n</a></div>
+      <div class="Code"><a name="1000275">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;receive vector at event 8 </a></div>
+      <div class="Code"><a name="1000276">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1000277">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;at event 13 set Enable to "11" </a></div>
+      <div class="Code"><a name="1000278">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end timing set </a></div>
+      <div class="Head_4"><a name="1000279">General Information</a></div>
+      <div class="Body"><a name="1000280">Following are the minimum times between the components of the vectors:</a></div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1000281">drive to drive — 80 ns</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1000282">receive to receive — 80 ns</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

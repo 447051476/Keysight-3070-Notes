@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Passing Vectors to Subroutines</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.041.html#">Vector Execution Section</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.046.html#">Digital Subroutines</a> &gt; Passing Vectors to Subroutines</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3_top"><a name="1005846">Passing Vectors to Subroutines</a></div>
+      <div class="Body"><a name="1005849">In the preceding example, the subroutine operates on a specific set of vectors—that is, each time the subroutine is called, it executes the same vectors, which are named in the subroutine and defined in the Vector Definition section of the test. A subroutine can also execute vectors which are passed to it when it is called.</a></div>
+      <div class="Body"><a name="1005852">When vectors are to be passed to the subroutine then the </a><span class="Code">sub</span> statement which starts the subroutine must contain a list of formal vectors. For example, in this <span class="Code">sub</span> statement, <span class="Code">Clock_hi</span> and <span class="Code">Clock_lo</span> are formal vectors:</div>
+      <div class="Code"><a name="1005853">&nbsp;&nbsp;&nbsp;sub Clock_cycle (Clock_hi, Clock_lo)</a></div>
+      <div class="Body"><a name="1005854">Each time the subroutine is called, the </a><span class="Code">call</span> statement passes the names of the actual vectors that the subroutine is to execute in place of its formal vectors. In this way, the subroutine can, if required, execute different vectors each time it is called. For example:</div>
+      <div class="Code"><a name="1005855">&nbsp;&nbsp;&nbsp;call Clock_cycle (Clk_A_hi, Clk_A_lo)</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.047.html#1005863', '');" title="Passing Vectors to Subroutines" name="1005860">Example&nbsp;2-15</a></span> shows a simple subroutine with two formal vectors. Two sets of vectors are defined to be passed to the subroutine when it is called. The items appear in the same order that they would in an actual test: first the vector definitions, then the subroutine, and finally the <span class="Code">call</span> statements which invoke the subroutine and pass vectors to it.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-15	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005863">Example of vector passing to a digital subroutine</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005864">! in the Vector Definition Section</a></div>
+      <div class="Code"><a name="1005865">&nbsp;&nbsp;&nbsp;! vectors to clock element‑A of the device under test </a></div>
+      <div class="Code"><a name="1005866">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vector Clk_A_hi </a></div>
+      <div class="Code"><a name="1005867">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set A_clock to  "11101" </a></div>
+      <div class="Code"><a name="1005868">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end vector </a></div>
+      <div class="Code"><a name="1005869">&nbsp;</a></div>
+      <div class="Code"><a name="1005870">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vector Clk_A_lo </a></div>
+      <div class="Code"><a name="1005871">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set A_clock to  "10010" </a></div>
+      <div class="Code"><a name="1005872">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end vector </a></div>
+      <div class="Code"><a name="1005873">&nbsp;</a></div>
+      <div class="Code"><a name="1005874">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! vectors to clock element‑B of the device under test </a></div>
+      <div class="Code"><a name="1005875">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vector Clk_B_hi </a></div>
+      <div class="Code"><a name="1005876">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set B_clock to  "11101" </a></div>
+      <div class="Code"><a name="1005877">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end vector </a></div>
+      <div class="Code"><a name="1005878">&nbsp;</a></div>
+      <div class="Code"><a name="1005879">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vector Clk_B_lo </a></div>
+      <div class="Code"><a name="1005880">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set B_clock to  "10010" </a></div>
+      <div class="Code"><a name="1005881">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end vector </a></div>
+      <div class="Code"><a name="1005882">&nbsp;</a></div>
+      <div class="Code"><a name="1005883">&nbsp;&nbsp;&nbsp;! in the Vector Execution section </a></div>
+      <div class="Code"><a name="1005884">&nbsp;&nbsp;&nbsp;! define vector subroutine</a></div>
+      <div class="Code"><a name="1005885">&nbsp;&nbsp;&nbsp;! subroutine identifier is "Clock_cycle" formal vectors are</a></div>
+      <div class="Code"><a name="1005886">&nbsp;&nbsp;&nbsp;! "Clock_hi" and "Clock_lo" </a></div>
+      <div class="Code"><a name="1005887">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sub Clock_cycle  (Clock_hi, Clock_lo) </a></div>
+      <div class="Code"><a name="1005888">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Clock_hi </a></div>
+      <div class="Code"><a name="1005889">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Clock_lo </a></div>
+      <div class="Code"><a name="1005890">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;subend</a></div>
+      <div class="Code"><a name="1005891">&nbsp;</a></div>
+      <div class="Code"><a name="1005892">&nbsp;&nbsp;&nbsp;&nbsp;! clock the two device elements - call subroutine </a></div>
+      <div class="Code"><a name="1005893">&nbsp;&nbsp;&nbsp;&nbsp;! "Clock_cycle" and specify which vectors it is to execute: </a></div>
+      <div class="Code"><a name="1005894">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1005895">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call Clock_cycle (Clk_A_hi, Clk_A_lo) </a></div>
+      <div class="Code"><a name="1005896">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! subroutine clocks element‑A using the passed vectors</a></div>
+      <div class="Code"><a name="1005897">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call Clock_cycle (Clk_B_hi, Clk_B_lo) </a></div>
+      <div class="Code"><a name="1005898">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! subroutine clocks element‑B using the passed vectors </a></div>
+      <div class="Code"><a name="1005899">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Bottom_line"><a name="1005900">&nbsp;</a></div>
+      <div class="Body"><a name="1005901">In the example subroutine, the </a><span class="Code">sub</span> statement first identifies the name of the subroutine (in this case <span class="Code">Clock_cycle</span>) and the names of its formal vectors. The body of the subroutine contains vector execution statements to execute the formal vectors (<span class="Code">Clock_hi</span> and <span class="Code">Clock_lo</span>).</div>
+      <div class="Body"><a name="1005902">When the subroutine is called, the </a><span class="Code">call</span> statement specifies the subroutine's identifier and names the actual vectors which the subroutine is to execute. The passed vectors are assigned, in the order in which they appear in the <span class="Code">call</span> statement, to the formal vectors in the order in which they appear in the <span class="Code">sub</span> statement. The call must pass the same number of vectors as the number of formal vectors in the subroutine.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

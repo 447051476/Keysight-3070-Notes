@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>The Entity Description</title>
+    <link rel="StyleSheet" href="css/Bscan_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_02.01.html#">IEEE BSDL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_02.10.html#">Components of a BSDL Description</a> &gt; The Entity Description</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1002511">The Entity Description</a></div>
+      <div class="Body"><a name="1002512">The entity description and supporting VHDL packages make up a BSDL model of the component and is, in effect, the electronic data sheet for its test logic. It contains statements through which parameters that may vary from one chip to another are defined.</a></div>
+      <div class="Body"><a name="1002513">The BSDL entity description must have the following structure:</a></div>
+      <div class="Code"><a name="1002514">&nbsp;&nbsp;&lt;BSDL description&gt; ::=</a></div>
+      <div class="Code"><a name="1002515">&nbsp;&nbsp;&nbsp;&nbsp;entity &lt;component name&gt; is&nbsp;</a></div>
+      <div class="Code"><a name="1002516">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;generic parameters&gt;</a></div>
+      <div class="Code"><a name="1002517">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;logical port description&gt;</a></div>
+      <div class="Code"><a name="1002518">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;standard use statement&gt;</a></div>
+      <div class="Code"><a name="1002519">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ &lt;use statement&gt; }</a></div>
+      <div class="Code"><a name="1002520">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;component conformance statement&gt;</a></div>
+      <div class="Code"><a name="1002521">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;device package pin mappings&gt;</a></div>
+      <div class="Code"><a name="1002522">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ &lt;grouped port identification&gt; ]&nbsp;</a></div>
+      <div class="Code"><a name="1002523">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;scan port identification&gt;</a></div>
+      <div class="Code"><a name="1002524">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ &lt;compliance enable description&gt; ]&nbsp;</a></div>
+      <div class="Code"><a name="1002525">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;instruction register description&gt;</a></div>
+      <div class="Code"><a name="1002526">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ &lt;optional register description&gt; ]&nbsp;</a></div>
+      <div class="Code"><a name="1002527">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ &lt;register access description&gt; ]&nbsp;</a></div>
+      <div class="Code"><a name="1002528">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;boundary-scan register description&gt;</a></div>
+      <div class="Code"><a name="1002529">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ &lt;runbist description&gt; ]&nbsp;</a></div>
+      <div class="Code"><a name="1002530">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ &lt;intest description&gt; ]&nbsp;</a></div>
+      <div class="Code"><a name="1002531">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ &lt;BSDL extensions&gt; }</a></div>
+      <div class="Code"><a name="1002532">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ &lt;design warning&gt; ]&nbsp;</a></div>
+      <div class="Code"><a name="1002533">&nbsp;&nbsp;&nbsp;&nbsp;end &lt;component name&gt; ;</a></div>
+      <div class="Code"><a name="1002534">&nbsp;&nbsp;&lt;component name&gt; ::= &lt;VHDL identifier&gt;</a></div>
+      <div class="Code"><a name="1002535">&nbsp;</a></div>
+      <table class="Note" style="text-align: left; width: 374.40000000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1014508"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1014510">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 291.6pt">
+            <div class="Note_text"><a name="1014630">VHDL permits some elements within an entity description to be in an arbitrary order, the fixed ordering above is required for BSDL.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1002547">The &lt;component name&gt; identifies a particular integrated circuit. Any &lt;component name&gt; referenced in any attribute statement has to be the same as the component name declared in the entity statement.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

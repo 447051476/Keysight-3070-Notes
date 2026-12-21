@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Generate Tests and Fixture Files</title>
+    <link rel="StyleSheet" href="css/connect_check_devel.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "connect_check_devel.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Develop_other_tests.html#">Using Other Test Methodologies</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="connect_check_devel.1.html#">Developing Connect Check Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="connect_check_devel.2.html#">Connect Check Tests on Mux Systems</a> &gt; Generate Tests and Fixture Files</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1004361">Generate Tests and Fixture Files</a></div>
+      <div class="Body"><a name="1004362">In this step, there are special considerations for Connect&nbsp;Check. </a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1004364">In IPG Test Consultant, run Probe Select.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1004367">For Connect Check, Probe Select assigns additional probe locations on the board ground node for connecting the reference voltage return and for guarding fixed nodes.</a></div>
+      <div class="Body_indented"><a name="1004368">Probe Select assigns one probe location on the board ground node for the reference voltage return. Probe Select issues a warning if this probe location can not be assigned.</a></div>
+      <div class="Body_indented"><a name="1004369">Probe select assigns four guard probe locations to each node specified by the </a><span class="Code">guard</span> statement in the Connect&nbsp;Check source file; these are the fixed nodes that need to be guarded to board ground during the test. Probe Select issues a warning that says the node needs more probes if there are less than four locations listed in the <span class="Code">board_xy</span> file that can be used for guard wires on a fixed node.</div>
+      <div class="Body_indented"><a name="1004370">Probe Select issues an error if none of the probe locations listed in the </a><span class="Code">board_xy</span> file can be used for guard wires. If Probe Select issues an error, the fixture generation software does not generate a <span class="Code">fixture.o</span> file; if running in incremental mode, the existing <span class="Code">fixture.o</span> file is not updated.</div>
+      <div class="Body_indented"><a name="1004371">Probe Select also assigns five probe locations on the board ground node for every six guarded (fixed) nodes. Probe Select issues a warning if less than five locations can be used.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004373">Generate tests with IPG.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1004374">IPG Test Consultant runs IPG to generate the device test files. IPG generates a Connect&nbsp;Check file called </a><span class="Code">connectcheck</span> and places the file under the board directory. The <span class="Code">connectcheck</span> file includes the tests for all devices to be tested with Connect Check.</div>
+      <div class="Body_indented"><a name="1004376"> IPG also generates the </a><span class="Code">testorder</span> file. For Connect&nbsp;Check, IPG adds the following statement to the <span class="Code">testorder</span> file:</div>
+      <div class="Code"><a name="1004377">&nbsp;&nbsp;&nbsp;&nbsp;test connect check "connectcheck"</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004379">Generate requirements files.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1004380">When IPG Test Consultant compiles the test files to generate requirements, it includes the </a><span class="Code">connectcheck</span> file. The requirements file for <span class="Code">connectcheck</span> is called <span class="Code">connectcheck.r</span>. If you are not using IPG Test Consultant, you must compile the <span class="Code">connectcheck</span> file manually. For example:</div>
+      <div class="Code"><a name="1004381">&nbsp;&nbsp;&nbsp;&nbsp;compile "connectcheck"</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004383">Generate final fixture files and reports.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1004405">Run Module Pin Assignment (MPA), which assigns:</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <table class="indent" style="text-align: left; width: 389.5092pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 2pt; padding-left: 0pt; padding-right: 0pt; padding-top: 5pt; vertical-align: top; width: 28.7964pt">
+            <div class="Body"><a name="1004386">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 2pt; padding-left: 0pt; padding-right: 0pt; padding-top: 5pt; vertical-align: top; width: 360.7128pt">
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1004388">stimulus module cards</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1004389">fixed node guard wiring</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1004390">reference voltage and return wiring</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1004391">reference module and mux card addresses</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1004392">response pin and stimulus pin wiring</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Body"><a name="1004395">MPA specifies these assignments in the </a><span class="Code">wirelist.o</span> file as shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fother\u002Fconnect_check_devel.4.html#1004434', '');" title="Generate Tests and Fixture Files">Example&nbsp;1</a></span>. Notice the following specifications in the example:</div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1004399">a timing module</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1004400">a mux card address that also specifies which side of the fixture the mux+ref card is installed</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1004401">four wires specified to guard the fixed node +5V (ccguard), and five wires specified to connect that fixed node to board ground (ccground)</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1004402">a wire specified for the reference voltage (ccrefnode) to connect to the mux+ref card</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1004403">a wire specified for the reference voltage return (ccrefret) to connect to a receiver channel that connects it to board ground</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1004404">a G bus (g) resource wire specified for each node on the device</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+      </table>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1004408">Resolve fixture overflows if necessary. See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fother\u002Fconnect_check_devel.5.html#', '');" title="Resolving Fixture Overflows">Resolving Fixture Overflows</a></span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">c	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1004410">Run Fixture Tooling.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented2"><a name="1004413">Fixture Tooling places the TestJet mux+ref card information in a report called </a><span class="Code">testjet_mux</span> under the fixture directory. </div>
+      <table class="Note" style="text-align: left; width: 468.7092pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1004419"><img class="Default" src="images/connect_check_devel.4.1.png" width="96" height="29" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1004421">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378.7092pt">
+            <div class="Note_text"><a name="1004423">Fixture Tooling does not generate drill information for the mux+ref card mounting holes. </a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body_indented2"><a name="1004428">When running incrementally, Fixture Tooling lists new Connect&nbsp;Check reference voltage wiring in the </a><span class="Code">testjet_mux</span> report; there is no Connect Check information in the <span class="Code">difference</span> section of the <span class="Code">fixture/details</span> report.</div>
+      <div class="Body_indented2"><a name="1004429">See an explanation of the wiring and an example of a </a><span class="Code">testjet_mux</span> report <span class="CrossRef"><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fbbtf\u002Fbuild_fixtures_01.06.html#', '');" title="Connect Check Fixturing Requirements">Connect Check Fixturing Requirements</a></span>.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1004434">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1004435">test connectcheck "connectcheck"</a></div>
+      <div class="Code_full"><a name="1004436">&nbsp;&nbsp;&nbsp;timing module 2</a></div>
+      <div class="Code_full"><a name="1004437">&nbsp;&nbsp;&nbsp;bottom mux 1</a></div>
+      <div class="Code_full"><a name="1004438">&nbsp;&nbsp;&nbsp;stimulus module 0 card 5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Which card to wire to ground in each module, for </a></div>
+      <div class="Code_full"><a name="1004439">&nbsp;&nbsp;&nbsp;stimulus module 1 card 3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! stimulus in Connect Check tests.</a></div>
+      <div class="Code_full"><a name="1004440">&nbsp;&nbsp;&nbsp;wire "+5V" to 22362 ccguard&nbsp;&nbsp;&nbsp;&nbsp;! Four guard wires connected to a guarded node.</a></div>
+      <div class="Code_full"><a name="1004441">&nbsp;&nbsp;&nbsp;wire "+5V" to 22364 ccguard</a></div>
+      <div class="Code_full"><a name="1004442">&nbsp;&nbsp;&nbsp;wire "+5V" to 22366 ccguard</a></div>
+      <div class="Code_full"><a name="1007185">&nbsp;&nbsp;&nbsp;wire "+5V" to 22368 ccguard</a></div>
+      <div class="Code_full"><a name="1007186">&nbsp;&nbsp;&nbsp;wire "ground" to 22370 ccground&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Five guard wires connected to the board</a></div>
+      <div class="Code_full"><a name="1007187">&nbsp;&nbsp;&nbsp;wire "ground" to 22372 ccground&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! ground node.</a></div>
+      <div class="Code_full"><a name="1004446">&nbsp;&nbsp;&nbsp;wire "ground" to 22374 ccground</a></div>
+      <div class="Code_full"><a name="1004447">&nbsp;&nbsp;&nbsp;wire "ground" to 22376 ccground</a></div>
+      <div class="Code_full"><a name="1004448">&nbsp;&nbsp;&nbsp;wire "ground" to 22378 ccground</a></div>
+      <div class="Code_full"><a name="1004449">&nbsp;&nbsp;&nbsp;device "u101"</a></div>
+      <div class="Code_full"><a name="1004450">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "node_1" to 21631 g</a></div>
+      <div class="Code_full"><a name="1004451">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "node_2" to 21645 g</a></div>
+      <div class="Code_full"><a name="1004452">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1004453">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1004454">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code_full"><a name="1004455">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "~ccmux" to 20278 ccrefnode&nbsp;&nbsp;&nbsp;! Wire to the mux card.</a></div>
+      <div class="Code_full"><a name="1004456">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wire "ground" to 20262 ccrefret&nbsp;&nbsp;&nbsp;&nbsp;! Wire to the board ground node.</a></div>
+      <div class="Code_full"><a name="1004457">&nbsp;&nbsp;&nbsp;end device</a></div>
+      <div class="Code_full"><a name="1004458">&nbsp;&nbsp;&nbsp;end test</a></div>
+      <div class="Bottom_line_full"><a name="1004459">&nbsp;</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004461">Examine fixture files and reports.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004463">Generate object files.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1004464">When IPG Test Consultant compiles the test files to generate object files, it includes the </a><span class="Code">connectcheck</span> file. If the <span class="Code">connectcheck</span> file includes tests for several devices or devices with several pins, it requires significant time to compile and the object file is large. The object file for <span class="Code">connectcheck</span> is <span class="Code">connectcheck.o</span>. If you are not using IPG Test Consultant, you must compile the <span class="Code">connectcheck</span> file manually with the following statement:</div>
+      <div class="Code"><a name="1004465">&nbsp;&nbsp;&nbsp;&nbsp;compile "connectcheck"</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004467">Generate the test program.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1004468">When IPG Test Consultant generates the testplan, a subroutine is added for the Connect&nbsp;Check tests. For example:</a></div>
+      <div class="Code"><a name="1004469">&nbsp;&nbsp;&nbsp;&nbsp;sub Connect_Check</a></div>
+      <div class="Code"><a name="1004470">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test "connectcheck"</a></div>
+      <div class="Code"><a name="1004471">&nbsp;&nbsp;&nbsp;&nbsp;subend</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004473">Re-calculate dependencies when all the tests and fixture files and reports are complete.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">9	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004475">Exit Test Consultant.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4"><a name="1004477">Add Reference Voltage Return Wires</a></div>
+      <div class="Body"><a name="1004478">If you are testing only devices that are connected to the board ground node, you can skip this section.</a></div>
+      <div class="Body"><a name="1004479">The fixture generation software assigns a probe and wire to the board ground node for the reference voltage return on the mux+ref card. To test devices with Connect Check that are not connected to the board ground node, you need to add reference voltage return wires.</a></div>
+      <div class="Body"><a name="1004482">In the example shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fother\u002Fconnect_check_devel.4.html#1004485', '');" title="Generate Tests and Fixture Files">Figure&nbsp;1</a></span>, U10 needs a reference voltage return wire because it is connected to <span class="Code">AGND</span> instead of the board ground node <span class="Code">GND</span>.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 54pt; white-space: nowrap">Figure 1	</div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1004485">Adding a reference return to a separate node</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1004568"><img class="Default" src="images/connect_check_devel.4.2.png" width="456" height="255" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <table class="Note" style="text-align: left; width: 467.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1004575"><img class="Default" src="images/connect_check_devel.4.3.png" width="96" height="29" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1004577">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 377.99856pt">
+            <div class="Note_text"><a name="1004579">When you have multiple reference voltage returns, the Connect Check source file controls which return is connected. It is important that only one return be connected for any one test.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1004581">To add a reference voltage return on a separate node refer to the following steps and the example in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fother\u002Fconnect_check_devel.4.html#1004623', '');" title="Generate Tests and Fixture Files">Figure&nbsp;2</a></span>.</div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1004585">Add </a><span class="Code">reference return</span> override statements in the Connect Check source file for the affected device or devices. See <span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002Fother\u002Fconnect_check_devel.4.html#1004593', '');" title="Generate Tests and Fixture Files">Example&nbsp;2</a></span>.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004589">Re‑save and compile the test source. This generates a requirements file (</a><span class="Code">connectcheck.r</span>).</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1004590">Run the Develop Board Test Function of IPG Test Consultant to update the fixture files.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1004591">When Connect Check tests U10, it closes the proper relay to connect </a><span class="Code">AGND</span> (instead of the <span class="Code">GND</span> node) to the mux+ref card.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004593">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004594">&nbsp;&nbsp;&nbsp;guard "Vcc", "+5V"</a></div>
+      <div class="Code"><a name="1004595">&nbsp;&nbsp;&nbsp;reference return "GND"</a></div>
+      <div class="Code"><a name="1004596">&nbsp;&nbsp;&nbsp;learn threshold  1000</a></div>
+      <div class="Code"><a name="1004597">&nbsp;&nbsp;&nbsp;test limit multiplier 0.33</a></div>
+      <div class="Code"><a name="1004598">&nbsp;&nbsp;&nbsp;response voltage 0.9</a></div>
+      <div class="Code"><a name="1004599">&nbsp;&nbsp;&nbsp;stimulus voltage 1.2</a></div>
+      <div class="Code"><a name="1004600">&nbsp;&nbsp;&nbsp;device "u10"</a></div>
+      <div class="Code"><a name="1004601">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reference return "AGND"</a></div>
+      <div class="Code"><a name="1004602">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Override reference return for U10</a></div>
+      <div class="Code"><a name="1004603">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;test pin 1</a></div>
+      <div class="Code"><a name="1004604">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stimulus pin 9, 1839</a></div>
+      <div class="Code"><a name="1004605">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stimulus pin 5, 1568</a></div>
+      <div class="Code"><a name="1004606">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stimulus pin 10, 1382</a></div>
+      <div class="Code"><a name="1004607">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stimulus pin 3, 1283</a></div>
+      <div class="Code"><a name="1004608">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stimulus pin 6, 1189</a></div>
+      <div class="Code"><a name="1004609">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stimulus pin 13, 1009</a></div>
+      <div class="Code"><a name="1004610">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end test</a></div>
+      <div class="Code"><a name="1004611">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1004612">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1004613">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1004614">&nbsp;&nbsp;&nbsp;end device</a></div>
+      <div class="Bottom_line"><a name="1004615">&nbsp;</a></div>
+      <div class="Body"><a name="1004618">At this point you are ready to build and verify the test fixture.</a></div>
+      <div class="Body"><a name="1004621">The extra fixture wiring for Connect Check is verified during the normal fixture verification. The TestJet mux card verification verifies the mux+ref card including the reference voltages. </a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 54pt; white-space: nowrap">Figure 2	</div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1004623">Adding a reference voltage return to a separate node</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1004710"><img class="Default" src="images/connect_check_devel.4.4.png" width="515" height="236" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

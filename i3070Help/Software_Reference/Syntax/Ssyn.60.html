@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>sps (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Ssyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Ssyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Ssyn.01.html#">S</a> &gt; sps (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1002724">sps (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1002725">Title: SET UP DUT POWER SUPPLIES</a></div>
+      <div class="Body"><a name="1002726">The </a><span class="Code">sps</span> statement sets the operating voltage and current limit of the specified DUT supply. In addition, you can specify a <span class="Code">wait</span> to allow the applied voltage to settle; if you do not specify a wait, the system uses 30 ms. The <span class="Code">sps</span> statement can only be executed in powered mode, and after a <span class="Code">cps</span> statement (which connects all DUT supplies to the testhead). The <span class="Code">dps</span> statement disconnects DUT supplies.</div>
+      <div class="Body"><a name="1002727">The </a><span class="Code">optimize</span> keyword improves board test throughput by instructing the system to:</div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1002728">turn on the supplies simultaneously and combine wait times.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1002731">use the store/recall feature of the 6634 power supply.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1002733">See the following examples for more information on optimizing power supplies. </a></div>
+      <table class="Note" style="text-align: left; width: 467.99856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: none; border-bottom-style: none; border-bottom-width: 0.0pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1002739"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="border-bottom-color: none; border-bottom-style: none; border-bottom-width: 0.0pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1002741">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 385.19856pt">
+            <div class="Note_text"><a name="1002743">A voltage level equal to, or exceeding, 60 Vdc supplied to the board under test might present an operator safety hazard.</a></div>
+            <div class="Note_text"><a name="1002746">The programmable power supplies used in the Keysight ICT system are capable of supplying more than 60 Vdc to the board under test. If 60&nbsp;Vdc or more is supplied to the board under test, safe operation requires that a fixture cover with a safety interlock be installed (refer to </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fbbtf\u002FBuildingFixtures_toc.html#', '');" title="Building Board Test Fixtures">Building Board Test Fixtures</a></span>).</div>
+            <div class="Note_text"><a name="1002751">If the test and fixture apply power to electrical or electronic devices that can be explosive when defective or mis-loaded on the board under test, you should take all necessary safety precautions to protect the board test operator. This might include installing the interlocked‑fixture‑cover mentioned above.</a></div>
+            <div class="Note_text"><a name="1002752">Consult with your Safety Officer to ensure compliance with your facility safety requirements.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1002754">Syntax</a></div>
+      <div class="Code"><a name="1002755">&nbsp;&nbsp;sps &lt;ps_number&gt;,&lt;voltage&gt;</a></div>
+      <div class="Code"><a name="1002756">&nbsp;&nbsp;sps &lt;ps_number&gt;,&lt;voltage&gt;; optimize</a></div>
+      <div class="Code"><a name="1002757">&nbsp;&nbsp;sps &lt;ps_number&gt;,&lt;voltage&gt;, &lt;options&gt;</a></div>
+      <div class="Code"><a name="1002758">&nbsp;&nbsp;sps &lt;ps_number&gt;,&lt;voltage&gt;, &lt;options&gt;; optimize</a></div>
+      <div class="Code"><a name="1002759">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;ps_number&gt; is an &lt;integer&gt; from 1 to 32</a></div>
+      <div class="Code"><a name="1002760">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;options&gt; can be:&nbsp;&nbsp;&nbsp;&lt;limit&gt;</a></div>
+      <div class="Code"><a name="1002761">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;wait&gt;</a></div>
+      <div class="Code"><a name="1002762">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;limit&gt;, &lt;wait&gt;</a></div>
+      <div class="Code"><a name="1002763">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;wait&gt; is wa &lt;time&gt;</a></div>
+      <div class="Code"><a name="1002764">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;voltage&gt;, &lt;limit&gt;, and &lt;time&gt; are &lt;numeric expressions&gt;</a></div>
+      <div class="Head_4"><a name="1002782">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 111.59928pt">
+            <div class="Body"><a name="1002767">&lt;ps_number&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 370.79928pt">
+            <div class="Body"><a name="1002769">An integer that identifies the power supply (1 to 32).</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1002771">&lt;voltage&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1002773">The voltage output (V) of the specified supply. The range depends upon the selected supply.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1002775">&lt;limit&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1002777">The maximum allowable current output (A) of the specified supply. The range depends upon the supply. The default is 1 A.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1002779">&lt;wait&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1002781">An option which establishes a wait period for the applied voltage to settle. &lt;time&gt; defines the wait period in seconds. The wait range is 0 to 9.999 seconds and the default is 30 ms.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1002783">Example</a></div>
+      <div class="Body"><a name="1002784">Set DUT supply number six to five volts and one amp current limit:</a></div>
+      <div class="Code"><a name="1002785">&nbsp;&nbsp;cps</a></div>
+      <div class="Code"><a name="1002786">&nbsp;&nbsp;sps 6,5,1,wa 200m; optimize</a></div>
+      <div class="Code"><a name="1002787">&nbsp;</a></div>
+      <div class="Body"><a name="1002788">Turn on supplies 1, 2, and 3 simultaneously with one 30 msec. wait.</a></div>
+      <div class="Code"><a name="1002789">&nbsp;&nbsp;sps 1, 4; optimize</a></div>
+      <div class="Code"><a name="1002790">&nbsp;&nbsp;sps 2, 5; optimize</a></div>
+      <div class="Code"><a name="1002791">&nbsp;&nbsp;sps 3, 10; optimize</a></div>
+      <div class="Code"><a name="1002792">&nbsp;</a></div>
+      <div class="Body"><a name="1002793">Turn on supplies 1, 2, and 3 simultaneously with one 50 msec. wait.</a></div>
+      <div class="Code"><a name="1002794">&nbsp;&nbsp;sps 1, 4; optimize</a></div>
+      <div class="Code"><a name="1002795">&nbsp;&nbsp;sps 2, 5, wa 50m; optimize</a></div>
+      <div class="Code"><a name="1002796">&nbsp;&nbsp;sps 3, 10; optimize</a></div>
+      <div class="Code"><a name="1002797">&nbsp;</a></div>
+      <div class="Body"><a name="1002798">Turn on supplies 1 and 2 simultaneously and wait 30 msec., then turn on supply 3 and wait 50 msec., then turn on supplies 4 and 5 simultaneously and wait 30 msec.</a></div>
+      <div class="Code"><a name="1002799">&nbsp;&nbsp;sps 1, 4; optimize</a></div>
+      <div class="Code"><a name="1002800">&nbsp;&nbsp;sps 2, 5; optimize</a></div>
+      <div class="Code"><a name="1002801">&nbsp;&nbsp;sps 3, 5, wa 50m</a></div>
+      <div class="Code"><a name="1002802">&nbsp;&nbsp;sps 4, 20; optimize</a></div>
+      <div class="Code"><a name="1002803">&nbsp;&nbsp;sps 5, 20; optimize</a></div>
+      <div class="Head_4"><a name="1002804">General Information</a></div>
+      <div class="Body"><a name="1002805">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

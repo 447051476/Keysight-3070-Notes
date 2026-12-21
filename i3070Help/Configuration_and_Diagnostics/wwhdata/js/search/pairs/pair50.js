@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("four-module","configuration");
+x.t("four-module","right-handed");
+x.t("shows","four-module");
+x.t("configurations","configuring");
+x.t("configuring","four-module");
+x.t("configured","figure");
+x.t("testhead","configurations");
+x.t("testhead","configuration");
+x.t("properly","configured");
+x.t("configuration","testhead");
+x.t("configuration","alternative");
+x.t("figure","1-12");
+x.t("system","configuring");
+x.t("system","properly");
+x.t("system","configuration");
+x.t("system","figure");
+x.t("system","system");
+x.t("1-12","four-module");
+x.t("1-12","shows");
+x.t("alternative","testhead");
+x.t("right-handed","system");
+}

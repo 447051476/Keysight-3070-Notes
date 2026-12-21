@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Miscellaneous Functions</title>
+    <link rel="StyleSheet" href="css/hardware3_cards.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "hardware3_cards.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="hardware_toc.html#">Hardware&nbsp;Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware3_cards.01.html#">Cards (Non-Pin Cards)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware3_cards.17.html#">Module Control Card</a> &gt; Miscellaneous Functions </div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1001687">Miscellaneous Functions </a></div>
+      <div class="Body"><a name="1001690">Three of the functions performed by the Module Control Card — </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fhardware\u002Fhardware3_cards.30.html#1001699', '');" title="Miscellaneous Functions">Autofile</a></span>, <span class="CrossRef"><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fhardware\u002Fhardware3_cards.30.html#1001704', '');" title="Miscellaneous Functions">Safety Disable</a></span>, and <span class="CrossRef"><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fhardware\u002Fhardware3_cards.30.html#1001711', '');" title="Miscellaneous Functions">Fixture Enable</a></span> — are performed by only one Module Control Card in a multi-module testhead. While any Module Control Card is capable of performing these functions, the testplan designates one module the autofile module and it performs these functions.</div>
+      <div class="Head_4_top"><a name="1001699">Autofile </a></div>
+      <div class="Body"><a name="1001701">When an operator presses </a><span class="k_regular">Run</span>, the test fixture is pulled down onto the testhead. The autofile code is detected through the MINT pins on the Module Control Card. This code is read by the CPU which causes the appropriate test file to be downloaded to the testhead.</div>
+      <div class="Body"><a name="1001702">The autofile code is wired into the fixture by shorting one or more autofile code pins to ground (pins tied to ground are enabled). There are 12 binary-weighted autofile code pins (AF[0:11]/) plus a ground pin, providing 212 (4,096) unique codes. Autofile codes 10 and below are reserved for special-purpose fixtures like the Pin Verification Fixture. All Pin Verification Fixtures have an autofile code of zero.</a></div>
+      <div class="Head_4"><a name="1001704">Safety Disable </a></div>
+      <div class="Body"><a name="1001706">A pair of MINT pins on the Module Control Card are dedicated to the safety disable function (MSDISC pins on J551). They must be shorted together by the test fixture; otherwise, the system will be disabled. This function is sometimes used with a fixture interlock where a fixture safety shroud is use to protective the operator from high voltage, and the interlock disables power when the shroud is open. For a complete description of the safety disable function. </a><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fhardware\u002Fhardware3_cards.12.html#', '');" title="Safety Disable">See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fhardware\u002Fhardware3_cards.12.html#', '');" title="Safety Disable">Safety Disable</a></span><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fhardware\u002Fhardware3_cards.12.html#', '');" title="Safety Disable"> on page&nbsp;3-9.</a></div>
+      <div class="Head_4"><a name="1001711">Fixture Enable </a></div>
+      <div class="Body"><a name="1001713">Two pairs of MINT pins are used for the fixture enable function: FX_EN0/ and Ground, and FX_EN1/ and Ground. When any fixture is pulled down onto the testhead, at least one Module Control Card (in a multi-module testhead) must see the FX_EN0/ pin shorted to a Ground pin through the test fixture. If no Module Control Card detects a FX_EN0/ short, the fixture is released and an error message is displayed. If any Module Control Card detects a FX_EN1/ short, the fixture is released and an error message is displayed. The FX_EN1/ short means that a single-bank fixture was placed on the wrong bank of the testhead.</a></div>
+      <div class="Head_4"><a name="1001718">MPU Enable </a></div>
+      <div class="Body"><a name="1001722">The System Card contains most of the MPU Enable functionality (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fhardware\u002Fhardware3_cards.10.html#', '');" title="MPU Enable">MPU Enable</a></span>). The Module Control Card’s role is simply to pass the enable lines (MPU_EN+, MPU_EN-) straight through from the Mother Card to the System Card.</div>
+      <div class="Head_4"><a name="1001724">General-Purpose Relays </a></div>
+      <div class="Body"><a name="1001726">Eight pairs of individually-programmable relay contacts are brought out to MINT pins on the Module Control Card. They can be used for general-purpose switching on the DUT.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

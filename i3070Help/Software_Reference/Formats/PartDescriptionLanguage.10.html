@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>A Shortcut for Denoting Non-Testable Devices</title>
+    <link rel="StyleSheet" href="css/PartDescriptionLanguage.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "PartDescriptionLanguage.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="PartDescriptionLanguage.01.html#">Part Description Language</a> &gt; A Shortcut for Denoting Non-Testable Devices</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000120">A Shortcut for Denoting Non-Testable Devices</a></div>
+      <div class="Body"><a name="1000121">Suppose you have created a part description library for a parent device that contains child devices that should not be tested. Perhaps you are using a part description library to model the internal characteristics of a device. Here, the part description library is used solely to improve the accuracy of tests of the surrounding circuitry and you do not want to test the library device itself.</a></div>
+      <div class="Body"><a name="1000123">The best way to denote an entire part description library as untestable is to specify </a><span class="Code">NT</span> for the parent device in the <span class="Code">board</span> file, which makes its contents (the child devices) non‑testable. The following excerpt from a library entry in the <span class="Code">board</span> file shows <span class="Code">NT</span> used to declare a library device and its child devices as non‑testable.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Example 13	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1000124">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000125">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Excerpt from </a><span class="Code">board</span> file</div>
+      <div class="Code"><a name="1000126">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code"><a name="1000127">&nbsp;&nbsp;&nbsp;PIN LIBRARY</a></div>
+      <div class="Code"><a name="1000128">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vr1 NT PN"LM_XYZ"</a></div>
+      <div class="Code"><a name="1000129">&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Bottom_line"><a name="1000130">&nbsp;</a></div>
+      <div class="Body"><a name="1000131">This global definition for testability in the </a><span class="Code">board</span> file overrides the individual definitions for testability in a PDL file. None of the child devices will be tested, but the test development software will still use the characteristics of the child devices when writing other tests.</div>
+      <div class="Body"><a name="1000135">Note that you also can make a part description library device untestable by specifying the </a><span class="Code">nt</span> option for each device inside the library. But then you can never test that library device. The best way to control the testability of a library device is by modifying the testability of the parent device in the <span class="Code">board</span> file.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

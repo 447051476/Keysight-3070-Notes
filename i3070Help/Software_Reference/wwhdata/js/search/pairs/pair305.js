@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("every","subtest");
+x.t("description","subtest");
+x.t("syntax","description");
+x.t("syntax","reference");
+x.t("syntax","end");
+x.t("function","syntax");
+x.t("function","marks");
+x.t("function","corresponding");
+x.t("marks","end");
+x.t("end","subtest");
+x.t("end","analog");
+x.t("(analog)","syntax");
+x.t("(analog)","end");
+x.t("(analog)","title");
+x.t("reference","end");
+x.t("title","mark");
+x.t("mark","end");
+x.t("corresponding","end");
+x.t("subtest","every");
+x.t("subtest","function");
+x.t("subtest","(analog)");
+x.t("subtest","end");
+x.t("analog","subtest");
+}

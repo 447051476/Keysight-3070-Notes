@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>ppoll (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Psyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Psyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Psyn.01.html#">P</a> &gt; ppoll (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001205">ppoll (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1001206">Title: PARALLEL POLL</a></div>
+      <div class="Body"><a name="1001209">(Mux systems only)</a></div>
+      <div class="Body"><a name="1001211">The </a><span class="Code">ppoll</span> function performs a parallel poll on the bus; the bus returns the status bit message, which is a decimal integer value. This function can be used only on the optional, auxiliary bus. The <span class="Code">ppoll</span> function sets ATN and EOI, waits 300 microseconds, reads the data and then clears ATN and EOI.</div>
+      <div class="Body"><a name="1001212">When a parallel poll is made, each of those bus devices which has the capability (simultaneously) outputs its predefined status bit onto one of the eight data lines. The value returned by the ppoll function is the decimal equivalent of the 8‑bit byte formed by the individual status bits on the data lines. After the byte has been read, the status bits are automatically cleared.</a></div>
+      <div class="Head_4"><a name="1001213">Syntax</a></div>
+      <div class="Code"><a name="1001214">&nbsp;&nbsp;ppoll (&lt;GPIB&gt;)</a></div>
+      <div class="Code"><a name="1001215">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;GPIB&gt; can be a &lt;file id&gt; or an @&lt;name&gt;</a></div>
+      <div class="Code"><a name="1001216">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1001217">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;name&gt; is a &lt;label&gt;</a></div>
+      <div class="Head_4"><a name="1001223">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 97.19928pt">
+            <div class="Body"><a name="1001220">&lt;GPIB&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 385.19928pt">
+            <div class="Body"><a name="1001222">The address of the bus, which must be the auxiliary bus.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001224">Example</a></div>
+      <div class="Body"><a name="1001225">Shortcut Method:</a></div>
+      <div class="Code"><a name="1001226">&nbsp;&nbsp;A=ppoll ("/dev/hpib1")&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Returns result of parallel poll</a></div>
+      <div class="Code"><a name="1001227">&nbsp;&nbsp;assign @Auto to "/dev/hpib1"</a></div>
+      <div class="Code"><a name="1001228">&nbsp;&nbsp;Q=ppoll (@Auto) | print Q&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! If Q = 41, then byte was 00101001</a></div>
+      <div class="Code"><a name="1001229">&nbsp;</a></div>
+      <div class="Body"><a name="1001230">Absolute Path Method:</a></div>
+      <div class="Code"><a name="1001233">&nbsp;&nbsp;Bus$ = btgetenv$("AgilentICT_ROOT")</a></div>
+      <div class="Code"><a name="1001235">&nbsp;&nbsp;A=ppoll (Bus$&amp;"/dev/hpib1")&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Returns result of parallel poll</a></div>
+      <div class="Code"><a name="1001236">&nbsp;&nbsp;assign @Auto to Bus$&amp;"/dev/hpib1"</a></div>
+      <div class="Code"><a name="1001237">&nbsp;&nbsp;Q=ppoll (@Auto) | print Q&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! If Q = 41, then byte was 00101001</a></div>
+      <div class="Head_4"><a name="1001238">General Information</a></div>
+      <div class="Body"><a name="1001239">All non-IPC  controllers support parallel poll. IPCs with a GPIB card also support this. IPCs with an 82357A USB/GPIB adpter do not support parallel poll. </a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

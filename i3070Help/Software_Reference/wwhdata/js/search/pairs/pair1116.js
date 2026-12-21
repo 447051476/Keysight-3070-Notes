@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("protected","unit");
+x.t("files","fixture");
+x.t("description","block");
+x.t("pins","wires");
+x.t("external","node");
+x.t("formats","fixture");
+x.t("block","keyword");
+x.t("file","syntax");
+x.t("list","pins");
+x.t("beginning","list");
+x.t("wires","associated");
+x.t("fixture","files");
+x.t("fixture","file");
+x.t("syntax","protected");
+x.t("syntax","keyword");
+x.t("unit","description");
+x.t("unit","marks");
+x.t("keyword","parameters");
+x.t("keyword","used");
+x.t("marks","beginning");
+x.t("node","syntax");
+x.t("data","formats");
+x.t("used","protected");
+x.t("associated","external");
+}

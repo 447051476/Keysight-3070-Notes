@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>VCL Source Code For Chain Tests</title>
+    <link rel="StyleSheet" href="css/Bscan_04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.01.html#">Testing Boundary-Scan Device Chains</a> &gt; VCL Source Code For Chain Tests</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1026537">VCL Source Code For Chain Tests</a></div>
+      <div class="Body"><a name="1026540">Because an actual VCL source code for even a small boundary-scan chain would be quite long, we will discuss only the differences between the source code for a single device and that for a chain of devices. Sample sections are provided to show what the code can look like.</a></div>
+      <div class="Body"><a name="1026541">The statements associated with chain testing are:</a></div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1026542">scan powered shorts</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1026543">scan interconnect</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1026544">scan bus interconnect</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1026545">scan silicon nail</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1026546">scan debug</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1026547">scan connect</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1026548">inputs collapsed</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1026549">inputs scan clock</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1026550">inputs scan mode </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1026551">inputs scan reset</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1026552">inputs scan</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1026553">outputs scan</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1026554">general message</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1026555">frame</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1026556">end frame</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1026557">The scan powered shorts, scan interconnect, scan bus interconnect, scan connect, and scan silicon nail statements appear in the Declaration section of a VCL test and specify a boundary-scan test type. </a></div>
+      <div class="Body"><a name="1026558">The inputs collapsed statement appears in the Declaration of a VCL test. It describes a group of nodes, assigned to a single column, that will be tested during a series of iterations for shorts testing.</a></div>
+      <div class="Body"><a name="1026559">The inputs scan clock, inputs scan mode, inputs scan reset, inputs scan, and outputs scan statements appear in the Declaration section of a VCL test. They identify particular boundary-scan resources needed to test boundary-scan devices. These resources are commonly called TCK, TMS, TRST, TDI, and TDO. </a></div>
+      <div class="Body"><a name="1026560">The message statement allows you to include custom messages that will be output if the related vectors fail. Messages continue and are associated with all subsequent vectors until a new (or show a null) message statement is encountered. </a></div>
+      <div class="Body"><a name="1026561">The frame statement identifies the beginning of a block of pcf vectors used in testing boundary-scan devices. The binary values of each vector are shifted into the boundary-scan device via the Test Data In (TDI) port. When the frame bits have been captured by chain receivers, they are shifted out and stored in deep-capture RAM until all frames have been executed. The bits are then reassembled into signatures and compared to determine if a node passes or fails a test. Every frame statement must have an accompanying end frame statement. Every frame in a test must also be the same length.</a></div>
+      <div class="Body"><a name="1026562">Appended to the end of the source code is a commented form of the test dictionary that provides the frame and device cell correlation, node and device.pin identification, and the expected signature for the node identified.</a></div>
+      <div class="Body"><a name="1026563">For more detailed information about these statements, refer to </a><span class="Emphasis">Syntax Reference</span>.</div>
+      <div class="Body"><a name="1026566">Items that appear in the following partial example (</a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.82.html#1026569', '');" title="VCL Source Code For Chain Tests">Example&nbsp;4-23</a></span>), the VCL source file shows where each of these statements and the commented form of the test dictionary would appear in an actual file.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-23	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1026569">VCL source file</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1026570">!!!!&nbsp;&nbsp;&nbsp;&nbsp;6&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;698520684&nbsp;&nbsp;Ve2f1&nbsp; </a></div>
+      <div class="Code_full"><a name="1026571">! IEEE Std 1149.1‑1990, BSDL (Version 0.0)</a></div>
+      <div class="Code_full"><a name="1026572">! Test Specification Source: digital/u4_connect</a></div>
+      <div class="Code_full"><a name="1026573">! VCL created for chain:&nbsp;&nbsp;&nbsp;&nbsp; CHAIN_U4</a></div>
+      <div class="Code_full"><a name="1026574">! Date: Wed Feb 19 10:31:27 1992</a></div>
+      <div class="Code_full"><a name="1026575">! Chain Composition (TDI to TDO)</a></div>
+      <div class="Code_full"><a name="1026576">! Device&nbsp;&nbsp;&nbsp;&nbsp; Entity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Package&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BSDL File</a></div>
+      <div class="Code_full"><a name="1026577">! ‑‑‑‑‑‑‑‑‑&nbsp;&nbsp;‑‑‑‑‑‑‑‑‑‑‑&nbsp;&nbsp;‑‑‑‑‑‑‑‑‑‑‑&nbsp;&nbsp;‑‑‑‑‑‑‑‑‑‑‑‑‑‑‑‑‑</a></div>
+      <div class="Code_full"><a name="1026578">! U4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TTL74BCT8374 DW_PACKAGE&nbsp;&nbsp; /users/bscan/demo_original/custom/74bct8374</a></div>
+      <div class="Code_full"><a name="1026579">scan connect !&nbsp;&nbsp;Test device U4 &nbsp;&nbsp;... this could be scan powered shorts, </a></div>
+      <div class="Code_full"><a name="1026580">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;scan interconnect, scan bus interconnect, or scan silicon nails</a></div>
+      <div class="Code_full"><a name="1026581">vector cycle&nbsp;&nbsp;200n</a></div>
+      <div class="Code_full"><a name="1026582">receive delay 100n</a></div>
+      <div class="Code_full"><a name="1026583">default device "U4"</a></div>
+      <div class="Code_full"><a name="1026584">assign N000 to nodes "IN_17"</a></div>
+      <div class="Code_full"><a name="1026585">assign N001 to nodes "IN_18"</a></div>
+      <div class="Code_full"><a name="1026586">assign N002 to nodes "OUT_09"</a></div>
+      <div class="Code_full"><a name="1026587">assign N003 to nodes "OUT_10"</a></div>
+      <div class="Code_full"><a name="1026588">assign TCK&nbsp;&nbsp;to nodes "TCK"</a></div>
+      <div class="Code_full"><a name="1026589">assign TDI&nbsp;&nbsp;to nodes "TDI"</a></div>
+      <div class="Code_full"><a name="1026590">assign TDO&nbsp;&nbsp;to nodes "TDO"</a></div>
+      <div class="Code_full"><a name="1026591">assign TMS&nbsp;&nbsp;to nodes "TMS"</a></div>
+      <div class="Code_full"><a name="1026592">family TTL !! Warning, Defaulted family</a></div>
+      <div class="Code_full"><a name="1026593">inputs&nbsp;&nbsp;scan clock&nbsp;&nbsp;&nbsp;&nbsp;TCK</a></div>
+      <div class="Code_full"><a name="1026594">inputs&nbsp;&nbsp;scan mode&nbsp;&nbsp;&nbsp;&nbsp; TMS</a></div>
+      <div class="Code_full"><a name="1026595">inputs&nbsp;&nbsp;scan&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TDI</a></div>
+      <div class="Code_full"><a name="1026596">outputs scan&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TDO</a></div>
+      <div class="Code_full"><a name="1026597">inputs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;N000, N001</a></div>
+      <div class="Code_full"><a name="1026598">outputs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; N002, N003</a></div>
+      <div class="Code_full"><a name="1026599">use cards hybrid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; on N000, N001, N002, N003</a></div>
+      <div class="Code_full"><a name="1026600">pcf order default Scan is&nbsp;&nbsp; TCK,&nbsp;&nbsp;TMS,&nbsp;&nbsp;TDI,&nbsp;&nbsp;TDO</a></div>
+      <div class="Code_full"><a name="1026601">pcf order Parallel is TCK,&nbsp;&nbsp;TMS,&nbsp;&nbsp;TDI,&nbsp;&nbsp;TDO , N000, N001, N002, N003</a></div>
+      <div class="Code_full"><a name="1026602">!Column‑to‑Node Map, Nodes 1 to 8</a></div>
+      <div class="Code_full"><a name="1026603">!TTTTIIOO!</a></div>
+      <div class="Code_full"><a name="1026604">!CMDDNNUU!</a></div>
+      <div class="Code_full"><a name="1026605">!KSIO__TT!</a></div>
+      <div class="Code_full"><a name="1026606">!&nbsp;&nbsp;&nbsp;&nbsp;11__!</a></div>
+      <div class="Code_full"><a name="1026607">!&nbsp;&nbsp;&nbsp;&nbsp;7801!</a></div>
+      <div class="Code_full"><a name="1026608">!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;90!</a></div>
+      <div class="Code_full"><a name="1026609">!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!</a></div>
+      <div class="Code_full"><a name="1026610">unit "Connect Test" ! Vector 1</a></div>
+      <div class="Code_full"><a name="1026611">pcf</a></div>
+      <div class="Code_full"><a name="1026612">use pcf order Parallel</a></div>
+      <div class="Code_full"><a name="1026613">"01ZXZZXX"</a></div>
+      <div class="Code_full"><a name="1026614">use pcf order Scan</a></div>
+      <div class="Code_full"><a name="1026615">"11ZX"</a></div>
+      <div class="Code_full"><a name="1026616">. . .</a></div>
+      <div class="Code_full"><a name="1026617">"00ZX"</a></div>
+      <div class="Code_full"><a name="1026618">"10ZX"!Shift‑IR</a></div>
+      <div class="Code_full"><a name="1026619">end pcf</a></div>
+      <div class="Code_full"><a name="1026620">message "IEEE Std 1149.1‑1990 Integrity Failure"</a></div>
+      <div class="Code_full"><a name="1026621">message "&nbsp;&nbsp;Device U4 has failed,"</a></div>
+      <div class="Code_full"><a name="1026622">. . .</a></div>
+      <div class="Code_full"><a name="1026623">compress</a></div>
+      <div class="Code_full"><a name="1026624">frame 0 1</a></div>
+      <div class="Code_full"><a name="1026625">pcf</a></div>
+      <div class="Code_full"><a name="1026626">use pcf order Parallel</a></div>
+      <div class="Code_full"><a name="1026627">"00ZXZZXX"!0+0</a></div>
+      <div class="Code_full"><a name="1026628">use pcf order Scan</a></div>
+      <div class="Code_full"><a name="1026629">"10ZX"</a></div>
+      <div class="Code_full"><a name="1026630">"00ZX"!1</a></div>
+      <div class="Code_full"><a name="1026631">"10ZX"</a></div>
+      <div class="Code_full"><a name="1026632">"00ZX"!2</a></div>
+      <div class="Code_full"><a name="1026633">. . .</a></div>
+      <div class="Code_full"><a name="1026634">"101X"</a></div>
+      <div class="Code_full"><a name="1026635">"01ZL"!17</a></div>
+      <div class="Code_full"><a name="1026636">"11ZX"!Exit1‑DR</a></div>
+      <div class="Code_full"><a name="1026637">end pcf</a></div>
+      <div class="Code_full"><a name="1026638">end frame</a></div>
+      <div class="Code_full"><a name="1026639">end compress</a></div>
+      <div class="Code_full"><a name="1026640">message " "&nbsp;&nbsp;&nbsp;&nbsp;! example of a null message</a></div>
+      <div class="Code_full"><a name="1026641">. . .</a></div>
+      <div class="Code_full"><a name="1026642">! End of Connect Test for device U4</a></div>
+      <div class="Code_full"><a name="1026643">use pcf order Scan</a></div>
+      <div class="Code_full"><a name="1026644">"01ZX"</a></div>
+      <div class="Code_full"><a name="1026645">"11ZX"!Select‑IR‑Scan</a></div>
+      <div class="Code_full"><a name="1026646">use pcf order Parallel</a></div>
+      <div class="Code_full"><a name="1026647">"01ZXZZXX"</a></div>
+      <div class="Code_full"><a name="1026648">use pcf order Scan</a></div>
+      <div class="Code_full"><a name="1026649">"11ZX"!Test‑Logic‑Reset</a></div>
+      <div class="Code_full"><a name="1026650">end pcf</a></div>
+      <div class="Code_full"><a name="1026651">end unit ! Connect Test Vector 330</a></div>
+      <div class="Code_full"><a name="1026652">! Vectors with TDI High:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;32,&nbsp;&nbsp; 6.4 microseconds</a></div>
+      <div class="Code_full"><a name="1026653">! Vectors with TDI Low:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 40,&nbsp;&nbsp; 8.0 microseconds</a></div>
+      <div class="Code_full"><a name="1026654">! Total Vectors :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;330,&nbsp;&nbsp;66.0 microseconds</a></div>
+      <div class="Code_full"><a name="1026655">! Connect Test Dictionary</a></div>
+      <div class="Code_full"><a name="1026656">! Frame Size 18</a></div>
+      <div class="Code_full"><a name="1026657">! FrCell DevCell Dev.Pin Node&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Signature</a></div>
+      <div class="Code_full"><a name="1026658">!&nbsp;&nbsp; 16&nbsp;&nbsp;16&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; U4.24&nbsp;&nbsp; IN_17&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 'LHXX'</a></div>
+      <div class="Code_full"><a name="1026659">!&nbsp;&nbsp; 17&nbsp;&nbsp;17&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; U4.1&nbsp;&nbsp;&nbsp;&nbsp;IN_18&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 'LHXX'</a></div>
+      <div class="Bottom_line_full"><a name="1026660">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

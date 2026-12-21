@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>file (VCL)</title>
+    <link rel="StyleSheet" href="css/Fsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Fsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Fsyn.01.html#">F</a> &gt; file (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000465">file (VCL)</a></div>
+      <div class="Syntax_title"><a name="1000466">Title: ASSIGN VALUES FROM A FILE TO A DATA BLOCK</a></div>
+      <div class="Body"><a name="1000467">The </a><span class="Code">file</span> function appears in a data block in the Vector Definition section of a test to assign values to the block. The values are saved in a file and read into the block at runtime. Two types of data can be read: numerical values and formatted data.</div>
+      <div class="Body"><a name="1000468">Numerical values are integer constants and are read sequentially from the file specified in the function. The values are saved in 32-bit, two’s complement format and can represent values or ASCII characters. The values are binary and are not subject to </a><span class="Code">format</span> statements.</div>
+      <div class="Body"><a name="1000469">Formatted data consists of pin states formatted either as Intel Hex Format, or as Motorola S-Records. These records are automatically split into their address part and data part when they are read into the block. The function's </a><span class="Code">&lt;data type&gt;</span> parameter determines which part is saved in the block.</div>
+      <div class="Body"><a name="1000470">The values are read from the block in the same order they are assigned to the block. Also see the </a><span class="Code">values</span> function.</div>
+      <div class="Head_4"><a name="1000471">Syntax</a></div>
+      <div class="Code"><a name="1000472">&nbsp;&nbsp;file &lt;file id&gt; &lt;number of values&gt;</a></div>
+      <div class="Code"><a name="1000473">&nbsp;&nbsp;file &lt;file id&gt; &lt;number of values&gt; &lt;record format&gt; &lt;data type&gt;</a></div>
+      <div class="Code"><a name="1000474">&nbsp;&nbsp;file &lt;file id&gt; &lt;number of values&gt; &lt;record format&gt; &lt;data type&gt; &lt;data modifier&gt;</a></div>
+      <div class="Code"><a name="1000475">&nbsp;&nbsp;file &lt;file id&gt; &lt;number of values&gt; &lt;record format&gt; &lt;data type&gt; &lt;step&gt;</a></div>
+      <div class="Code"><a name="1000476">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt; is a &lt;string constant&gt;</a></div>
+      <div class="Code"><a name="1000477">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;number of values&gt; and &lt;step&gt; are &lt;integer constants&gt;</a></div>
+      <div class="Code"><a name="1000478">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;record format&gt; can be:&nbsp;&nbsp;&nbsp;hex record</a></div>
+      <div class="Code"><a name="1000479">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s record</a></div>
+      <div class="Code"><a name="1000480">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;data type&gt; can be:&nbsp;&nbsp;&nbsp;address</a></div>
+      <div class="Code"><a name="1000481">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data</a></div>
+      <div class="Code"><a name="1000482">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;data modifier&gt; can be: reuse</a></div>
+      <div class="Code"><a name="1000483">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unused</a></div>
+      <div class="Code"><a name="1000484">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;user &lt;integer address&gt;</a></div>
+      <div class="Head_4"><a name="1000485">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.40000000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 136.8pt">
+            <div class="Body"><a name="1000488">&lt;file id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 345.6pt">
+            <div class="Body"><a name="1000490">The pathname of the file that contains the data that is to be read into the block. The reference directory relative to which the pathname is interpreted is the digital test directory, not the board directory.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000492">&lt;number of values&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000494">Specifies the number of records that are read from the file. Each record must contain a single value. Reading starts with the first record in the file. The file should contain at least the number of values specified. If there are more, the extra values are ignored. If there are fewer, 1 states are driven for the missing values.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000496">&lt;record format&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000498">The format of the records in the file to be read.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000500">&lt;data type&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000502">For formatted records, specifies the part of each record the address part or the data part that is to be assigned to the data block.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000504">&lt;data modifier&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000506">Specifies the method for handling the end of data condition. See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_6vcl_syntax.20.html#', '');" title="File Statement Options">File Statement Options</a></span> in <span class="Emphasis">Flash Programming</span>.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000511">&lt;step&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000513">The value by which the address that is driven to the device pins is incremented each time the data is incremented. This is not normally used. It is required only for writing or reading multi-byte data into devices in parallel when the devices are addressed individually.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000515">Examples</a></div>
+      <div class="Code"><a name="1000516">&nbsp;&nbsp;! in the Declaration section of the test</a></div>
+      <div class="Code"><a name="1000517">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000518">&nbsp;&nbsp;assign Write_enable to pins 10,12</a></div>
+      <div class="Code"><a name="1000519">&nbsp;&nbsp;assign Data_bus to pins 1, 2, 3</a></div>
+      <div class="Code"><a name="1000520">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000521">&nbsp;&nbsp;! in the Vector Definition section of the test</a></div>
+      <div class="Code"><a name="1000522">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000523">&nbsp;&nbsp;data FlashRAM_Data to groups Data_bus</a></div>
+      <div class="Code"><a name="1000524">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;values 2, 3, 7, 6</a></div>
+      <div class="Code"><a name="1000525">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;values A(3), A(9), A(21)</a></div>
+      <div class="Code"><a name="1000526">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;values B(2:51)</a></div>
+      <div class="Code"><a name="1000527">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file "Data_File" 120</a></div>
+      <div class="Code"><a name="1000528">&nbsp;&nbsp;end data</a></div>
+      <div class="Code"><a name="1000529">&nbsp;&nbsp;! in the Vector Execution section</a></div>
+      <div class="Code"><a name="1000530">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000531">&nbsp;&nbsp;execute V1 drive data FlashRAM_Data</a></div>
+      <div class="Code"><a name="1000532">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000533">&nbsp;&nbsp;! The next two blocks read 180 S-records; the first block saves addresses</a></div>
+      <div class="Code"><a name="1000534">&nbsp;&nbsp;! and the second block saves the data. Addresses are driven to pin-group </a></div>
+      <div class="Code"><a name="1000535">&nbsp;&nbsp;! "Address1" and data is driven to pin-group Data1</a></div>
+      <div class="Code"><a name="1000536">&nbsp;&nbsp;data S_Record_Address to groups Address1</a></div>
+      <div class="Code"><a name="1000537">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file "S_records" 180 s record address</a></div>
+      <div class="Code"><a name="1000538">&nbsp;&nbsp;end data</a></div>
+      <div class="Code"><a name="1000539">&nbsp;&nbsp;data S_Record_Data to groups Data1</a></div>
+      <div class="Code"><a name="1000540">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file "S_records" 180 s record data</a></div>
+      <div class="Code"><a name="1000541">&nbsp;&nbsp;end data</a></div>
+      <div class="Code"><a name="1000542">&nbsp;&nbsp;! in the Vector Execution section</a></div>
+      <div class="Code"><a name="1000543">&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000544">&nbsp;&nbsp;execute Data_Write drive data S_Record_Address</a></div>
+      <div class="Head_4"><a name="1000545">General Information</a></div>
+      <div class="Body"><a name="1000546">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

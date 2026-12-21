@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("14018","response");
+x.t("14018","test");
+x.t("14018","diagnostics");
+x.t("14018","walking");
+x.t("pin","card");
+x.t("response","ram");
+x.t("back","ram");
+x.t("card","tests");
+x.t("test","14018");
+x.t("test","response");
+x.t("ram","test");
+x.t("ram","data");
+x.t("tests","control");
+x.t("ones","test");
+x.t("control","test");
+x.t("written","read");
+x.t("diagnostics","hybrid-144");
+x.t("read","back");
+x.t("non-multiplexed","pin");
+x.t("data","written");
+x.t("hybrid-144","non-multiplexed");
+x.t("walking","ones");
+}

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Modify the Testplan</title>
+    <link rel="StyleSheet" href="css/DataLogConverter.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DataLogConverter.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DataLogConverter.01.html#">Data Log Converter</a> &gt; Modify the Testplan</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1020005">Modify the Testplan</a></div>
+      <table class="Invisible" style="text-align: left; width: 482.4pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top; width: 482.4pt">
+            <div class="Body"><a name="1020011">Data Log Converter requires the following changes in the testplan:</a></div>
+            <div class="Head_4"><a name="1020012">In the section </a><span class="Code">sub Set_Custom_Options</span> </div>
+            <div class="Body"><a name="1020013">Set the following:</a></div>
+            <div class="Code"><a name="1020014">&nbsp;&nbsp;&nbsp;QSTATS_Mode&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= Histo &nbsp;! Choose {Off, No_Histo, Histo}</a></div>
+            <div class="Code"><a name="1020015">&nbsp;&nbsp;&nbsp;Analog_Sample_Rate = 1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Applicable if QSTATS_Mode = Histo</a></div>
+            <div class="Head_4"><a name="1020016">In the section </a><span class="Code">sub Initialize_Constants</span> </div>
+            <div class="Body"><a name="1020020">Set the path for the log files that will be accessed by the Data Log Converter. For example:</a></div>
+            <div class="Code_full"><a name="1020021">Log_Path$ = btgetenv$("AGILENT3070_ROOT")&amp;"/qm/logdata/testerq/"&amp;Board$&amp;"/"</a></div>
+            <div class="Code_full"><a name="1020022">Log_Path$ = btgetenv$("AGILENT3070_ROOT") &amp; “/LogDir /"</a></div>
+            <div class="Body"><a name="1020026">If you specify a custom log path for Data Log Converter and Pushbutton Q-STATS or other quality tools also need the log files, you can set up datalogging to copy the log files to another path accessed by those tools. Alternatively, use the </a><span class="Code">log out</span> statement twice in the testplan to write the log records to two different folders.</div>
+            <div class="Head_4"><a name="1020027">In the section </a><span class="Code">sub Set_Log_Level</span> </div>
+            <div class="Body"><a name="1020079">Check that the </a><span class="Code">log level</span> setting is appropriate for your needs. The following are some suggestions; note that processing speed on <span class="Code">log level is all</span> will be slowest. </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1020083">If the output data generated by Data Log Converter will be used as quality data, set: <br /></a><span class="Code">log level is analog without pins</span> </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1020033">If the output data will be used by external repair software, set:<br /></a><span class="Code">log level is indictments</span> </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><a name="1020034">If all output data is needed or if you are not sure, set:<br /></a><span class="Code">log level is all</span> </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+      </table>
+      <table class="Note" style="text-align: left; width: 374.40000000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1020041"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1020043">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 291.6pt">
+            <div class="Note_text"><a name="1020045">To include these changes in future testplans by default, make the changes in the standard </a><span class="Code">testmain</span>. </div>
+            <div class="Note_text"><a name="1020046">Make sure that the log statements for custom tests are inside the testplan, if needed.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1015821">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

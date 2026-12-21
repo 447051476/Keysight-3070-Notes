@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Method 2</title>
+    <link rel="StyleSheet" href="css/Bscan_04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.01.html#">Testing Boundary-Scan Device Chains</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.28.html#">Generating Tests for Boundary-Scan Chains</a> &gt; Method 2</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1024536">Method 2</a></div>
+      <div class="Body"><a name="1024537">Using BT-Basic, edit the board file and generate the tests. Add the </a><span class="Code">insert</span> keyword (followed by the <span class="Code">&lt;PCF file path relative to the board dir&gt;</span>) before the <span class="Code">devices</span> section of the corresponding Boundary-scan chain. Add the <span class="Code">pad</span> keyword at the appropriate places in the <span class="Code">devices</span> section (<span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.51.html#1024545', '');" title="Method 2">Example&nbsp;4-13</a></span>). When generated, the ITL file will include the required statements (<span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.51.html#1024558', '');" title="Method 2">Example&nbsp;4-14</a></span>).</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-13	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1024545">Add pad and insert keywords in board file</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1024546">BOUNDARY SCAN CHAINS</a></div>
+      <div class="Code"><a name="1024547">u100_u102</a></div>
+      <div class="Code"><a name="1024548">&nbsp;&nbsp;&nbsp;&nbsp;TDI "u100-tdi"</a></div>
+      <div class="Code"><a name="1024549">&nbsp;&nbsp;&nbsp;&nbsp;TDO "u102-tdo"</a></div>
+      <div class="Code"><a name="1024550">&nbsp;&nbsp;&nbsp;&nbsp;TCK "u100-tck"</a></div>
+      <div class="Code"><a name="1024551">&nbsp;&nbsp;&nbsp;&nbsp;TMS "u100-tms"</a></div>
+      <div class="Code"><a name="1024552">&nbsp;&nbsp;&nbsp;&nbsp;TRST "u28-4"</a></div>
+      <div class="Code"><a name="1024553">&nbsp;&nbsp;&nbsp;&nbsp;INSERT "rutabaga"</a></div>
+      <div class="Code"><a name="1024554">&nbsp;&nbsp;&nbsp;&nbsp;DEVICES</a></div>
+      <div class="Code"><a name="1024555">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u100, pad, pad, u101, pad, pad, pad, pad, u102, pad, pad;</a></div>
+      <div class="Bottom_line"><a name="1024556">&nbsp;</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-14	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1024558">Generated ITL file</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1024559">interconnect "u100_u102"</a></div>
+      <div class="Code"><a name="1024560"> </a></div>
+      <div class="Code"><a name="1024561">! IPG: User may add option statements here if needed.</a></div>
+      <div class="Code"><a name="1024562"> </a></div>
+      <div class="Code"><a name="1024563">family "TTL"</a></div>
+      <div class="Code"><a name="1024564"> </a></div>
+      <div class="Code"><a name="1024565"> </a></div>
+      <div class="Code"><a name="1024566">chain "u100_u102"</a></div>
+      <div class="Code"><a name="1024567">&nbsp;&nbsp;tdi "u100-tdi"</a></div>
+      <div class="Code"><a name="1024568">&nbsp;&nbsp;tdo "u102-tdo"</a></div>
+      <div class="Code"><a name="1024569">&nbsp;&nbsp;tms "u100-tms"</a></div>
+      <div class="Code"><a name="1024570">&nbsp;&nbsp;tck "u100-tck"</a></div>
+      <div class="Code"><a name="1024571">&nbsp;&nbsp;trst "U28-4"</a></div>
+      <div class="Code"><a name="1024572">&nbsp;&nbsp;devices</a></div>
+      <div class="Code"><a name="1024573">&nbsp;&nbsp;&nbsp;&nbsp;"u100", "custom_lib/bs001", "DIP", no</a></div>
+      <div class="Code"><a name="1024574">&nbsp;&nbsp;&nbsp;&nbsp;pad</a></div>
+      <div class="Code"><a name="1024575">&nbsp;&nbsp;&nbsp;&nbsp;pad</a></div>
+      <div class="Code"><a name="1024576">&nbsp;&nbsp;&nbsp;&nbsp;"u101", "custom_lib/bs005", "DIP", no</a></div>
+      <div class="Code"><a name="1024577">&nbsp;&nbsp;&nbsp;&nbsp;pad</a></div>
+      <div class="Code"><a name="1024578">&nbsp;&nbsp;&nbsp;&nbsp;pad</a></div>
+      <div class="Code"><a name="1024579">&nbsp;&nbsp;&nbsp;&nbsp;pad</a></div>
+      <div class="Code"><a name="1024580">&nbsp;&nbsp;&nbsp;&nbsp;pad</a></div>
+      <div class="Code"><a name="1024581">&nbsp;&nbsp;&nbsp;&nbsp;"u102", "custom_lib/bs001", "DIP", no</a></div>
+      <div class="Code"><a name="1024582">&nbsp;&nbsp;&nbsp;&nbsp;pad</a></div>
+      <div class="Code"><a name="1024583">&nbsp;&nbsp;&nbsp;&nbsp;pad</a></div>
+      <div class="Code"><a name="1024584">&nbsp;&nbsp;end devices</a></div>
+      <div class="Code"><a name="1024585">&nbsp;&nbsp;insert "rutabaga"</a></div>
+      <div class="Code"><a name="1024586">end chain</a></div>
+      <div class="Bottom_line"><a name="1024587">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

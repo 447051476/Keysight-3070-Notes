@@ -1,0 +1,20 @@
+function FileData_Pairs(x)
+{
+x.t("ieee","bsdl");
+x.t("atoms","commonly");
+x.t("syntactic","elements");
+x.t("lexical","atoms");
+x.t("testing","ieee");
+x.t("strings","comments");
+x.t("syntax","definitions");
+x.t("comments","syntax");
+x.t("commonly","used");
+x.t("boundary-scan","testing");
+x.t("bsdl","boundary-scan");
+x.t("bsdl","character");
+x.t("bsdl","elements");
+x.t("character","strings");
+x.t("elements","bsdl");
+x.t("used","syntactic");
+x.t("definitions","lexical");
+}

@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("probe","plate");
+x.t("building","board");
+x.t("simplate","fixture");
+x.t("grids","simplate");
+x.t("pin","plate");
+x.t("plate","grids");
+x.t("plate","grid");
+x.t("overview","express");
+x.t("test","fixtures");
+x.t("fixtures","using");
+x.t("fixture","probe");
+x.t("fixture","pin");
+x.t("grid","building");
+x.t("grid","overview");
+x.t("grid","using");
+x.t("board","test");
+x.t("express","fixture");
+x.t("brc","grid");
+x.t("using","brc");
+}

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Using the spd.log File for Test Generation</title>
+    <link rel="StyleSheet" href="css/Bscan_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_03.01.html#">Scan Port Driver</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_03.36.html#">Test Development with SPD</a> &gt; Using the spd.log File for Test Generation</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1003556">Using the spd.log File for Test Generation</a></div>
+      <div class="Body"><a name="1003557">When you run SPD, every action taken during your test session is recorded in a file called </a><span class="Code">spd.log</span>. Each time you run SPD, it overwrites the <span class="Code">spd.log</span> file. You can use the <span class="Code">spd.log</span> file to develop your boundary-scan device test. <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_03.41.html#1003565', '');" title="Using the spd.log File for Test Generation">Example&nbsp;3-2</a></span> shows the <span class="Code">spd.log</span> file that was generated for the <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_03.44.html#', '');" title="Sample VCL Source Code File">Sample VCL Source Code File</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003565">Sample spd.log file</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003566">reset_tap</a></div>
+      <div class="Code"><a name="1003567">&nbsp;</a></div>
+      <div class="Code"><a name="1003568">extest_cycle</a></div>
+      <div class="Code"><a name="1003569">1010101010</a></div>
+      <div class="Code"><a name="1003570">01010101</a></div>
+      <div class="Code"><a name="1003571">&nbsp;</a></div>
+      <div class="Code"><a name="1003572">end</a></div>
+      <div class="Code"><a name="1003573">&nbsp;</a></div>
+      <div class="Code"><a name="1003574">Listing 4-1. The spd.log File Generated for the Sample VCL Source Code</a></div>
+      <div class="Code"><a name="1005720">. . . </a></div>
+      <div class="Bottom_line"><a name="1003575">&nbsp;</a></div>
+      <div class="Body"><a name="1003576">This listing shows you how simple the test session for the sample VCL source code really is. During the test session, we executed the Reset TAP macro and the Extest macro, where we entered the 10 drive states and eight receive states for the device. (Receive states are converted to </a><span class="Code">H</span> and <span class="Code">L</span> characters by the interface.) Then we ended the session. The <span class="Code">spd.log</span> file for this session recorded all of the actions taken.</div>
+      <div class="Body"><a name="1003577">We can use this simple test as a template to construct a more complex test. We can see from this listing what SPD needs to execute a test; and we can copy the format and assemble a new test. </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_03.41.html#1003582', '');" title="Using the spd.log File for Test Generation">Figure&nbsp;3-6</a></span> shows how the test was expanded simply by following the format of the original test and adding new patterns.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 3-6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1003582">Expanded Test</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1003612"><img class="Default" src="images/Bscan_03.41.1.png" width="516" height="222" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1003614">This type of test development can be useful when you have data in another database that you want to import into your boundary-scan test. You might want to write an extraction program and feed the information through SPD to automatically serialize the data into a form the tester can use. This information could be hundreds of vectors deep and would take much longer to complete using the macros or the TAP Controller State Diagram. </a></div>
+      <div class="Body"><a name="1003615">Once you have developed the template for your test, you could use your extraction program to feed the bits into the template and generate the test.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

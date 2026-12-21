@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>How AutoAdjust Constants are Stored</title>
+    <link rel="StyleSheet" href="css/diags_autoadjust_routines.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "diags_autoadjust_routines.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Diagnostics_toc.html#">Diagnostics</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="diags_autoadjust_routines.1.html#">AutoAdjust Routines</a> &gt; How AutoAdjust Constants are Stored</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1051852">How AutoAdjust Constants are Stored</a></div>
+      <div class="Body"><a name="1051854">When running AutoAdjust, the resulting correction constants may or may not be saved to the controller’s disk, and may or may not be downloaded to the Module Control Cards’ memory. These actions depend on how AutoAdjust was run and whether there were any errors. </a></div>
+      <div class="Body"><a name="1051855">From the AutoAdjust menu in Diagnostics, you can run AutoAdjust in three ways: </a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><span class="k_regular"><a name="1051856">AutoAdjust All</a></span> — Press function key F6 to run AutoAdjust on all cards in all modules. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <table class="Note" style="text-align: left; width: 374.39856000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1051862"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1051864">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 291.59856pt">
+            <div class="Note_text"><a name="1051866">This is the only way to include inter-module timing tests in the AutoAdjust test suite.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1051868">AutoAdjust one or more modules — Enter one or more module numbers in the </a><span class="k_regular">All Tests</span> field.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1051869">AutoAdjust one or more cards — Enter one or more module numbers and slot numbers in the </a><span class="k_regular">Control Card</span>, <span class="k_regular">ASRU Card</span> and <span class="k_regular">Pin Cards</span> fields.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1051871">Steps 1, 2 and 3 all happen during the AutoAdjust process. The reason for step 3 is to ensure that good (valid) constants are always in memory on the Module Control Cards. If correction constants are saved to the disk, they are saved in directory </a><span class="Code">$AgilentICT_ROOT/ diagnostics/th1/cal_B</span> or <span class="Code">$AGILENT3070_ROOT/ diagnostics/th1/cal_B</span>. Under this directory are separate correction constant files for every card in every module in the testhead. </div>
+      <div class="Body"><a name="1051878">If an AutoAdjust test fails (errors are generated), and the constants are saved to the disk, the data is not written over the original file, but saved in a new </a><span class="Code">bad&lt;xxx&gt;</span> file (<span class="Code">&lt;xxx</span>&gt; = card designation). </div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fdgn\u002Fdiags_autoadjust_routines.8.html#1051889', '');" title="How AutoAdjust Constants are Stored" name="1051883">Table&nbsp;11-1</a></span> describes what AutoAdjust does with each of these methods depending on whether AutoAdjust errors resulted from the tests. </div>
+      <table class="Ruled_with_title" style="text-align: left; width: 482.39928pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table 11-1	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1051889">How AutoAdjust constants are stored&nbsp;</a></div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1051896">AutoAdjust All</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1051898">AutoAdjust one or more Modules</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1051900">AutoAdjust one or more Cards</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1051902">No Errors:</a></div>
+            <div class="Table_-_Num_1_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">1	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_inner"><a name="1051903">Writes new constants to memory on all Module Control Cards during AutoAdjust.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">2	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1051904">Saves new constants over the original files on disk.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">3	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1051905">Downloads new constants from disk to memory on all Module Control Cards.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1051907">No Errors:</a></div>
+            <div class="Table_-_Num_1_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">1	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_inner"><a name="1051908">Writes new constants to memory on only the Module Control Cards in the specified modules during AutoAdjust.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">2	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1051909">Saves new constants over the original files on disk for the specified modules only.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">3	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1051910">Downloads new constants from disk to memory on the Module Control Cards in the specified modules only.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1051912">No Errors:</a></div>
+            <div class="Table_-_Num_1_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">1	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_inner"><a name="1051913">Writes new constants to memory on only the Module Control Cards in the specified modules during AutoAdjust. </a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">2	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1051914">Does not save to the disk.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">3	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1051915">Does not download to the Module Control Cards.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1051917">Errors:</a></div>
+            <div class="Table_-_Num_1_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">1	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_inner"><a name="1051918">Writes new constants to memory on all Module Control Cards during AutoAdjust.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">2	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1051919">Saves new constants to </a><span class="Code">bad&lt;xxx&gt;</span> files on disk.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">3	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1051920">Downloads the last good constants from disk to memory on all Module Control Cards.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1051922">Errors:</a></div>
+            <div class="Table_-_Num_1_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">1	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_inner"><a name="1051923">Writes new constants to memory on only the Module Control Cards in the specified modules during AutoAdjust.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">2	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1051924">Saves new constants to </a><span class="Code">bad&lt;xxx&gt;</span> files on disk.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">3	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1051925">Downloads the last good constants from disk to memory on the Module Control Cards in the specified modules only.</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1051927">Errors:</a></div>
+            <div class="Table_-_row"><a name="1051928">Same as No Errors above.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1051639">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

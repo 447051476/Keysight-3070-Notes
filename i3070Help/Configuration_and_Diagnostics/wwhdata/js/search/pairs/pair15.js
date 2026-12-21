@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("describes","system");
+x.t("objectives","chapter");
+x.t("user","administration");
+x.t("relate","i3070");
+x.t("tasks","user");
+x.t("tasks","relate");
+x.t("tasks","administration");
+x.t("tasks","system");
+x.t("backup","virus");
+x.t("datalogging","system");
+x.t("chapter","describes");
+x.t("windows","system");
+x.t("protection","objectives");
+x.t("i3070","applications");
+x.t("administration","tasks");
+x.t("administration","administration");
+x.t("administration","administering");
+x.t("administering","datalogging");
+x.t("applications","describe");
+x.t("system","backup");
+x.t("system","administration");
+x.t("virus","protection");
+x.t("general","windows");
+x.t("describe","general");
+}

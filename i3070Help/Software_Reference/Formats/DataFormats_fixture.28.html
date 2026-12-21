@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Keepout (Board)</title>
+    <link rel="StyleSheet" href="css/DataFormats_fixture.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DataFormats_fixture.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DataFormats_toc.html#">Data Formats</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DataFormats_fixture.01.html#">The Fixture Files</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DataFormats_fixture.05.html#">Fixture File Syntax</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DataFormats_fixture.22.html#">Board Description Block</a> &gt; Keepout (Board) </div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1010933">Keepout (Board) </a></div>
+      <div class="Body"><a name="1010934">The </a><span class="Code">KEEPOUT</span> keyword specifies a series of points that define a polygon (at least three non‑colinear points) that describes an area of the fixture (above or below the board’s placement) where no personality pins or probes can be placed. The points can be listed in either a clockwise or counterclockwise direction starting at the lower left corner of the area. Each <span class="Code">KEEPOUT</span> keyword specifies one keepout area.</div>
+      <div class="Body"><a name="1010935">Each keepout area can specify a side attribute. This attribute indicates which probe plate of the fixture contains the keepout area. If no side attribute is specified, the keepout area applies to the bottom probe plate.</a></div>
+      <div class="Body"><span class="Code"><a name="1010936">Board</a></span> keepouts should not be confused with <span class="Code">fixture</span> keepouts. A <span class="Code">board</span> keepout area can change relative to the fixture tooling origin if the board placement changes. A <span class="Code">fixture</span> keepout remains fixed relative to the fixture tooling origin and does not change if the board placement is modified. For information about <span class="Code">fixture</span> keepouts, refer to <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FFormats\u002FDataFormats_fixture.19.html#', '');" title="Keepout (Fixture)">Keepout (Fixture)</a></span>. </div>
+      <div class="Head_4"><a name="1017614">Syntax</a></div>
+      <div class="Code"><a name="1010944">KEEPOUT</a></div>
+      <div class="Code"><a name="1010945">&nbsp;&nbsp;&nbsp;&lt;x_coord&gt;,&lt;y_coord&gt;</a></div>
+      <div class="Code"><a name="1010946">&nbsp;&nbsp;&nbsp;&lt;x_coord&gt;,&lt;y_coord&gt;</a></div>
+      <div class="Code"><a name="1010947">&nbsp;&nbsp;&nbsp;&lt;x_coord&gt;,&lt;y_coord&gt;</a></div>
+      <div class="Code"><a name="1010948">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; . . . . </a></div>
+      <div class="Code"><a name="1010949">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; . . . .</a></div>
+      <div class="Code"><a name="1010950">&nbsp;&nbsp;&nbsp;&lt;x_coord&gt;,&lt;y_coord&gt;;</a></div>
+      <div class="Code"><a name="1010951">&nbsp;</a></div>
+      <div class="Code"><a name="1010952">KEEPOUT &lt;attribute&gt;</a></div>
+      <div class="Code"><a name="1010953">&nbsp;&nbsp;&nbsp;&lt;x_coord&gt;,&lt;y_coord&gt;</a></div>
+      <div class="Code"><a name="1010954">&nbsp;&nbsp;&nbsp;&lt;x_coord&gt;,&lt;y_coord&gt;</a></div>
+      <div class="Code"><a name="1010955">&nbsp;&nbsp;&nbsp;&lt;x_coord&gt;,&lt;y_coord&gt;</a></div>
+      <div class="Code"><a name="1010956">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; . . . .</a></div>
+      <div class="Code"><a name="1010957">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; . . . .</a></div>
+      <div class="Code"><a name="1010958">&nbsp;&nbsp;&nbsp;&lt;x_coord&gt;,&lt;y_coord&gt;;</a></div>
+      <div class="Code"><a name="1010959">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;attribute&gt; can be:</a><span class="Code">&nbsp;&nbsp;&nbsp;BOTTOM</span></div>
+      <div class="Code" style="font-size: 10.0pt; text-transform: none; vertical-align: baseline"><span class="Code"><a name="1010960">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TOP</a></span></div>
+      <div class="Code" style="font-size: 10.0pt; text-transform: none; vertical-align: baseline"><span class="Code"><a name="1010961">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BOTH</a></span></div>
+      <div class="Code"><span class="Code"><a name="1010962">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;x_coord&gt; &amp; &lt;y_coord&gt;</a></span> are &lt;numeric constants&gt;</div>
+      <div class="Head_4"><a name="1010963">Example</a></div>
+      <div class="Code"><a name="1010964">&nbsp;&nbsp;&nbsp;KEEPOUT TOP</a></div>
+      <div class="Code"><a name="1010965">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20000, 20000</a></div>
+      <div class="Code"><a name="1010966">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;40000, 20000</a></div>
+      <div class="Code"><a name="1010967">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;40000, 40000</a></div>
+      <div class="Code"><a name="1010968">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20000, 40000;</a></div>
+      <div class="Code"><a name="1017630">&nbsp;</a></div>
+      <table class="Ruled_with_title" style="text-align: left; width: 388.7892pt" cellspacing="0" summary="">
+        <caption>
+          <div class="Table_-_title_outer" style="margin-left: 0pt">
+            <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+              <tr style="vertical-align: baseline">
+                <td>
+                  <div class="Table_-_title_inner" style="width: 64.8pt; white-space: nowrap">
+                    <span class="k_regular">Table 5-8	</span>
+                  </div>
+                </td>
+                <td width="100%">
+                  <div class="Table_-_title_inner"><a name="1010975">KEEPOUT options&nbsp;</a></div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </caption>
+        <tr>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010980">Option</a></div>
+          </td>
+          <td style="background-color: #E8E8E8; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010982">Description</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010984">&lt;x_coord&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1010986">X_coordinate of a keepout point.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010988">&lt;y_coord&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1010990">Y_coordinate of a keepout point.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010992">BOTTOM</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1010994">Keepout area on the bottom probe plate. When no side is specified, bottom is the default.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1010996">TOP</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1010998">Keepout area on the top probe plate.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_head"><a name="1011000">BOTH</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1011002">Keepout area on both the top and bottom probe plates.</a></div>
+          </td>
+        </tr>
+      </table>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

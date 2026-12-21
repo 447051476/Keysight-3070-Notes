@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Random Sampling</title>
+    <link rel="StyleSheet" href="css/Datalogging.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Datalogging.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Datalogging.01.html#">Datalogging</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Datalogging.13.html#">Using Datalogging</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Datalogging.14.html#">What Data To Log</a> &gt; Random Sampling</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1000320">Random Sampling</a></div>
+      <div class="Body"><a name="1000323">The </a><span class="Code">testmain</span> has built-in sampling routines which record all analog test information for randomly selected boards. The remaining boards are then logged with a log level of <span class="Code">failures</span>. The Histogram Report needs information about components that pass, as well as information about failing components. Rather than log data for every component on every board, which would require too much disk space, the boards are sampled randomly, which enables good, statistically representative histograms to be produced.</div>
+      <div class="Body"><a name="1000325">The standard sampling rate is 10%. As a rule, the larger the batch of boards to be tested, the smaller the sampling rate can be. If you want to change the sampling rate you can edit the </a><span class="Code">testmain</span> to do so. The sampling rate is controlled by a constant located in subroutine <span class="Code">Set_Custom_Options</span> within <span class="Code">testmain</span>:</div>
+      <div class="Code"><a name="1000326">&nbsp;&nbsp;&nbsp;Analog_Sample_Rate = .1</a></div>
+      <div class="Body"><a name="1000327">Change the value of this constant to change the sampling rate. The subroutine which sets the log level for each board is called:</a></div>
+      <div class="Code"><a name="1000328">&nbsp;&nbsp;&nbsp;Set_Log_Level(Sample_Rate)</a></div>
+      <div class="Body"><a name="1000329">It generates a random number before each board is tested. If the number is larger than the value of </a><span class="Code">Analog_Sample_Rate</span>, then the level is set to <span class="Code">failures</span>. Otherwise, the level is set to <span class="Code">analog</span> so that passing components will also be logged for that board.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Single‑Vector Disabling</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.083.html#">Preconditioning (Disabling and Conditioning)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.086.html#">How to Precondition Devices</a> &gt; Single‑Vector Disabling</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1009091">Single‑Vector Disabling</a></div>
+      <div class="Body"><a name="1009096">Except for some board‑level disables described later, the information that the digital program generator requires to disable a device must be included in the VCL library test for that device. Otherwise, the generator cannot disable that device. Two statements are associated with disabling:</a></div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1009098">disable with</a></span> — used in the library test</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1009099">disabled device</a></span> — used in the executable test</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1009101">One or more </a><span class="Code">disable with</span> statements appear in the Declaration section of the library test for the device that is to be disabled. These statements contain the information required to disable the device. They indicate which outputs of the device are to be disabled, which input pins can be used to do the disabling, and the states to be driven to those inputs. For example,</div>
+      <div class="Code"><a name="1009102">&nbsp;&nbsp;&nbsp;disable Data_Bus with Control to "11"</a></div>
+      <div class="Body"><a name="1009103">indicates that the pins in group </a><span class="Code">Data_Bus</span> are disabled when the two pins in group <span class="Code">Control</span> are both set to 1. </div>
+      <div class="Body"><a name="1009104">When the digital program generator disables that device, it inserts a </a><span class="Code">disabled device</span> statement in the executable version of the test for the device currently being tested:</div>
+      <div class="Code"><a name="1009105">&nbsp;&nbsp;&nbsp;disabled device "U17" pins 9, 10, 11</a></div>
+      <div class="Body"><a name="1009106">Pins appearing in the </a><span class="Code">disabled device</span> statements are ignored by the Safeguard routines because those pins are not affected by the test. Notice that the digital program generator specifies the names of the disabled pins instead of their group name, <span class="Code">Data_Bus</span>. A group name cannot be transferred between tests as that might cause a naming conflict.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-11	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1009108">Must be disabled before U58 can be tested</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1009138"><img class="Default" src="images/DigitalTesting_02.088.1.png" width="516" height="183" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1009140">As an example of how one device is disabled while another device is being tested, assume that an executable test is being generated for device U58 shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.088.html#1009108', '');" title="Single‑Vector Disabling">Figure&nbsp;2-11</a></span>. Device U17 has bidirectional pins that connect to bidirectional pins on U58. Therefore, U17 must be disabled during the time U58 is being tested (the data sheet for U17 indicates that setting the two control lines to 1 achieves this).  </div>
+      <div class="Body"><a name="1009144">The library test for U17 contains the following statements:</a></div>
+      <div class="Code"><a name="1009145">&nbsp;&nbsp;&nbsp;assign Data_Bus to pins 9, 10, 11</a></div>
+      <div class="Code"><a name="1009146">&nbsp;&nbsp;&nbsp;assign Control to pins 4, 8</a></div>
+      <div class="Code"><a name="1009147">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1009148">&nbsp;&nbsp;&nbsp;inputs Control</a></div>
+      <div class="Code"><a name="1009149">&nbsp;&nbsp;&nbsp;bidirectional Data_Bus</a></div>
+      <div class="Code"><a name="1009150">&nbsp;&nbsp;&nbsp;family TTL</a></div>
+      <div class="Code"><a name="1009151">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1009152">&nbsp;&nbsp;&nbsp;disable Data_Bus with Control to "11"</a></div>
+      <div class="Body"><a name="1009153">Each time an executable test is generated, if disabling is required, the digital program generator considers all of the devices that surround the device under test-subject to the options entered with the board data. As a result, some devices may be disabled several times during the board test because they interfere with more than one device test.</a></div>
+      <div class="Body"><a name="1009156">For each executable test requiring other parts to be disabled, the digital program generator combines the disabling pins for all of the surrounding devices associated with that test into one group, as shown in the next example. Then the digital program generator creates the vector, and vector execution statements, that disables all of the devices.</a></div>
+      <div class="Body"><a name="1009157">The generator writes the setup statements required for disabling and includes those statements in the Declaration section of the executable test. First, each pin is assigned to a family group, so that the proper voltage levels can be set on the driver to that pin. Then, each pin is assigned to a single group called </a><span class="Code">Disablegroup</span>. For example, using the statements in the library test for U17 (<span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.088.html#1009108', '');" title="Single‑Vector Disabling">Figure&nbsp;2-11</a></span>), the digital program generator might place the statements in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.088.html#1009166', '');" title="Single‑Vector Disabling">Example&nbsp;2-30</a></span> in the executable test for U58.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-30	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1009166">Disabling statements generated by the digital program generator</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1009167">&nbsp;&nbsp;assign DisableFamilyTTL to nodes "Enable1", "Enable2"</a></div>
+      <div class="Code"><a name="1009168">&nbsp;&nbsp;family TTL on DisableFamilyTTL</a></div>
+      <div class="Code"><a name="1009169">&nbsp;&nbsp;inputs DisableFamilyTTL</a></div>
+      <div class="Code"><a name="1009170">&nbsp;&nbsp;assign DisableGroup to nodes "Enable1", "Enable2" default "11"</a></div>
+      <div class="Code"><a name="1009171">&nbsp;&nbsp;inputs DisableGroup</a></div>
+      <div class="Bottom_line"><a name="1009172">&nbsp;</a></div>
+      <div class="Body"><a name="1009173">Notice that the default state assigned to each pin is the same as the state specified in its </a><span class="Code">disable with</span> statement. These states are added to the disabling vector, and are also the default states maintained by the test vectors for the duration of the test.</div>
+      <div class="Body"><a name="1009174">If it is necessary to disable more than one device, then the pins for those devices are added to the groups. However, each family of pins requires its own familygroup. For example, using an arbitrary device and node name, these statements might be included with the statements shown above:</a></div>
+      <div class="Code"><a name="1009177">&nbsp;&nbsp;assign DisableFamilyCMOS to nodes "U32-6"</a></div>
+      <div class="Code"><a name="1009178">&nbsp;&nbsp;family CMOS on DisableFamilyCMOS</a></div>
+      <div class="Code"><a name="1009179">&nbsp;&nbsp;inputs DisableFamilyCMOS</a></div>
+      <div class="Body"><a name="1009180">Assuming that a 0 is to be driven to U32‑6, the assignment for DisableGroup, shown earlier, would be changed as shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.088.html#1009185', '');" title="Single‑Vector Disabling">Example&nbsp;2-31</a></span>:</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-31	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1009185">assign DisableGroup statement with an additional node</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1009186">assign DisableGroup to nodes "Enable1", "Enable2", "U32-6" default "110"</a></div>
+      <div class="Bottom_line"><a name="1009188">	</a></div>
+      <div class="Body"><a name="1009189">As the final step in the setup, the digital program generator inserts one or more </a><span class="Code">disabled device</span> statements into the executable test, to indicate which devices, and which pins, have been disabled. These statements serve the dual purpose of notifying you which devices have been disabled, and of notifying the SAFEGUARD routine that it can ignore these pins during safety analysis. Using the preceding setups, these statements would be:</div>
+      <div class="Code"><a name="1009190">&nbsp;&nbsp;disabled device "U17" pins 9, 10, 11</a></div>
+      <div class="Code"><a name="1009191">&nbsp;&nbsp;disabled device "U32" pins 4, 9</a></div>
+      <div class="Body"><a name="1009192">The generator also provides more detailed information, indicating which disables were used, in the </a><span class="Code">ipg/details</span> file for the board test.</div>
+      <div class="Body"><a name="1009193">When the test is compiled, all the default states for </a><span class="Code">Disablegroup</span> are combined into one vector, called <span class="Code">Disablevector</span>. That vector disables all of the devices to be disabled. Given the preceding statements, this vector drives 110 to the pins in <span class="Code">Disablegroup</span>. At the same time, the vector drives all other input pins in the test to their default states.</div>
+      <div class="Body"><a name="1009196">The digital program generator also creates an </a><span class="Code">execute DisableVector</span> statement which it places in a subroutine in the Vector Execution section of the executable test being generated. When that device test is run, that <span class="Code">execute</span> statement is executed first to disable the surrounding devices before actual testing of the current device starts. Because none of the other vectors in the test references <span class="Code">Disablegroup</span>, the disabling pin states are maintained by default, by all other vectors in the test. </div>
+      <div class="Body"><a name="1009197">Sometimes, a pin that is to be driven for disabling purposes is connected to a node that is also to be driven for testing purposes. This is a potential conflict because it can temporarily override the disabling. In this case, the digital program generator examines the test to determine if an actual conflict exists. If the temporary disable override would not interfere with the specific states being received at that time, then a conflict does not exist. If the disable override would interfere with the received states, then a conflict does exist and the digital program generator does not use the disabling method that requires the conflicting pin.</a></div>
+      <div class="Body"><span class="Code"><a name="1009199">Disablevector</a></span> is a pseudo‑vector in that it does not actually appear in the source file for the executable test. However, it is a part of the test. Because <span class="Code">Disablevector</span> exists, it can be referenced in <span class="Code">execute</span> statements. This feature enables you to reestablish the preconditioning any time it is lost during the test. For example, a <span class="Code">halt</span>, or <span class="Code">delay for cooling</span>, statement sets all drivers to their high‑impedance states, thus undoing the preconditioning. Insert an <span class="Code">execute DisableVector</span> statement immediately after either of these statements in the executable test to reestablish the preconditioning before test execution resumes.</div>
+      <div class="Body"><a name="1009202">When you write a setup test for a device that can be disabled, you may not always know what the disabling states should be. In this case use any states in the </a><span class="Code">disable with</span> statement; however, use only 1's, 0's or T's because the digital program generator rejects X's or Z's. You can then add the correct disabling vector to the executable tests in which the device is to be disabled. If you did not include the <span class="Code">disable with</span> statements for those pins, then the digital program generator would not assign any resources for them. In that case, you would have to rerun the digital program generator on the executable tests that you had edited. If you do use this technique, be sure to insert a comment in the setup test, to indicate that the disabling states are not correct.</div>
+      <div class="Body"><a name="1009204">If you have a device that can be disabled by just one vector applied more than once, use the </a><span class="Code">times</span> parameter in the <span class="Code">disable with</span> statement. For example, to apply five clock cycles as part of a disable:</div>
+      <div class="Code"><a name="1009205">&nbsp;&nbsp;disable Register with Clock to "T" 10 times</a></div>
+      <div class="Body"><a name="1009206">With this example, the </a><span class="Code">execute DisableVector</span> statement is placed in a repeat loop. The loop creates five clock pulses by toggling <span class="Code">Clock</span> ten times before the actual test vectors start.</div>
+      <div class="Body"><a name="1009207">If your device requires more than one vector to disable it, refer to </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.091.html#', '');" title="Multi‑Vector Preconditioning">Multi‑Vector Preconditioning</a></span>.</div>
+      <div class="Body"><a name="1009211">In general, the disabling information in a device library test is not used in the execution of that test. Rather, it is used in the test for another device. However, there is a situation in which the disabling information in a test is used for that test. This occurs where a device has sections that can be disabled separately, but some of those sections are tied together on the PC board. In this case, the digital program generator compares the information in that test's </a><span class="Code">disable with</span> statements with the vectors which test the tied pins. From this, it can determine if the program does, or does not, properly disable the other sections when testing any one section. The digital program generator does not make any changes to the test, but, if necessary, it indicates which pins need to be disabled.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

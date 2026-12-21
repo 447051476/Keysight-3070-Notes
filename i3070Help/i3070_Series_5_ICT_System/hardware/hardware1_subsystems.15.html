@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Analog Testing</title>
+    <link rel="StyleSheet" href="css/hardware1_subsystems.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "hardware1_subsystems.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="hardware_toc.html#">Hardware&nbsp;Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware1_subsystems.01.html#">i3070 Subsystems</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware1_subsystems.12.html#">Total System</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware1_subsystems.13.html#">Subsystem Functions During Testing</a> &gt; Analog Testing </div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3_top"><a name="1000186">Analog Testing </a></div>
+      <div class="Body"><a name="1000188">In analog testing, sometimes only one module is used to test a component. But if the test requires guarding, often more than one module is needed. So the G and L buses in all modules are tied together, but one module’s CPU controls the test.</a></div>
+      <div class="Body"><a name="1000189">For each component test, the task list closes relays on the Pin Cards and the ASRU Card to set up the measurement path, programs the source voltage, selects the MOA feedback resistor, programs the detector, programs the ASRU Card for the type of measurement (for example, short, extra digit, enhanced), and finally starts the ASRU Card’s SCAT chip (Source Control and Timing Chip). </a></div>
+      <div class="Body"><a name="1000190">The SCAT chip controls the detector: It turns the detector on, controls its integration time, triggers the analog-to-digital conversion, and sends an interrupt back to the CPU, telling it that the measurement is completed.</a></div>
+      <div class="Body"><a name="1000191">The previous description was for a simple measurement. During an enhanced measurement, the CPU intervenes between detector readings. For example, during an AC measurement, after measuring the </a><span class="Emphasis">real</span> component of a signal, the CPU will instruct the ASRU Card to measure the <span class="Emphasis">imaginary</span> component; or after reading the output of the detector, the CPU will direct the ASRU Card to measure the A bus or the B bus; etc.</div>
+      <div class="Body"><a name="1000192">After making a measurement, calculations are performed, using AutoAdjust correction constants, to determine the value of the unknown. Calculations are performed by either the system controller or the CPU, depending on the test situation. The result is compared to specified limits to determine whether the test passed or failed.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

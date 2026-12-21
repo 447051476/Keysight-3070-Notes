@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>SHIFT-DR</title>
+    <link rel="StyleSheet" href="css/Bscan_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_03.01.html#">Scan Port Driver</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_03.10.html#">Using SPD</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_03.28.html#">Using the TAP Controller State Diagram</a> &gt; SHIFT-DR</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1002875">SHIFT-DR</a></div>
+      <div class="Body"><a name="1002876">Click the iterator button to enter all drive states and update data at one time. </a></div>
+      <div class="Body"><a name="1002877">Before passing to SHIFT-DR, you may first pass through CAPTURE-DR. Based on the instruction loaded (for example, EXTEST will cause this) you may see the following two prompts:</a></div>
+      <div class="Body"><a name="1002878">Message displayed in User Input Area:<br /></a><span class="k_regular">Enter N states driven to inputs (not including TAP).</span></div>
+      <div class="Body"><a name="1002879">Enter the data for the tester to drive to the device input pins. </a></div>
+      <div class="Body"><a name="1002880">If your device has bidirectional pins, the message displayed is:<br /></a><span class="k_regular">Enter N states driven to the bidirectional pins.</span></div>
+      <div class="Body"><a name="1002881">Enter the data for the tester to drive to the device bidirectional input pins. SPD has several requirements that must be adhered to for the device to perform as you intend. The value of N is the number of input, output, or bidirectional pins. You must enter </a><span class="Emphasis">exactly</span> N states when prompted; more or fewer than N states entered causes SPD to change the input data to all Zs or the output data to all Xs. </div>
+      <div class="Body"><a name="1002882">SPD loads the bits in the order specified, so you must know what bits you want to drive on which input pins or receive from which output pins. Refer to the </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_03.44.html#', '');" title="Sample VCL Source Code File">Sample VCL Source Code File</a></span>: lines 46-50 specify the device inputs and outputs, while lines 55-61 specify the sequence in which data bits are ordered for the vector. You must consider this mapping before you enter the drive and receive states. (Run SPD and perform a simple macro such as Reset_Tap. Print out the VCL to see the order of Input, BiDir, and Output bits. Keep this for reference.)</div>
+      <div class="Body"><a name="1002886">When you have entered the drive states, if required, another message appears:<br /></a><span class="k_regular">Enter update data to be shifted into REGISTER [N]</span></div>
+      <div class="Body"><a name="1002887">The name for REGISTER is the target register for the current instruction. The value of N is the length of the register. Enter the data to shift into the target register that will later be latched onto the update flip-flops for that register. This data is typically found in the data sheet.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

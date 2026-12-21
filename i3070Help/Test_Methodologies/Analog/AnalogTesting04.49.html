@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Simple Mixed Test</title>
+    <link rel="StyleSheet" href="css/AnalogTesting04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.01.html#">Analog Functional and Mixed Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.36.html#">Mixed (Analog and Digital) Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.48.html#">Mixed Test Examples</a> &gt; Simple Mixed Test</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1003655">Simple Mixed Test</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.49.html#1003661', '');" title="Simple Mixed Test" name="1003658">Example&nbsp;4-22</a></span> shows a mixed test for a VCO (Voltage Controlled Oscillator). The digital input is controlled by statements in the digital source file (<span class="Code">digital</span>) for the mixed test, and the analog output is measured by statements in the analog source file (<span class="Code">analog</span>). Remember that a mixed test always starts in the digital section of the test.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-22	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003661">Sample mixed test for a Voltage Controlled Oscillator</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003662">! Phase Detector / VCO Hybrid</a></div>
+      <div class="Code"><a name="1003663">sequential</a></div>
+      <div class="Code"><a name="1003664">test time 55u</a></div>
+      <div class="Code"><a name="1003665">default device "u2908_mixed"</a></div>
+      <div class="Code"><a name="1003666">assign&nbsp;&nbsp;VCC&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins *</a></div>
+      <div class="Code"><a name="1003667">assign&nbsp;&nbsp;GND&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to pins *</a></div>
+      <div class="Code"><a name="1003668">assign&nbsp;&nbsp;TCLKFIN&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to nodes "TCLKFIN2", "TCLKFIN1", "TCLKFIN0"</a></div>
+      <div class="Code"><a name="1003669">assign&nbsp;&nbsp;TCLKM&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to nodes "TCLKM2", "TCLKM1", "TCLKM0"</a></div>
+      <div class="Code"><a name="1003670">power&nbsp;&nbsp;VCC, GND</a></div>
+      <div class="Code"><a name="1003671">family&nbsp;&nbsp;TTL</a></div>
+      <div class="Code"><a name="1003672">inputs&nbsp;&nbsp;TCLKFIN, TCLKM</a></div>
+      <div class="Code"><a name="1003673">disabled device&nbsp;&nbsp;"U4102"&nbsp;&nbsp;pins 23</a></div>
+      <div class="Code"><a name="1003674">!--------------------------------------------------------------</a></div>
+      <div class="Code"><a name="1003675">vector&nbsp;&nbsp;Setup_20MHz</a></div>
+      <div class="Code"><a name="1003676">&nbsp;&nbsp;set&nbsp;&nbsp;TCLKFIN&nbsp;&nbsp;to "000"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Select CLK_20MD input.</a></div>
+      <div class="Code"><a name="1003677">&nbsp;&nbsp;set&nbsp;&nbsp;TCLKM&nbsp;&nbsp;&nbsp;&nbsp;to "110"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Divide by 64&nbsp;&nbsp;20M/64 = 312.5K.</a></div>
+      <div class="Code"><a name="1003678">end vector</a></div>
+      <div class="Code"><a name="1003679">vector&nbsp;&nbsp;Setup_CLKA_160KHz</a></div>
+      <div class="Code"><a name="1003680">&nbsp;&nbsp;set&nbsp;&nbsp;TCLKFIN&nbsp;&nbsp;to "010"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Select CLKA input.</a></div>
+      <div class="Code"><a name="1003681">&nbsp;&nbsp;set&nbsp;&nbsp;TCLKM&nbsp;&nbsp;&nbsp;&nbsp;to "101"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Divide by 32&nbsp;&nbsp;5.1M/32 = 159.375K.</a></div>
+      <div class="Code"><a name="1003682">end vector</a></div>
+      <div class="Code"><a name="1003683">vector&nbsp;&nbsp;Setup_320MHz</a></div>
+      <div class="Code"><a name="1003684">&nbsp;&nbsp;set&nbsp;&nbsp;TCLKFIN&nbsp;&nbsp;to "010"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Select CLKA input.</a></div>
+      <div class="Code"><a name="1003685">&nbsp;&nbsp;set&nbsp;&nbsp;TCLKM&nbsp;&nbsp;&nbsp;&nbsp;to "100"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Divide by 16&nbsp;&nbsp;5.1M/16 = 318.75K.</a></div>
+      <div class="Code"><a name="1003686">end vector</a></div>
+      <div class="Code"><a name="1003687">!--------------------------------------------------------------</a></div>
+      <div class="Code"><a name="1003688">unit&nbsp;&nbsp;&nbsp;"Test u2908"</a></div>
+      <div class="Code"><a name="1003689">&nbsp;&nbsp;execute&nbsp;&nbsp;&nbsp;Setup_20MHz</a></div>
+      <div class="Code"><a name="1003690">&nbsp;&nbsp;continue analog</a></div>
+      <div class="Code"><a name="1003691">&nbsp;&nbsp;execute&nbsp;&nbsp;&nbsp;Setup_CLKA_160KHz</a></div>
+      <div class="Code"><a name="1003692">&nbsp;&nbsp;continue analog</a></div>
+      <div class="Code"><a name="1003693">&nbsp;&nbsp;execute&nbsp;&nbsp;&nbsp;Setup_CLKA_320KHz</a></div>
+      <div class="Code"><a name="1003694">&nbsp;&nbsp;continue analog</a></div>
+      <div class="Code"><a name="1003695">end unit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! End of test.</a></div>
+      <div class="Bottom_line"><a name="1003696">&nbsp;</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-23	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003698">Sample digital section of the mixed test program</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003699">test powered mixed</a></div>
+      <div class="Code"><a name="1003700">&nbsp;&nbsp;default device "U1"</a></div>
+      <div class="Code"><a name="1003701">&nbsp;&nbsp;power pins 24</a></div>
+      <div class="Code"><a name="1003702">&nbsp;&nbsp;connect rcva to "NODE"</a></div>
+      <div class="Code"><a name="1003703">&nbsp;&nbsp;test "u2908_312khz"</a></div>
+      <div class="Code"><a name="1003704">&nbsp;&nbsp;continue digital</a></div>
+      <div class="Code"><a name="1003705">&nbsp;&nbsp;test "u2908_160khz"</a></div>
+      <div class="Code"><a name="1003706">&nbsp;&nbsp;continue digital</a></div>
+      <div class="Code"><a name="1003707">&nbsp;&nbsp;test "u2908_320khz"</a></div>
+      <div class="Code"><a name="1003708">&nbsp;&nbsp;continue digital</a></div>
+      <div class="Code"><a name="1003709">end test</a></div>
+      <div class="Code"><a name="1003710">subtest "u2908_312khz"</a></div>
+      <div class="Code"><a name="1003711">&nbsp;&nbsp;detector frequency, threshold 2</a></div>
+      <div class="Code"><a name="1003712">&nbsp;&nbsp;measure 315.0k, 310.0k</a></div>
+      <div class="Code"><a name="1003713">end subtest</a></div>
+      <div class="Code"><a name="1003714">subtest "u2908_160khz"</a></div>
+      <div class="Code"><a name="1003715">&nbsp;&nbsp;detector frequency, threshold 2</a></div>
+      <div class="Code"><a name="1003716">&nbsp;&nbsp;measure 161.875k, 156.875k</a></div>
+      <div class="Code"><a name="1003717">end subtest</a></div>
+      <div class="Code"><a name="1003718">subtest "u2908_320khz"</a></div>
+      <div class="Code"><a name="1003719">&nbsp;&nbsp;detector frequency, threshold 2</a></div>
+      <div class="Code"><a name="1003720">&nbsp;&nbsp;measure 321.25k, 316.25k</a></div>
+      <div class="Code"><a name="1003721">end subtest</a></div>
+      <div class="Bottom_line"><a name="1003722">&nbsp;</a></div>
+      <div class="Body"><a name="1003725">In </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.49.html#1003698', '');" title="Simple Mixed Test">Example&nbsp;4-23</a></span>, the digital section of the mixed test programs the device's output by applying three sets of inputs to the device. In this case, the digital section selects the output frequency and determines how much the output is divided. The analog section of the mixed test measures the device's output three times: once in each of three subtests. Because there is only one bus connection, rcva, for all three subtests, the bus connection is made at the test level (rather than in a subtest) so that it is maintained for all three subtests.</div>
+      <div class="Body"><a name="1003727">The test starts in the digital section of the mixed test. After the first vector is applied to program the output of the device, the </a><span class="Code">continue analog</span> statement passes control to the analog section.</div>
+      <div class="Body"><a name="1003728">The analog section calls the first subtest to measure the output of the device, and then a </a><span class="Code">continue digital</span> statement passes control back to the digital section.</div>
+      <div class="Body"><a name="1003729">This cycle continues until the end of the digital section is encountered. In this case, control is passed back and forth three times.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("debugging","analog");
+x.t("interface","debugging");
+x.t("guard","panel");
+x.t("found","following");
+x.t("test","interface");
+x.t("tests","options");
+x.t("device","options");
+x.t("options","found");
+x.t("options","device");
+x.t("options","options");
+x.t("options","using");
+x.t("panels","measurement");
+x.t("engineer","test");
+x.t("failure","panel");
+x.t("panel","guard");
+x.t("panel","failure");
+x.t("panel","sense");
+x.t("measurement","panel");
+x.t("in-circuit","tests");
+x.t("sense","panel");
+x.t("following","panels");
+x.t("using","engineer");
+x.t("analog","in-circuit");
+}

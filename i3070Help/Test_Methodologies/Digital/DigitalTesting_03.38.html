@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>PCF Blocks with Multiple Sets of PCF Pins</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.29.html#">PCF (Pattern Capture Format) Vectors</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.34.html#">Integrating PCF Vectors into the Test</a> &gt; PCF Blocks with Multiple Sets of PCF Pins</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1005164">PCF Blocks with Multiple Sets of PCF Pins</a></div>
+      <div class="Body"><a name="1005167">When the test has more than one set of PCF pins, then </a><span class="Code">use pcf order</span> statements are required to associate the vectors with the different pin sets. <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.38.html#1005175', '');" title="PCF Blocks with Multiple Sets of PCF Pins">Example&nbsp;3-13</a></span> shows example vectors using the three sets defined earlier — <span class="Code">Inputs</span>, <span class="Code">Outputs</span> and the default set, <span class="Code">All</span> (see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.36.html#', '');" title="Defining Multiple Sets of PCF Pins">Defining Multiple Sets of PCF Pins</a></span>).</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-13	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005175">Using multiple pcf sets</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005176">! in the Vector Execution section </a></div>
+      <div class="Code"><a name="1005177">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1005178">&nbsp;&nbsp;&nbsp;pcf </a></div>
+      <div class="Code"><a name="1005179">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"0001 HH LLLL"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! uses default PCF order ("All")</a></div>
+      <div class="Code"><a name="1005180">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"0111 HH LLHH"</a></div>
+      <div class="Code"><a name="1005181">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use pcf order Inputs</a></div>
+      <div class="Code"><a name="1005182">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"1010 10"</a></div>
+      <div class="Code"><a name="1005183">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"1111 00"</a></div>
+      <div class="Code"><a name="1005184">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use pcf order All</a></div>
+      <div class="Code"><a name="1005185">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"0001 1H LLLL"</a></div>
+      <div class="Code"><a name="1005186">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"0100 L0 LHLH"</a></div>
+      <div class="Code"><a name="1005187">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use pcf order Outputs</a></div>
+      <div class="Code"><a name="1005188">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"LH LLLH"</a></div>
+      <div class="Code"><a name="1005189">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"LH HLLH"</a></div>
+      <div class="Code"><a name="1005190">&nbsp;&nbsp;&nbsp;end pcf </a></div>
+      <div class="Code"><a name="1005191">&nbsp;&nbsp;&nbsp;pcf </a></div>
+      <div class="Code"><a name="1005192">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"0101 0L LHLL"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! uses default PCF order ("All")</a></div>
+      <div class="Code"><a name="1005193">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"0111 0H LLHH"</a></div>
+      <div class="Code"><a name="1005194">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1005195">&nbsp;&nbsp;&nbsp;end pcf</a></div>
+      <div class="Bottom_line"><a name="1005196">&nbsp;</a></div>
+      <div class="Body"><a name="1005197">In the first vector block in the example, the default set of pins applies to the first two vectors because they are not preceded by a </a><span class="Code">use pcf order</span> statement. Each <span class="Code">use pcf order</span> statement then applies to all vectors which follow it, until there is another <span class="Code">use pcf order</span> statement, or until the end of the block of vectors (<span class="Code">end pcf</span> statement). The next block again uses the default pin set because there is no <span class="Code">use pcf order</span> statement.</div>
+      <div class="Body"><a name="1005198">There can be one or more </a><span class="Code">use pcf order</span> statements in a block of PCF vectors. If the block does not have a <span class="Code">use pcf order</span> statement, then all vectors in the block use the default set of PCF pins.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

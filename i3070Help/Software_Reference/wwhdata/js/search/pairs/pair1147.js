@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("statements","multiple");
+x.t("files","multiple");
+x.t("bt-basic","statements");
+x.t("multiple","board");
+x.t("formats","structure");
+x.t("test","methods");
+x.t("board_xy","files");
+x.t("tests","fixture");
+x.t("methods","multiple");
+x.t("fixture","files");
+x.t("syntax","optional");
+x.t("board","board_xy");
+x.t("board","versions");
+x.t("data","formats");
+x.t("optional","test");
+x.t("structure","syntax");
+x.t("versions","bt-basic");
+x.t("versions","multiple");
+x.t("versions","tests");
+x.t("versions","board");
+x.t("versions","data");
+}

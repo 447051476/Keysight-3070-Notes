@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Test Routines for Utility Card</title>
+    <link rel="StyleSheet" href="css/LED_Test_development.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "LED_Test_development.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="LED_Test_toc.html#">i3070 LED Test</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="LED_Test_development.01.html#">LED Test Development</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="LED_Test_development.12.html#">Sample LED Test Routines</a> &gt; Test Routines for Utility Card</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1010283">Test Routines for Utility Card</a></div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 1-7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1010037">Sample Learning Test Routine (Utility Card)</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1006520">!======================================================== </a></div>
+      <div class="Code_full"><a name="1008174">! LED Tests: Learning -&gt; For debug purposes </a></div>
+      <div class="Code_full"><a name="1008181">!======================================================== </a></div>
+      <div class="Code_full"><a name="1008188">! Simple testplan for debug purposes </a></div>
+      <div class="Code_full"><a name="1008195"> load board </a></div>
+      <div class="Code_full"><a name="1008202"> vacuum well a is 2,3 </a></div>
+      <div class="Code_full"><a name="1008209"> faon </a></div>
+      <div class="Code_full"><a name="1008216"> powered </a></div>
+      <div class="Code_full"><a name="1008223"> !cps </a></div>
+      <div class="Code_full"><a name="1008230"> !sps </a></div>
+      <div class="Code_full"><a name="1008237">&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1008244"> buffered reporting off </a></div>
+      <div class="Code_full"><a name="1008251"> report is "Failures_" &amp;datetime$ &amp;".txt" </a></div>
+      <div class="Code_full"><a name="1008258">&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1008265">! For Learning LEDs in their groups (most common mode)</a></div>
+      <div class="Code_full"><a name="1008272"> call Learning_LED_Grp_uc</a></div>
+      <div class="Code_full"><a name="1008286">! For Learning all LEDs at once&nbsp;</a></div>
+      <div class="Code_full"><a name="1008293">! call Learning_LED_All_uc </a></div>
+      <div class="Code_full"><a name="1006560"> </a></div>
+      <div class="Code_full"><a name="1008307"> report is * </a></div>
+      <div class="Code_full"><a name="1006564"> </a></div>
+      <div class="Code_full"><a name="1008321"> unpowered </a></div>
+      <div class="Code_full"><a name="1008328"> faoff </a></div>
+      <div class="Code_full"><a name="1008335">end&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1006572"> </a></div>
+      <div class="Code_full"><a name="1008349">!======================================================== </a></div>
+      <div class="Code_full"><a name="1008356">! LED Tests: Learning -&gt; save before "sub Setup_Power_Supplies"</a></div>
+      <div class="Code_full"><a name="1008363">!======================================================== </a></div>
+      <div class="Code_full"><a name="1008370">! Edit the statements for your configuration </a></div>
+      <div class="Code_full"><a name="1008384">!-------------------------------------------------------- </a></div>
+      <div class="Code_full"><a name="1008391">! For Learning LEDs in their groups (most common method)&nbsp;&nbsp; </a></div>
+      <div class="Code_full"><a name="1008398">sub&nbsp;&nbsp;Learning_LED_Grp_uc </a></div>
+      <div class="Code_full"><a name="1008405">global Rtn$, Output_All </a></div>
+      <div class="Code_full"><a name="1006592"> </a></div>
+      <div class="Code_full"><a name="1008419">&nbsp;&nbsp;print tab(5);"- Learning LEDs in Parallel" </a></div>
+      <div class="Code_full"><a name="1006596"> </a></div>
+      <div class="Code_full"><a name="1008433">&nbsp;&nbsp;! Set variables </a></div>
+      <div class="Code_full"><a name="1008440">&nbsp;&nbsp;UCM$ = "ledtest"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Same as Name in board config file</a></div>
+      <div class="Code_full"><a name="1008447">&nbsp;&nbsp;DT$ = datetime$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! datetime stamp </a></div>
+      <div class="Code_full"><a name="1008454">&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1008461">&nbsp;&nbsp;! Utility Card Module initialization </a></div>
+      <div class="Code_full"><a name="1008468">&nbsp;&nbsp; ! print tab(7);"Load Utility Card Module: " &amp; UCM$ </a></div>
+      <div class="Code_full"><a name="1008475">&nbsp;&nbsp; xdload UCM$ </a></div>
+      <div class="Code_full"><a name="1008482">&nbsp;&nbsp; xdconnect UCM$ </a></div>
+      <div class="Code_full"><a name="1008489">&nbsp;&nbsp; xdcall UCM$, "sg_set_amode"; "-1 1"&nbsp;&nbsp;&nbsp;&nbsp; ! Acq Mode: set peak mode for all mux </a></div>
+      <div class="Code_full"><a name="1008496">&nbsp;&nbsp; xdcall UCM$, "sg_set_multimode"; "0"&nbsp;&nbsp;&nbsp;&nbsp;! Multi-mode: default = 0 </a></div>
+      <div class="Code_full"><a name="1006618"> </a></div>
+      <div class="Code_full"><a name="1008510">&nbsp;&nbsp;!&nbsp;Learning LEDs in Groups </a></div>
+      <div class="Code_full"><a name="1008517">&nbsp;&nbsp;!&nbsp;Setup LED, load LED config file =&gt;Grp 1 ======== </a></div>
+      <div class="Code_full"><a name="1008524">&nbsp;&nbsp; safeguard none </a></div>
+      <div class="Code_full"><a name="1008531">&nbsp;&nbsp; !&nbsp;print tab(7);"sg_load_cfg" </a></div>
+      <div class="Code_full"><a name="1008538">&nbsp;&nbsp; xdcall UCM$, "sg_load_cfg", Rtn$; "1 led_cfg_all.txt" </a></div>
+      <div class="Code_full"><a name="1008545">&nbsp;&nbsp; xdcall UCM$, "sg_trigger"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Take readings </a></div>
+      <div class="Code_full"><a name="1008552">&nbsp;&nbsp;!&nbsp;Turn on LEDs (change where needed). Assume using digital test.</a></div>
+      <div class="Code_full"><a name="1008559">&nbsp;&nbsp;!&nbsp;Keep sg_trigger close to LED turn on test.&nbsp;&nbsp; </a></div>
+      <div class="Code_full"><a name="1008566">&nbsp;&nbsp; print tab(7);"digital/led_dig_grp01" </a></div>
+      <div class="Code_full"><a name="1008573">&nbsp;&nbsp; test "digital/led_dig_grp01"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Digital drivers to turn on LEDs </a></div>
+      <div class="Code_full"><a name="1008580">&nbsp;&nbsp;!&nbsp;Test LEDs in Grp 1. (Keep sg_learn close to LED turn on)&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1008587">&nbsp;&nbsp; xdcall UCM$, "sg_learn"; "1"&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1008594">&nbsp;&nbsp; xdcall UCM$, "sg_update_cfg", Rtn$; "1 led_cfg_all.txt"&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1008601">&nbsp;&nbsp;&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1008608">&nbsp;&nbsp;! Utility Card Module shut down </a></div>
+      <div class="Code_full"><a name="1008615">&nbsp;&nbsp; !&nbsp;print tab(7);"sg_stop_meas" </a></div>
+      <div class="Code_full"><a name="1008622">&nbsp;&nbsp; xdcall "ledtest", "sg_stop_meas" </a></div>
+      <div class="Code_full"><a name="1008629">&nbsp;&nbsp; xddisconnect </a></div>
+      <div class="Code_full"><a name="1008636">&nbsp;&nbsp; xdunload "ledtest" </a></div>
+      <div class="Code_full"><a name="1006658"> </a></div>
+      <div class="Code_full"><a name="1008650">subend </a></div>
+      <div class="Code_full"><a name="1006662"> </a></div>
+      <div class="Code_full"><a name="1008664">!-------------------------------------------------------- </a></div>
+      <div class="Code_full"><a name="1008671">!&nbsp;For learning all LEDs at once&nbsp;&nbsp; </a></div>
+      <div class="Code_full"><a name="1008678">sub&nbsp;&nbsp;Learning_LED_All_uc </a></div>
+      <div class="Code_full"><a name="1008685">global Rtn$, Output_All </a></div>
+      <div class="Code_full"><a name="1006672"> </a></div>
+      <div class="Code_full"><a name="1008699">&nbsp;&nbsp;print tab(5);"- Learning LEDs in Parallel" </a></div>
+      <div class="Code_full"><a name="1008706">&nbsp;&nbsp;!&nbsp;Set variables </a></div>
+      <div class="Code_full"><a name="1008713">&nbsp;&nbsp;UCM$ = "ledtest"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Same as Name in board config file</a></div>
+      <div class="Code_full"><a name="1008720">&nbsp;&nbsp;DT$ = datetime$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! datetime stamp </a></div>
+      <div class="Code_full"><a name="1008727">&nbsp;&nbsp; </a></div>
+      <div class="Code_full"><a name="1008734">&nbsp;&nbsp;!&nbsp;Utility Card Module initialization </a></div>
+      <div class="Code_full"><a name="1008741">&nbsp;&nbsp; !&nbsp;print tab(7);"Load Utility Card Module: " &amp; UCM$ </a></div>
+      <div class="Code_full"><a name="1008748">&nbsp;&nbsp; xdload UCM$ </a></div>
+      <div class="Code_full"><a name="1008755">&nbsp;&nbsp; xdconnect UCM$ </a></div>
+      <div class="Code_full"><a name="1008762">&nbsp;&nbsp; xdcall UCM$, "sg_set_amode"; "-1 1"&nbsp;&nbsp; ! Acq Mode: set peak mode for all mux </a></div>
+      <div class="Code_full"><a name="1008769">&nbsp;&nbsp; xdcall UCM$, "sg_set_multimode"; "0"&nbsp;&nbsp;! Multi-mode: default = 0 </a></div>
+      <div class="Code_full"><a name="1006696">&nbsp;</a></div>
+      <div class="Code_full"><a name="1008783">&nbsp;&nbsp;! Testing All LEDs (Backup "led_cfg_all.txt". Change all Groups to "1") </a></div>
+      <div class="Code_full"><a name="1008790">&nbsp;&nbsp;! Setup LED, load LED config file =&gt;All ======== </a></div>
+      <div class="Code_full"><a name="1008797">&nbsp;&nbsp; safeguard none </a></div>
+      <div class="Code_full"><a name="1008804">&nbsp;&nbsp; ! print tab(7);"sg_load_cfg" </a></div>
+      <div class="Code_full"><a name="1008811">&nbsp;&nbsp; xdcall UCM$, "sg_load_cfg", Rtn$; "1 led_cfg_all.txt" </a></div>
+      <div class="Code_full"><a name="1008818">&nbsp;&nbsp;! Turn on LEDs (change where needed). Assume using digital test.</a></div>
+      <div class="Code_full"><a name="1008825">&nbsp;&nbsp;! Keep sg_trigger close to LED turn on test.&nbsp;&nbsp;&nbsp;&nbsp; </a></div>
+      <div class="Code_full"><a name="1008832">&nbsp;&nbsp; print tab(7);"digital/led_all_dig" </a></div>
+      <div class="Code_full"><a name="1008839">&nbsp;&nbsp; xdcall UCM$, "sg_trigger"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Take readings </a></div>
+      <div class="Code_full"><a name="1008846">&nbsp;&nbsp; test "digital/led_all_dig"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Digital drivers to turn on LEDs </a></div>
+      <div class="Code_full"><a name="1008853">&nbsp;&nbsp;! Test LEDs. (Keep sg_learn close to LED turn on)&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1008860">&nbsp;&nbsp; xdcall UCM$, "sg_learn"; "1"&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1008867">&nbsp;&nbsp; xdcall UCM$, "sg_update_cfg", Rtn$; "1 led_cfg_all.txt"&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1008874">&nbsp;&nbsp;&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1008881">&nbsp;&nbsp;! Utility Card Module shut down </a></div>
+      <div class="Code_full"><a name="1008888">&nbsp;&nbsp; ! print tab(7);"sg_stop_meas" </a></div>
+      <div class="Code_full"><a name="1008895">&nbsp;&nbsp; xdcall "ledtest", "sg_stop_meas" </a></div>
+      <div class="Code_full"><a name="1008902">&nbsp;&nbsp; xddisconnect </a></div>
+      <div class="Code_full"><a name="1008909">&nbsp;&nbsp; xdunload "ledtest" </a></div>
+      <div class="Code_full"><a name="1006502">&nbsp;</a></div>
+      <div class="Code_full"><a name="1008923">subend</a></div>
+      <div class="Bottom_line_full"><a name="1010346">&nbsp;</a></div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 1-8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1008930">Sample Production Test Routine (Utility Card)</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1006780">!=New====================================================</a></div>
+      <div class="Code_full"><a name="1008937">! LED Calls (Utility Card) -&gt; save in "sub Test_Sections"</a></div>
+      <div class="Code_full"><a name="1008944">!========================================================</a></div>
+      <div class="Code_full"><a name="1008951">&nbsp;Simple testplan for debug purposes </a></div>
+      <div class="Code_full"><a name="1008958"> load board </a></div>
+      <div class="Code_full"><a name="1008965"> vacuum well a is 2,3 </a></div>
+      <div class="Code_full"><a name="1008972"> faon </a></div>
+      <div class="Code_full"><a name="1008979"> powered </a></div>
+      <div class="Code_full"><a name="1008986"> !cps </a></div>
+      <div class="Code_full"><a name="1008993"> !sps </a></div>
+      <div class="Code_full"><a name="1006802"> </a></div>
+      <div class="Code_full"><a name="1009007">sub&nbsp;Test_Sections </a></div>
+      <div class="Code_full"><a name="1009014">! Subroutine calls for implementing LED tests&nbsp;&nbsp;(Choose one)</a></div>
+      <div class="Code_full"><a name="1009028">! Place the following statements after turning on power to the board (prefered)</a></div>
+      <div class="Code_full"><a name="1009035">! For testing LEDs in their groups (most common mode)</a></div>
+      <div class="Code_full"><a name="1010432"> call Testing_LED_Grp_uc (Failed_In_Analog, Mode$ &amp; "Testing LEDs in Parallel")</a></div>
+      <div class="Code_full"><a name="1010433">&nbsp;</a></div>
+      <div class="Code_full"><a name="1010434">! For testing all LEDs at once</a></div>
+      <div class="Code_full"><a name="1009063"> call Testing_LED_All_uc (Failed_In_Analog, Mode$ &amp; "Testing LEDs in Parallel")</a></div>
+      <div class="Code_full"><a name="1009070">subend</a></div>
+      <div class="Code_full"><a name="1006824"> </a></div>
+      <div class="Code_full"><a name="1009084">!========================================================</a></div>
+      <div class="Code_full"><a name="1009091">! LED Tests (Utility Card) -&gt; save before "sub Setup_Power_Supplies"</a></div>
+      <div class="Code_full"><a name="1009098">!========================================================</a></div>
+      <div class="Code_full"><a name="1009105">! Call these subroutines from sub Test_Sections</a></div>
+      <div class="Code_full"><a name="1009112">! Edit the statements for your configuration</a></div>
+      <div class="Code_full"><a name="1009126">!--------------------------------------------------------</a></div>
+      <div class="Code_full"><a name="1009133">!For testing LEDs in their groups (most common method)</a></div>
+      <div class="Code_full"><a name="1009140">sub&nbsp;&nbsp;Testing_LED_Grp_uc (Status_Code, Message$)</a></div>
+      <div class="Code_full"><a name="1009147">global Status </a></div>
+      <div class="Code_full"><a name="1009154">global Rtn$, Output_All</a></div>
+      <div class="Code_full"><a name="1009161">dim Results$(1:256)[240]</a></div>
+      <div class="Code_full"><a name="1009168">&nbsp;</a></div>
+      <div class="Code_full"><a name="1009175">&nbsp;&nbsp;if Message$ &lt;&gt; "" then print tab(5); Message$ </a></div>
+      <div class="Code_full"><a name="1009182">&nbsp;&nbsp;Status = Status_Code</a></div>
+      <div class="Code_full"><a name="1009189">&nbsp;</a></div>
+      <div class="Code_full"><a name="1009196">&nbsp;&nbsp;! Set variables</a></div>
+      <div class="Code_full"><a name="1009203">&nbsp;&nbsp; UCM$ = "ledtest"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Same as Name in board config file</a></div>
+      <div class="Code_full"><a name="1009210">&nbsp;&nbsp; DT$&nbsp;&nbsp;= datetime$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! datetime stamp</a></div>
+      <div class="Code_full"><a name="1009217">&nbsp;&nbsp; Results$(1)&nbsp;&nbsp;= "led_res_grp01_"&amp;DT$&amp;".txt" </a></div>
+      <div class="Code_full"><a name="1009224">&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1009231">&nbsp;&nbsp;! Utility Card Module initialization</a></div>
+      <div class="Code_full"><a name="1009238">&nbsp;&nbsp; !print tab(7);"Load Utility Card Module: " &amp; UCM$ </a></div>
+      <div class="Code_full"><a name="1009245">&nbsp;&nbsp; xdload UCM$&nbsp;</a></div>
+      <div class="Code_full"><a name="1009252">&nbsp;&nbsp; xdconnect UCM$</a></div>
+      <div class="Code_full"><a name="1009259">&nbsp;&nbsp; xdcall UCM$, "sg_set_amode"; "-1 1"&nbsp;&nbsp;&nbsp;&nbsp;!Acq Mode: set peak mode for all mux</a></div>
+      <div class="Code_full"><a name="1009266">&nbsp;&nbsp; xdcall UCM$, "sg_set_multimode"; "0"&nbsp;&nbsp; !Multi-mode: default = 0</a></div>
+      <div class="Code_full"><a name="1009273">&nbsp;</a></div>
+      <div class="Code_full"><a name="1009280">&nbsp;&nbsp;! Testing LEDs in Groups</a></div>
+      <div class="Code_full"><a name="1009287">&nbsp;&nbsp;! Setup LED, load LED config file =&gt;Grp 1 ========</a></div>
+      <div class="Code_full"><a name="1009294">&nbsp;&nbsp; safeguard none</a></div>
+      <div class="Code_full"><a name="1009301">&nbsp;&nbsp; !print tab(7);"sg_load_cfg" </a></div>
+      <div class="Code_full"><a name="1009308">&nbsp;&nbsp; xdcall UCM$, "sg_load_cfg", Rtn$; "1 led_cfg_all.txt"</a></div>
+      <div class="Code_full"><a name="1009315">&nbsp;&nbsp;! Turn on LEDs (change where needed). Assume using digital test.</a></div>
+      <div class="Code_full"><a name="1009322">&nbsp;&nbsp;! Keep sg_trigger close to LED turn on test.</a></div>
+      <div class="Code_full"><a name="1009329">&nbsp;&nbsp; print tab(7);"digital/led_dig_grp01" </a></div>
+      <div class="Code_full"><a name="1009336">&nbsp;&nbsp; xdcall UCM$, "sg_trigger"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Take readings</a></div>
+      <div class="Code_full"><a name="1009343">&nbsp;&nbsp; test "digital/led_dig_grp01"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Digital drivers to turn on LEDs</a></div>
+      <div class="Code_full"><a name="1009350">&nbsp;&nbsp;! Test LEDs in Grp 1. (Keep sg_evaluate close to LED turn on) </a></div>
+      <div class="Code_full"><a name="1009357">&nbsp;&nbsp; </a><span style="font-size: 9.5pt">xdcall UCM$, "sg_evaluate", Rtn$; "1 led_res_grp01_""&amp;DT$&amp;".txt "&amp;"led_err_grp01_"&amp;DT$&amp;".txt"</span></div>
+      <div class="Code_full"><a name="1009364">&nbsp;&nbsp;&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1009371">&nbsp;&nbsp;! Utility Card Module shut down</a></div>
+      <div class="Code_full"><a name="1009378">&nbsp;&nbsp; ! print tab(7);"sg_stop_meas" </a></div>
+      <div class="Code_full"><a name="1009385">&nbsp;&nbsp; xdcall "ledtest", "sg_stop_meas" </a></div>
+      <div class="Code_full"><a name="1009392">&nbsp;&nbsp; xddisconnect </a></div>
+      <div class="Code_full"><a name="1009399">&nbsp;&nbsp; xdunload "ledtest" </a></div>
+      <div class="Code_full"><a name="1006918"> </a></div>
+      <div class="Code_full"><a name="1009413">&nbsp;&nbsp;! Output results to dummy tests for all groups</a></div>
+      <div class="Code_full"><a name="1009420">&nbsp;&nbsp; call Get_LED_Results ("led_cfg_all.txt", Results$(*), 1, 1) </a></div>
+      <div class="Code_full"><a name="1009427">&nbsp;</a></div>
+      <div class="Code_full"><a name="1009434">subend</a></div>
+      <div class="Code_full"><a name="1006928"> </a></div>
+      <div class="Code_full"><a name="1009448">!--------------------------------------------------------</a></div>
+      <div class="Code_full"><a name="1009455">! For testing LEDs all at once</a></div>
+      <div class="Code_full"><a name="1009462">sub&nbsp;&nbsp;Testing_LED_All_uc (Status_Code, Message$)</a></div>
+      <div class="Code_full"><a name="1009469">global Status </a></div>
+      <div class="Code_full"><a name="1009476">global Rtn$, Output_All </a></div>
+      <div class="Code_full"><a name="1009483">dim Results$(1:256)[240] </a></div>
+      <div class="Code_full"><a name="1006942"> </a></div>
+      <div class="Code_full"><a name="1009497">&nbsp;&nbsp;if Message$ &lt;&gt; "" then print tab(5); Message$ </a></div>
+      <div class="Code_full"><a name="1009504">&nbsp;&nbsp;Status = Status_Code </a></div>
+      <div class="Code_full"><a name="1006948"> </a></div>
+      <div class="Code_full"><a name="1009518">&nbsp;&nbsp;! Set variables</a></div>
+      <div class="Code_full"><a name="1009525">&nbsp;&nbsp; UCM$ = "ledtest"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Same as Name in board config file </a></div>
+      <div class="Code_full"><a name="1009532">&nbsp;&nbsp; DT$&nbsp;&nbsp;= datetime$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! datetime stamp </a></div>
+      <div class="Code_full"><a name="1009539">&nbsp;&nbsp; Results$(1)&nbsp;&nbsp; = "led_res_all_"&amp;DT$&amp;".txt" </a></div>
+      <div class="Code_full"><a name="1009546">&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1009553">&nbsp;&nbsp;! Utility Card Module initialization</a></div>
+      <div class="Code_full"><a name="1009560">&nbsp;&nbsp; ! print tab(7);"Load Utility Card Module: " &amp; UCM$ </a></div>
+      <div class="Code_full"><a name="1009567">&nbsp;&nbsp; xdload UCM$ </a></div>
+      <div class="Code_full"><a name="1009574">&nbsp;&nbsp; xdconnect UCM$ </a></div>
+      <div class="Code_full"><a name="1009581">&nbsp;&nbsp; xdcall UCM$, "sg_set_amode"; "-1 1"&nbsp;&nbsp;&nbsp;&nbsp;! Acq Mode: set peak mode for all mux </a></div>
+      <div class="Code_full"><a name="1009588">&nbsp;&nbsp; xdcall UCM$, "sg_set_multimode"; "0"&nbsp;&nbsp; ! Multi-mode: default = 0 </a></div>
+      <div class="Code_full"><a name="1006972">&nbsp;</a></div>
+      <div class="Code_full"><a name="1009602">&nbsp;&nbsp;! Testing All LEDs (edit "led_cfg_all.txt". Change all Groups to "1") </a></div>
+      <div class="Code_full"><a name="1009609">&nbsp;&nbsp;! Setup LED, load LED config file -&gt;ALL, Grp=1 ======== </a></div>
+      <div class="Code_full"><a name="1009616">&nbsp;&nbsp; safeguard none </a></div>
+      <div class="Code_full"><a name="1009623">&nbsp;&nbsp; ! print tab(7);"sg_load_cfg" </a></div>
+      <div class="Code_full"><a name="1009630">&nbsp;&nbsp; xdcall UCM$, "sg_load_cfg", Rtn$; "1 led_cfg_all.txt" </a></div>
+      <div class="Code_full"><a name="1009637">&nbsp;&nbsp;! Turn on LEDs (change where needed). Assume using digital test.</a></div>
+      <div class="Code_full"><a name="1009644">&nbsp;&nbsp;! Keep sg_trigger close to LED turn on test.</a></div>
+      <div class="Code_full"><a name="1009651">&nbsp;&nbsp; print tab(7);"digital/led_all_dig" </a></div>
+      <div class="Code_full"><a name="1009658">&nbsp;&nbsp; xdcall UCM$, "sg_trigger"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Take readings </a></div>
+      <div class="Code_full"><a name="1009665">&nbsp;&nbsp; test "digital/led_all_dig"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ! Digital drivers to turn on LEDs </a></div>
+      <div class="Code_full"><a name="1009672">&nbsp;&nbsp;! Test ALL LEDs. (Keep sg_evaluate close to LED turn on.)</a></div>
+      <div class="Code_full"><a name="1009679">&nbsp;&nbsp; </a><span style="font-size: 9.5pt">xdcall UCM$, "sg_evaluate", Rtn$; "1 led_res_all_"&amp;DT$&amp;".txt "&amp;"led_err_all_"&amp;DT$&amp;".txt"</span></div>
+      <div class="Code_full"><a name="1006998"> </a></div>
+      <div class="Code_full"><a name="1009693">&nbsp;&nbsp;! Utility Card Module shut down</a></div>
+      <div class="Code_full"><a name="1009700">&nbsp;&nbsp; ! print tab(7);"sg_stop_meas" </a></div>
+      <div class="Code_full"><a name="1009707">&nbsp;&nbsp; xdcall "ledtest", "sg_stop_meas" </a></div>
+      <div class="Code_full"><a name="1009714">&nbsp;&nbsp; xddisconnect </a></div>
+      <div class="Code_full"><a name="1009721">&nbsp;&nbsp; xdunload "ledtest" </a></div>
+      <div class="Code_full"><a name="1007010">&nbsp;</a></div>
+      <div class="Code_full"><a name="1009735">&nbsp;&nbsp;! Output results to dummy tests for all groups</a></div>
+      <div class="Code_full"><a name="1009742">&nbsp;&nbsp;! Rtn$ = "FFF...F" =&gt; PASS, else FAIL </a></div>
+      <div class="Code_full"><a name="1009749">&nbsp;&nbsp; LEDAll_PASS = 1 </a></div>
+      <div class="Code_full"><a name="1009756">&nbsp;&nbsp; for LCnt = 1 to len(Rtn$) </a></div>
+      <div class="Code_full"><a name="1009763">&nbsp;&nbsp;&nbsp;&nbsp;if upc$(Rtn$[LCnt;1]) &lt;&gt; "F" then </a></div>
+      <div class="Code_full"><a name="1009770">&nbsp;&nbsp;&nbsp;&nbsp; LEDAll_PASS = 0 </a></div>
+      <div class="Code_full"><a name="1009777">&nbsp;&nbsp;&nbsp;&nbsp; goto Send_LED_All_Results </a></div>
+      <div class="Code_full"><a name="1009784">&nbsp;&nbsp;&nbsp;&nbsp;end if </a></div>
+      <div class="Code_full"><a name="1009791">&nbsp;&nbsp; next LCnt&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1009798">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </a></div>
+      <div class="Code_full"><a name="1009805">! Send_LED_All_Results:</a></div>
+      <div class="Code_full"><a name="1009812">&nbsp;&nbsp; if LEDAll_PASS then </a></div>
+      <div class="Code_full"><a name="1009819">&nbsp;&nbsp;&nbsp;&nbsp;test "analog/led_all"; 1,2,0&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1009826">&nbsp;&nbsp; else&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1009833">&nbsp;&nbsp;&nbsp;&nbsp;test "analog/led_all"; 3,2,0&nbsp;&nbsp;</a></div>
+      <div class="Code_full"><a name="1009840">&nbsp;&nbsp; end if </a></div>
+      <div class="Code_full"><a name="1009847">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </a></div>
+      <div class="Code_full"><a name="1009854">subend</a></div>
+      <div class="Bottom_line_full"><a name="1000401">&nbsp;</a></div>
+      <div class="Body"><a name="1000402">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

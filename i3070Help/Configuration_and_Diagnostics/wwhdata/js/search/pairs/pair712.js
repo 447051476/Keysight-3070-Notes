@@ -1,0 +1,19 @@
+function FileData_Pairs(x)
+{
+x.t("pin","card");
+x.t("card","ram");
+x.t("card","communication");
+x.t("card","tests");
+x.t("test","13160");
+x.t("test","walks");
+x.t("ram","test");
+x.t("communication","test");
+x.t("tests","card");
+x.t("hybrid32","pin");
+x.t("13160","test");
+x.t("13160","diagnostics");
+x.t("13160","walk");
+x.t("diagnostics","hybrid32");
+x.t("walks","pin");
+x.t("walk","ram");
+}

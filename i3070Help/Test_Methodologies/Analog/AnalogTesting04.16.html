@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Analog Functional Executable Tests</title>
+    <link rel="StyleSheet" href="css/AnalogTesting04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.01.html#">Analog Functional and Mixed Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.02.html#">Analog Functional Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting04.11.html#">Writing an Analog Functional Test</a> &gt; Analog Functional Executable Tests</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1002152">Analog Functional Executable Tests</a></div>
+      <div class="Body"><a name="1002153">You can create executable tests manually.</a></div>
+      <div class="Body"><a name="1002154">Devices for which you write custom executable tests should be entered in the i3070 In-Circuit Test Software. Specify the device as </a><span class="k_regular">not tested</span> and you do not need to include a part number.</div>
+      <div class="Body"><a name="1002158">The software compiles the executable tests for you, or you can do it manually. See </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting04.28.html#', '');" title="Compiling Analog Functional Tests">Compiling Analog Functional Tests</a></span>.</div>
+      <div class="Body"><a name="1002162">An analog functional executable test is structured like any analog functional test. The connections can be specified as device pins or nodes.</a></div>
+      <div class="Body"><a name="1002164">Use the </a><span class="Code">power pins</span> statement to declare which pins are connected to power or ground in library tests; this statement is optional in executable tests.</div>
+      <div class="Body"><a name="1002166">You can use the </a><span class="Code">default device</span> statement to declare the device for pins oriented executable tests; but not library tests. Pins-oriented tests are tests which declare connections to pins instead of nodes.</div>
+      <div class="Body"><a name="1002167">If no </a><span class="Code">default device</span> statement is included in an analog functional test, the device id is taken from the test file name. If no <span class="Code">default device</span> statement is included in a mixed test, the device id is taken from the test directory name.</div>
+      <div class="Body"><a name="1002168">If you do not use the </a><span class="Code">default device</span> statement and the device is different than the test name, you must specify the device and the pins for the connections. See the following examples:</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1002169">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1002170">This test uses the </a><span class="Code">default device</span> statement:</div>
+      <div class="Code"><a name="1002171">&nbsp;&nbsp;default device "u1"</a></div>
+      <div class="Code"><a name="1002172">&nbsp;&nbsp;clear connect s to pins 1</a></div>
+      <div class="Code"><a name="1002173">&nbsp;&nbsp;connect i to pins 2; l to "GND"</a></div>
+      <div class="Code"><a name="1002174">&nbsp;&nbsp;source dcv, amplitude 5, icompliance 1</a></div>
+      <div class="Code"><a name="1002175">&nbsp;&nbsp;detector dcv, expect .2</a></div>
+      <div class="Code"><a name="1002176">&nbsp;&nbsp;measure .2, -.2</a></div>
+      <div class="Code"><a name="1002177">end test</a></div>
+      <div class="Body"><a name="1002178">This test specifies the device and pins for each connection.</a></div>
+      <div class="Code"><a name="1002179">test powered analog</a></div>
+      <div class="Code"><a name="1002180">&nbsp;&nbsp;clear connect s to device u1 pins 1</a></div>
+      <div class="Code"><a name="1002181">&nbsp;&nbsp;connect i device u1 pins 2; 1 to "GND"</a></div>
+      <div class="Code"><a name="1002182">&nbsp;&nbsp;source dcv, amplitude 5, icompliance 1</a></div>
+      <div class="Code"><a name="1002183">&nbsp;&nbsp;detector dcv, expect .2</a></div>
+      <div class="Code"><a name="1002184">&nbsp;&nbsp;measure .2, ‑.2</a></div>
+      <div class="Code"><a name="1002185">end test</a></div>
+      <div class="Bottom_line"><a name="1002186">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

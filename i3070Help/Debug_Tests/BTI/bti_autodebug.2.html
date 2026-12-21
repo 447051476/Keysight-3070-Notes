@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>AutoDebug for Analog Tests</title>
+    <link rel="StyleSheet" href="css/bti_autodebug.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "bti_autodebug.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BoardTestInsight_toc.html#">Board Test Insight</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="bti_autodebug.1.html#">Auto Debug and Optimizer for Analog Tests</a> &gt; AutoDebug for Analog Tests</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1038175">AutoDebug for Analog Tests</a></div>
+      <div class="Body"><a name="1038215">AutoDebug is designed to automatically debug unpowered analog in-circuit tests, reducing the time it takes to get a new test debugged and into production. </a></div>
+      <div class="Body"><a name="1038458">AutoDebug uses predefined rules to debug and fine-tune the tests so that the board will pass reliably in production. It runs the selected tests, captures measurement data, evaluates the data, adds or deletes measurement options, and compiles the tests. The modified tests are identified for review before saving changes.</a></div>
+      <div class="Body"><a name="1038459">To meet different test requirements, use the AutoDebug Rule Editor customize the rules. </a></div>
+      <table class="Note" style="text-align: left; width: 375.1092pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1038256"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1038258">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 292.3092pt">
+            <div class="Note_text"><a name="1038260">Before using AutoDebug, ensure that the values for variable components on the known good board have been set. </a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1038276">How AutoDebug Works</a></div>
+      <div class="Body"><a name="1038314">A comprehensive rule set containing predefined rules is provided for each device type. Each rule defines a number of actions to be taken in debugging a test.</a></div>
+      <div class="Body"><a name="1038358">During debugging, AutoDebug uses the rules in the active rule set to identify the test options for the device. The rules are applied one at a time until the test passes. When the test passes, stability testing is performed (if specified). The parameters for a successfully debugged test are then updated and shown on the screen.</a></div>
+      <div class="Body"><a name="1038359">If AutoDebug is unable to pass the test, the test parameters that achieve the closest possible results are used. </a></div>
+      <div class="Head_4"><a name="1038281">Example </a></div>
+      <div class="Body"><a name="1038377">Suppose AutoDebug is run on the following test, which failed due to an incorrect </a><span class="Code">re</span> option: <span class="Code">resistor 10k, 1.4, 1.4, re2, wb, ed, en</span> </div>
+      <div class="Body"><a name="1038283">Applying the default rule for </a><span class="Code">re</span> causes AutoDebug to step through the <span class="Code">re</span> options, starting with the options closest to the existing value. That is, <span class="Code">re1</span> and <span class="Code">re3</span> are applied and tested before proceeding to <span class="Code">re4</span> and <span class="Code">re5</span>.</div>
+      <div class="Body"><a name="1038284">As </a><span class="k_entry">re5</span> is the first option that enables the test to pass, AutoDebug stops debugging and updates the test with the new value:<br /><span class="Code">resistor 10k, 1.4, 1.4, re5, wb, ed, en</span> </div>
+      <div class="Head_4_top"><a name="1038472">AutoDebug Results</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1038286">All changes made by AutoDebug are highlighted on the screen for review.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1038287">For successfully debugged tests, the </a><span class="k_regular">Save Testsource</span> option is automatically selected. The word <span class="k_regular">AutoDebug</span> in the Save Testsource column indicates the source of the changes.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1038288">If AutoDebug fails to achieve the required results, the test is modified to achieve the closest possible values. In such cases, the Save Testsource option is not selected. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1038065">You should manually debug and modify such tests where necessary, before saving to the test source files.</a></div>
+      <div class="Head_4"><a name="1038570">AutoDebug Log Files</a></div>
+      <div class="Body"><a name="1038571">AutoDebug generates two log files which can be found in </a><span class="k_entry">log</span> folder under the current project folder. </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="k_entry"><a name="1038575">autodebug.log</a></span> – Rules that were run, on which devices, and recommended changes to device tests, if any.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><span class="k_entry"><a name="1038550">autodebugError.log</a></span> – Log of failures and changes made to device tests in the attempt to pass the tests. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Example Execution Section for a Flash Test</title>
+    <link rel="StyleSheet" href="css/FlashProg_6vcl_syntax.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FlashProg_6vcl_syntax.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="FlashProgramming_toc.html#">Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_6vcl_syntax.01.html#">VCL Syntax for Flash On-board Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_6vcl_syntax.05.html#">Placing Flash VCL Statements in a Test</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_6vcl_syntax.13.html#">Flash VCL Statements in the Execution Section</a> &gt; Example Execution Section for a Flash Test</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1003598">Example Execution Section for a Flash Test</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 6-4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004441">Flash VCL execution statements</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004521">!!!!&nbsp;&nbsp; &gt;&gt;&gt;&gt;&nbsp;&nbsp;Execution Section&nbsp;&nbsp;&lt;&lt;&lt;&lt;&nbsp;&nbsp; !!!! </a></div>
+      <div class="Code"><a name="1004522">&nbsp;</a></div>
+      <div class="Code"><a name="1004523">unit "Program Main Block"</a></div>
+      <div class="Code"><a name="1004524">execute Initialize</a></div>
+      <div class="Code"><a name="1004525">.</a></div>
+      <div class="Code"><a name="1004526">. ! (Execution statements that initialize the flash device) </a></div>
+      <div class="Code"><a name="1004527">.</a></div>
+      <div class="Code"><a name="1004528">segment 2048</a></div>
+      <div class="Code"><a name="1004529">&nbsp;&nbsp;repeat 1048576 times</a></div>
+      <div class="Code"><a name="1004530">&nbsp;&nbsp;&nbsp;&nbsp;execute Setup_Program_Cmd &nbsp;&nbsp;! data = 40</a></div>
+      <div class="Code"><a name="1004531">&nbsp;&nbsp;&nbsp;&nbsp;execute End_Cycle</a></div>
+      <div class="Code"><a name="1004532">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a><span class="green">execute Data_W &nbsp;&nbsp;&nbsp;drive data Address &nbsp;&nbsp;&nbsp;&nbsp;drive data Data</span> </div>
+      <div class="Code"><a name="1004533">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute End_Cycle</a></div>
+      <div class="Code"><a name="1004534">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait 4u</a></div>
+      <div class="Code"><a name="1004535">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;homingloop 60000 times</a></div>
+      <div class="Code"><a name="1004568">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! either STS or status reg can be used to monitor</a></div>
+      <div class="Code"><a name="1004536">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute XSR_Ready exit if pass</a></div>
+      <div class="Code"><a name="1004537">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Three_state</a></div>
+      <div class="Code"><a name="1004538">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end homingloop</a></div>
+      <div class="Code"><a name="1004539">&nbsp;&nbsp;&nbsp;&nbsp;</a><span class="green">next Address</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! point to next address</div>
+      <div class="Code"><a name="1004540">&nbsp;&nbsp;&nbsp;&nbsp;</a><span class="green">next Data</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! point to next data word</div>
+      <div class="Code"><a name="1004541">&nbsp;&nbsp;end repeat</a></div>
+      <div class="Code"><a name="1004542">end segment</a></div>
+      <div class="Code"><a name="1004543">end unit</a></div>
+      <div class="Code"><a name="1004802">&nbsp;</a></div>
+      <div class="Bottom_line"><a name="1004740">&nbsp;</a></div>
+      <div class="Body"><a name="1005771">In the above example, the homingloop enables the system to monitor the XSR_Ready pin until the embedded program algorithm is completed. The "Three_state" vector minimizes overdriving of any devices that have not been disabled.</a></div>
+      <div class="Body"><a name="1003649">From the execution statements shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_6vcl_syntax.18.html#1004441', '');" title="Example Execution Section for a Flash Test">Example&nbsp;6-4</a></span>, you can determine the following information about the test:</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003651">The segment statement indicates that the Motorola S-Record data from the </a><span class="Code">1Mx16.data</span> file (shown in the definition section) will be programmed onto the flash device in 2048-word increments (for the 28f160 example, one word is 16 bits of information) until the 1,048,576-word repeat loop is complete.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003652">The amount of data programmed or verified by the test is defined by the </a><span class="Code">repeat [number] times</span> statement. Counted by words of data, the number usually matches the size of the flash device, or if the test is optimized for performance, the size (MB) of the data file.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003653">The </a><span class="Code">drive</span> statement applies the data from the file defined in the data block statements shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_6vcl_syntax.11.html#1003416', '');" title="Example Declaration Section for a Flash Test">Example&nbsp;6-1</a></span> (the file is defined as <span class="Code">1Mx8.data</span>). Address and Data variables are passed to the <span class="Code">Data_W</span> vector to drive the address bus and data bus of the flash device.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <table class="Note" style="text-align: left; width: 375.1092pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1003662"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1003664">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 292.3092pt">
+            <div class="Note_text"><a name="1003666">Do not put the drive statement in a subroutine.<br />&nbsp;</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003668">The </a><span class="Code">next Address</span> and <span class="Code">next Data</span> statements increment the counter to the next address and next word of data to be programmed in the segment. These statement will increment together. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

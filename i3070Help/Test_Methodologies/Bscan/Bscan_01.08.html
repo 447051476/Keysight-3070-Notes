@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Scenario 2</title>
+    <link rel="StyleSheet" href="css/Bscan_01.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_01.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_01.01.html#">Introduction to Boundary-Scan</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_01.03.html#">Boundary-Scan Background and Applications</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_01.06.html#">How Can Boundary-Scan Solve These Problems? </a> &gt; Scenario 2</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1003227">Scenario 2</a></div>
+      <div class="Body"><span class="k_regular"><a name="1003228">Implementation:</a></span> Several boundary-scan components on the board, which also has many conventional components.</div>
+      <div class="Body"><span class="k_regular"><a name="1003229">Configuration: </a></span>Some of the boundary-scan components are connected to each other. <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_01.08.html#1003248', '');" title="Scenario 2">Figure&nbsp;1-4</a></span> shows an example.</div>
+      <div class="Body"><span class="k_regular"><a name="1003235">Strategy:</a></span> A test strategy could be:</div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003236">A test fixture with probes on all nodes, except on internal nodes with only boundary-scan components connected to them. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003237">Traditional in-circuit test complemented by boundary-scan interconnect test (for nodes without boundary-scan). You will still need to access some of the traditional components, but you can use the cells in the Boundary Register as Silicon Nails. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1033483">Silicon Nails use the output cells of one boundary-scan device as drivers, and the input cells of another boundary-scan device as receivers. Silicon Nails provide more control and observability than you could get from conventional functional test methods. This implementation also uses the boundary-scan EXTEST function.</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_01.08.html#1003248', '');" title="Scenario 2" name="1003241">Figure&nbsp;1-4</a></span> shows that, in this case, all internal test probes can be removed. The main test strategy is to use the boundary-scan interconnect test to find most of the manufacturing faults. The benefit in this configuration is that significantly fewer test probes are needed, and the automatic generation of test vectors for the boundary-scan devices decreases test development time. EXTEST is the primary function used for this implementation.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 1-4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1003248">Several boundary-scan components, many nodes connected to only boundary-scan components</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1004234"><img class="Default" src="images/Bscan_01.08.1.png" width="495" height="299" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1004238">In the implementations described in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_01.08.html#', '');" title="Scenario 2">Scenario 2</a></span>, EXTEST could be complemented with IDCODE test, Built-in Self-test, and other IEEE test functions supported by the specific component. However, you should recognize that EXTEST is the most important boundary-scan test used to find manufacturing faults in the board test environment.</div>
+      <div class="Body"><a name="1004240">A significant advantage of a boundary-scan device's design is that board test developers can develop a board-level test without regard for the device's internal logic. The test developer need only know the device's pinout and assigned signals, and the tests that can be performed on the device. This feature proves beneficial when you consider the impact that last-minute changes to devices such as ASICs would have on a board test without boundary-scan. It also allows the test developer to begin developing the board-level test much earlier in the design cycle.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

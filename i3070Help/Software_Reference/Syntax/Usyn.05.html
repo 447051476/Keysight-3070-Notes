@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>unit disable test (VCL)</title>
+    <link rel="StyleSheet" href="css/Usyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Usyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Usyn.01.html#">U</a> &gt; unit disable test (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="999975">unit disable test (VCL)</a></div>
+      <div class="Syntax_title"><a name="999976">Title: DETERMINE IF DEVICE CAN BE DISABLED</a></div>
+      <div class="Body"><a name="999977">The </a><span class="Code">unit disable&nbsp;test</span> function starts a digital unit containing statements to verify operation of the disabling lines on a device, such as a busable device. Normal pass/fail logic is reversed during the execution of the unit disable test. That is, if the vectors pass, then the device was not disabled and the test fails. As soon as any vector fails (the device is disabled), the rest of the unit is skipped.</div>
+      <div class="Body"><a name="999978">The unit cannot have homing loops.</a></div>
+      <div class="Head_4"><a name="999979">Syntax</a></div>
+      <div class="Code"><a name="999980">&nbsp;&nbsp;unit disable test</a></div>
+      <div class="Code"><a name="999981">&nbsp;&nbsp;unit disable test &lt;unit id&gt;</a></div>
+      <div class="Code"><a name="999982">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;unit id&gt; is a &lt;string constant&gt;</a></div>
+      <div class="Head_4"><a name="999988">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 93.59928pt">
+            <div class="Body"><a name="999985">&lt;unit id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 388.79928pt">
+            <div class="Body"><a name="999987">A string of characters identifying the unit. The id can contain any printable characters. The id is not used in the test but it does help you to identify the unit for editing purposes.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="999989">Example</a></div>
+      <div class="Code"><a name="999990">&nbsp;&nbsp;! vectors for the unit disable test</a></div>
+      <div class="Code"><a name="999991">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="999992">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vector Ones_with_Disable</a></div>
+      <div class="Code"><a name="999993">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Enable to "0"</a></div>
+      <div class="Code"><a name="999994">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Inputs to "1111"</a></div>
+      <div class="Code"><a name="999995">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Outputs to "1111"</a></div>
+      <div class="Code"><a name="999996">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end vector</a></div>
+      <div class="Code"><a name="999997">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vector Zeros_with_Disable</a></div>
+      <div class="Code"><a name="999998">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Enable to "0"</a></div>
+      <div class="Code"><a name="999999">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Inputs to "0000"</a></div>
+      <div class="Code"><a name="1000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set Outputs to "0000"</a></div>
+      <div class="Code"><a name="1000001">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end vector</a></div>
+      <div class="Code"><a name="1000002">&nbsp;&nbsp;! vector execution</a></div>
+      <div class="Code"><a name="1000003">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000004">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unit disable test</a></div>
+      <div class="Code"><a name="1000005">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Ones_with_Disable</a></div>
+      <div class="Code"><a name="1000006">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Zeros_with_Disable</a></div>
+      <div class="Code"><a name="1000007">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute Ones_with_Disable</a></div>
+      <div class="Code"><a name="1000008">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end unit</a></div>
+      <div class="Head_4"><a name="1000009">General Information</a></div>
+      <div class="Body"><a name="1000010">There is some delay after each vector in this unit. Therefore, if the device has any critical timing requirements, the critical vectors should be executed before the disablevector unit is started.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

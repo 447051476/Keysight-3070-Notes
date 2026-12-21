@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>output (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Osyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Osyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Osyn.01.html#">O</a> &gt; output (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000321">output (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1000322">Title: OUTPUT DATA</a></div>
+      <div class="Body"><a name="1000323">The </a><span class="Code">output</span> function is used to output data sequentially to files and devices, using free‑field format.</div>
+      <div class="Body"><a name="1000324">The file or device to which the output data is to be sent is specified in the function's &lt;destination&gt; parameter. A device is assumed to be part of the file system. A file or device can be addressed either by its &lt;file id&gt; or by an @&lt;name&gt; associated with that &lt;file id&gt;. If &lt;file id&gt; is used, the file or device opens for the access and then closes when that access is complete. If an @&lt;name&gt; is used, the file or device is opened when the @&lt;name&gt; is first assigned, and the file or device then remains open so that each new access can start where the previous access stopped.</a></div>
+      <div class="Body"><a name="1000325">The data to be output is contained in the function's &lt;print list&gt;. Using free‑field formatting, the listed items which have a comma as a delimiter are output in standard fields, with twenty characters per field. Where a semicolon is used as a delimiter, that item's field is packed; i.e., it is lengthened or shortened to suit the length of the data item. If the print list contains a tab function, the next field starts at the column indicated by that function's argument.</a></div>
+      <div class="Body"><a name="1000326">With free‑field format, an EOL (End Of Line) sequence is generated after every line, with each line containing a maximum of 80 characters. An EOL is also generated after all items in the list have been output, provided that an EOL has not already been generated for the last line—i.e., there will not be two EOL's at the end of the output. If the function has no print list, then just the final EOL (a blank line) is generated. Each time an EOL occurs, the system sends the appropriate sequence to the destination file or device. (The system automatically sends the proper sequence to all of the recognized standard and optional devices.)</a></div>
+      <div class="Body"><a name="1000327">For example, if the data is being printed, the printer receives and executes a CR/LF (Carriage Return/Line Feed). If the data is being sent to a file, an EOR (End Of Record) is received. The end of the current record is then marked and, if there is more data, a new record is started.</a></div>
+      <div class="Body"><a name="1000328">The </a><span class="Code">output</span> function writes data to the destination file or device sequentially, record by record. The length of each record is determined by the EOL, as explained above. The maximum length a record can have is 2044 characters, although with free‑field format no more than 80 characters can be output before an EOL is generated. During the output operation the system tracks its position in the file or device by means of a pointer. Provided that the file or device is not closed, the pointer remains in position when the output operation is completed. The next output then starts a new record immediately after the last record, where the previous output stopped.</div>
+      <div class="Head_4_top"><a name="1000329">Syntax</a></div>
+      <div class="Code"><a name="1000330">&nbsp;&nbsp;output &lt;destination&gt;</a></div>
+      <div class="Code"><a name="1000331">&nbsp;&nbsp;output &lt;destination&gt;;&lt;print list&gt;</a></div>
+      <div class="Code"><a name="1000332">&nbsp;&nbsp;output &lt;destination&gt;,,&lt;error variable&gt;</a></div>
+      <div class="Code"><a name="1000333">&nbsp;&nbsp;output &lt;destination&gt;,,&lt;error variable&gt;;&lt;print list&gt;</a></div>
+      <div class="Code"><a name="1000334">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;destination&gt; can be:</a></div>
+      <div class="Code"><a name="1000335">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@&lt;name&gt;</a></div>
+      <div class="Code"><a name="1000336">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt;</a></div>
+      <div class="Code"><a name="1000337">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;name&gt; is a &lt;label&gt;</a></div>
+      <div class="Code"><a name="1000338">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;file id&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1000339">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;error variable&gt; is a &lt;numeric variable&gt;</a></div>
+      <div class="Code"><a name="1000340">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Note the double comma preceding &lt;error variable&gt;]</a></div>
+      <div class="Code"><a name="1000341">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;print list&gt; can be:</a></div>
+      <div class="Code"><a name="1000342">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;item&gt;</a></div>
+      <div class="Code"><a name="1000343">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;item&gt;&lt;delimiter&gt;&lt;item&gt;</a></div>
+      <div class="Code"><a name="1000344">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;item&gt;&lt;delimiter&gt;&lt;item&gt;&lt;delimiter&gt; . . . &lt;item&gt;</a></div>
+      <div class="Code"><a name="1000345">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;item&gt; can be:</a></div>
+      <div class="Code"><a name="1000346">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;numeric expression&gt;</a></div>
+      <div class="Code"><a name="1000347">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1000348">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;tab function&gt;</a></div>
+      <div class="Code"><a name="1000349">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[If &lt;expression&gt; is an array, use &lt;array id&gt;(*)]</a></div>
+      <div class="Code"><a name="1000350">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;delimiter&gt; can be:</a></div>
+      <div class="Code"><a name="1000351">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,&nbsp;&nbsp;(comma)</a></div>
+      <div class="Code"><a name="1000352">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;(semicolon)</a></div>
+      <div class="Head_4"><a name="1000369">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 122.39928pt">
+            <div class="Body"><a name="1000355">&lt;destination&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 359.99928pt">
+            <div class="Body"><a name="1000357">The file or device where the output data is to be sent. If a &lt;file id&gt; is specified, the file or device is first opened and then closed when the output operation is completed, regardless of whether or not the output was successful. If an @&lt;name&gt; is specified, the file or device remains open for further access. If used, the @&lt;name&gt; must have previously been assigned.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000359">&lt;error variable&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000361">The identifier of an error variable.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000363">&lt;print list&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000365">The list of data items to be output in free‑field format. A data item is output in a standard field if its delimiter is a comma, and it is output in a packed field if its delimiter is a semicolon.</a></div>
+            <div class="Body"><a name="1000366">To output a complete array of data, use &lt;array id&gt;(*).</a></div>
+            <div class="Body"><a name="1000367">If the item is a tab function, the print position moves to the column indicated and the next field then starts in that column. If the column indicated is to the left of the current print position, an EOL is output and the field starts at the indicated column on the next line.</a></div>
+            <div class="Body"><a name="1000368">There is no difference between a comma and a semicolon used as the delimiter for the tab function. Neither affects the format in this case.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="1000371">Example</a></div>
+      <div class="Code"><a name="1000372">&nbsp;&nbsp;A = 128</a></div>
+      <div class="Code"><a name="1000373">&nbsp;&nbsp;output "/dev/ptr" ; "Total =", A, "Units"</a></div>
+      <div class="Code"><a name="1000374">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Prints&nbsp;&nbsp;&nbsp;&nbsp;Total =&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;128&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Units</a></div>
+      <div class="Code"><a name="1000375">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;‑‑‑‑‑20 spaces‑‑‑‑‑&gt;‑‑‑‑‑20 spaces‑‑‑‑‑&gt;‑‑‑‑‑‑20‑‑</a></div>
+      <div class="Code"><a name="1000376">&nbsp;&nbsp;output "/dev/ptr" ; "Total ="; A, "Units"</a></div>
+      <div class="Code"><a name="1000377">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Prints&nbsp;&nbsp;&nbsp;&nbsp;Total = 128&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Units</a></div>
+      <div class="Code"><a name="1000378">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;‑‑‑7‑‑&gt;‑‑13 spaces‑&gt;‑‑‑‑‑20 spaces‑‑‑‑‑&gt;</a></div>
+      <div class="Code"><a name="1000379">&nbsp;&nbsp;T$ = "Resistor values measured during test:"</a></div>
+      <div class="Code"><a name="1000380">&nbsp;&nbsp;output @Typewriter,,Check; T$, tab(1), Results(*)</a></div>
+      <div class="Code"><a name="1000381">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Prints out T$ and then prints the values from the array, four values per line, </a></div>
+      <div class="Code"><a name="1000382">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! starting on the next line; note the error variable, Check.</a></div>
+      <div class="Code"><a name="1000384">&nbsp;&nbsp;output "/dev/ptr"; A(*); B(*); ""</a></div>
+      <div class="Code"><a name="1000385">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Since the last item in the print list cannot be a delimiter, inclusion of the </a></div>
+      <div class="Code"><a name="1000386">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! dummy output item (the null string) allows the second array to be packed.</a></div>
+      <div class="Code"><a name="1000388">&nbsp;&nbsp;R$ = "File_4"</a></div>
+      <div class="Code"><a name="1000389">&nbsp;&nbsp;output R$; A, B, C; D; E</a></div>
+      <div class="Code"><a name="1000390">&nbsp;&nbsp;output R$&nbsp;&nbsp;&nbsp;&nbsp;! Outputs an EOL (a blank line)</a></div>
+      <div class="Head_4"><a name="1000391">General Information</a></div>
+      <div class="Body"><a name="1000392">For imaged formatting, refer to the </a><span class="Code">output using</span> function.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>System config File</title>
+    <link rel="StyleSheet" href="css/SystemConfig_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "SystemConfig_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_toc.html#">System Configuration</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_03.01.html#">Configuration Files</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_03.02.html#">The Config Files</a> &gt; System config File</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1003172">System config File</a></div>
+      <div class="Body"><a name="1003174">The system config file describes hardware present in the testhead. Edit the system config file if either the testhead cards or locations of the testhead cards have changed.</a></div>
+      <div class="Body"><a name="1003175">The path to the system config file is: </a><span class="Code">$AgilentICT_ROOT/diagnostics/th1/config</span> </div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><span style="color: #000000; font-family: &quot;Keysight Sans Light&quot;; font-size: 2.0pt; font-style: normal; font-variant: normal; font-weight: normal; text-transform: none; vertical-align: baseline"><a name="1003184"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></span></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1003186">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1003190">The top level directory for i3070 In-Circuit Test Software is user definable. To allow the software to accommodate any chosen top level directory, an environment variable, </a><span class="Code">$AgilentICT_ROOT</span>, is used. The factory default value for <span class="Code">$AgilentICT_ROOT </span>is <span class="Code">C:/Agilent_ICT</span>.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1003199">Be aware that when you run a testplan, the Board and system config files are compared. Because the board config file is a subset of the system config file, any resources declared in the board config file must also be declared in the system config file. </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fconfig\u002FSystemConfig_03.03.html#1003212', '');" title="System config File">Example&nbsp;3-1</a></span> shows a system config file for a 3-module testhead (UnMux system).</div>
+      <div class="Head_4"><a name="1003207">The "Official" and "Actual" System Config Files</a></div>
+      <div class="Body"><a name="1003208">The “official” system config file is the system config file as when the system was shipped.</a></div>
+      <div class="Body"><a name="1003209">It is contained on a printout shipped with the system, and can be used as a model if it should be necessary to customize the system config file.</a></div>
+      <div class="Body"><a name="1003210">The “actual” system config file is the system config file in use which reflects the actual cards and card locations in the testhead.</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003212">A System config file</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003213">! CONFIGURATION FOR TESTHEAD</a></div>
+      <div class="Code"><a name="1003214">testhead name "testhead1" "module3" "module2" "module1"</a></div>
+      <div class="Code"><a name="1003215">relay 1 controls vacuum 0, 1</a></div>
+      <div class="Code"><a name="1003216">relay 2 controls vacuum 2</a></div>
+      <div class="Code"><a name="1003217">relay 3 controls vacuum 3</a></div>
+      <div class="Code"><a name="1003218">line frequency 60</a></div>
+      <div class="Code"><a name="1003219">&nbsp;</a></div>
+      <div class="Code"><a name="1003220">bank 1</a></div>
+      <div class="Code"><a name="1003221">&nbsp;&nbsp;module 1</a></div>
+      <div class="Code"><a name="1003222">&nbsp;&nbsp;&nbsp;&nbsp;debug port</a></div>
+      <div class="Code"><a name="1003223">&nbsp;&nbsp;&nbsp;&nbsp;cards 1 asru c revision</a></div>
+      <div class="Code"><a name="1003224">&nbsp;&nbsp;&nbsp;&nbsp;cards 2 to 5 unmuxed hybrid double density 144</a></div>
+      <div class="Code"><a name="1003225">&nbsp;&nbsp;&nbsp;&nbsp;cards 6 control xtp</a></div>
+      <div class="Code"><a name="1003226">&nbsp;&nbsp;&nbsp;&nbsp;cards 7, 9 to 11 unmuxed hybrid double density 144</a></div>
+      <div class="Code"><a name="1003227">&nbsp;&nbsp;&nbsp;&nbsp;supplies 6624 1 to 4 asru channels 1 to 4</a></div>
+      <div class="Code"><a name="1003228">&nbsp;&nbsp;&nbsp;&nbsp;ports ext1, ext2</a></div>
+      <div class="Code"><a name="1003229">&nbsp;&nbsp;end module</a></div>
+      <div class="Code"><a name="1003230">end bank</a></div>
+      <div class="Code"><a name="1003231">&nbsp;</a></div>
+      <div class="Code"><a name="1003232">bank 2</a></div>
+      <div class="Code"><a name="1003233">&nbsp;&nbsp;module 2</a></div>
+      <div class="Code"><a name="1003234">&nbsp;&nbsp;&nbsp;&nbsp;cards 1 asru c revision</a></div>
+      <div class="Code"><a name="1003235">&nbsp;&nbsp;&nbsp;&nbsp;cards 2 to 5 unmuxed hybrid double density 144</a></div>
+      <div class="Code"><a name="1003236">&nbsp;&nbsp;&nbsp;&nbsp;cards 6 control xtp</a></div>
+      <div class="Code"><a name="1003237">&nbsp;&nbsp;&nbsp;&nbsp;cards 7 to 11 unmuxed hybrid double density 144</a></div>
+      <div class="Code"><a name="1003238">&nbsp;&nbsp;&nbsp;&nbsp;ports ext3 to ext4</a></div>
+      <div class="Code"><a name="1003239">&nbsp;&nbsp;end module</a></div>
+      <div class="Code"><a name="1003240">&nbsp;</a></div>
+      <div class="Code"><a name="1003241">&nbsp;&nbsp;module 3</a></div>
+      <div class="Code"><a name="1003242">&nbsp;&nbsp;&nbsp;&nbsp;probe</a></div>
+      <div class="Code"><a name="1003243">&nbsp;&nbsp;&nbsp;&nbsp;cards 1 asru c revision</a></div>
+      <div class="Code"><a name="1003244">&nbsp;&nbsp;&nbsp;&nbsp;cards 2 to 5 unmuxed hybrid double density 144</a></div>
+      <div class="Code"><a name="1003245">&nbsp;&nbsp;&nbsp;&nbsp;cards 6 control xtp</a></div>
+      <div class="Code"><a name="1003246">&nbsp;&nbsp;&nbsp;&nbsp;cards 7 to 11 unmuxed hybrid double density 144</a></div>
+      <div class="Code"><a name="1003247">&nbsp;&nbsp;&nbsp;&nbsp;supplies hp6621 5 to 6 asru channels 1 to 4</a></div>
+      <div class="Code"><a name="1003248">&nbsp;&nbsp;&nbsp;&nbsp;supplies hp6634 7 asru channels 6</a></div>
+      <div class="Code"><a name="1003249">&nbsp;&nbsp;&nbsp;&nbsp;ports ext5 to ext6</a></div>
+      <div class="Code"><a name="1003250">&nbsp;&nbsp;end module</a></div>
+      <div class="Code"><a name="1003251">end bank</a></div>
+      <div class="Bottom_line"><a name="1003252">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

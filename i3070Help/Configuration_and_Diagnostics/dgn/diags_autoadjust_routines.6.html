@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Module De-Skew</title>
+    <link rel="StyleSheet" href="css/diags_autoadjust_routines.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "diags_autoadjust_routines.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Diagnostics_toc.html#">Diagnostics</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="diags_autoadjust_routines.1.html#">AutoAdjust Routines</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="diags_autoadjust_routines.5.html#">Timing AutoAdjust</a> &gt; Module De-Skew </div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1051826">Module De-Skew </a></div>
+      <div class="Body"><a name="1051829">Each driver and receiver has its own, independent delay line. The delay lines are located in the format chip. Each delay line has seven serial segments that can be individually or collectively selected. The shortest segment is approximately four&nbsp;nanoseconds; the longest is approximately 164 nanoseconds. </a></div>
+      <div class="Body"><a name="1051830">The module timing AutoAdjust routine includes several steps. First, the delay time of a channel is measured with no delay segments selected. This yields the propagation time of the channel. Then, the delay time of the channel is measured with each delay segment selected one-at-a-time. By subtracting the propagation time from each delay segment measurement, the delay time of each segment is calculated. Likewise, these measurements are repeated for every driver channel and every receiver channel on every Pin Card in the module. All of these propagation and delay time measurements are stored in the AutoAdjust table.</a></div>
+      <div class="Body"><a name="1051831">Following is a description of how the stored propagation and delay times are used to de-skew a module. </a></div>
+      <div class="Body"><a name="1051832">All timing in a module is referenced to the tester clock (TCLK). Suppose, for example, that all drivers are programmed to drive at the same time. The system, knowing the different propagation times of each channel, selects delay segments in each channel such that all channels are delayed by an amount of time that is greater than the longest propagation time of any individual channel. Thus, all drivers drive at the same time, called T0.</a></div>
+      <div class="Body"><a name="1051833">Now suppose that a driver is programmed to drive after (delayed from) the previous drivers. This delay time is added to T0 and extra delay segments are selected for this drive channel. Of course, this technique also applies to receiver channels.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

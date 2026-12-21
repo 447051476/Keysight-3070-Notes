@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Powered Shorts Test</title>
+    <link rel="StyleSheet" href="css/Bscan_04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.01.html#">Testing Boundary-Scan Device Chains</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_04.08.html#">InterconnectPlus</a> &gt; Powered Shorts Test</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1009702">Powered Shorts Test</a></div>
+      <div class="Body"><a name="1009705">This section is provided for reference only. The powered shorts test is created automatically, and in most cases will work without debug. If this test fails, debug all other tests first. Most problems will cause the other tests to fail, and those tests will be easier to debug. </a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.12.html#1009711', '');" title="Powered Shorts Test" name="1009708">Figure&nbsp;4-12</a></span> illustrates connections between two devices for which a powered shorts test would be generated. </div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 4-12	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1009711">Powered shorts test checks for shorts between unnailed boundary-scan nodes and any nearby nailed node</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1010060"><img class="Default" src="images/Bscan_04.12.1.png" width="519" height="321" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1010064">The pin numbers in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_04.12.html#1009711', '');" title="Powered Shorts Test">Figure&nbsp;4-12</a></span> illustrate the importance of providing a complete <span class="Code">board_xy</span> file. The test software takes the data provided in your <span class="Code">board_xy</span> file to determine the relative adjacencies for each device. The adjacencies identify where shorts can occur with respect to boundary-scan nodes.</div>
+      <div class="Body"><a name="1010066">Devices u3 and u4 are boundary-scan devices with two nodes, u3_3 and u3_2, connected to a non-scan device, u5. Two input nodes, IN_17 and IN_18, are also connected to u3 and u4. These pins (u3 pin 1 and u4 pin 24) are physically adjacent to u3 pin 2 and u4 pin 23. The test software identifies these nodes as potential shorts for this circuit. Because the basic parameters for powered shorts test are an un-nailed boundary-scan node and a nailed node of any other type, InterconnectPlus software would create a powered shorts test for this circuit.</a></div>
+      <div class="Body"><a name="1010067">Note that two adjacent pins on device u5, pins 10 and 11, would not be added to the powered shorts test because pin 10 is a disable node that must be held to a constant state during boundary-scan testing. Shorts on this node would be found either during unpowered shorts testing, or during the first phase of interconnect testing. </a></div>
+      <div class="Body"><a name="1010068">After you enter your board data, the development software analyzes it and looks for un-nailed boundary-scan nodes. It then examines the X-Y data for powered shorts situations to adjacent nailed nodes. The software then writes the ITL for the powered shorts test.</a></div>
+      <div class="Body"><a name="1010069">When this test is executed, several subtests are run. Each subtest is a cycle through a selected set of nailed nodes connected to multiplexed hybrid drivers. Multiplexing is used to reduce the number of resources needed for the complete test. A detailed diagnostics routine is executed upon failure and results are reported to the print device.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

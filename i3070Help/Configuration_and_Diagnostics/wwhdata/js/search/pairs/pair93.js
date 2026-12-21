@@ -1,0 +1,20 @@
+function FileData_Pairs(x)
+{
+x.t("certification","shipment");
+x.t("9000","calibration");
+x.t("9002","implementation");
+x.t("on-going","calibration");
+x.t("verification","recommended");
+x.t("iso","9000");
+x.t("iso","9002");
+x.t("recommended","level");
+x.t("performance","verification");
+x.t("shipment","on-going");
+x.t("level","calibration");
+x.t("calibration","certification");
+x.t("calibration","iso");
+x.t("calibration","performance");
+x.t("calibration","calibration");
+x.t("implementation","call");
+x.t("call","help");
+}

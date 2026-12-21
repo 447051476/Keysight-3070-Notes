@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>PLD ISP VCL Syntax</title>
+    <link rel="StyleSheet" href="css/FlashProg_xPLD.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FlashProg_xPLD.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="FlashProgramming_toc.html#">Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_xPLD.01.html#">PLD In-System Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_xPLD.02.html#">PLD Programming Requirements</a> &gt; PLD ISP VCL Syntax</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1004989">PLD ISP VCL Syntax</a></div>
+      <div class="Body"><a name="1004990">The following is a sample PLD programming test. Note that there are two </a><span class="Code">program</span> blocks (one for U25 and one for U21). Also note that you can have multiple <span class="Code">play </span>statements. </div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 10-4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1004991">Example VCL Test File to Support PLD Programming</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1004992">! Test to program PLDs U25 and U21.</a></div>
+      <div class="Code_full"><a name="1004993">&nbsp;</a></div>
+      <div class="Code_full"><a name="1004994">pld isp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Identifies the digital PLD test type.</a></div>
+      <div class="Code_full"><a name="1004995">&nbsp;</a></div>
+      <div class="Code_full"><a name="1004996">default device "PLD_Chain"</a></div>
+      <div class="Code_full"><a name="1004997">on failure report "CPLD Program Failure"</a></div>
+      <div class="Code_full"><a name="1004998">&nbsp;</a></div>
+      <div class="Code_full"><a name="1004999">assign TAP_IN&nbsp; to nodes "BSCAN_TDI"</a></div>
+      <div class="Code_full"><a name="1005000">assign TAP_CLK to nodes "BSCAN_TCK"</a></div>
+      <div class="Code_full"><a name="1005001">assign TAP_RST to nodes "BSCAN_TRST"</a></div>
+      <div class="Code_full"><a name="1005002">assign TAP_OUT to nodes "BSCAN_TDO"</a></div>
+      <div class="Code_full"><a name="1005003">assign TAP_MOD to nodes "BSCAN_TMS"</a></div>
+      <div class="Code_full"><a name="1005004">assign CLOCK_ENABLE to nodes "CLKEN*"</a></div>
+      <div class="Code_full"><a name="1005005">&nbsp;</a></div>
+      <div class="Code_full"><a name="1005006">family V3_3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Make sure to select proper logic family.</a></div>
+      <div class="Code_full"><a name="1005007">&nbsp;</a></div>
+      <div class="Code_full"><a name="1005008">inputs TAP_IN, TAP_RST, TAP_MOD, TAP_CLK, CLOCK_ENABLE, PCI_DEVICES_DISABLE</a></div>
+      <div class="Code_full"><a name="1005009">outputs TAP_OUT</a></div>
+      <div class="Code_full"><a name="1005010">&nbsp;</a></div>
+      <div class="Code_full"><a name="1005011">! The scan tap block below identifies the Test Access Port (TAP) block of signals</a></div>
+      <div class="Code_full"><a name="1005012">! that must be constrained to the same module and maps them to the VCL pin</a></div>
+      <div class="Code_full"><a name="1005013">! variable names. This block provides the mapping between the TAP nodes and the</a></div>
+      <div class="Code_full"><a name="1005014">! TAP control pins on the JBC player on the Control XTP card.</a></div>
+      <div class="Code_full"><a name="1005015">&nbsp;</a></div>
+      <div class="Code_full"><a name="1005016">scan tap</a></div>
+      <div class="Code_full"><a name="1005017">&nbsp;&nbsp; tdi&nbsp;&nbsp;&nbsp;TAP_IN</a></div>
+      <div class="Code_full"><a name="1005018">&nbsp;&nbsp; tdo&nbsp;&nbsp;&nbsp;TAP_OUT</a></div>
+      <div class="Code_full"><a name="1005019">&nbsp;&nbsp; tck&nbsp;&nbsp;&nbsp;TAP_CLK</a></div>
+      <div class="Code_full"><a name="1005020">&nbsp;&nbsp; tms&nbsp;&nbsp;&nbsp;TAP_MOD</a></div>
+      <div class="Code_full"><a name="1005021">&nbsp;&nbsp; trst&nbsp;&nbsp;TAP_RST</a></div>
+      <div class="Code_full"><a name="1005022">end scan tap</a></div>
+      <div class="Code_full"><a name="1005023">&nbsp;</a></div>
+      <div class="Code_full"><a name="1005024">! Normal vector definitions can exist in a PLD ISP test.</a></div>
+      <div class="Code_full"><a name="1005025">&nbsp;</a></div>
+      <div class="Code_full"><a name="1005026">vector X</a></div>
+      <div class="Code_full"><a name="1005027">&nbsp;&nbsp;&nbsp;set CLOCK_ENABLE to "1"</a></div>
+      <div class="Code_full"><a name="1005028">end vector</a></div>
+      <div class="Code_full"><a name="1005029">vector Y</a></div>
+      <div class="Code_full"><a name="1005030">&nbsp;&nbsp;&nbsp;set CLOCK_ENABLE to "0"</a></div>
+      <div class="Code_full"><a name="1005031">end vector</a></div>
+      <div class="Code_full"><a name="1005032">&nbsp;</a></div>
+      <div class="Code_full"><a name="1005033">! The program block below identifies a programming source file to be played via</a></div>
+      <div class="Code_full"><a name="1005034">! the TAP chain. There can be more than one program block in a test. The "program</a></div>
+      <div class="Code_full"><a name="1005035">! time" statement is optional and is used as a test timeout limit. The test will</a></div>
+      <div class="Code_full"><a name="1005036">! fail if this timeout value is exceeded.</a></div>
+      <div class="Code_full"><a name="1005037">&nbsp;</a></div>
+      <div class="Code_full"><a name="1005038">!&nbsp;program &lt; PROGRAM ID &gt;</a></div>
+      <div class="Code_full"><a name="1005039">!&nbsp;&nbsp;&nbsp;file "file name" &lt;source type : stapl | svf | jbc | jam&gt;</a></div>
+      <div class="Code_full"><a name="1005040">!&nbsp;&nbsp;&nbsp;program time &lt;max time (s) allowed to run any single "play" statement action&gt;</a></div>
+      <div class="Code_full"><a name="1005041">!&nbsp;end program</a></div>
+      <div class="Code_full"><a name="1005042">&nbsp;</a></div>
+      <div class="Code_full"><a name="1005043">program U21</a></div>
+      <div class="Code_full"><a name="1005044">&nbsp;&nbsp;&nbsp;file "U21.jam" STAPL</a></div>
+      <div class="Code_full"><a name="1005045">end program</a></div>
+      <div class="Code_full"><a name="1005046">&nbsp;</a></div>
+      <div class="Code_full"><a name="1005047">program U25</a></div>
+      <div class="Code_full"><a name="1005048">&nbsp;&nbsp;&nbsp;file "U25.svf" SVF</a></div>
+      <div class="Code_full"><a name="1005049">&nbsp;&nbsp;&nbsp;program time 45 sec</a></div>
+      <div class="Code_full"><a name="1005050">end program</a></div>
+      <div class="Code_full"><a name="1005051">&nbsp;</a></div>
+      <div class="Code_full"><a name="1005052">! The play statement below runs the compiled programming file on the player. </a></div>
+      <div class="Code_full"><a name="1005053">! There can be multiple play statements in the unit.</a></div>
+      <div class="Code_full"><a name="1005054">!</a></div>
+      <div class="Code_full"><a name="1005055">! The "action" modifier for the "play" statement must match the action statement</a></div>
+      <div class="Code_full"><a name="1005056">! in the STAPL file, as generated by your composer. The "action" modifier MUST be</a></div>
+      <div class="Code_full"><a name="1005057">! defined for a STAPL file but is not allowed for SVF, Jam, or JBC file formats.</a></div>
+      <div class="Code_full"><a name="1005058">! defined for a the STAPL file. Look near the beginning of the STAPL file for a </a></div>
+      <div class="Code_full"><a name="1005059">! line similar to the following:</a></div>
+      <div class="Code_full"><a name="1005060">!&nbsp;&nbsp;&nbsp;&nbsp;ACTION &lt;ACTION NAME&gt; = ...;</a></div>
+      <div class="Code_full"><a name="1005061">! For example, here is an ACTION statement from an Altera-generated STAPL file:</a></div>
+      <div class="Code_full"><a name="1005062">!&nbsp;&nbsp;&nbsp;&nbsp;</a><span class="Code">ACTION ERASE = PR_INIT_ERASE, PR_EXECUTE;</span></div>
+      <div class="Code_full"><a name="1005063">!</a></div>
+      <div class="Code_full"><a name="1005064">!&nbsp;In this case, the ACTION name is "ERASE".</a></div>
+      <div class="Code_full"><a name="1005065">&nbsp;</a></div>
+      <div class="Code_full"><a name="1005067">unit "Main"</a></div>
+      <div class="Code_full"><a name="1005068">&nbsp;&nbsp;&nbsp;execute X </a></div>
+      <div class="Code_full"><a name="1005069">!&nbsp;&nbsp;play &lt;PROGRAM ID&gt; action &lt;ACTION&gt;; &lt;imported symbols var$(*)&gt; &lt;exported symbols var$(*)&gt;</a></div>
+      <div class="Code_full"><a name="1005070">&nbsp;&nbsp;&nbsp;play U21 action "program"</a></div>
+      <div class="Code_full"><a name="1005071">&nbsp;&nbsp;&nbsp;play U21 action "verify"</a></div>
+      <div class="Code_full"><a name="1005072">&nbsp;&nbsp;&nbsp;play U25&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! No actions for SVF file.</a></div>
+      <div class="Code_full"><a name="1005073">&nbsp;&nbsp;&nbsp;execute Y</a></div>
+      <div class="Code_full"><a name="1005074">end unit</a></div>
+      <div class="Bottom_line_full"><a name="1005075">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

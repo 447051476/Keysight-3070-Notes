@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Executing Timing Sets and Vectors</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.14.html#">Timing Sets (Mux Systems)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.17.html#">Defining Timing Sets</a> &gt; Executing Timing Sets and Vectors</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1004479">Executing Timing Sets and Vectors</a></div>
+      <div class="Body"><a name="1004482">The following statement is used in each vector definition to specify the name of the timing set which will control that vector when that vector is executed:</a></div>
+      <div class="Code"><a name="1004484">&nbsp;&nbsp;use timing set (Vector Definition)</a></div>
+      <div class="Body"><a name="1004485">If this statement is not included, the vector uses the default timing set (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.23.html#', '');" title="Default Timing Set">Default Timing Set</a></span>). The statement is also used with PCF vectors (see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.39.html#', '');" title="Using Timing Sets with PCF Vectors (Mux Systems)">Using Timing Sets with PCF Vectors (Mux Systems)</a></span>).</div>
+      <div class="Body"><a name="1004495">During the test, when a vector execution statement is encountered, it executes the timing set specified in the vector, and the timing set executes the vector. The </a><span class="Code">drive vector</span> and <span class="Code">receive vector</span> statements in the timing set determine at which events the vector drive and receive strobes occur.</div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.21.html#1004502', '');" title="Executing Timing Sets and Vectors" name="1004499">Figure&nbsp;3-8</a></span> shows the timing relationship between timing sets and user vectors. As can be seen from the figure, the timing set controls the vector. Vectors often overlap into the next timing set. This happens when the vector drive strobe in the next timing set occurs after event&nbsp;0, as shown in the figure. However, there is no dead time between the vectors because the vector drive states are maintained on the driver pins until that next drive strobe.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 3-8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1004502">How vectors relate to timing sets</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1004547"><img class="Default" src="images/DigitalTesting_03.21.1.png" width="512" height="164" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1004551">If a formatted driver pin, or a formatted bidirectional pin declared as a driver, is included in the timing set but is not referenced at event 0 in that timing set, then the pin will maintain its current state until the event where the change of state is scheduled to occur. However, if the first change of state is scheduled for an event that occurs late in the timing set, then the pin may go to its default state early in that timing set, before going to the scheduled state. Unless the pin is in a high-impedance state at the end of the previous timing set, using a default of </a><span class="Code">K</span> (keep) for the pin will avoid any unexpected transitions. A default of <span class="Code">K</span> ensures that the pin holds its previous state until it is scheduled to change in the current timing set.</div>
+      <div class="Body"><a name="1004552">Any one timing set does not have to reference all of the formatted pins. If a formatted input pin is not included in a timing set, it will go to its default state early in the timing set. If this does not occur at event 0, the pin maintains its current state until the change occurs.</a></div>
+      <div class="Body"><a name="1004553">The ordinary (unformatted) pins not referenced in a vector are treated as before, that is, they go to their default states when the vector drive strobe occurs.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

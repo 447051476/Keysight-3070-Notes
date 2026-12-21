@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>for-to-step/next (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Fsyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Fsyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Fsyn.01.html#">F</a> &gt; for-to-step/next (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001131">for-to-step/next (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1001132">Title: THE COUNTED LOOP </a></div>
+      <div class="Body"><a name="1001133">Counted loops are executed a specified number of times. </a><span class="Code">for</span> marks the beginning of a loop and identifies the variable which is to act as the loop counter; <span class="Code">next</span> marks the end of the loop. The number of times the statements contained in the loop are executed, depends on the loop counter.</div>
+      <div class="Body"><a name="1001134">The two secondary keywords </a><span class="Code">to</span> and <span class="Code">step</span> define the counter: <span class="Code">to</span> establishes the initial value and range of the counter, and <span class="Code">step</span> establishes the amount by which the counter is incremented after each iteration of the loop. If <span class="Code">step</span> is omitted, the step value defaults to +1.</div>
+      <div class="Body"><a name="1001135">In operation, </a><span class="Code">for</span> monitors the value of the counter variable and determines whether or not to exit the loop; <span class="Code">next</span> increments the counter and returns execution back to <span class="Code">for</span>. When the exit is made, program execution resumes at the step immediately following the <span class="Code">next</span> function.</div>
+      <div class="Body"><a name="1001136">It is possible to exit the loop by means of a </a><span class="Code">goto</span> function, in which case the loop is cancelled, just as if a normal exit had occurred.</div>
+      <div class="Head_4"><a name="1001137">The Counter</a></div>
+      <div class="Body"><a name="1001138">Each time the </a><span class="Code">for</span> function is executed it looks at the counter variable to determine if the counter is within its established range: if it is within its range, the statements in the loop are executed; if the counter is not within its range, the exit is made immediately from the loop. The counter is within its range if the following is true (note that if the increment value is not specified, it defaults to +1): </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001139">the increment is positive and the counter value &lt;= stop value, or</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1001141">the increment is negative and the counter value &gt;= stop value. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1001142">Note that it is possible for the statements in the loop never to be executed at all. For example, if the increment value is negative and the counter start value is less than the stop value, then </a><span class="Code">for</span> immediately exits the loop without executing any of the statements in the loop.</div>
+      <div class="Body"><a name="1001143">Values are established for the start, stop and increment parameters when the loop is encountered. If those parameters are variables, their values can be changed during the loop without affecting loop operation: their initial values are held in buffers once the loop has started. However, the value of the counter variable must not be changed by any function except </a><span class="Code">next</span> while the loop is running. </div>
+      <div class="Head_4"><a name="1001144">Syntax</a></div>
+      <div class="Body"><a name="1001145">The for/next loop has two possible formats: </a></div>
+      <div class="Code"><a name="1001146">&nbsp;&nbsp;&nbsp;for &lt;counter variable&gt; = &lt;start&gt; to &lt;stop&gt; </a></div>
+      <div class="Code"><a name="1001147">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;one or more statements&gt; </a></div>
+      <div class="Code"><a name="1001148">&nbsp;&nbsp;&nbsp;next &lt;counter variable&gt; </a></div>
+      <div class="Body"><a name="1001149">Or:</a></div>
+      <div class="Code"><a name="1001150">&nbsp;&nbsp;&nbsp;for &lt;counter variable&gt; = &lt;start&gt; to &lt;stop&gt; step &lt;increment&gt; </a></div>
+      <div class="Code"><a name="1001151">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;one or more statements&gt; </a></div>
+      <div class="Code"><a name="1001152">&nbsp;&nbsp;&nbsp;next &lt;counter variable&gt; </a></div>
+      <div class="Code"><a name="1001153">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;counter variable&gt; is a &lt;numeric variable&gt; </a></div>
+      <div class="Code"><a name="1001154">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;start&gt;, &lt;stop&gt; &amp; &lt;increment&gt; are &lt;numeric expressions&gt; </a></div>
+      <div class="Head_4"><a name="1001173">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.40000000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 136.8pt">
+            <div class="Body"><a name="1001157">&lt;counter variable&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 345.6pt">
+            <div class="Body"><a name="1001159">A simple numeric variable which acts as the counter during loop execution. The variable is set to its initial value, &lt;start&gt;, when </a><span class="Code">for</span> is first encountered; it is then incremented by the &lt;step&gt; value each time <span class="Code">next</span> is encountered. During the loop, the value of the variable can be changed only by the operation of the <span class="Code">next</span> function. </div>
+            <div class="Body"><a name="1001160">The variable may or may not exist before the loop starts. After the exit, the variable retains its last incremented value, which is outside the range of the &lt;start&gt; and &lt;stop&gt; values. If a </a><span class="Code">goto</span> caused the exit, the variable retains the value it had when the <span class="Code">goto</span> was executed. </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001162">&lt;start&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001164">Numeric expression specifies the initial value assigned to the counter variable. </a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001166">&lt;stop&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001168">Numeric expression specifies the stop value. This value and the start value together define the counter's range. As long as the value of the counter variable is within this range, the program repetitively executes the statements in the loop.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001170">&lt;increment&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001172">Numeric expression specifies the step value by which </a><span class="Code">next</span> increments the counter variable after each pass. If this parameter is omitted, it defaults to +1. </div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001174">Examples</a></div>
+      <div class="Code"><a name="1001175">&nbsp;&nbsp;for W = 1 to 5 </a></div>
+      <div class="Code"><a name="1001176">&nbsp;&nbsp;print W&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! takes 5 passes to print values 1 through 5 </a></div>
+      <div class="Code"><a name="1001177">&nbsp;&nbsp;next W </a></div>
+      <div class="Code"><a name="1001178">&nbsp;&nbsp;print W&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! prints 6</a></div>
+      <div class="Code"><a name="1001179">&nbsp;&nbsp;! loop prints voltage and power for .01v, .02v . . . 4.99v, 5.00v </a></div>
+      <div class="Code"><a name="1001180">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;L=0&nbsp;&nbsp;\&nbsp;&nbsp;Current = .05 </a></div>
+      <div class="Code"><a name="1001181">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for Volts = 0.01 to 5 step 0.01 </a></div>
+      <div class="Code"><a name="1001182">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print "Voltage = "; Volts </a></div>
+      <div class="Code"><a name="1001183">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print "Watts = "; Volts * Current </a></div>
+      <div class="Code"><a name="1001184">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;L = L+1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! shows the number of times the loop executes </a></div>
+      <div class="Code"><a name="1001185">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Volts </a></div>
+      <div class="Code"><a name="1001186">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print L&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! prints&nbsp;&nbsp;&nbsp;500 </a></div>
+      <div class="Code"><a name="1001187">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print Volts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! prints&nbsp;&nbsp;&nbsp;5.01 </a></div>
+      <div class="Code"><a name="1001188">&nbsp;&nbsp;dim A(1:20), B(1:20), T(1:20) </a></div>
+      <div class="Code"><a name="1002756">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! assuming arrays A and B have values assigned, this loop adds</a></div>
+      <div class="Code"><a name="1001190">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! each value in array A to its corresponding value in array B </a></div>
+      <div class="Code"><a name="1001191">&nbsp;&nbsp;for I = 1 to 20 </a></div>
+      <div class="Code"><a name="1001192">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;T(I) = A(I)+B(I) </a></div>
+      <div class="Code"><a name="1001193">&nbsp;&nbsp;next I </a></div>
+      <div class="Code"><a name="1001194">&nbsp;&nbsp;dim C(1:25, 1:30) &nbsp;&nbsp;! after array C has values assigned, two nested loops can be used</a></div>
+      <div class="Code"><a name="1001196">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! to clear the array to all zeros </a></div>
+      <div class="Code"><a name="1001197">&nbsp;&nbsp;for J=1 to 25 </a></div>
+      <div class="Code"><a name="1001198">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for K=1 to 30&nbsp;&nbsp;&nbsp;! the K‑loop is executed 30 times for every once through the J‑loop</a></div>
+      <div class="Code"><a name="1001199">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;C(J,K) = 0</a></div>
+      <div class="Code"><a name="1001200">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next K</a></div>
+      <div class="Code"><a name="1001201">&nbsp;&nbsp;next J </a></div>
+      <div class="Code"><a name="1001202">&nbsp;&nbsp;! the print function is never executed, because the counter is out of range</a></div>
+      <div class="Code"><a name="1001203">&nbsp;&nbsp;! when initialized </a></div>
+      <div class="Code"><a name="1001204">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for Q = 1 to 10 step ‑1 </a></div>
+      <div class="Code"><a name="1001205">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print Q </a></div>
+      <div class="Code"><a name="1001206">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next Q </a></div>
+      <div class="Code"><a name="1001779">&nbsp;</a></div>
+      <div class="Body"><a name="1001208">The next two examples are not allowed; in a. the loops overlap, and in b. the two structures overlap.</a></div>
+      <div class="Code"><a name="1001209">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a.&nbsp;&nbsp;&nbsp;for I = 1 to 10&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b.&nbsp;&nbsp;&nbsp;for I = 1 to 10 </a></div>
+      <div class="Code"><a name="1001210">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for J = 1 to 10&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if I = 4 then </a></div>
+      <div class="Code"><a name="1001211">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next I&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next I </a></div>
+      <div class="Code"><a name="1001212">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;next J&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end if </a></div>
+      <div class="Head_4"><a name="1001213">General Information</a></div>
+      <div class="Body"><a name="1001214">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

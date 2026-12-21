@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Example Power Supply Configurations</title>
+    <link rel="StyleSheet" href="css/SystemConfig_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "SystemConfig_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_toc.html#">System Configuration</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_02.01.html#">Power Supply Configuration</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_02.02.html#">DUT Power Supplies</a> &gt; Example Power Supply Configurations</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1005376">Example Power Supply Configurations</a></div>
+      <div class="Body"><a name="1005377">This example illustrates how you can add power supplies to the system for additional testing requirements while maintaining compatibility with existing board tests. To keep the examples simple, only the module and power supply information is provided. </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fconfig\u002FSystemConfig_02.16.html#1005382', '');" title="Example Power Supply Configurations">Figure&nbsp;2-11</a></span> shows how the power supplies are finally configured in the system.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-11	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1005382">Three DUT power supply configurations</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1005445"><img class="Default" src="images/SystemConfig_02.16.1.png" width="519" height="396" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1005446">Initially, only an 6621 and an 6624 supply were configured to power modules 2 and 3 respectively. Both of these supplies were routed using the first four ASRU channels in each module. Board tests that use these supplies have them allocated in their board config files as shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fconfig\u002FSystemConfig_02.16.html#1005451', '');" title="Example Power Supply Configurations">Example&nbsp;2-13</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-13	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005451">Configuration for 6621 and 6624 supplies</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005452">module 2</a></div>
+      <div class="Code"><a name="1005453">&nbsp;&nbsp;supplies hp6621 1 to 2 asru channels 1 to 4</a></div>
+      <div class="Code"><a name="1005454">end module</a></div>
+      <div class="Code"><a name="1005455">module 3</a></div>
+      <div class="Code"><a name="1005456">&nbsp;&nbsp;supplies hp6624 3 to 6 asru channels 1 to 4</a></div>
+      <div class="Code"><a name="1005457">end module</a></div>
+      <div class="Bottom_line"><a name="1005458">&nbsp;</a></div>
+      <div class="Body"><a name="1005459">Suppose some newer board tests require at least 80 volts for testing, which is higher than the voltage supplied by an 6624. Because the 6634 can supply up to 100 volts, it is added and configured for module 3 in the testhead. The board config files for these new board tests are as shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fconfig\u002FSystemConfig_02.16.html#1005464', '');" title="Example Power Supply Configurations">Example&nbsp;2-14</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-14	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005464">Configuration with a 6634 supply added</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005465">module 2</a></div>
+      <div class="Code"><a name="1005466">&nbsp;&nbsp;supplies hp6621 1 to 2 asru channels 1 to 4</a></div>
+      <div class="Code"><a name="1005467">end module</a></div>
+      <div class="Code"><a name="1005468">module 3</a></div>
+      <div class="Code"><a name="1005469">&nbsp;&nbsp;supplies hp6624 3 to 6 asru channels 1 to 4</a></div>
+      <div class="Code"><a name="1005470">&nbsp;&nbsp;supplies hp6634 7 asru channels 6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! New high voltage supply.</a></div>
+      <div class="Code"><a name="1005471">end module</a></div>
+      <div class="Bottom_line"><a name="1005472">&nbsp;</a></div>
+      <div class="Body"><a name="1005473">Now suppose another board test requires more supply current than what is currently available with the existing three supplies. To accommodate this need, a second 6624 supply is added and configured for module 2 in the testhead. The board config file for the new board test is shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fconfig\u002FSystemConfig_02.16.html#1005478', '');" title="Example Power Supply Configurations">Example&nbsp;2-15</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-15	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005478">Configuration for adding another 6624 supply</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005479">module 2</a></div>
+      <div class="Code"><a name="1005480">&nbsp;&nbsp;supplies hp6621 1 to 2 asru channels 1 to 4</a></div>
+      <div class="Code"><a name="1005481">&nbsp;&nbsp;supplies hp6624 8 to 9 asru channels 5 to 6&nbsp;&nbsp;&nbsp;&nbsp;! Second 6624 added.</a></div>
+      <div class="Code"><a name="1005483">end module</a></div>
+      <div class="Code"><a name="1005484">module 3</a></div>
+      <div class="Code"><a name="1005485">&nbsp;&nbsp;supplies hp6624 3 to 6 asru channels 1 to 4</a></div>
+      <div class="Code"><a name="1005486">end module</a></div>
+      <div class="Bottom_line"><a name="1005487">&nbsp;</a></div>
+      <div class="Body"><a name="1005488">Although all three board configs are different, they are all compatible to work on the same testhead without any modification. Only the system config file needs complete information about the power supplies in the testhead; board configs need only be a subset of the system config. A system config that accommodates all the above board configs would be as shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fconfig\u002FSystemConfig_02.16.html#1005493', '');" title="Example Power Supply Configurations">Example&nbsp;2-16</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-16	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005493">Configuration for one 6621, two 6624s and one 6634 supply</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005494">module 2</a></div>
+      <div class="Code"><a name="1005495">&nbsp;&nbsp;supplies hp6621 5 to 6 asru channels 1 to 4</a></div>
+      <div class="Code"><a name="1005496">&nbsp;&nbsp;supplies hp6624 7 to 8 asru channels 5 to 6</a></div>
+      <div class="Code"><a name="1005497">end module</a></div>
+      <div class="Code"><a name="1005498">module 3</a></div>
+      <div class="Code"><a name="1005499">&nbsp;&nbsp;supplies hp6624 1 to 4 asru channels 1 to 4</a></div>
+      <div class="Code"><a name="1005500">&nbsp;&nbsp;supplies hp6634 9 asru channels 6</a></div>
+      <div class="Code"><a name="1005501">end module</a></div>
+      <div class="Bottom_line"><a name="1005502">&nbsp;</a></div>
+      <div class="Body"><a name="1005503">Note that the types of supplies and the asru channels specified in the board config file must match those listed in the system config file. The logical power supply numbers do not need to match. However, to help maintain uniformity among board tests, you should define a numbering scheme that works best for your environment and then define those logical supply numbers in the system config file.</a></div>
+      <div class="Head_4"><a name="1005504">Using N67xx Power Supplies</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-17	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005505">Configuration with an N6752 supply added</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005506">module 2</a></div>
+      <div class="Code"><a name="1005507">&nbsp;&nbsp;&nbsp;&nbsp;supplies ps6752.1 5 asru channels 1,4</a></div>
+      <div class="Code"><a name="1005508">&nbsp;&nbsp;&nbsp;&nbsp;supplies ps6752.2 6 asru channels 2,3</a></div>
+      <div class="Code"><a name="1005509">&nbsp;&nbsp;end module</a></div>
+      <div class="Bottom_line"><a name="1005510">&nbsp;</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-18	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005511">Configuration for N6752 and N6773 supplies </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005512">module 2</a></div>
+      <div class="Code"><a name="1005513">&nbsp;&nbsp;&nbsp;&nbsp;supplies ps6752.1 5 asru channels 1,4</a></div>
+      <div class="Code"><a name="1005514">&nbsp;&nbsp;&nbsp;&nbsp;supplies ps6752.2 6 asru channels 2,3</a></div>
+      <div class="Code"><a name="1005515">&nbsp;&nbsp;&nbsp;&nbsp;supplies ps6773.1 19 asru channels 5 to 6</a></div>
+      <div class="Code"><a name="1005516">&nbsp;&nbsp;end module</a></div>
+      <div class="Bottom_line"><a name="1005517">&nbsp;</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-19	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005518">Configuration for one N6746, four N6752s and one N6773 supply </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005519">module 2</a></div>
+      <div class="Code"><a name="1005520">&nbsp;&nbsp;&nbsp;&nbsp;supplies ps6752.1 5 asru channels 1,4</a></div>
+      <div class="Code"><a name="1005521">&nbsp;&nbsp;&nbsp;&nbsp;supplies ps6752.2 6 asru channels 2,3</a></div>
+      <div class="Code"><a name="1005522">&nbsp;&nbsp;&nbsp;&nbsp;supplies ps6773.1 19 asru channels 5 to 6</a></div>
+      <div class="Code"><a name="1005523">&nbsp;&nbsp;end module</a></div>
+      <div class="Code"><a name="1005524">&nbsp;</a></div>
+      <div class="Code"><a name="1005525">module 3</a></div>
+      <div class="Code"><a name="1005526">&nbsp;&nbsp;&nbsp;&nbsp;supplies ps6746.1 17 asru channels 5</a></div>
+      <div class="Code"><a name="1005527">&nbsp;&nbsp;&nbsp;&nbsp;supplies ps6752.1 1 asru channels 1,4</a></div>
+      <div class="Code"><a name="1005528">&nbsp;&nbsp;&nbsp;&nbsp;supplies ps6752.2 2 asru channels 2,3</a></div>
+      <div class="Code"><a name="1005529">&nbsp;&nbsp;end module</a></div>
+      <div class="Bottom_line"><a name="1005530">l</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

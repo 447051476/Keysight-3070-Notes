@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("receiver","test");
+x.t("receiver","overvoltage");
+x.t("pin","card");
+x.t("card","tests");
+x.t("test","verifies");
+x.t("test","13648");
+x.t("range","-14.4");
+x.t("tests","receiver");
+x.t("-14.4","volts");
+x.t("verifies","cards");
+x.t("hybrid32","pin");
+x.t("verify","receiver");
+x.t("overvoltage","test");
+x.t("overvoltage","range");
+x.t("13.8","volts");
+x.t("13648","test");
+x.t("13648","verify");
+x.t("13648","diagnostics");
+x.t("volts","13.8");
+x.t("diagnostics","hybrid32");
+x.t("cards","overvoltage");
+}

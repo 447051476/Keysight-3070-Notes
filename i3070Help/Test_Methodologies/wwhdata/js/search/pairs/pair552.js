@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("vcl","source");
+x.t("source","code");
+x.t("sample","vcl");
+x.t("sample","device");
+x.t("file","sample");
+x.t("testing","scan");
+x.t("device","used");
+x.t("device","74bct8374");
+x.t("scan","port");
+x.t("code","file");
+x.t("boundary-scan","testing");
+x.t("figure","3-7");
+x.t("3-7","device");
+x.t("port","driver");
+x.t("used","sample");
+x.t("74bct8374","sample");
+x.t("74bct8374","boundary-scan");
+x.t("74bct8374","figure");
+x.t("driver","sample");
+}

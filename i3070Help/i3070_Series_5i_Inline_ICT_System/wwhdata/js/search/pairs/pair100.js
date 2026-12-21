@@ -1,0 +1,20 @@
+function FileData_Pairs(x)
+{
+x.t("motor","movable");
+x.t("motor","fixed");
+x.t("motor","zone");
+x.t("conveyor","motor");
+x.t("conveyor","motors");
+x.t("movable","side");
+x.t("motors","zone");
+x.t("motors","replacing");
+x.t("motors","service");
+x.t("procedures","replacing");
+x.t("fixed","side");
+x.t("side","zone");
+x.t("maintenance","replacement");
+x.t("replacement","procedures");
+x.t("zone","conveyor");
+x.t("replacing","conveyor");
+x.t("service","maintenance");
+}

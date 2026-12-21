@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("description","editor");
+x.t("shows","menus");
+x.t("sections","file");
+x.t("file","menu");
+x.t("menu","options");
+x.t("menu","task");
+x.t("menu","figure");
+x.t("part","description");
+x.t("funtions","part");
+x.t("options","part");
+x.t("options","described");
+x.t("editor","menu");
+x.t("editor","part");
+x.t("editor","funtions");
+x.t("editor","figure");
+x.t("task","menu");
+x.t("menus","options");
+x.t("figure","shows");
+x.t("figure","menu");
+x.t("described","following");
+x.t("following","sections");
+}

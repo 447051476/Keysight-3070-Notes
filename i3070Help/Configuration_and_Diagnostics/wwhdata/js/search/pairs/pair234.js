@@ -1,0 +1,21 @@
+function FileData_Pairs(x)
+{
+x.t("fpga","sequencer");
+x.t("fpga","pass/fail");
+x.t("sequencer","fpga");
+x.t("sequencer","test");
+x.t("card","tests");
+x.t("1201","test");
+x.t("1201","code");
+x.t("1201","diagnostics");
+x.t("test","1201");
+x.t("test","verifies");
+x.t("tests","sequencer");
+x.t("verifies","correct");
+x.t("control","card");
+x.t("code","sequencer");
+x.t("diagnostics","module");
+x.t("module","control");
+x.t("correct","fpga");
+x.t("pass/fail","test");
+}

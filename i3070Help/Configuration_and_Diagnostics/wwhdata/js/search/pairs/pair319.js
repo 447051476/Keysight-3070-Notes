@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("version","test");
+x.t("fast-mode","version");
+x.t("state","capture");
+x.t("card","tests");
+x.t("capture","ram");
+x.t("test","fast-mode");
+x.t("test","2045");
+x.t("test","2055");
+x.t("ram","test");
+x.t("tests","format");
+x.t("logging","state");
+x.t("format","chip");
+x.t("asru","card");
+x.t("diagnostics","asru");
+x.t("data","logging");
+x.t("2055","test");
+x.t("2055","diagnostics");
+x.t("2055","data");
+x.t("chip","test");
+}

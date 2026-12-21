@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Programming Test Passes, but No Data is Programmed</title>
+    <link rel="StyleSheet" href="css/FlashProg_8validate.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "FlashProg_8validate.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="FlashProgramming_toc.html#">Flash Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_8validate.01.html#">Validating Tests for Production</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_8validate.04.html#">Using Generated Flash Tests to Set Up OBP</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="FlashProg_8validate.14.html#">The program Test</a> &gt; Programming Test Passes, but No Data is Programmed</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1003692">Programming Test Passes, but No Data is Programmed</a></div>
+      <div class="Body"><a name="1003693">If the test passes, yet examination with blank check shows the device is still blank, the problem is likely a mismatch between the data file and what the program test expects. This issue can be present in several forms, as described below.</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003694">The test data block defines a different data type than the named files (for example, the data file identifies an Intel hex file, but the file is a Motorola S-Record). </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1003695">The data file is outside the address range of the part. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1003696">Use WinHex to examine the starting address. WinHex is a third-party tool which is located in the </a><span class="Code">contrib</span> directory. If it is greater than the highest address of the device, no data will be programmed because of the aliasing feature. If this is not desired, use the following syntax.</div>
+      <div class="Code"><a name="1003697">&nbsp;&nbsp;&nbsp;&nbsp;generate flash inhibit limited addressing</a></div>
+      <div class="Body"><a name="1003698">If the test doesn’t check the programmed data value, the test may be executing with failure, but the device is not accepting commands. Check for a vector just prior to the wait, which identifies the busy state. This can be the monitoring of a ready-busy pin, or the reading of a status register. Without this, the programming test would be likely to pass straight out of the wait or homing loop. </a></div>
+      <div class="Body"><a name="1003701">The existing assign statement is as shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_8validate.20.html#1003704', '');" title="Programming Test Passes, but No Data is Programmed">Example&nbsp;8-2</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 8-2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003704">Existing (incorrect) assign statement</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003705">&nbsp;&nbsp;&nbsp;assign Data_bus to pins 16, 15, 14, 13, 12, 11, 10, 9</a></div>
+      <div class="Code"><a name="1003706">&nbsp;&nbsp;&nbsp;assign Data_bus to pins 8, 7, 6, 5, 4, 3, 2, 1</a></div>
+      <div class="Code"><a name="1003707">&nbsp;&nbsp;&nbsp;assign Data_cmd to pins 8, 7, 6, 5, 4, 3, 2, 1</a></div>
+      <div class="Bottom_line"><a name="1003708">&nbsp;</a></div>
+      <div class="Body"><a name="1003711">Change the assign statement as shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FFlash\u002FFlashProg_8validate.20.html#1003714', '');" title="Programming Test Passes, but No Data is Programmed">Example&nbsp;8-3</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 8-3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003714">Corrected assign statement</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003715">&nbsp;&nbsp;&nbsp;assign Data_bus to pins 8, 7, 6, 5, 4, 3, 2, 1</a></div>
+      <div class="Code"><a name="1003716">&nbsp;&nbsp;&nbsp;assign Data_bus to pins 16, 15, 14, 13, 12, 11, 10, 9</a></div>
+      <div class="Code"><a name="1003717">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! switched data bytes</a></div>
+      <div class="Code"><a name="1003718">&nbsp;&nbsp;&nbsp;assign Data_cmd to pins 8, 7, 6, 5, 4, 3, 2, 1</a></div>
+      <div class="Code"><a name="1003719">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! left Data_cmd as is</a></div>
+      <div class="Bottom_line"><a name="1003720">&nbsp;</a></div>
+      <div class="Body"><a name="1003721">Note that only the high order and low order data bus pins are switched. The command assignment continues to drive on the low byte. Check the command vectors to ensure the 8-bit </a><span class="Code">Data_cmd</span> is used.</div>
+      <div class="Body"><a name="1003722">Modifying the pin assignments in the program test as shown above sets your test up to match the intention of the board designer.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

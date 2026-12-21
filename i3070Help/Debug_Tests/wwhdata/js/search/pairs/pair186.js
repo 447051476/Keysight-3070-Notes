@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("files","provides");
+x.t("files","report");
+x.t("files","section");
+x.t("files","board");
+x.t("files","testplan.bdg");
+x.t("files","using");
+x.t("lists","board");
+x.t("grader","files");
+x.t("grader","test");
+x.t("grader","board");
+x.t("test","grader");
+x.t("test","coverage");
+x.t("provides","examples");
+x.t("coverage","coverage");
+x.t("coverage","analyst");
+x.t("analyst","board");
+x.t("config.bdg","testplan.bdg");
+x.t("report","files");
+x.t("section","lists");
+x.t("board","test");
+x.t("data","files");
+x.t("examples","config.bdg");
+x.t("testplan.bdg","data");
+x.t("using","board");
+}

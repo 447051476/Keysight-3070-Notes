@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("parts","fuses");
+x.t("mux","systems");
+x.t("accessplus","pin");
+x.t("field","replaceable");
+x.t("pin","card");
+x.t("card","fuses");
+x.t("card","unmux");
+x.t("fuses","parts");
+x.t("fuses","accessplus");
+x.t("fuses","pin");
+x.t("fuses","fuses");
+x.t("fuses","analogplus");
+x.t("fuses","hybrid-144");
+x.t("unmux","systems");
+x.t("systems","field");
+x.t("systems","following");
+x.t("non-multiplexed","pin");
+x.t("replaceable","mux");
+x.t("hybridplus","card");
+x.t("analogplus","pin");
+x.t("hybrid-144","non-multiplexed");
+x.t("following","hybridplus");
+}

@@ -1,0 +1,20 @@
+function FileData_Pairs(x)
+{
+x.t("outputs","pdu");
+x.t("blowers","long");
+x.t("blowers","operate");
+x.t("pdu","switched");
+x.t("long","outputs");
+x.t("troubleshooting","power");
+x.t("troubleshooting","module");
+x.t("power","troubleshooting");
+x.t("power","subsystem");
+x.t("power","module");
+x.t("subsystem","troubleshooting");
+x.t("230","volts");
+x.t("module","blowers");
+x.t("module","blower");
+x.t("blower","power");
+x.t("switched","blowers");
+x.t("operate","230");
+}

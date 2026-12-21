@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Adjusting Drivers &amp; Receivers</title>
+    <link rel="StyleSheet" href="css/Debug_07.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Debug_07.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Debug_toc.html#">Using the Engineer Test Interface</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.01.html#">Debugging Digital Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.22.html#">Debugging Tests by Changing Parameters</a> &gt; Adjusting Drivers &amp; Receivers</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1001024">Adjusting Drivers &amp; Receivers</a></div>
+      <div class="Body"><a name="1001031">A number of statements enable you to make temporary adjustments to the test values on individual drivers and receivers, and on the probe. Not all adjustments apply to the probe.</a></div>
+      <div class="Body"><a name="1001032">As with the test timing adjustments, the purpose is to make small changes to selected parts of a failing test and then to rerun the test to see if those changes correct the problem. As an example, if noise from an upstream device is causing a clock driver line to double‑clock, you could try increasing the drive high level on that driver and see if that corrected the problem.</a></div>
+      <div class="Body"><a name="1001033">The techniques described here can be used to troubleshoot tests which fail during test development. You can then edit the VCL source file to incorporate those changes that were successful. The same techniques can also be used to troubleshoot devices and circuits which fail during production testing.</a></div>
+      <div class="Body"><a name="1001034">The following statements allow you to make adjustments on individual pins:</a></div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1003100">set ref</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1003112">set load</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1001036">set terminator</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1001040">These statements are essentially the same as the VCL statements; they can be used in debug to change values established by the </a><span class="Code">family</span> statement. </div>
+      <div class="Body"><a name="1001042">An additional statement, </a><span class="Code">set probe</span>, programs the probe (this statement is not available in VCL).</div>
+      <div class="Body"><a name="1001043">The </a><span class="Code">set ref</span> statement changes the driver and receiver voltages on the specified pins or nodes. The specified node must be attached to a programmable resource, such as a Hybrid resource, to use this statement. In addition, unlike the VCL statement, the debug version of <span class="Code">set ref</span> can change the values for the probe. For example, assuming the device being debugged is connected to Hybrid resources, the statements:</div>
+      <div class="Code"><a name="1001044">&nbsp;&nbsp;&nbsp;set ref on pins 6, 3 to rh 4.2</a></div>
+      <div class="Code"><a name="1001045">&nbsp;&nbsp;&nbsp;set ref on probe to rh 4.2</a></div>
+      <div class="Body"><a name="1001046">set the receiver threshold to 4.2 volts on pins 3 and 6 of the current device, and on the probe. Any signal above the receiver high threshold will be seen as a logic “1” and any signal below the receiver high threshold will be seen as a logic “0”. Driver and receiver voltages on the Un-muxed HybridPlus Card are individually programmable from 0 to +5.0 volts.</a></div>
+      <div class="Body"><a name="1001047">The </a><span class="Code">set load</span> statement changes the loads on individual receivers to <span class="Code">pull up</span>, <span class="Code">pull down</span> or <span class="Code">no load</span>. For example:</div>
+      <div class="Code"><a name="1001048">&nbsp;&nbsp;&nbsp;set load on pins 8 to pull down</a></div>
+      <div class="Body"><a name="1001049">The </a><span class="Code">set terminator</span> statement turns on (or off) the R-C terminators on the receivers on the Un-muxed HybridPlus Cards. For example, the following statement connects the terminators to the receivers connected to a group of nodes name <span class="Code">Data_Out</span>:</div>
+      <div class="Code"><a name="1001050">&nbsp;&nbsp;&nbsp;set terminator on groups Data_Out to on</a></div>
+      <div class="Body"><a name="1001051">The </a><span class="Code">set probe</span> statement sets the same values on the probe as those currently set on a specified receiver. For example:</div>
+      <div class="Code"><a name="1001052">&nbsp;&nbsp;&nbsp;set probe to node "Carry"</a></div>
+      <div class="Body"><a name="1001053">sets all values for the probe to those of node </a><span class="Code">Carry</span>. If you subsequently change any of the values for <span class="Code">Carry</span> and need to change the same values for the probe, then execute a new <span class="Code">set probe</span> statement, because the probe values do not update automatically. </div>
+      <div class="Body"><a name="1001054">If you want to use the probe to look at a driven node, you must still set the probe to the same values as a receiver. If there is no receiver with suitable values, then use the </a><span class="Code">set ref</span> statement to set receiver levels (<span class="Code">rh</span>) on the probe. For example:</div>
+      <div class="Code"><a name="1001055">&nbsp;&nbsp;&nbsp;set ref on probe to rh 4.2</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

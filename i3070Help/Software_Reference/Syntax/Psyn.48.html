@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>pslimit (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Psyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Psyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Psyn.01.html#">P</a> &gt; pslimit (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1002000">pslimit (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1002001">Title: DETERMINE IF DUT POWER SUPPLY IS IN CURRENT LIMIT</a></div>
+      <div class="Body"><a name="1002002">The </a><span class="Code">pslimit</span> function determines if any of the DUT power supplies are in a current limit condition. The <span class="Code">pslimit</span> function returns a 32-bit integer whose binary representation has a 1 for each supply in current limit, and a 0 for those that are not in limit. The least significant bit represents the current limit status for power supply 1, and the most significant bit represents the current limit status for power supply 32.</div>
+      <div class="Head_4"><a name="1002003">Syntax</a></div>
+      <div class="Code"><a name="1002004">&nbsp;&nbsp;pslimit</a></div>
+      <div class="Head_4"><a name="1002005">Parameters</a></div>
+      <div class="Body"><a name="1002006">(none)</a></div>
+      <div class="Head_4"><a name="1002007">Example</a></div>
+      <div class="Code"><a name="1002008">&nbsp;&nbsp;! Set three supplies, and if any are in current limit disconnect all supplies:</a></div>
+      <div class="Code"><a name="1002009">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sps 1,5,wa 10m</a></div>
+      <div class="Code"><a name="1002010">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sps 2,‑10</a></div>
+      <div class="Code"><a name="1002011">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sps 3,15,wa 300m</a></div>
+      <div class="Code"><a name="1002012">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if pslimit then dps</a></div>
+      <div class="Code"><a name="1002013">&nbsp;&nbsp;! Determine which power supplies are in current limit and report them:</a></div>
+      <div class="Code"><a name="1002014">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pslimit=pslimit</a></div>
+      <div class="Code"><a name="1002015">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if binand (Pslimit,1) then report "PS 1 IS IN CURRENT LIMIT !!"</a></div>
+      <div class="Code"><a name="1002016">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if binand (Pslimit,2) then report "PS 2 IS IN CURRENT LIMIT !!"</a></div>
+      <div class="Code"><a name="1002017">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1002018">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1002019">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.</a></div>
+      <div class="Code"><a name="1002020">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if binand (Pslimit,64) then report "PS 7 IS IN CURRENT LIMIT !!"</a></div>
+      <div class="Head_4"><a name="1002021">General Information</a></div>
+      <div class="Body"><a name="1002022">It is often convenient to use </a><span class="Code">pslimit</span> as a boolean function (<span class="Code">if pslimit then dps</span>) since the function’s value is greater than zero if any power supply is in current limit.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

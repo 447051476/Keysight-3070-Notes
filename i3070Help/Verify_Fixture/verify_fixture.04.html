@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>How the verify Statement Works</title>
+    <link rel="StyleSheet" href="css/verify_fixture.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "verify_fixture.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="verify_fixture.01.html#">Verify the Fixture</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="verify_fixture.03.html#">About the verify Statement</a> &gt; How the verify Statement Works</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1004536">How the verify Statement Works</a></div>
+      <div class="Body"><a name="1004538">There are three levels of fixture verification:</a></div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1004539">Probe only the fixture probes from the top of the fixture.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1004540">This method is the easiest but only verifies that the fixture wiring matches the </a><span class="Code">wirelist.o</span> file. Nodes with more than one probe present a problem here. Because there is no board on the fixture, multiple probes for one node are not shorted together. You see contact only to the probe you are touching with the guided probe. The probes you are not touching look open to the system.</div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1004541">Probe a blank board (no devices on the board) on the fixture with vacuum applied.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1004542">This method is the best because it provides the most verification without added confusion. This not only ensures that the wiring matches the </a><span class="Code">wirelist</span> file, but also checks the accuracy of the <span class="Code">board</span> and <span class="Code">board_xy</span> files. If a probe is in the wrong X-Y location, an open or short occurs because the probe is contacting the board in the wrong place. If the topology of the board is incorrect, an inaccurate device.pin-to-node connection, open, or short results. To use this method on a vacuum fixture, you need to solder all holes in the blank board.</div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1004543">Probe a loaded board on the fixture with vacuum applied.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1004544">This is the same as using a blank board, but the results require interpretation. Any resistance less than the threshold of 10 ohms indicates a short. For example, the verify software would interpret two nodes separated by a 5-ohm resistor as a short.</a></div>
+      <div class="Body"><a name="1004545">The </a><span class="Code">verify</span> feature applies 0.1 volt (to avoid turning on PN junctions) through a 10-ohm resistor. The threshold to determine a short or open is 10 ohms. Any measurement less than or equal to 10 ohms is considered a short. Any measurement over 10 ohms is considered an open.</div>
+      <div class="Body"><a name="1004546">If the wiring is correct, the test passes. If the wiring is incorrect (open to the correct interface pins or short to the incorrect interface pins), the test fails. Pass and failure information is shown on the screen and there is audible feedback unique to each kind of test result.</a></div>
+      <div class="Body"><a name="1004547">Whenever you probe the fixture or board under test, the audible feedback can be:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1004548">a single tone, indicating that there is a connection to that point.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1004549">no tone, indicating that there is no connection to that point.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><span class="Code"><a name="1004550">Verify</a></span> can either be node-oriented or device.pin-oriented, depending on the option included with the <span class="Code">verify</span> statement. If you specify a node name, the statement is node-oriented; if you specify a device.pin, the statement is device.pin-oriented. The resulting report is always node-oriented.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

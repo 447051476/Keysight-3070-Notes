@@ -1,0 +1,19 @@
+function FileData_Pairs(x)
+{
+x.t("hardware","reference");
+x.t("accessplus","pin");
+x.t("mux","system");
+x.t("pin","card");
+x.t("pin","cards");
+x.t("card","mux");
+x.t("card","block");
+x.t("block","diagram");
+x.t("4-16","accessplus");
+x.t("reference","pin");
+x.t("figure","4-16");
+x.t("diagram","hardware");
+x.t("diagram","block");
+x.t("diagram","figure");
+x.t("cards","accessplus");
+x.t("system","block");
+}

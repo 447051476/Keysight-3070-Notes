@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Formal Parameters and Passed Parameters</title>
+    <link rel="StyleSheet" href="css/Btbas_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Btbas_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BT-Basic_toc.html#">BT-Basic Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_03.01.html#">Branching, Looping, and Subprograms</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_03.18.html#">Subroutines</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_03.21.html#">Parameters of the Subroutine</a> &gt; Formal Parameters and Passed Parameters</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1004932">Formal Parameters and Passed Parameters</a></div>
+      <div class="Body"><a name="1004937">The statement which calls a subroutine can (optionally) give to that subroutine the data on which it is to operate; this is referred to as passing parameters. That capability enables the subroutine to be written in a general purpose way, so that each time the subroutine is called, it can perform the same operations on different sets of data. Up to 31 parameters can be passed to a subroutine.</a></div>
+      <div class="Body"><a name="1004938">Parameters can be passed only to a subroutine which has </a><span class="Code">formal</span> parameters. Formal parameters do not really exist—they are dummy names which are listed in the subroutine's <span class="Code">sub</span> statement. (The first example subroutine used earlier, <span class="Code">Printer</span>, has just one formal parameter, named <span class="Code">Passed_value</span>.) When the subroutine is called, the <span class="Code">call</span> statement lists the parameters which are to be passed. Each passed parameter is paired with a formal parameter, in the order the parameters appear in the lists, so the list of passed parameters must match the list of formal parameters. The two names in each pair can be the same or different, but each parameter in the <span class="Code">call</span> list must be the same type (numeric, string, @&lt;name&gt;, etc.) as its corresponding parameter in the <span class="Code">sub</span> list.</div>
+      <div class="Body"><a name="1004939">The subroutine operates on each passed parameter via the name of the formal parameter it was paired with. Any time a formal parameter is referenced, its corresponding passed parameter is accessed. If the subroutine makes any changes to the parameters, those changes remain in effect after the exit from the subroutine.</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_03.24.html#1004945', '');" title="Formal Parameters and Passed Parameters" name="1004943">Example&nbsp;4-15</a></span> shows a program which makes multiple calls to a subroutine and passes parameters to it. This program calculates the area of a ring by subtracting the area of the inner circle of the ring from the area of the outer circle of the ring. The subroutine can calculate the area of any single circle. The main program calls the subroutine twice: the first time to calculate the area of the outer circle, and the second time for the inner circle. Each time the subroutine is called, the program passes to it two variables—the first contains the radius of the ring whose area is to be calculated; and the second identifies the variable where the result is to be stored. The main program then completes the calculation by subtracting the smaller area from the larger.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-15	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004945">Example of calling a subroutine with parameters</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004946">MAIN :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Calculates the area of any ring: </a></div>
+      <div class="Code"><a name="1004947">&nbsp;&nbsp;input "What is the outer radius of the ring?" ,&nbsp;&nbsp;Ro</a></div>
+      <div class="Code"><a name="1004948">&nbsp;&nbsp;call Circle (Ro, Ao)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;&nbsp;FIRST SUBROUTINE CALL</a></div>
+      <div class="Code"><a name="1004949">&nbsp;&nbsp;input "What is the inner radius of the ring?" , Ri </a></div>
+      <div class="Code"><a name="1004950">&nbsp;&nbsp;call Circle (Ri, Ai)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! SECOND SUBROUTINE CALL</a></div>
+      <div class="Code"><a name="1004951">&nbsp;&nbsp;Ring_area = Ao ‑ Ai&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! CALCULATE AREA OF RING</a></div>
+      <div class="Code"><a name="1004952">&nbsp;&nbsp;print "The area of the ring is "; Ring_area</a></div>
+      <div class="Code"><a name="1004953">end&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! **END OF MAIN PROGRAM** </a></div>
+      <div class="Code"><a name="1004954">&nbsp;</a></div>
+      <div class="Code"><a name="1004955">sub Circle (Radius, Area)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! START OF SUBROUTINE (with</a></div>
+      <div class="Code"><a name="1004956">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! formal parameters)</a></div>
+      <div class="Code"><a name="1004957">&nbsp;&nbsp;&nbsp;Area = pi * Radius ^ 2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! calculates area of circle</a></div>
+      <div class="Code"><a name="1004958">subend</a></div>
+      <div class="Bottom_line"><a name="1004959">&nbsp;</a></div>
+      <div class="Body"><a name="1004960">The main program calls the subroutine by its name, Circle. The first time the subroutine is called, variables </a><span class="Code">Ro</span> and <span class="Code">Ao</span> are passed—that is, they are paired, in order, with the subroutine's formal parameters, Radius and Area. The subroutine then uses the value in <span class="Code">Ro</span> as its value for Radius, and it stores the result in <span class="Code">Ao</span>, which it knows as Area. Similarly, the second time the subroutine is called, it uses the value in Ri and stores the result in <span class="Code">Ai</span>. The main program then completes the calculation using the two calculated values stored by the subroutine in the main program's variables <span class="Code">Ao</span> and <span class="Code">Ai</span>.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

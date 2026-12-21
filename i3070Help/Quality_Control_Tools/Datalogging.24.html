@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Structure Of The Datalogging Files</title>
+    <link rel="StyleSheet" href="css/Datalogging.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Datalogging.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Datalogging.01.html#">Datalogging</a> &gt; Structure Of The Datalogging Files</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000504">Structure Of The Datalogging Files</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Quality_Control_Tools', '..\u002FQuality_Control_Tools\u002FDatalogging.24.html#1000512', '');" title="Structure Of The Datalogging Files" name="1000508">Figure&nbsp;2</a></span> shows the structure of the directories and files used for datalogging and for Pushbutton Q-STATS.</div>
+      <div class="Body"><a name="1000510">To keep pathnames to a reasonable length, directory and file names are abbreviated where possible; that is, only as much of the pathname required to make the name of the directory or file unique is included.</a></div>
+      <div class="Figure_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_full_inner" style="width: 54pt; white-space: nowrap">
+                <span class="k_regular">Figure 2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_full_inner"><a name="1000512">File structure for datalogging and Pushbutton Q-STATS</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_margin"><a name="1000516"><img class="Default" src="images/datalog_structure.png" width="610" height="373" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Head_4"><a name="1000519">The Flow of Data</a></div>
+      <div class="Body"><a name="1000521">As log data is acquired via datalogging statements, it is placed in files residing in queueing directories beneath the </a><span class="Code">testerq</span> directory. One directory is created per board type, and every file for that particular board type is stored in that directory. The previous figure shows directories for two board types, <span class="Code">boardX</span> and <span class="Code">boardY</span>, each of which would have files beneath it containing log data. The names of the data files follow the naming convention of <span class="Code">&lt;datetime&gt;&lt;system­ name&gt;&lt;testhead number&gt;</span>; for example, <span class="Code">881105130923alpha1</span>. </div>
+      <div class="Body"><a name="1000527">Log data that accumulates beneath the directories in the </a><span class="Code">testerq</span> directory must be passed to Pushbutton Q-STATS for use in producing SQC reports. A daemon called <span class="Code">translogd</span> periodically sees if log data files are present in these board directories and, if they are, transfers them to the input queue for Pushbutton Q‑STATS, which is directory <span class="Code">pbqmq</span>. Note that, unlike directory <span class="Code">testerq</span>, there is no additional directory structure beneath directory <span class="Code">pbqmq</span>; that is, the log data is no longer stored in individual directories per board type. Instead, <span class="Code">pbqmq</span> simply contains data files awaiting processing.</div>
+      <div class="Body"><a name="1000528">Daemon </a><span class="Code">translogd</span> acquires its configuration information from file <span class="Code">tld.conf</span>. This file tells <span class="Code">translogd</span> what directories to monitor for the appearance of log data files, and what actions to take if log data files appear there. This file also tells you how to modify it for various system configurations. Should <span class="Code">translogd</span> detect an error when it executes, it writes error messages to a log file, <span class="Code">tld.log</span>.</div>
+      <div class="Body"><a name="1000529">The executable Pushbutton Q-STATS program is </a><span class="Code">bin/pbq</span>. As it works, it creates directories and files for its use (its database of information used to generate SQC reports) in directory <span class="Code">qm/pbq</span>. File <span class="Code">pbqdef</span> contains configuration information that defines how Pushbutton Q‑STATS interacts with the X Window environment: window size, font definitions, colors, etc.</div>
+      <div class="Body"><a name="1000530">The </a><span class="Code">tmp</span> directory (and the structure beneath it) provides a temporary place to store incoming log data, and is used if network-wide datalogging has been set up.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

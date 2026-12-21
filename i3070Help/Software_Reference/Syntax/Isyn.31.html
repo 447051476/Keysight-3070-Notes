@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>inputs formatted clock (VCL)</title>
+    <link rel="StyleSheet" href="css/Isyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Isyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Isyn.01.html#">I</a> &gt; inputs formatted clock (VCL)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001388">inputs formatted clock (VCL)</a></div>
+      <div class="Syntax_title"><a name="1001389">Title: DECLARE THE DUT DRIVER</a></div>
+      <div class="Body"><a name="1001390">The </a><span class="Code">inputs formatted clock</span> function is an enhancement to the <span class="Code">inputs</span> (VCL) function. It is used in the Declaration section of a VCL test to declare which pin on the board under test is to be driven by the DUT clock. A VCL test can have only one DUT clock. However, the clock cannot be used if the testhead has only one module and the internal reference clock is required to synchronize test timing—the internal clock and the DUT clock are both derived from the same circuits in the module (see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.07.html#', '');" title="Reference Clock (TCLK)">Reference Clock (TCLK)</a></span> in <span class="Emphasis">Digital Testing</span>).</div>
+      <div class="Body"><a name="1001394">The clock drives a squarewave to the board throughout the test. The clock frequency is determined by the </a><span class="Code">dut clock period</span> function.</div>
+      <div class="Head_4"><a name="1001395">Syntax</a></div>
+      <div class="Code"><a name="1001396">&nbsp;&nbsp;&nbsp;inputs formatted clock &lt;group id&gt; </a></div>
+      <div class="Code"><a name="1001397">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;group id&gt; is a &lt;label&gt; </a></div>
+      <div class="Head_4"><a name="1001403">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 100.79928pt">
+            <div class="Body"><a name="1001400">&lt;group id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 381.59928pt">
+            <div class="Body"><a name="1001402">The identifier of the pin group to be driven by the DUT clock.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001404">Examples</a></div>
+      <div class="Code"><a name="1001405">&nbsp;&nbsp;&nbsp;! in the Declaration section </a></div>
+      <div class="Code"><a name="1001406">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1001407">&nbsp;&nbsp;&nbsp;assign Board_Clock to pins 14</a></div>
+      <div class="Code"><a name="1001408">&nbsp;&nbsp;&nbsp;assign Preset to pins 4, 6</a></div>
+      <div class="Code"><a name="1001409">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1001410">&nbsp;&nbsp;&nbsp;inputs formatted Clear, Preset &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! formatted drivers</a></div>
+      <div class="Code"><a name="1001411">&nbsp;&nbsp;&nbsp;inputs formatted clock Board_Clock&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! DUT clock driver</a></div>
+      <div class="Code"><a name="1001412">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1001413">&nbsp;&nbsp;&nbsp;! in the Timing section</a></div>
+      <div class="Code"><a name="1001414">&nbsp;&nbsp;&nbsp;dut clock period 50n</a></div>
+      <div class="Head_4"><a name="1001415">General Information</a></div>
+      <div class="Body"><a name="1001416">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

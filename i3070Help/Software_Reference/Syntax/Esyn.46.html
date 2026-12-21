@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>execute (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Esyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Esyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Esyn.01.html#">E</a> &gt; execute (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001197">execute (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1001198">Title: EXECUTE COMMANDS OUTSIDE OF BT-Basic</a></div>
+      <div class="Body"><a name="1001199">The </a><span class="Code">execute</span> function is used to execute commands outside of BT-Basic (or executable programs) from within a BT-Basic window. This function can be used in either of two ways:</div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1001200">Executing this function without parameters on the command line changes the current window into a shell window in which commands outside of BT-Basic can be executed. This assumes that </a><span class="Code">nowindow</span> is the default in your <span class="Code">.hp3070</span> environment file; if the default is <span class="Code">window</span>, a new shell window opens.When you are finished with the shell window, enter <span class="Code">exit</span> to restore the BT-Basic window.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1001201">Executing this function on the command line and specifying a command outside of BT-Basic causes the specified command to execute (subject to the options listed below).</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4"><a name="1001202">Syntax</a></div>
+      <div class="Code"><a name="1001203">&nbsp;&nbsp;execute</a></div>
+      <div class="Code"><a name="1001204">&nbsp;&nbsp;execute &lt;command&gt;</a></div>
+      <div class="Code"><a name="1001205">&nbsp;&nbsp;execute, &lt;error variable&gt;</a></div>
+      <div class="Code"><a name="1001206">&nbsp;&nbsp;execute &lt;command&gt;, &lt;error variable&gt;</a></div>
+      <div class="Code"><a name="1001207">&nbsp;&nbsp;execute &lt;option list&gt;</a></div>
+      <div class="Code"><a name="1001208">&nbsp;&nbsp;execute, &lt;error variable&gt;;&lt;option list&gt;</a></div>
+      <div class="Code"><a name="1001209">&nbsp;&nbsp;execute &lt;command&gt;;&lt;option list&gt;</a></div>
+      <div class="Code"><a name="1001210">&nbsp;&nbsp;execute &lt;command&gt;, &lt;error variable&gt;;&lt;option list&gt;</a></div>
+      <div class="Code"><a name="1001211">&nbsp;&nbsp;execute &lt;command&gt;; append</a></div>
+      <div class="Code"><a name="1001212">&nbsp;&nbsp;execute &lt;command&gt;; append, &lt;option list&gt; </a></div>
+      <div class="Code"><a name="1001213">&nbsp;&nbsp;execute &lt;command&gt;, &lt;error variable&gt;; append, &lt;option list&gt; </a></div>
+      <div class="Code"><a name="1001214">&nbsp;</a></div>
+      <div class="Code"><a name="1001215">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;command&gt; is a string expression</a></div>
+      <div class="Code"><a name="1001216">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;error variable&gt; is a &lt;numeric variable&gt;</a></div>
+      <div class="Code"><a name="1001217">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;option list&gt; can be one or more of the following, separated by commas:</a></div>
+      <div class="Code"><a name="1001218">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;window&gt;</a></div>
+      <div class="Code"><a name="1001219">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;wait&gt;</a></div>
+      <div class="Code"><a name="1001220">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;window&gt; can be:</a></div>
+      <div class="Code"><a name="1001221">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;window</a></div>
+      <div class="Code"><a name="1001222">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nowindow</a></div>
+      <div class="Code"><a name="1001223">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;wait&gt; can be:</a></div>
+      <div class="Code"><a name="1001224">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait</a></div>
+      <div class="Code"><a name="1001225">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nowait</a></div>
+      <div class="Code"><a name="1001226">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;failwait</a></div>
+      <div class="Head_4_top"><a name="1001253">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 115.19928pt">
+            <div class="Body"><a name="1001230">&lt;command&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 367.19928pt">
+            <div class="Body"><a name="1001232">A string expression that identifies a valid command outside of BT-Basic or an executable program.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001234">&lt;error variable&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001236">The identifier of an error variable.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001238">&lt;option list&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001240">A list of optional parameters that determine how the function works. How these parameters work is also affected by how their defaults are defined in the .hp3070 environment file associated with each login. The options are:</a></div>
+            <div class="Body"><span class="Code"><a name="1001241">&lt;window&gt;</a></span> – Specifies whether or not a new window is automatically opened when the command is executed. Values are:</div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1001242">window</a></span> – A new window is opened.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1001243">nowindow</a></span> – Suppresses the opening of a new window.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="Body"><span class="Code"><a name="1001244">&lt;wait&gt;</a></span> – Specifies how the command executes. Values are:</div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1001245">failwait</a></span> – The command executes and, if a failure occurs, the results remain on the screen so you can examine them.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1001246">nowait</a></span> – The command executes and does not pause for you to examine the results.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="Bold">•	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="List_-_Bullet_1_inner"><span class="Code"><a name="1001247">wait</a></span> – The command executes and the results remain on the screen so you can examine them.</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001249">append</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001251">A keyword that causes the output from a command outside of BT-Basic or program to be appended to the work area of the BT-Basic window from which the </a><span class="Code">execute</span> function was invoked.</div>
+            <div class="Body"><span class="k_regular_cond"><a name="1001252">NOTE:</a></span> When using <span class="Code">append</span>, the only permissible values for &lt;option list&gt; are <span class="Code">nowindow</span> and <span class="Code">nowait</span>.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001254">Examples</a></div>
+      <div class="Code"><a name="1001255">! Invoke a shell window in which commands outside of BT-Basic can be executed</a></div>
+      <div class="Code"><a name="1001256">&nbsp;&nbsp;execute</a></div>
+      <div class="Code"><a name="1001257">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Execute a command outside of BT-Basic in a new window and immediately </a></div>
+      <div class="Code"><a name="1001258">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! return to BT-Basic</a></div>
+      <div class="Code"><a name="1001259">&nbsp;&nbsp;execute "rm my_file"; window</a></div>
+      <div class="Code"><a name="1001260">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Execute a command outside of BT-Basic in the current window and pause only</a></div>
+      <div class="Code"><a name="1001261">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! if the command fails; includes an error variable</a></div>
+      <div class="Code"><a name="1001262">&nbsp;&nbsp;execute "rmdir test", Error; failwait</a></div>
+      <div class="Code"><a name="1001263">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Execute a command outside of BT-Basic in the current window and pause to </a></div>
+      <div class="Code"><a name="1001264">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! display the results</a></div>
+      <div class="Code"><a name="1001265">&nbsp;&nbsp;execute "ls"; wait</a></div>
+      <div class="Code"><a name="1001266">&nbsp;&nbsp;execute "ls"; append&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! The directory listing resulting from the "ls" command is </a></div>
+      <div class="Code"><a name="1001267">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! appended to the work area of the current BT-Basic window.</a></div>
+      <div class="Head_4"><a name="1001269">General Information</a></div>
+      <div class="Body"><a name="1001270">(None)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

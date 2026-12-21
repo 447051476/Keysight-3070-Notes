@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("pipe","enable/disable");
+x.t("pipe","enable");
+x.t("pin","card");
+x.t("card","tests");
+x.t("13437","test");
+x.t("13437","verify");
+x.t("13437","diagnostics");
+x.t("test","13437");
+x.t("test","verifies");
+x.t("tests","format");
+x.t("verifies","arcv1");
+x.t("enable/disable","bit");
+x.t("hybrid32","pin");
+x.t("format","chip");
+x.t("verify","arcv1");
+x.t("arcv1","pipe");
+x.t("enable","disable");
+x.t("diagnostics","hybrid32");
+x.t("bit","i/o");
+x.t("disable","test");
+x.t("i/o","chip");
+x.t("chip","functional");
+x.t("chip","test");
+}

@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("precision","attenuator");
+x.t("measure","calbus");
+x.t("detector","dmc");
+x.t("attenuator","(pa)");
+x.t("2820","measure");
+x.t("2820","test");
+x.t("2820","diagnostics");
+x.t("card","tests");
+x.t("test","2820");
+x.t("test","measures");
+x.t("tests","asru-n");
+x.t("calbus","dmc");
+x.t("calbus","using");
+x.t("(pa)","setting");
+x.t("asru","detector");
+x.t("asru","card");
+x.t("dmc","precision");
+x.t("dmc","calbus");
+x.t("dmc","setting");
+x.t("diagnostics","asru");
+x.t("setting","test");
+x.t("using","asru");
+x.t("measures","dmc");
+x.t("asru-n","test");
+}

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Synchronizing the Test to the DUT Clock</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.06.html#">System Clocks</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.12.html#">DUT Clock</a> &gt; Synchronizing the Test to the DUT Clock</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1003955">Synchronizing the Test to the DUT Clock</a></div>
+      <div class="Body"><a name="1003960">You cannot use an internal clock as a DUT clock and connect it as a synchronizing source directly to the reference clock (TCLK) at the same time. However, you can do this indirectly, using the appropriate VCL statements in the test. The intention is to drive the DUT clock signal to the board, and then to receive the same signal from the board as an external clock to synchronize the reference clock. As far as the test system is concerned, the internal clock can be used as the DUT clock because an external clock is to be used to synchronize the reference clock.</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.13.html#1003993', '');" title="Synchronizing the Test to the DUT Clock" name="1003963">Figure&nbsp;3-6</a></span> shows how the connections can be made between the board and the testhead. Device U16 is being tested and is to be clocked by the DUT clock, which is also required to synchronize the test. Because of the possibility of signal degradation, you must isolate the DUT clock driver pin from the reference clock receiver pin, rather than connecting them directly together. This can be achieved by placing a buffer in the DUT clock line, either on the board under test or in the fixture. In this case, the buffer <span class="Code">U1A</span>, is located on the board under test.</div>
+      <div class="Body"><a name="1003965">The DUT clock signal is driven to pin 9 and received from pin 21. In this example, the period of the DUT clock is 50&nbsp;ns, and the vector cycle time is 200 ns.</a></div>
+      <div class="Body"><a name="1003968">The following statements in the VCL test shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.13.html#1003974', '');" title="Synchronizing the Test to the DUT Clock">Example&nbsp;3-1</a></span> set up the circuits shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.13.html#1003993', '');" title="Synchronizing the Test to the DUT Clock">Figure&nbsp;3-6</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003974">VCL code for the Reference clock to be synchronized with the DUT clock</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003975">&nbsp;&nbsp;! in the assignment section . . .</a></div>
+      <div class="Code"><a name="1003976">&nbsp;&nbsp;assign Dut_in to pins 9</a></div>
+      <div class="Code"><a name="1003977">&nbsp;&nbsp;assign Dut_out to pins 21</a></div>
+      <div class="Code"><a name="1003978">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1003979">&nbsp;&nbsp;inputs formatted clock Dut_in&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! to drive DUT clock to the board</a></div>
+      <div class="Code"><a name="1003980">&nbsp;&nbsp;outputs reference clock Dut_out&nbsp;&nbsp;&nbsp;&nbsp;! to receive buffered DUT clock from </a></div>
+      <div class="Code"><a name="1003981">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! the board</a></div>
+      <div class="Code"><a name="1003982">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1003983">&nbsp;&nbsp;! reference clock is synchronized to an external source</a></div>
+      <div class="Code"><a name="1003984">&nbsp;&nbsp;vector cycle 200n pll 50n period edge rising</a></div>
+      <div class="Code"><a name="1003985">&nbsp;&nbsp;dut clock period 50n</a></div>
+      <div class="Code"><a name="1003986">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Bottom_line"><a name="1003987">&nbsp;</a></div>
+      <div class="Body"><a name="1003990">As can be seen from </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.13.html#1003993', '');" title="Synchronizing the Test to the DUT Clock">Figure&nbsp;3-6</a></span>, the test for U16 will have to be edited to include the clock and the buffer. Pin 9 will have to be designated as an input and pin 21, which was an input, will have to be changed to an output. You can copy the library source file for U16 to your custom library and make the changes there.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 3-6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1003993">Reference clock synchronized to the DUT clock</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1004062"><img class="Default" src="images/DigitalTesting_03.13.1.png" width="514" height="279" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

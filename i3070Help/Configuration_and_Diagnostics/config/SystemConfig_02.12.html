@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Configuring a 6624 Supply</title>
+    <link rel="StyleSheet" href="css/SystemConfig_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "SystemConfig_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_toc.html#">System Configuration</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_02.01.html#">Power Supply Configuration</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_02.02.html#">DUT Power Supplies</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_02.11.html#">Configuring 66xx Supplies</a> &gt; Configuring a 6624 Supply</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1008615">Configuring a 6624 Supply</a></div>
+      <div class="Body"><a name="1007954">All the power outputs from an 6624 power supply can be routed to a single module or the outputs can be split across two modules in the same bank. </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fconfig\u002FSystemConfig_02.12.html#1007959', '');" title="Configuring a 6624 Supply">Figure&nbsp;2-7</a></span> illustrates how the supply’s outputs can be configured in the testhead. If the output is split, each module in the same bank receives one medium voltage output and one medium current output (see the output specifications earlier in this chapter). In most applications, you should route all the outputs to the first four channels in the same module.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1007959">ASRU channel routing for the 6624 power supply</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1008031"><img class="Default" src="images/SystemConfig_02.12.1.png" width="495" height="400" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1008032">If additional power is needed in a module, you can add another 6624 or other supply and route its outputs through ASRU channels 5 and 6. </a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fconfig\u002FSystemConfig_02.12.html#1008039', '');" title="Configuring a 6624 Supply" name="1008036">Example&nbsp;2-9</a></span> shows how two 6624 supplies can be configured for Module&nbsp;2 in a system or board config file. </div>
+      <div class="Body"><a name="1008037">In the example, logical supply 7 references output S1, supply 8 references output S2, supply 9 references output S3, and supply 10 references output S4 of the first 6624 supply. For the second 6624 supply, logical supply 12 references output S1 and supply 13 references output S3.</a></div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-9	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1008039">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1008040">module 2</a></div>
+      <div class="Code_full"><a name="1008041">&nbsp;&nbsp;supplies hp6624 7 to 10 asru channels 1 to 4&nbsp;&nbsp;&nbsp;&nbsp;! Route all four outputs.</a></div>
+      <div class="Code_full"><a name="1008042">&nbsp;&nbsp;supplies hp6624 12 to 13 asru channels 5 to 6&nbsp;&nbsp;&nbsp;! Route outputs S1 and S3.</a></div>
+      <div class="Code_full"><a name="1008043">end module</a></div>
+      <div class="Bottom_line_full"><a name="1008044">&nbsp;</a></div>
+      <div class="Body"><a name="1008769">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

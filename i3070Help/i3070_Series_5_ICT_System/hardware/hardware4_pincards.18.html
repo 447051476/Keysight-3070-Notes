@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Drivers and Receivers</title>
+    <link rel="StyleSheet" href="css/hardware4_pincards.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "hardware4_pincards.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="hardware_toc.html#">Hardware&nbsp;Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware4_pincards.01.html#">Pin Cards</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware4_pincards.11.html#">Hybrid Pin Card (Mux System)</a> &gt; Drivers and Receivers </div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1002188">Drivers and Receivers </a></div>
+      <div class="Head_4"><a name="1002190">Driver/Receiver Module</a></div>
+      <div class="Body"><a name="1002191">Each module contains two drivers, two receivers, and the voltage reference (VRef) generator sample-and-hold circuits for the two drivers and receivers on that module. The driver/receiver module operates at reduced voltages (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fhardware\u002Fhardware4_pincards.18.html#1002217', '');" title="Drivers and Receivers">Voltage Regulators</a></span>).</div>
+      <div class="Head_4"><a name="1002195">Receiver </a></div>
+      <div class="Body"><a name="1002197">Received data enters a dual-threshold comparator where it is compared with high and low threshold levels — receive high (RHI) and receive low (RLO) — from the VRef generator. The receiver has two outputs: greater than high (GTH) and greater then low (GTL). These signals go to the format chip.</a></div>
+      <div class="Body"><a name="1002198">The receiver uses two current sources to provide pull-up and pull-down capability for testing open-collector and open-emitter devices. These features are programmed via the resistor pull-up (RPU) and resistor pull-down (RPD) lines.</a></div>
+      <div class="Head_4"><a name="1002199">Receiver Ringing Clamps </a></div>
+      <div class="Body"><a name="1002201">Because the digital receiver has high input impedance, signals from fast-rise-time devices with low output impedances may ring at the receiver inputs. The amplitude of the ringing can be great enough to cause an invalid test result. To prevent this, each receiver channel has its own ringing clamp diode circuit which can be individually enabled or disabled. Only HybridPlus-12 and HybridPlus-20 cards have receiver ringing clamps. When enabled, the circuit clamps the receiver input signal (RCV) between the programmable high and low receiver threshold values (RHI and RLO). </a></div>
+      <div class="Head_4"><a name="1002202">Overvoltage Comparator </a></div>
+      <div class="Body"><a name="1002204">A window comparator monitors the voltage on the receive (RCV) line. If the voltage exceeds the range of -14.3 volts to +13.7 volts, it asserts the overvoltage line which invokes a fatal error.</a></div>
+      <div class="Head_4"><a name="1002206">Driver </a></div>
+      <div class="Body"><a name="1002208">The driver is a custom chip containing a closed-loop, high-speed operational amplifier with a low-impedance, high-current output stage. The driver can be three-stated, during which time its output impedance becomes high, but the output tends to go to zero volts.</a></div>
+      <div class="Body"><a name="1002209">The driver protects itself from overheating by monitoring the die temperature and three-stating its output if it gets too hot. It also asserts the overtemperature (OT) line, which invokes a fatal error. The driver also responds directly to slew (SLEW) control signals, so a separate wave shaper circuit is not needed.</a></div>
+      <div class="Head_4"><a name="1002211">Overvoltage Protection </a></div>
+      <div class="Body"><a name="1002213">The driver is separated from the drive line by a relay. Before the driver can be connected to the drive line, the overvoltage protection circuit, which monitors the drive line through another relay, must detect no voltage on the drive line.</a></div>
+      <div class="Head_4"><a name="1002214">VRef Sample-and-Hold Circuit </a></div>
+      <div class="Body"><a name="1002215">Parts of the VRef generator — the sample-and-hold circuits — are distributed inside the driver/receiver modules. The sample-and-hold circuit consists of capacitors that store analog voltages from the VRef generator. These voltages are continuously refreshed and sent to the drivers and receivers in the module.</a></div>
+      <div class="Head_4"><a name="1002217">Voltage Regulators </a></div>
+      <div class="Body"><a name="1002219">The driver/receiver module uses five power supply lines: +12V, +12VP, ‑10V, -10VP, and +5V. The +5V supply is used for the logic circuits. The other supplies are regulated down to +8.3V, +8.3VP, -6.6V, and -6.6VP supplies because the driver and receiver chips need the lower voltages.</a></div>
+      <div class="Body"><a name="1002220">The +8.3VP and -6.6VP supplies are “pulser” supplies, used for the VRef generator circuits on the driver/receiver module. These supplies have extra filtering to prevent noise from distorting the reference voltages.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("statements","config");
+x.t("files","device");
+x.t("bt-basic","commands");
+x.t("external","device");
+x.t("external","devices");
+x.t("card","external");
+x.t("card","overview");
+x.t("boards","bt-basic");
+x.t("overview","setup");
+x.t("test","development");
+x.t("tasks","configuration");
+x.t("fixture","information");
+x.t("device","statements");
+x.t("device","groups");
+x.t("config","files");
+x.t("commands","external");
+x.t("setup","tasks");
+x.t("groups","panelized");
+x.t("configuration","test");
+x.t("utility","card");
+x.t("development","external");
+x.t("panelized","boards");
+x.t("devices","fixture");
+x.t("devices","utility");
+}

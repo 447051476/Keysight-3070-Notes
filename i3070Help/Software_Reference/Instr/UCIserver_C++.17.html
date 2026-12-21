@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>uciGetArrayWritePtr</title>
+    <link rel="StyleSheet" href="css/UCIserver_C++.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "UCIserver_C++.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Section_InstrControl.html#">Instrument Control</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="UCIserver_C++.01.html#">A UCI Instrument Server Using C/C++</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="UCIserver_C++.12.html#">UCI Library Syntax Reference</a> &gt; uciGetArrayWritePtr</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1000616">uciGetArrayWritePtr</a></div>
+      <div class="Head_4"><a name="1000617">Title: GET A READ/WRITE POINTER TO THE DATA FOR AN ARRAY PARAMETER</a></div>
+      <div class="Body"><a name="1000618">Within a user-defined function, this call allows the function to get a pointer through which it can read and/or write the data in an array parameter. When this call is used, the array data is marked to be transmitted back to the BT-Basic environment at the end of the user-defined function’s execution.</a></div>
+      <div class="Body"><a name="1000619">This routine returns a C pointer so that data values in the array can be accessed efficiently, without your having to make separate access calls for each element. As with all C array access, it is important to know the size of the array so that you do not attempt to access data outside its bounds. Always use the </a><span class="Code">uciGetArrayNumItems</span> function first, to determine the size of the array. Also, remember that the first item in a C array is at index 0, and that the last item is at <span class="Code">elements&nbsp;-&nbsp;1</span>.</div>
+      <div class="Head_4"><a name="1000620">Syntax</a></div>
+      <div class="Code"><a name="1000621">&nbsp;&nbsp;UCIRESULT uciGetArrayWritePtr(UCIPARMHANDLE hParms, int parmIndex, void ** ppData);</a></div>
+      <div class="Head_4"><a name="1005993">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 388.7892pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top; width: 72pt">
+            <div class="Table_-_row"><a name="1000636">hParms</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top; width: 316.7892pt">
+            <div class="Table_-_row"><a name="1000638">The UCIPARMHANDLE parameter that is passed as the single parameter to each user-defined function.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000640">parmIndex</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000642">A value that selects the parameter whose value is to be retrieved. The parameters are numbered starting with 1.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000644">ppData</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000646">A pointer to a C variable of type </a><span class="Code">void *</span> that receives a read-only pointer to the array data held by the parameter at the position specified by <span class="Code">parmIndex</span>.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><span style="font-family: &quot;Keysight Sans&quot;"><a name="1006021">Return values</a></span></div>
+      <table class="Parameters" style="text-align: left; width: 388.7892pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top; width: 126pt">
+            <div class="Table_-_row"><a name="1000662">UCI_SUCCESS</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top; width: 262.7892pt">
+            <div class="Table_-_row"><a name="1000664">The pointer was successfully retrieved.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000666">UCI_EBADHANDLE</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000668">Error — the parameter handle provided was not valid.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000670">UCI_EBADPARMINDEX</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000672">Error — the </a><span class="Code">parmIndex</span> value is outside the range of existing parameters.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000674">UCI_ENULLPARM</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000676">Error — the </a><span class="Code">ppData</span> pointer is NULL.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000678">UCI_EPARMTYPE</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 4pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1000680">Error — the specified parameter is not an array.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4_top"><a name="1000682">Example</a></div>
+      <div class="Code"><span class="Code"><a name="1000685">&nbsp;&nbsp;#include "</a></span>&lt;$AgilentICT_ROOT&gt;/standard/uciapi.h<span class="Code">"</span></div>
+      <div class="Code"><a name="1000687">&nbsp;</a></div>
+      <div class="Code"><a name="1000688">&nbsp;&nbsp;void UserSub(UCIPARMHANDLE ph)</a></div>
+      <div class="Code"><a name="1000689">&nbsp;&nbsp;{</a></div>
+      <div class="Code"><a name="1000690">&nbsp;&nbsp;&nbsp;&nbsp;void * pArrayData;</a></div>
+      <div class="Code"><a name="1000691">&nbsp;&nbsp;&nbsp;&nbsp;double * pData;</a></div>
+      <div class="Code"><a name="1000692">&nbsp;&nbsp;&nbsp;&nbsp;int i, numArrayItems;</a></div>
+      <div class="Code"><a name="1000693">&nbsp;</a></div>
+      <div class="Code"><a name="1000694">&nbsp;&nbsp;&nbsp;&nbsp;uciGetArrayWritePtr(ph, 1, &amp;pArrayData);</a></div>
+      <div class="Code"><a name="1000695">&nbsp;&nbsp;&nbsp;&nbsp;pData = (double *)pArrayData;</a></div>
+      <div class="Code"><a name="1000696">&nbsp;&nbsp;&nbsp;&nbsp;uciGetArrayNumItems(ph, 1, &amp;numArrayItems);</a></div>
+      <div class="Code"><a name="1000697">&nbsp;</a></div>
+      <div class="Code"><a name="1000698">&nbsp;&nbsp;&nbsp;&nbsp;for (i = 0; i &lt; numArrayItems; i++) {</a></div>
+      <div class="Code"><a name="1000699">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pData[i] = pData[1] * 2;</a></div>
+      <div class="Code"><a name="1000700">&nbsp;&nbsp;&nbsp;&nbsp;}</a></div>
+      <div class="Code"><a name="1000701">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1000702">&nbsp;&nbsp;}</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

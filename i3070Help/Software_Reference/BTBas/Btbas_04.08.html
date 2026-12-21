@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Device &amp; File I/O Operations</title>
+    <link rel="StyleSheet" href="css/Btbas_04.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Btbas_04.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BT-Basic_toc.html#">BT-Basic Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_04.01.html#">Input / Output</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_04.03.html#">I/O Operations</a> &gt; Device &amp; File I/O Operations</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1001706">Device &amp; File I/O Operations</a></div>
+      <div class="Body"><a name="1001708">The device and file I/O statements are intended to send data to or from selected devices and files. These statements do not assume a default input or output device; each statement must specify which file or device the data is to come from (</a><span class="Code">enter</span>), or go to (<span class="Code">output</span>).</div>
+      <div class="Body"><a name="1001709">For example:</a></div>
+      <div class="Code"><a name="1001710">&nbsp;&nbsp;&nbsp;enter "Test_Results"; A, B, C</a></div>
+      <div class="Body"><a name="1001711">reads data from file </a><span class="Code">Test_Results</span> and stores it in variables A, B, and C.</div>
+      <div class="Body"><a name="1001712">In a similar fashion,</a></div>
+      <div class="Code"><a name="1001713">&nbsp;&nbsp;&nbsp;output "Print_file"; A, B, C</a></div>
+      <div class="Body"><a name="1001714">sends the contents of variables A, B, and C to the file </a><span class="Code">Print_file</span>.</div>
+      <div class="Head_4"><a name="1001716">File Identifiers and @&lt;name&gt;s</a></div>
+      <div class="Body"><a name="1001717">Because a device is a part of the file system, files and devices are both addressed by a file identifier (a </a><span class="Code">&lt;file id&gt;</span>). This is shown in the preceding examples. However, addressing a file (device) by its identifier is not necessarily the best way to make the access.</div>
+      <div class="Body"><a name="1001718">When an I/O statement addresses a file (device) by its </a><span class="Code">&lt;file id&gt;</span> the file opens for the access but then closes when the access is completed. Each time the file is addressed, the access starts at the beginning of the file. This method of addressing is acceptable provided that you do not wish to make successive, serial accesses. When you are accessing files from the keyboard—to save programs, for example—the single access is all that is required. The requirement in a program is more likely to be for serial accesses.</div>
+      <div class="Body"><a name="1001719">Also, it is likely that you will want exclusive control over the file (device) for the duration of the program, to prevent other users in the system from interfering with your program. This can be achieved by assigning the file an </a><span class="Code">@&lt;name&gt;</span> (pronounced at‑name), and then addressing the file by its <span class="Code">@&lt;name&gt;</span> instead of by its normal identifier.</div>
+      <div class="Body"><a name="1001720">When a file or device is assigned an </a><span class="Code">@&lt;name&gt;</span> (by the <span class="Code">assign to</span> statement), the file is opened for accessing, and remains open until the <span class="Code">@&lt;name&gt;</span> is cancelled. Successive accesses to the file or device are then serial, with the next access starting where the previous access stopped. When you open the file, you specify whether you want to read or write to it, and whether you want exclusive use—i.e., no one else can access it until you close it—or shared use.</div>
+      <div class="Body"><a name="1001721">If you are writing to it, you also specify whether you want a new file, or whether you want to write over, or append to, an existing file. </a><span class="k_regular">over</span> means that the existing data in the file is lost, and <span class="k_regular">append</span> retains the existing data and adds the new data at the bottom of the file. The statements in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_04.08.html#1001726', '');" title="Device &amp; File I/O Operations">Example&nbsp;5-2</a></span> open a file, sequentially write to it twice, and then close it (the asterisk cancels the <span class="Code">@&lt;name&gt;</span>).</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1001726">Example of opening a file and writing to the file</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1001727">&nbsp;&nbsp;&nbsp;assign @Notes to "/test/board/notes";write,over,exclusive</a></div>
+      <div class="Code"><a name="1001728">&nbsp;&nbsp;&nbsp;output @Notes: A,B,C</a></div>
+      <div class="Code"><a name="1001729">&nbsp;&nbsp;&nbsp;output @Notes: Q,R,X</a></div>
+      <div class="Code"><a name="1001730">&nbsp;&nbsp;&nbsp;assign @Notes to *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! closes the file</a></div>
+      <div class="Bottom_line"><a name="1001731">&nbsp;</a></div>
+      <div class="Body"><a name="1001732">If you are assigning an </a><span class="Code">@&lt;name&gt;</span> to a device that you need to write to and read from, then you can specify a read‑and‑write option. This is used with instruments like voltmeters, which you first program to take a measurement and then read the data from. The example in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_04.08.html#1001737', '');" title="Device &amp; File I/O Operations">Example&nbsp;5-3</a></span> opens a digital voltmeter, programs it, triggers it to take a reading, reads the result into variable <span class="Code">Dvm_reading</span>, and then closes the voltmeter.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1001737">Example of programming a DVM</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1001738">&nbsp;&nbsp;&nbsp;assign @DVM to "/dev/dvm1";read, write, exclusive</a></div>
+      <div class="Code"><a name="1001739">&nbsp;&nbsp;&nbsp;output @DVM;"D0 Z0 FL0 T4 F3 1STI 1STN .1STD M0 R5"</a></div>
+      <div class="Code"><a name="1001740">&nbsp;&nbsp;&nbsp;trigger @DVM</a></div>
+      <div class="Code"><a name="1001741">&nbsp;&nbsp;&nbsp;enter @DVM; Dvm_reading</a></div>
+      <div class="Code"><a name="1001742">&nbsp;&nbsp;&nbsp;assign @DVM to *</a></div>
+      <div class="Bottom_line"><a name="1001743">&nbsp;</a></div>
+      <div class="Body"><a name="1001744">If a disk file—that is, not a device—is opened for read‑and‑write, the first I/O statement to access the file determines whether the type of operation is read or write. Subsequent accesses must be of the same type, until the </a><span class="Code">@&lt;name&gt;</span> is cancelled and the file can be reopened.</div>
+      <div class="Body"><a name="1001745">Having the file opened for multiple accesses is faster than having to open it and then close it for each access. As long as the file is open, the system knows where the file is and can access it directly, instead of having to search the disk for it. As a rule of thumb, you should use </a><span class="Code">@&lt;name&gt;</span>'s when accessing files and devices from a program. Using file identifiers, while useful when you are operating interactively from the keyboard, has only limited use in a program.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

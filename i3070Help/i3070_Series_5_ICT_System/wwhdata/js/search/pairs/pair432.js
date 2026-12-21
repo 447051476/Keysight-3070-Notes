@@ -1,0 +1,21 @@
+function FileData_Pairs(x)
+{
+x.t("03066-66800","mother");
+x.t("2110-0593","2.5a");
+x.t("table","mother");
+x.t("description","03066-66800");
+x.t("parts","part");
+x.t("parts","cards");
+x.t("mother","card");
+x.t("mother","board");
+x.t("card","table");
+x.t("card","parts");
+x.t("card","mother");
+x.t("card","new");
+x.t("new","2110-0593");
+x.t("part","description");
+x.t("board","03066-66500");
+x.t("2.5a","fuse");
+x.t("03066-66500","mother");
+x.t("cards","mother");
+}

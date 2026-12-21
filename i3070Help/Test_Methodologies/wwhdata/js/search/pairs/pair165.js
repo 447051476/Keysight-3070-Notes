@@ -1,0 +1,20 @@
+function FileData_Pairs(x)
+{
+x.t("statements","used");
+x.t("digital","testing");
+x.t("digital","tests");
+x.t("digital","theory");
+x.t("bt-basic","statements");
+x.t("testing","digital");
+x.t("testing","overview");
+x.t("testing","running");
+x.t("overview","bt-basic");
+x.t("tests","safeguard");
+x.t("theory","testing");
+x.t("running","digital");
+x.t("power","monitoring");
+x.t("safeguard","protection");
+x.t("monitoring","circuit");
+x.t("protection","power");
+x.t("used","digital");
+}

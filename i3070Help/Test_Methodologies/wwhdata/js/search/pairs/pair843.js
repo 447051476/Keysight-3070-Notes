@@ -1,0 +1,21 @@
+function FileData_Pairs(x)
+{
+x.t("pin","assignment");
+x.t("card","pinouts");
+x.t("card","overview");
+x.t("card","balanced");
+x.t("assignment","rules");
+x.t("pinouts","balanced");
+x.t("overview","configuring");
+x.t("configuring","balanced");
+x.t("relays","utility");
+x.t("allocating","resources");
+x.t("ports","relays");
+x.t("ports","mint");
+x.t("rules","allocating");
+x.t("balanced","mux");
+x.t("balanced","ports");
+x.t("utility","card");
+x.t("mint","pin");
+x.t("resources","utility");
+}

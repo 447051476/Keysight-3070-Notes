@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("debugging","boundary-scan");
+x.t("objectives","chapter");
+x.t("chain","viewer");
+x.t("utilities","developing");
+x.t("utilities","boundary-scan");
+x.t("testing","boundary-scan");
+x.t("provides","information");
+x.t("developing","debugging");
+x.t("display","utility");
+x.t("viewer","boundary-scan");
+x.t("chapter","provides");
+x.t("boundary-scan","utilities");
+x.t("boundary-scan","testing");
+x.t("boundary-scan","tests");
+x.t("boundary-scan","display");
+x.t("boundary-scan","debug");
+x.t("information","utilities");
+x.t("utility","chain");
+x.t("debug","objectives");
+}

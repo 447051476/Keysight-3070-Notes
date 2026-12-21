@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Hardware Waits in Timing Sets</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.14.html#">Timing Sets (Mux Systems)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.25.html#">Wait During a Timing Set (Cycle Stretching)</a> &gt; Hardware Waits in Timing Sets</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1004704">Hardware Waits in Timing Sets</a></div>
+      <div class="Body"><a name="1004709">Hardware waits in timing sets are essentially the same as the hardware waits described in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.070.html#', '');" title="Waits and Hardware Triggers">Waits and Hardware Triggers</a></span>. The major difference is that, without timing sets, the wait is started by the <span class="Code">wait</span> keyword in a vector execution statement. In a timing set, there is a special statement to start the hardware wait:</div>
+      <div class="Code"><a name="1004714">&nbsp;&nbsp;check wait at event (Timing)</a></div>
+      <div class="Body"><a name="1004715">For example, the following statement starts the wait at event 5:</a></div>
+      <div class="Code"><a name="1004716">&nbsp;&nbsp;check wait at event 5</a></div>
+      <div class="Body"><a name="1004717">As before, all driver lines hold their current states during the wait, except for the DUT clock (if any), which continues to run.</a></div>
+      <table class="Note" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1004723"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1004725">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1004727">If you synchronize your test to an external clock and the event spacing is greater than the period of the external clock, you should not use hardware waits. If you do, you will get unexpected results, because the wait lines are sampled at the frequency of the external clock, not the frequency of TCLK.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1004729">When a wait occurs, the wait lines are checked at the start of the wait and then at every subsequent event (TCLK) until the triggering states are received. As before, there will then be a delay of about 550&nbsp;ns before the test resumes; it resumes at the first TCLK after the delay. The timing set resumes at the same event as the event on which the wait started. Using the previous example, the test would resume at event&nbsp;5. If the triggering states are met when the wait starts, then the wait lasts for just the 550&nbsp;ns before resuming.</a></div>
+      <div class="Body"><a name="1004730">If any activities are scheduled to occur on the same event as the start of the wait, those activities will occur at the end of the wait. However if any of those activities has an offset, the offset will be applied as usual.</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.26.html#1004739', '');" title="Hardware Waits in Timing Sets" name="1004733">Example&nbsp;3-5</a></span> shows the statements associated with using a hardware wait in a timing set (notice that the <span class="Code">check wait at event</span> statement in the timing set replaces the <span class="Code">wait</span> in the vector execution statement, described in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_02.001.html#', '');" title="Vector Control Language (VCL)">Vector Control Language (VCL)</a></span>.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004739">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004740">! Declaration section</a></div>
+      <div class="Code"><a name="1004741">&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1004742">&nbsp;&nbsp;assign Continue to pins 3,4</a></div>
+      <div class="Code"><a name="1004743">&nbsp;&nbsp;wait line Continue</a></div>
+      <div class="Code"><a name="1004744">&nbsp;&nbsp;wait terminated when Continue is "01"</a></div>
+      <div class="Code"><a name="1004745">&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1004746">! Timing section</a></div>
+      <div class="Code"><a name="1004747">&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1004748">&nbsp;&nbsp;timing set Wait_1 is 10 events</a></div>
+      <div class="Code"><a name="1004749">&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1004750">&nbsp;&nbsp;&nbsp;&nbsp;check wait at event 5</a></div>
+      <div class="Code"><a name="1004751">&nbsp;&nbsp;end timing set</a></div>
+      <div class="Bottom_line"><a name="1004752">&nbsp;</a></div>
+      <div class="Body"><a name="1004757">If you use an offset in a </a><span class="Code">check wait at event</span> statement, then the offset applies to the start of the wait and to the subsequent checks on the wait lines. Using the following example, the wait would start (the first check would occur) 10&nbsp;ns after event 5:</div>
+      <div class="Code"><a name="1004758">&nbsp;&nbsp;check wait at event 5 offset 10n</a></div>
+      <div class="Body"><a name="1004759">All subsequent checks would then occur 10&nbsp;ns after each TCLK. Alternatively, the offset can be specified in a </a><span class="Code">set wait line offset</span> statement in the Declaration section of the test. For example,</div>
+      <div class="Code"><a name="1004760">&nbsp;&nbsp;set wait line offset to 10n</a></div>
+      <div class="Body"><a name="1004761">This has exactly the same effect as setting the offset in the timing set. In either case, the offset applies to all uses of the wait lines in all timing sets. If there are conflicting offsets in the source code for a VCL test, only the first offset is valid.</a></div>
+      <div class="Body"><a name="1004762">Usually, there is no need to offset a wait, but you may have to if you need to trigger on an asynchronous pulse. For example, suppose you needed to wait for a pulse from the Address Status line (</a><span class="Code">ADS_bar</span>) in an 80386 processor. Typically, this pulse is 50 ns wide, although it can be as low as 40&nbsp;ns. With such a narrow pulse, if you miss the pulse, the test will remain in the wait state until timeout occurs, at which time the test will stop. Assuming that you expect the pulse to occur 20&nbsp;ns after event 2 in your timing set, then the following statement will ensure that the pulse is detected:</div>
+      <div class="Code"><a name="1004763">&nbsp;&nbsp;check wait at event 2 offset 40n</a></div>
+      <div class="Body"><a name="1004764">As indicated above, the 40&nbsp;ns offset applies to all waits and all wait lines throughout the VCL test.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

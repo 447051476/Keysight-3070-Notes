@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Optimizing Preconditioning Resources</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.083.html#">Preconditioning (Disabling and Conditioning)</a> &gt; Optimizing Preconditioning Resources</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1010077">Optimizing Preconditioning Resources</a></div>
+      <div class="Body"><a name="1010079">When used properly, preconditioning makes it more likely that your digital tests turn on with no, or with minimum, debugging. However, with complex boards, you may need to make compromises because of the time involved in implementing preconditioning and because of the hardware resources in your system.</a></div>
+      <div class="Body"><a name="1010080">On large boards, the preconditioning requirements can be extremely complex, and may involve many devices. There may be conflicts between devices—the method chosen to precondition one device may make it difficult to precondition another device. The topology of the board may prevent the digital program generator from finding a suitable preconditioning method for a device, or there may be too many methods from which to choose. The digital program generator is designed to limit the time that it spends doing the preconditioning, but it still could take several hours. Also, if each device test requires many devices to be preconditioned, there may not be sufficient pin‑channel resources available for some tests.</a></div>
+      <div class="Body"><a name="1010083">Following is a brief description of how the the i3070 In-Circuit Test Software implements preconditioning, and some of the things that you can do to simplify its task. This material is intended to help you decide when and how to make compromises; it is not a description of the software's algorithms.</a></div>
+      <div class="Body"><a name="1010087">The i3070 In-Circuit Test Software reads the preconditioning statements in each library test and combines the information from all of them to accomplish the preconditioning. Each test can have more than one way to precondition the device, and there can be a mixture of single‑vector and multi‑vector preconditioning.</a></div>
+      <div class="Body"><a name="1010091">The i3070 In-Circuit Test Software first decides the order in which it considers each pin; it then examines each pin in turn and selects the method it uses to precondition that pin. The first two consideration for establishing the order in which the pins are examined are:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1010094">pins with board‑level preconditioning are ranked first, in the order they are listed in the board data.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1010095">pins with single-vector preconditioning methods take precedence over pins with multi‑vector methods.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1010096">Higher priority is also given to pins whose preconditioning methods require the fewest hold‑pins, to pins whose methods require the fewest inputs, and to pins whose methods result in the largest number of pins being preconditioned.</a></div>
+      <div class="Body"><a name="1010099">Other things that the i3070 In-Circuit Test Software does are:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1010101">checking hold‑pins for conflicts if they are located on nodes that are to be driven by the test vectors to test the device;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1010102">checking hold‑pins for conflicts with the preconditioning methods for any other devices;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1010103">checking use‑pins for topology conflicts.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1010104">In some cases, if the preconditioning method for one pin conflicts with the method selected for an earlier pin, the i3070 In-Circuit Test Software goes back to that earlier pin and select a different method; but it does not always do this. However, if it does select a new method on the earlier pin, then it may have to change some of the methods selected for the pins between the two pins in question. Because of this, if you change the preconditioning method for a pin, or add a new pin, that might completely change the way the software orders the pins and the preconditioning methods selected. Make sure that the preconditioning is completed before you build your fixture, because even a small change to the preconditioning could result in many changes to the fixture wiring.</a></div>
+      <div class="Body"><a name="1010110">The i3070 In-Circuit Test Software does not attempt to explore all possible orderings of the disabling methods as that would entail too much time. Consequently, the digital program generator may not always be able to precondition all devices, even in cases where suitable methods exist. When this occurs, you may have to edit the executable test for the device under test, to complete the preconditioning. For example, you could change the order in which the devices are disabled, or you could combine the disabling for some devices. Alternatively, you could use board‑level preconditioning to deal with such situations.</a></div>
+      <div class="Body"><a name="1010115">One way to help the i3070 In-Circuit Test Software precondition when there are many topology conflicts is to provide more than one way to precondition each device. However, this too can cause problems if there are too many methods because of the time it takes to analyze all of them. With several levels of upstream preconditioning turned on there might be hundreds of nodes to be considered for each executable test. This may create multiplexing conflicts in smaller test systems with more limited resources. In addition, the i3070 In-Circuit Test Software requires much more time to make all the necessary calculations. The time the software needs to precondition all the devices for one executable test is proportional to nm, where:</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1010120">n = the number of preconditioning methods per pin</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1010121">m = the number of pins to be preconditioned</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1010122">You can reduce </a><span class="Code">n</span> by commenting out unnecessary preconditioning methods in the library tests. That is, comment out the methods that do not apply because of the topology of the board under test. The ideal situation would be for each test to have just one preconditioning method, that had as few inputs as possible, and that preconditioned as many pins as possible. You can reduce the number of pins to be preconditioned, <span class="Code">m</span>, by lowering the number of levels of upstream preconditioning, or by turning upstream preconditioning off for as many devices as possible. </div>
+      <div class="Body"><a name="1010125">Another way to help the i3070 In-Circuit Test Software with complex preconditioning is to change the order in which devices can be disabled. You can force some devices to be preconditioned first by specifying board‑level preconditioning for them. These devices are preconditioned in the order they appear in the </a><span class="Code">board</span> file.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("registers","test");
+x.t("card","tests");
+x.t("card","cells");
+x.t("test","different");
+x.t("test","2033");
+x.t("subtests","test");
+x.t("tests","communications");
+x.t("communications","test");
+x.t("different","cell");
+x.t("asru","card");
+x.t("zeros","registers");
+x.t("zeros","asru");
+x.t("2033","test");
+x.t("2033","diagnostics");
+x.t("2033","walks");
+x.t("2033","walk");
+x.t("diagnostics","asru");
+x.t("walks","zeros");
+x.t("walk","zeros");
+x.t("cells","subtests");
+}

@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("ieee","bsdl");
+x.t("description","cell");
+x.t("components","bsdl");
+x.t("element","element");
+x.t("element","ccell");
+x.t("element","identifies");
+x.t("element","boundary-scan");
+x.t("ccell","element");
+x.t("testing","ieee");
+x.t("entry","elements");
+x.t("cell","entry");
+x.t("cell","number");
+x.t("cell","disable");
+x.t("number","control");
+x.t("control","cell");
+x.t("identifies","relevant");
+x.t("boundary-scan","testing");
+x.t("disable","output");
+x.t("bsdl","description");
+x.t("bsdl","components");
+x.t("port","cell");
+x.t("elements","ccell");
+x.t("relevant","port");
+}

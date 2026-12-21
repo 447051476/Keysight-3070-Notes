@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>How Datalogging Works</title>
+    <link rel="StyleSheet" href="css/Datalogging.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Datalogging.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Datalogging.01.html#">Datalogging</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Datalogging.02.html#">About Datalogging</a> &gt; How Datalogging Works</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="999768">How Datalogging Works</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Quality_Control_Tools', '..\u002FQuality_Control_Tools\u002FDatalogging.04.html#999775', '');" title="How Datalogging Works" name="999771">Figure&nbsp;1</a></span> shows the sources and flow of data when datalogging.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 54pt; white-space: nowrap">Figure 1	</div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="999775">The data collection process</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="999857"><img class="Default" src="images/Datalogging.04.1.png" width="496" height="198" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="999859">Datalogging is accomplished by BT-Basic statements in the </a><span class="Code">testmain</span>. As boards are tested, data collection and reporting statements extract raw data and process it accordingly. Data collection is controlled by a group of logging statements, each of which starts with the keyword <span class="Code">log</span>, such as <span class="Code">log board</span>. Failure reporting is controlled by reporting statements that begin with the keyword <span class="Code">report</span>.</div>
+      <div class="Body"><a name="999861">These statements are contained in the </a><span class="Code">testmain</span> file that is used when a testplan is run. Whether or not these statements are used is determined by the value of variables in the <span class="Code">testmain</span>. Initially the variables are set to <span class="Code">False</span> so that datalogging is disabled. After debugging a test, you will probably want to set the variables to <span class="Code">True</span> to collect board test data.</div>
+      <div class="Body"><a name="999864">Log data, which is the data collected by the logging and reporting statements, is generated as a series of formatted records. The records are intended to be read by programs but, since they consist of ASCII characters, they are fairly easy to interpret. The log records for a board are stored in a buffer and are not sent to the log file until after that board has been tested. Failure information is sent to the default report device by reporting statements. Before the testplan terminates, it automatically closes the files used for datalogging.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

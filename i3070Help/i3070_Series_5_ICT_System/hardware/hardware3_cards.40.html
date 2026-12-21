@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>AutoAdjust Reference Circuit</title>
+    <link rel="StyleSheet" href="css/hardware3_cards.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "hardware3_cards.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="hardware_toc.html#">Hardware&nbsp;Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware3_cards.01.html#">Cards (Non-Pin Cards)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="hardware3_cards.31.html#">ASRU Card</a> &gt; AutoAdjust Reference Circuit </div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1002010">AutoAdjust Reference Circuit </a></div>
+      <div class="Body"><a name="1002014">The AutoAdjust reference circuit, shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fhardware\u002Fhardware3_cards.40.html#1002024', '');" title="AutoAdjust Reference Circuit">Figure&nbsp;3-29</a></span>, performs two functions: It provides reference voltages to AutoAdjust the detector, and it monitors system voltages related to the AutoAdjust function.</div>
+      <div class="Body"><a name="1002016">Two precision DC reference voltages, +10 volts and -10&nbsp;volts, go to a divider and selector circuit where they are divided in a divide-by-two progression (5, 2.5, 1.25, etc.). Each reference is divided nine times to produce a total of 20 reference voltages. These positive and negative voltages are selected for the VREF signal. The values of these reference voltages and 10-kilohm resistor are measured and stored in EEPROM during calibration. </a></div>
+      <div class="Body"><a name="1002017">Another selector circuit selects a module power supply voltage for the VPS signal. The function selector circuit selects which voltage to measure: VREF, VR-10, VR+10, VPS, or TEMP, the voltage from the temperature sensor circuit. The TEMP signal is monitored for initiating an AutoAdjust routine. The selected voltage, CALCKT, is measured by the detector.</a></div>
+      <div class="Body"><a name="1002021">The MINT pins are used for calibrating the ASRU Card (see </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fhardware\u002Fhardware3_cards.40.html#1002031', '');" title="AutoAdjust Reference Circuit">Calibration</a></span>).</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 3-29	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1002024">AutoAdjust reference circuit</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1002028"><img class="Default" src="images/03_autoadjust_ref_circuit.png" width="480" height="242" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Head_4"><a name="1002031">Calibration </a></div>
+      <div class="Body"><a name="1002033">To calibrate the ASRU Card, an external multimeter is connected across the calibration pins, CALIB1 and CALIB2 (</a><span class="CrossRef"><a href="javascript:WWHClickedPopup('i3070_Series_5_ICT_System', '..\u002Fi3070_Series_5_ICT_System\u002Fhardware\u002Fhardware3_cards.40.html#1002024', '');" title="AutoAdjust Reference Circuit">Figure&nbsp;3-29</a></span>). This connection is made via the pin verification fixture. CALIB1 is switched to the CALCKT line and CALIB2 is switched to ground. The meter, controlled by the system GPIB, automatically measures the precision reference voltages (VREF, VR-10, and VR+10). CALIB1 and CALIB2 are then disconnected from the CALCKT and ground lines and reconnected to the golden 10-kilohm resistor (in the interconnect MUX) to measure the standard resistor. The measured values are stored in memory (EEPROM) on the ASRU Card. These values are used as correction constants in the system’s AutoAdjust routines.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

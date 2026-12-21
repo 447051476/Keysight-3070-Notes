@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("receiver","observability");
+x.t("14643","receiver");
+x.t("14643","test");
+x.t("14643","tests");
+x.t("14643","diagnostics");
+x.t("observability","test");
+x.t("pin","card");
+x.t("card","tests");
+x.t("able","observe");
+x.t("test","14643");
+x.t("tests","drivers");
+x.t("tests","arcv0");
+x.t("synchronous","receive");
+x.t("receivers","test");
+x.t("drivers","receivers");
+x.t("receive","enable");
+x.t("receive","data");
+x.t("arcv0","able");
+x.t("expected","receive");
+x.t("diagnostics","hybrid-144");
+x.t("non-multiplexed","pin");
+x.t("data","expected");
+x.t("hybrid-144","non-multiplexed");
+x.t("observe","synchronous");
+}

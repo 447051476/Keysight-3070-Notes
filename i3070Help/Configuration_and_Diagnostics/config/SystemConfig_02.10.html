@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Configuring an N6746 Supply</title>
+    <link rel="StyleSheet" href="css/SystemConfig_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "SystemConfig_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_toc.html#">System Configuration</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_02.01.html#">Power Supply Configuration</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_02.02.html#">DUT Power Supplies</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="SystemConfig_02.06.html#">Configuring N67xx Supplies</a> &gt; Configuring an N6746 Supply</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3_top"><a name="1007786">Configuring an N6746 Supply</a></div>
+      <div class="Body"><a name="1007788">Power from the N6746 power supply can be routed to any single module, but must use either ASRU channel 5 or 6. We recommend that you use ASRU channel 6 asa first choice when configuring this supply. Up to four of power outputs can be routed to any single module or they can be split across four modules. (Each output powers one module.) </a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fconfig\u002FSystemConfig_02.10.html#1007794', '');" title="Configuring an N6746 Supply" name="1007792">Figure&nbsp;2-6</a></span> illustrates how the supply’s output can be configured in the testhead.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1007794">ASRU channel routing for the N6746 power supply</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1007798"><img class="Default" src="images/ps_config_6746.png" width="402" height="146" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1007799">The following example shows how this power supply can be configured for module&nbsp;3 in the system or board config file. In the example, logical supply&nbsp;17 references output S1 of the N6746 supply.</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1007800">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1007801">module 3</a></div>
+      <div class="Code"><a name="1007802">&nbsp;&nbsp;supplies ps6746.1 17 asru channels 6</a></div>
+      <div class="Code"><a name="1007803">end module</a></div>
+      <div class="Bottom_line"><a name="1007804">&nbsp;</a></div>
+      <div class="Body"><a name="1007808">In </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Configuration_and_Diagnostics', '..\u002FConfiguration_and_Diagnostics\u002Fconfig\u002FSystemConfig_02.10.html#1007810', '');" title="Configuring an N6746 Supply">Example&nbsp;2-8</a></span>, logical supplies 17 to 20 reference outputs S1 to S4 respectively of the same N6746 supply.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-8	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1007810">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1007811">module 0 </a></div>
+      <div class="Code"><a name="1007812">&nbsp;&nbsp;supplies ps6746.4 20 asru channels 6 </a></div>
+      <div class="Code"><a name="1007813">end module</a></div>
+      <div class="Code"><a name="1007814">module 1 </a></div>
+      <div class="Code"><a name="1007815">&nbsp;&nbsp;supplies ps6746.3 19 asru channels 6 </a></div>
+      <div class="Code"><a name="1007816">end module</a></div>
+      <div class="Code"><a name="1007817">module 2 </a></div>
+      <div class="Code"><a name="1007818">&nbsp;&nbsp;supplies ps6746.2 18 asru channels 6 </a></div>
+      <div class="Code"><a name="1007819">end module</a></div>
+      <div class="Code"><a name="1007820">module 3 </a></div>
+      <div class="Code"><a name="1007821">&nbsp;&nbsp;supplies ps6746.1 17 asru channels 6 </a></div>
+      <div class="Code"><a name="1007822">end module</a></div>
+      <div class="Bottom_line"><a name="1007823">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

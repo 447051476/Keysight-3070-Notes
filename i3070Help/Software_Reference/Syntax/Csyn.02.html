@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>call (BT-Basic)</title>
+    <link rel="StyleSheet" href="css/Csyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Csyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Csyn.01.html#">C</a> &gt; call (BT-Basic)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1000002">call (BT-Basic)</a></div>
+      <div class="Syntax_title"><a name="1000003">Title: CALL SUBROUTINE</a></div>
+      <div class="Body"><a name="1000004">The </a><span class="Code">call</span> function is used to invoke a subroutine. When the call is made, control is transferred to the selected subroutine. When the exit is made from the subroutine, control returns to the function immediately following the call function which invoked that subroutine.</div>
+      <div class="Body"><a name="1000005">Subroutines can be executed only by means of calls; for instance, it is not possible to use a </a><span class="Code">goto</span> to branch into the subroutine and start executing the statements there. (Other statements which can call a subroutine are <span class="Code">on</span>, <span class="Code">on break</span> and <span class="Code">on error</span>.)</div>
+      <div class="Body"><a name="1000006">When the subroutine is called, a list of parameters (data) can be optionally passed to it. Each passed parameter is assigned, in turn, to a parameter from the subroutine's formal parameter list, in the order in which the parameters appear in the lists. Each passed parameter must match the formal parameter to which it is to be assigned (i.e., numeric or string, strings of the proper length, etc.).</a></div>
+      <div class="Body"><a name="1000007">As well as operating on passed parameters, the subroutine can also operate on local variables, and on global variables (see the </a><span class="Code">global</span> function).</div>
+      <div class="Head_4"><a name="1000008">Syntax</a></div>
+      <div class="Code"><a name="1000009">&nbsp;&nbsp;call &lt;sub id&gt;</a></div>
+      <div class="Code"><a name="1000010">&nbsp;&nbsp;call &lt;sub id&gt; (&lt;parameter&gt;)</a></div>
+      <div class="Code"><a name="1000011">&nbsp;&nbsp;call &lt;sub id&gt; (&lt;parameter&gt;,&lt;parameter&gt;)</a></div>
+      <div class="Code"><a name="1000012">&nbsp;&nbsp;call &lt;sub id&gt; (&lt;parameter&gt;,&lt;parameter&gt;, . . . &lt;parameter&gt;)</a></div>
+      <div class="Code"><a name="1000013">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;sub id&gt; is a &lt;label&gt;</a></div>
+      <div class="Code"><a name="1000014">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;parameter&gt; can be:&nbsp;&nbsp;&nbsp;&lt;numeric expression&gt;</a></div>
+      <div class="Code"><a name="1000015">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1000016">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;array id&gt;(*)</a></div>
+      <div class="Code"><a name="1000017">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@&lt;name&gt; </a></div>
+      <div class="Code"><a name="1000018">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;name&gt; is a &lt;label&gt;</a></div>
+      <div class="Head_4"><a name="1000019">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 111.59928pt">
+            <div class="Body"><a name="1000022">&lt;sub id&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 370.79928pt">
+            <div class="Body"><a name="1000024">The identifier of the subroutine to be invoked. The subroutine must exist before a call function can be executed. (Refer to the </a><span class="Code">sub</span> function and to the definition of &lt;label&gt;). </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000026">&lt;parameter&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000028">An actual parameter to be passed to the subroutine. A parameter can be either a source of data on which the subroutine is to operate, or a destination where the subroutine is to send results. A parameter can be both at the same time. Each passed parameter must be of the same type as the formal parameter which is assigned to it. The number of parameters passed must be the same as the number of formal parameters. Up to 31 parameters can be passed to a subroutine.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000030">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1000032">A parameter can be numeric or string; it can be a value, a variable id, or an @&lt;name&gt;. A variable can be a simple variable, an array element, an array, or a substring. An @&lt;name&gt; represents a file or device. A substring can not be a destination. </a></div>
+            <div class="Body"><a name="1000033">The subroutine can change the contents of any variable, file or device passed to it as a parameter; the changes remain in effect after the exit from the subroutine. However, if the parameter is a substring, then that substring retains its original contents after the exit, regardless of any changes the subroutine may have made. </a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1000035">Examples</a></div>
+      <div class="Code"><a name="1000036">&nbsp;&nbsp;! MAIN: </a></div>
+      <div class="Code"><a name="1000037">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dim A(3,6,25), B(25), C(4,8,30,10), D(30,10) </a></div>
+      <div class="Code"><a name="1000038">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Message$ = "Test #1:" \ assign @Book to "/dev/prtr" </a></div>
+      <div class="Code"><a name="1000039">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.&nbsp;.&nbsp;. </a></div>
+      <div class="Code"><a name="1000040">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call Average (Message$,A(*),B(*),Hi,Lo,@Book)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! CALL SUB </a></div>
+      <div class="Code"><a name="1000041">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.&nbsp;.&nbsp;. </a></div>
+      <div class="Code"><a name="1000042">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call Average ("Test#2:",C(*),D(*),2*pi*Freq,Xc,@Book)&nbsp;&nbsp;&nbsp;! CALL SUB </a></div>
+      <div class="Code"><a name="1000043">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.&nbsp;.&nbsp;. </a></div>
+      <div class="Code"><a name="1000044">&nbsp;&nbsp;end&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! **END OF MAIN** SUBROUTINE: </a></div>
+      <div class="Code"><a name="1000045">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sub Average (Type$, Value(*), Results(*), High, Low, @Printer) </a></div>
+      <div class="Code"><a name="1000046">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.&nbsp;.&nbsp;. </a></div>
+      <div class="Code"><a name="1000047">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;subend </a></div>
+      <div class="Code"><a name="1000048">&nbsp;&nbsp;! Main2 </a></div>
+      <div class="Code"><a name="1000049">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A = 20 | T$ = "Tom" </a></div>
+      <div class="Code"><a name="1000050">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call Print_Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! prints Tom is 20 years old. </a></div>
+      <div class="Code"><a name="1000051">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.&nbsp;.&nbsp;. </a></div>
+      <div class="Code"><a name="1000052">&nbsp;&nbsp;end </a></div>
+      <div class="Code"><a name="1000053">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! Subroutine2 </a></div>
+      <div class="Code"><a name="1000054">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sub Print_Name </a></div>
+      <div class="Code"><a name="1000055">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;global A, T$ </a></div>
+      <div class="Code"><a name="1000056">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print T$; " is "; A; " years old." </a></div>
+      <div class="Code"><a name="1000057">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;subend </a></div>
+      <div class="Head_4"><a name="1000058">General Information</a></div>
+      <div class="Body"><a name="1000059">(none)</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

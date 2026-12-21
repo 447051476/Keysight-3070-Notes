@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Adjusting Test Timing</title>
+    <link rel="StyleSheet" href="css/Debug_07.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Debug_07.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Debug_toc.html#">Using the Engineer Test Interface</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.01.html#">Debugging Digital Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Debug_07.22.html#">Debugging Tests by Changing Parameters</a> &gt; Adjusting Test Timing</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1000998">Adjusting Test Timing</a></div>
+      <div class="Body"><a name="1001002">Two statements enable you to temporarily change the timing of the vectors. These are:</a></div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1003085">receive delay</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><span class="Code"><a name="1003087">vector cycle</a></span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="1003088">These statements are basically the same as the VCL statements, and can be used to change the test timing temporarily. For example, an output of a device is failing intermittently, and you suspect that you are reading the state on the output too soon after driving the device. In this case, you can change the vector receive delay for the test and rerun the test with </a><span class="Code">recycle to fail</span> to see if that corrects the problem.</div>
+      <div class="Code"><a name="1001008">&nbsp;&nbsp;&nbsp;vector cycle 500n </a></div>
+      <div class="Body"><a name="1001009">sets the vector cycle time to 500&nbsp;ns for the test; and </a></div>
+      <div class="Code"><a name="1001010">&nbsp;&nbsp;&nbsp;vector cycle 550n</a></div>
+      <div class="Body"><a name="1001011">overrides that time and changes it to 550&nbsp;ns.</a></div>
+      <div class="Body"><a name="1001013">The </a><span class="Code">select edge</span> statement assumes that the VCL test is using an external clock. This statement enables you to specify which edge of the external clock (<span class="Code">rising</span> or <span class="Code">falling</span>) synchronizes the test timing. For example, if the statement in the VCL test is</div>
+      <div class="Code"><a name="1001014">&nbsp;vector cycle 300n pll 150n period edge rising</a></div>
+      <div class="Body"><a name="1001015">then you can change the edge by executing:</a></div>
+      <div class="Code"><a name="1001016">&nbsp;&nbsp;select edge falling</a></div>
+      <div class="Body"><a name="1001017">This changes the test timing so that it synchronizes to the falling edge of the external (150&nbsp;ns) clock.</a></div>
+      <div class="Body"><a name="1001020">The </a><span class="Code">dut clock period</span> changes the period of the dut clock; for example,</div>
+      <div class="Code"><a name="1001021">&nbsp;&nbsp;&nbsp;dut clock period 50n </a></div>
+      <div class="Body"><a name="1001022">changes the clock period to 50&nbsp;ns (20&nbsp;MHz). This statement assumes that the VCL test is already using a dut clock to clock the board under test. </a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

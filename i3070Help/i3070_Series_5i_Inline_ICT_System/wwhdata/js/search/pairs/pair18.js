@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("pins","floating");
+x.t("lean","inline");
+x.t("boards","block");
+x.t("block","additional");
+x.t("guide","pins");
+x.t("large","boards");
+x.t("fixturing","guidelines");
+x.t("guidelines","fixturing");
+x.t("guidelines","board");
+x.t("floating","concept");
+x.t("placement","board");
+x.t("fixture","guide");
+x.t("fixture","large");
+x.t("fixture","specifications");
+x.t("specifications","fixture");
+x.t("concept","lean");
+x.t("control","signals");
+x.t("board","placement");
+x.t("board","specifications");
+x.t("additional","control");
+x.t("inline","fixture");
+}

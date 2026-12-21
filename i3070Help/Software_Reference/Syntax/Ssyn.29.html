@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>set receiver state on (DEBUG)</title>
+    <link rel="StyleSheet" href="css/Ssyn.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Ssyn.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Syntax_toc.html#">Syntax Reference</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Ssyn.01.html#">S</a> &gt; set receiver state on (DEBUG)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1001179">set receiver state on (DEBUG)</a></div>
+      <div class="Syntax_title"><a name="1001180">Title: MODIFY THE STATE OF A RECEIVER</a></div>
+      <div class="Body"><a name="1001181">The </a><span class="Code">set receiver state on</span> statement modifies the receiver state on a specified node or pin for one or more machine vectors. The receiver state can be set to <span class="Code">0</span>, <span class="Code">1</span>, <span class="Code">L</span>, <span class="Code">H</span>, <span class="Code">X</span>, or <span class="Code">Z</span> for a single machine vector, for a group of machine vectors, or for the entire test. No-op vectors cannot be modified using this statement.</div>
+      <div class="Body"><a name="1001182">Normally this statement automatically modifies the vector that follows the vector, or vectors, specified in the statement. This is referred to as </a><span class="k_regular">vector&nbsp;+&nbsp;1 patching</span> and prevents the subsequent vectors from possibly being affected by the changes. The <span class="Code">off</span> parameter turns vector&nbsp;+&nbsp;1 patching off.</div>
+      <div class="Head_4"><a name="1001183">Syntax</a></div>
+      <div class="Code"><a name="1001184">&nbsp;&nbsp;set receiver state on &lt;identifier&gt; to &lt;state&gt; at &lt;vectors&gt;</a></div>
+      <div class="Code"><a name="1001185">&nbsp;&nbsp;set receiver state on &lt;identifier&gt; to &lt;state&gt; at &lt;vectors&gt;; off</a></div>
+      <div class="Code"><a name="1001186">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;identifier&gt; can be:&nbsp;&nbsp;&nbsp;node &lt;node-id&gt;</a></div>
+      <div class="Code"><a name="1001187">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;device &lt;designator&gt; pin &lt;pin-id&gt;</a></div>
+      <div class="Code"><a name="1001188">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pin &lt;pin-id&gt;</a></div>
+      <div class="Code"><a name="1001189">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;node-id&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1001190">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;designator&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1001191">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;pin-id&gt; is a &lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1001192">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;state&gt; can be:&nbsp;&nbsp;&nbsp;&lt;string expression&gt;</a></div>
+      <div class="Code"><a name="1001193">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;numeric expression&gt;</a></div>
+      <div class="Code"><a name="1001194">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;vectors&gt; can be:&nbsp;&nbsp;&nbsp;&lt;vector&gt;</a></div>
+      <div class="Code"><a name="1001195">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;start vector&gt;, &lt;end vector&gt;</a></div>
+      <div class="Code"><a name="1001196">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;all</a></div>
+      <div class="Code"><a name="1001197">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;vector&gt;, &lt;start vector&gt; and &lt;end vector&gt; are &lt;numeric expressions&gt;</a></div>
+      <div class="Head_4"><a name="1001211">Parameters</a></div>
+      <table class="Parameters" style="text-align: left; width: 482.39856pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 104.39928pt">
+            <div class="Body"><a name="1001200">&lt;identifier&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top; width: 377.99928pt">
+            <div class="Body"><a name="1001202">The name of the node or device pin whose receiver state is being modified.</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001204">&lt;state&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001206">The logical state can be set to </a><span class="Code">0</span>, <span class="Code">1</span>, <span class="Code">L</span>, <span class="Code">H</span>, <span class="Code">X</span>, or <span class="Code">Z</span>; quotes are optional.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001208">&lt;vectors&gt;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; border-top-color: #9b9b9b; border-top-style: solid; border-top-width: 0.5pt; padding-bottom: 2pt; padding-left: 0pt; padding-right: 8pt; padding-top: 5pt; vertical-align: top">
+            <div class="Body"><a name="1001210">The machine vector, or vectors, to be modified. If this is a single vector, just that vector is modified. If a range of vectors, all vectors in the range, including the start and end vectors, are modified. If </a><span class="Code">all</span> is specified, all vectors in the test are modified.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Head_4"><a name="1001212">Example</a></div>
+      <div class="Code"><a name="1001213">&nbsp;&nbsp;set receiver state on device "U25" pin "7" to "1" at 26&nbsp;&nbsp;&nbsp;! modifies vector number 26</a></div>
+      <div class="Code"><a name="1001215">&nbsp;&nbsp;set receiver state on device "U25" pin "7" to "1" at 41, 60&nbsp;&nbsp;&nbsp;! modifies 20 vectors</a></div>
+      <div class="Code"><a name="1001217">&nbsp;&nbsp;set receiver state on node "OSC_ENABLE" to "0" at all</a></div>
+      <div class="Code"><a name="1001218">&nbsp;&nbsp;set receiver state on pin "12" to "0" at 54; off&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! turns off vector + 1 patching</a></div>
+      <div class="Head_4"><a name="1001220">General Information</a></div>
+      <div class="Body"><a name="1001221">When this statement is used, sufficient memory must be available in the directory RAM, sequence RAM and pin RAM. Use the </a><span class="Code">debug status</span> statement to determine how much memory is available in each of the RAMs.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

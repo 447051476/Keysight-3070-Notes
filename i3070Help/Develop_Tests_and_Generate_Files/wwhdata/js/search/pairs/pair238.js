@@ -1,0 +1,21 @@
+function FileData_Pairs(x)
+{
+x.t("create","board");
+x.t("mux","systems");
+x.t("methodologies","developing");
+x.t("check","tests");
+x.t("test","methodologies");
+x.t("tests","mux");
+x.t("tests","fixture");
+x.t("tests","polarity");
+x.t("fixture","files");
+x.t("developing","polarity");
+x.t("polarity","check");
+x.t("board","information");
+x.t("generate","tests");
+x.t("systems","create");
+x.t("systems","polarity");
+x.t("systems","using");
+x.t("information","generate");
+x.t("using","test");
+}

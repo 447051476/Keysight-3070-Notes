@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Synchronizing the Reference Clock Internally</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.06.html#">System Clocks</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.07.html#">Reference Clock (TCLK)</a> &gt; Synchronizing the Reference Clock Internally</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3_top"><a name="1003713">Synchronizing the Reference Clock Internally</a></div>
+      <div class="Body"><a name="1003718">Different statements are used in the VCL test to set up the reference clock, depending on whether the VCL test is a vector cycle/receive delay test or a test that uses timing sets.</a></div>
+      <div class="Head_4"><a name="1003720">Vector cycle/Receive delay Tests</a></div>
+      <div class="Body"><a name="1003721">The </a><span class="Code">vector cycle</span> statement determines which clock synchronizes the reference clock. If the statement's <span class="Code">pll</span> parameter is omitted, then the internal clock is selected. For example,</div>
+      <div class="Code"><a name="1003722">&nbsp;&nbsp;&nbsp;vector cycle 600n</a></div>
+      <div class="Body"><a name="1003723">selects the internal clock. Notice that the clock period is not specified — the system software automatically selects a suitable period to match the vector cycle time and the time specified in the </a><span class="Code">receive delay</span> statement. If the <span class="Code">pll</span> parameter is specified, an external clock is selected (see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.10.html#', '');" title="Synchronizing the Reference Clock Externally (pll)">Synchronizing the Reference Clock Externally (pll)</a></span>).</div>
+      <div class="Head_4"><a name="1003729">Tests with Timing Sets (Mux Systems)</a></div>
+      <div class="Body"><a name="1003731">The </a><span class="Code">events every</span> statement (in the Timing section of the test) selects the reference clock period and its synchronizing source. As shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.09.html#1003738', '');" title="Synchronizing the Reference Clock Internally">Figure&nbsp;3-3</a></span>, the following example statement</div>
+      <div class="Code"><a name="1003735">&nbsp;&nbsp;events every 100n internal </a></div>
+      <div class="Body"><a name="1003736">specifies that the internal clock will synchronize the reference clock throughout the VCL test; the period of the reference clock will be 100 ns (10 MHz). That is, the TCLK's and the events will occur every 100&nbsp;ns, as described above. Refer to your system's specifications for the range of clock frequencies you can specify.</a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 3-3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1003738">Synchronizing the reference clock internally</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1003779"><img class="Default" src="images/DigitalTesting_03.09.1.png" width="306" height="262" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

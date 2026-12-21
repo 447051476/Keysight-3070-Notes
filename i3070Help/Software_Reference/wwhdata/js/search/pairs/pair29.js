@@ -1,0 +1,19 @@
+function FileData_Pairs(x)
+{
+x.t("within","string");
+x.t("consists","contiguous");
+x.t("substring","consists");
+x.t("substring","substring");
+x.t("substring","part");
+x.t("substring","syntax");
+x.t("part","string");
+x.t("string","substring");
+x.t("characters","within");
+x.t("syntax","reference");
+x.t("syntax","conventions");
+x.t("reference","syntax");
+x.t("contiguous","characters");
+x.t("definitions","substring");
+x.t("definitions","definitions");
+x.t("conventions","definitions");
+}

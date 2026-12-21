@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("shorts","statement");
+x.t("shorts","test");
+x.t("shorts","(bt-basic)");
+x.t("refer","description");
+x.t("description","statement");
+x.t("execute","shorts");
+x.t("statement","refer");
+x.t("statement","details");
+x.t("statement","variation");
+x.t("test","shorts");
+x.t("test","test");
+x.t("test","(bt-basic)");
+x.t("syntax","reference");
+x.t("reference","test");
+x.t("title","execute");
+x.t("variation","test");
+x.t("(bt-basic)","statement");
+x.t("(bt-basic)","test");
+x.t("(bt-basic)","syntax");
+x.t("(bt-basic)","title");
+}

@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("localization","localizing");
+x.t("properties","file");
+x.t("instructions","chapter");
+x.t("objectives","instructions");
+x.t("user","interface");
+x.t("interface","localization");
+x.t("interface","user");
+x.t("interface","sample");
+x.t("interface","steps");
+x.t("interface","localizing");
+x.t("interface","localizable");
+x.t("sample","analogdebug");
+x.t("analogdebug","properties");
+x.t("file","objectives");
+x.t("features","engineer");
+x.t("test","interface");
+x.t("localize","engineer");
+x.t("chapter","describe");
+x.t("steps","localizing");
+x.t("engineer","test");
+x.t("localizing","engineer");
+x.t("localizable","features");
+x.t("describe","localize");
+}

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Current-Splitting Error and Solution</title>
+    <link rel="StyleSheet" href="css/AnalogTesting02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "AnalogTesting02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting_toc.html#">Analog Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting02.01.html#">Analog In-Circuit Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="AnalogTesting02.14.html#">Solving In-Circuit Measurement Problems</a> &gt; Current-Splitting Error and Solution</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1003544">Current-Splitting Error and Solution</a></div>
+      <div class="Body"><a name="1003547">Current splitting is another measurement error associated with in‑circuit testing. Current splitting is caused when the impedance from the I bus to the G bus, Z</a><span class="Subscript">ig</span> (<span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting02.18.html#1003560', '');" title="Current-Splitting Error and Solution">Figure&nbsp;2-15</a></span>) is small compared to the impedance of the I bus and the input of the MOA, Z<span class="Subscript">in</span>. When Z<span class="Subscript">ig</span> is small, some of the current that should flow through the feedback resistor, R<span class="Subscript">ref</span>, flows through Z<span class="Subscript">ig</span>. The shunted current through Z<span class="Subscript">ig</span> causes the MOA output to be too low, causing the measured value of the component under test to be larger than its true value. The reference element, R<span class="Subscript">ref</span>, can contribute to current splitting as well. When a large reference element is used, this increases the resistance of the MOA feedback path. The increase in resistance in the feedback path can cause more current to be shunted through Z<span class="Subscript">ig</span> and cause a measurement error.</div>
+      <div class="Body"><a name="1003551">Current splitting also increases when the frequency of the stimulus source increases. Because the input impedance of an operational amplifier increases as frequency increases, more current is shunted by a small value of Z</a><span class="Subscript">ig</span>, thus increasing the measurement error.</div>
+      <div class="Body"><a name="1003552">There are several methods of reducing or eliminating current splitting error. The first of these is to move virtual ground to the component under test via the B bus, as shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting02.18.html#1003677', '');" title="Current-Splitting Error and Solution">Figure&nbsp;2-16</a></span>. This connection places the impedance of the I bus in series with reference resistor R<span class="Subscript">ref</span>, and prevents the MOA from sensing the voltage drop across the I bus. You can use the B bus by including it in the connect statement and specifying testing option <span class="Code">sb</span> in the component test statement, as shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting02.18.html#1003665', '');" title="Current-Splitting Error and Solution">Example&nbsp;2-9</a></span>.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-15	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1003560">Current splitting error</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1003661"><img class="Default" src="images/AnalogTesting02.18.1.png" width="517" height="161" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-9	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003665">Example of the </a><span class="Code">sb</span> option</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003666">&nbsp;&nbsp;clear connect s to "R1-1"; a to "R1-1"; i to "R1-2"; b to "R1-2"</a></div>
+      <div class="Code"><a name="1003667">&nbsp;&nbsp;resistor 2k, 1.4, 1.4, wb, sa, sb, en</a></div>
+      <div class="Bottom_line"><a name="1003668">&nbsp;</a></div>
+      <div class="Body"><a name="1003669">Another method of minimizing current splitting is to maximize the MOA input‑to‑ground impedance. This impedance is represented in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting02.18.html#1003677', '');" title="Current-Splitting Error and Solution">Figure&nbsp;2-16</a></span> as Z<span class="Subscript">ig</span>. You can modify the <span class="Code">connect</span> statement to place the I and G buses such that the circuit impedance between them is as large as possible. <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting02.18.html#1003677', '');" title="Current-Splitting Error and Solution">Figure&nbsp;2-16</a></span> illustrates the B bus sense point, as well as the parallel impedance, Z<span class="Subscript">ig</span>.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-16	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1003677">The B Bus (sb) and maximum moa input-to-ground impedance (Z</a><span class="Subscript">ig</span>) reduces current splitting</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1003786"><img class="Default" src="images/AnalogTesting02.18.2.png" width="517" height="172" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1003788">Other steps that you can take to reduce current splitting error are: use an AC source, lower the frequency of the source, and change the bandwidth of the MOA.</a></div>
+      <div class="Body"><a name="1003791">In summary, refer to </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FAnalog\u002FAnalogTesting02.18.html#1003798', '');" title="Current-Splitting Error and Solution">Figure&nbsp;2-17</a></span>. To reduce the effects of current splitting:</div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1003793">minimize I</a><span class="Subscript">err</span> by placing the S and I buses such that maximum circuit impedance is between the I and G buses.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1003794">minimize the voltage drop across the I bus by using the B bus.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1003795">increase the gain of the MOA by changing the bandwidth.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="1003796">lower the frequency of the AC source.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 2-17	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1003798">Current splitting solution</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1003844"><img class="Default" src="images/AnalogTesting02.18.3.png" width="441" height="183" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

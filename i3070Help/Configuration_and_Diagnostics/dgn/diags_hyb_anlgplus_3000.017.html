@@ -1,0 +1,616 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Test 3110</title>
+    <link rel="StyleSheet" href="css/diags_hyb_anlgplus_3000.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "diags_hyb_anlgplus_3000.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Diagnostics_toc.html#">Diagnostics</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="diags_hyb_anlgplus_3000.001.html#">HybridPlus and AnalogPlus Pin Card Tests</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="diags_hyb_anlgplus_3000.016.html#">Card Communication</a> &gt; Test 3110</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2"><a name="1002659">Test 3110</a></div>
+      <div class="Head_4"><a name="1002660">Check for Reset and Initialization for Pin Card</a></div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002661">Toggles the bit in the MAC (control card) reset register for motherboard reset.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002662">Reset Format chip by writing 0 and then 31 to FC reset registers (Channel 0 through 7).</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002736">Check Format chip's registers reset status. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <table class="Invisible" style="text-align: left; width: 388.79784pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top; width: 17.99928pt" rowspan="12">
+            <div class="Table_-_row"><a name="1002665">&nbsp;&nbsp;&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top; width: 262.79928pt">
+            <div class="Table_-_Num_1_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">1	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_inner"><a name="1002667">Check Vector Period Select Register </a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top; width: 107.99928pt">
+            <div class="Table_-_row"><a name="1002669">(subtest 0&nbsp;-&nbsp;3)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">2	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002673">Check Driver Output Control Register (Channel 0/1)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002675">(subtest 4&nbsp;-&nbsp;11)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">3	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002679">Check Receiver Control Register (Channel 0/1) </a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002681">(subtest 12&nbsp;-&nbsp;19)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">4	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002685">Check Fail Log Register (Channel 0/1) </a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002687">(subtest 20&nbsp;-&nbsp;27)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">5	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002691">Check CRC Register (Low/High) </a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002693">(subtest 28&nbsp;-&nbsp;35)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">6	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002697">Check Response Storage Hold register </a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002699">(subtest 36&nbsp;-&nbsp;39)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">7	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002703">Check Response Storage Pointer </a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002705">(subtest 40&nbsp;-&nbsp;43)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">8	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002709">Check Driver/Receiver Delay Line Clock Select </a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002711">(subtest 44&nbsp;-&nbsp;51)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">9	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002715">Check Asymmetry Control Register </a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002717">(subtest 52&nbsp;-&nbsp;55)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">10	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002721">Check Reset Register </a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002723">(subtest 56&nbsp;-&nbsp;59)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">11	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002727">Check Over power and over current bits </a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002729">(subtest 60)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">12	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002733">Read PIN card status register </a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002735">(subtest 61)</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="List_-_Bullet_1_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_inner"><a name="1002737">Initialize PIN card (Set Driver/Receiver reference levels to the TTL level, driver current limit and driver slew rate). </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <table class="Invisible" style="text-align: left; width: 385.19856000000004pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top; width: 17.99928pt">
+            <div class="Table_-_row"><a name="1002740">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top; width: 273.59928pt">
+            <div class="Table_-_Num_1_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">1	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_inner"><a name="1002742">Check that all relays are opened</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top; width: 93.6pt">
+            <div class="Table_-_row"><a name="1002744">(subtest 62&nbsp;-&nbsp;73)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002746">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">2	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002748">Check registers’ reset status</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002750">&nbsp;</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002752">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002754">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;– Driver/Receiver Delay Line Clock Select Register<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;– Vector Period Select Register/Driver <br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;– Output Control Register (Channel 0/1)<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;– Receiver Control Register (Channel 0/1)</a></div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002756">(subtest 74&nbsp;-&nbsp;81)<br />(subtest 82&nbsp;-&nbsp;85)<br />(subtest 86&nbsp;-&nbsp;93)<br />(subtest 94&nbsp;-&nbsp;101)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002776">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">3	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002778">Read VGER RAM contents to check TTL levels set</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002780">&nbsp;</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002782">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002784">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;– For Receiver channels 0 to 7 (for High/Low)<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;– For Driver channels 0 to 7 (for High/Low) </a></div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002786">(subtest 102&nbsp;-&nbsp;117)<br />(subtest 118&nbsp;-&nbsp;133)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002794">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">4	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002796">Read VGER RAM contents to check drivers' current limit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />500&nbsp;mA (channels 0 to 7)</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002798">(subtest 134 - 141)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002800">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">5	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002802">Read VGER RAM contents to check drivers' slew rate<br />175&nbsp;V/usec (channels 0 to 7)</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002804">(subtest142 - 149)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002806">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">6	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002808">Check Fail log register</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002810">(subtest 150 - 157)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002812">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">7	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002814">Check Driver delay setup (150&nbsp;ns - 170&nbsp;ns)</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002816">(subtest 158 - 173)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002818">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">8	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002820">Check Receiver delay setup (150&nbsp;ns - 170&nbsp;ns)</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002822">(subtest 174 - 189)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002824">&nbsp;</a></div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_Num_1_002b_outer" style="margin-left: 0pt">
+              <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+                <tr style="vertical-align: baseline">
+                  <td>
+                    <div class="Table_-_Num_1_002b_inner" style="width: 14.4pt; white-space: nowrap">
+                      <span class="k_regular_cond">9	</span>
+                    </div>
+                  </td>
+                  <td width="100%">
+                    <div class="Table_-_Num_1_002b_inner"><a name="1002826">Check asymmetry register</a></div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td style="padding-bottom: 3pt; padding-left: 0pt; padding-right: 8pt; padding-top: 6pt; vertical-align: top">
+            <div class="Table_-_row"><a name="1002828">(subtest190 - 193)</a></div>
+          </td>
+        </tr>
+      </table>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

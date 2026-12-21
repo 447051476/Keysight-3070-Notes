@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("statements","regardless");
+x.t("apply","statements");
+x.t("mode","abbreviated");
+x.t("regardless","mode");
+x.t("keywords","quotation");
+x.t("abbreviated","keywords");
+x.t("quotation","marks");
+x.t("syntax","language");
+x.t("syntax","reference");
+x.t("syntax","conventions");
+x.t("language","conventions");
+x.t("marks","spaces");
+x.t("reference","syntax");
+x.t("interpreting","syntax");
+x.t("following","conventions");
+x.t("definitions","interpreting");
+x.t("conventions","apply");
+x.t("conventions","syntax");
+x.t("conventions","language");
+x.t("conventions","following");
+x.t("conventions","definitions");
+}

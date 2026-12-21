@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Standard VHDL Package STD_1149_1_2001</title>
+    <link rel="StyleSheet" href="css/Bscan_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_02.01.html#">IEEE BSDL</a> &gt; Standard VHDL Package STD_1149_1_2001</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_1"><a name="1003870">Standard VHDL Package STD_1149_1_2001</a></div>
+      <div class="Body"><a name="1003871">The following is the complete content of Standard VHDL Package STD_1149_1_2001. Note that both the VHDL package and package body are shown. </a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 2-43	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1003872">Standard VHDL Package </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1003873">--&nbsp;&nbsp;STD_1149_1_2001&nbsp;&nbsp;&nbsp;&nbsp;VHDL Package and Package Body in support of </a></div>
+      <div class="Code"><a name="1003874">--&nbsp;&nbsp;BSDL Version 2.0</a></div>
+      <div class="Code"><a name="1003875">--</a></div>
+      <div class="Code"><a name="1003876">&nbsp;</a></div>
+      <div class="Code"><a name="1003877"> package STD_1149_1_2001 is&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -- Created 20010530</a></div>
+      <div class="Code"><a name="1003878">&nbsp;</a></div>
+      <div class="Code"><a name="1003879"> -- Give pin mapping declarations</a></div>
+      <div class="Code"><a name="1003880">&nbsp;</a></div>
+      <div class="Code"><a name="1003881"> attribute PIN_MAP : string;</a></div>
+      <div class="Code"><a name="1003882"> subtype PIN_MAP_STRING is string; </a></div>
+      <div class="Code"><a name="1003883">&nbsp;</a></div>
+      <div class="Code"><a name="1003884"> -- Give TAP control declarations</a></div>
+      <div class="Code"><a name="1003885">&nbsp;</a></div>
+      <div class="Code"><a name="1003886"> type CLOCK_LEVEL is (LOW, BOTH);</a></div>
+      <div class="Code"><a name="1003887"> type CLOCK_INFO&nbsp;&nbsp;is record</a></div>
+      <div class="Code"><a name="1003888">&nbsp;&nbsp; FREQ : real;</a></div>
+      <div class="Code"><a name="1003889">&nbsp;&nbsp; LEVEL: CLOCK_LEVEL;</a></div>
+      <div class="Code"><a name="1003890"> end record;</a></div>
+      <div class="Code"><a name="1003891">&nbsp;</a></div>
+      <div class="Code"><a name="1003892"> attribute&nbsp;&nbsp;TAP_SCAN_IN&nbsp;&nbsp; : boolean;</a></div>
+      <div class="Code"><a name="1003893"> attribute&nbsp;&nbsp;TAP_SCAN_OUT&nbsp;&nbsp;: boolean;</a></div>
+      <div class="Code"><a name="1003894"> attribute&nbsp;&nbsp;TAP_SCAN_CLOCK: CLOCK_INFO;</a></div>
+      <div class="Code"><a name="1003895"> attribute&nbsp;&nbsp;TAP_SCAN_MODE : boolean;</a></div>
+      <div class="Code"><a name="1003896"> attribute&nbsp;&nbsp;TAP_SCAN_RESET: boolean;</a></div>
+      <div class="Code"><a name="1003897">&nbsp;</a></div>
+      <div class="Code"><a name="1003898"> -- Give instruction register declarations</a></div>
+      <div class="Code"><a name="1003899">&nbsp;</a></div>
+      <div class="Code"><a name="1003900"> attribute&nbsp;&nbsp;INSTRUCTION_LENGTH : integer;</a></div>
+      <div class="Code"><a name="1003901"> attribute&nbsp;&nbsp;INSTRUCTION_OPCODE : string;</a></div>
+      <div class="Code"><a name="1003902"> attribute&nbsp;&nbsp;INSTRUCTION_CAPTURE : string;</a></div>
+      <div class="Code"><a name="1003903"> attribute&nbsp;&nbsp;INSTRUCTION_PRIVATE : string;</a></div>
+      <div class="Code"><a name="1003904">&nbsp;</a></div>
+      <div class="Code"><a name="1003905"> -- Give ID and USER code declarations</a></div>
+      <div class="Code"><a name="1003906">&nbsp;</a></div>
+      <div class="Code"><a name="1003907"> type ID_BITS is ('0', '1', 'x', 'X');</a></div>
+      <div class="Code"><a name="1003908"> type ID_STRING is array (31 downto 0) of ID_BITS;</a></div>
+      <div class="Code"><a name="1003909"> attribute IDCODE_REGISTER&nbsp;&nbsp;:&nbsp;&nbsp;ID_STRING;</a></div>
+      <div class="Code"><a name="1003910"> attribute USERCODE_REGISTER:&nbsp;&nbsp;ID_STRING;</a></div>
+      <div class="Code"><a name="1003911">&nbsp;</a></div>
+      <div class="Code"><a name="1003912"> -- Give register declarations</a></div>
+      <div class="Code"><a name="1003913">&nbsp;</a></div>
+      <div class="Code"><a name="1003914"> attribute REGISTER_ACCESS : string;</a></div>
+      <div class="Code"><a name="1003915">&nbsp;</a></div>
+      <div class="Code"><a name="1003916"> -- Give boundary cell declarations</a></div>
+      <div class="Code"><a name="1003917">&nbsp;</a></div>
+      <div class="Code"><a name="1003918"> type BSCAN_INST is (EXTEST, SAMPLE, INTEST);</a></div>
+      <div class="Code"><a name="1003919"> type CELL_TYPE is (INPUT, INTERNAL, CLOCK, OBSERVE_ONLY, </a></div>
+      <div class="Code"><a name="1003920">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CONTROL, CONTROLR, OUTPUT2, </a></div>
+      <div class="Code"><a name="1003921">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OUTPUT3, BIDIR_IN, BIDIR_OUT);</a></div>
+      <div class="Code"><a name="1003922"> type CAP_DATA is (PI, PO, UPD, CAP, X, ZERO, ONE);</a></div>
+      <div class="Code"><a name="1003923"> type CELL_DATA is record</a></div>
+      <div class="Code"><a name="1003924">&nbsp;&nbsp; CT : CELL_TYPE;</a></div>
+      <div class="Code"><a name="1003925">&nbsp;&nbsp; I&nbsp;&nbsp;: BSCAN_INST;</a></div>
+      <div class="Code"><a name="1003926">&nbsp;&nbsp; CD : CAP_DATA;</a></div>
+      <div class="Code"><a name="1003927"> end record;</a></div>
+      <div class="Code"><a name="1003928"> type CELL_INFO is array (positive range &lt;&gt;) of CELL_DATA;</a></div>
+      <div class="Code"><a name="1003929">&nbsp;</a></div>
+      <div class="Code"><a name="1003930"> -- Boundary Cell defered constants (see package body)</a></div>
+      <div class="Code"><a name="1003931">&nbsp;</a></div>
+      <div class="Code"><a name="1003932"> constant BC_0&nbsp;&nbsp;: CELL_INFO; </a></div>
+      <div class="Code"><a name="1003933"> constant BC_1&nbsp;&nbsp;: CELL_INFO; </a></div>
+      <div class="Code"><a name="1003934"> constant BC_2&nbsp;&nbsp;: CELL_INFO; </a></div>
+      <div class="Code"><a name="1003935"> constant BC_3&nbsp;&nbsp;: CELL_INFO; </a></div>
+      <div class="Code"><a name="1003936"> constant BC_4&nbsp;&nbsp;: CELL_INFO; </a></div>
+      <div class="Code"><a name="1003937"> constant BC_5&nbsp;&nbsp;: CELL_INFO; </a></div>
+      <div class="Code"><a name="1003938"> constant BC_6&nbsp;&nbsp;: CELL_INFO; </a></div>
+      <div class="Code"><a name="1003939"> constant BC_7&nbsp;&nbsp;: CELL_INFO; </a></div>
+      <div class="Code"><a name="1003940"> constant BC_8&nbsp;&nbsp;: CELL_INFO; </a></div>
+      <div class="Code"><a name="1003941"> constant BC_9&nbsp;&nbsp;: CELL_INFO; </a></div>
+      <div class="Code"><a name="1003942"> constant BC_10 : CELL_INFO; </a></div>
+      <div class="Code"><a name="1003943">&nbsp;</a></div>
+      <div class="Code"><a name="1003944"> -- Boundary Register declarations</a></div>
+      <div class="Code"><a name="1003945">&nbsp;</a></div>
+      <div class="Code"><a name="1003946"> attribute BOUNDARY_LENGTH : integer;</a></div>
+      <div class="Code"><a name="1003947"> attribute BOUNDARY_REGISTER : string;</a></div>
+      <div class="Code"><a name="1003948">&nbsp;</a></div>
+      <div class="Code"><a name="1003949"> -- Miscellaneous</a></div>
+      <div class="Code"><a name="1003950">&nbsp;</a></div>
+      <div class="Code"><a name="1003951"> attribute PORT_GROUPING : string;</a></div>
+      <div class="Code"><a name="1003952"> attribute RUNBIST_EXECUTION : string;</a></div>
+      <div class="Code"><a name="1003953"> attribute INTEST_EXECUTION : string;</a></div>
+      <div class="Code"><a name="1003954"> subtype BSDL_EXTENSION is string;</a></div>
+      <div class="Code"><a name="1003955"> attribute COMPLIANCE_PATTERNS : string;</a></div>
+      <div class="Code"><a name="1003956"> attribute DESIGN_WARNING : string;</a></div>
+      <div class="Code"><a name="1003957"> attribute COMPONENT_CONFORMANCE : string;</a></div>
+      <div class="Code"><a name="1003958">end STD_1149_1_2001;&nbsp;&nbsp;-- End of 1149.1-2001 Package</a></div>
+      <div class="Code"><a name="1003959">&nbsp;</a></div>
+      <div class="Code"><a name="1003960">&nbsp;</a></div>
+      <div class="Code"><a name="1003961">package body STD_1149_1_2001 is&nbsp;&nbsp; -- Standard Boundary Cells&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1003962">&nbsp;</a></div>
+      <div class="Code"><a name="1003963">-- Generic cell capturing minimum allowed data</a></div>
+      <div class="Code"><a name="1003964">&nbsp;</a></div>
+      <div class="Code"><a name="1003965">constant BC_0 : CELL_INFO := </a></div>
+      <div class="Code"><a name="1003966">&nbsp;((INPUT,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXTEST, PI),&nbsp;&nbsp;(OUTPUT2,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXTEST, X),</a></div>
+      <div class="Code"><a name="1003967">&nbsp;&nbsp;(INPUT,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SAMPLE, PI),&nbsp;&nbsp;(OUTPUT2,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SAMPLE, PI),</a></div>
+      <div class="Code"><a name="1003968">&nbsp;&nbsp;(INPUT,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INTEST, X),&nbsp;&nbsp; (OUTPUT2,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INTEST, PI),</a></div>
+      <div class="Code"><a name="1003969">&nbsp;&nbsp;(OUTPUT3,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXTEST, X),&nbsp;&nbsp; (INTERNAL,&nbsp;&nbsp;&nbsp;&nbsp; EXTEST, X),</a></div>
+      <div class="Code"><a name="1003970">&nbsp;&nbsp;(OUTPUT3,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SAMPLE, PI),&nbsp;&nbsp;(INTERNAL,&nbsp;&nbsp;&nbsp;&nbsp; SAMPLE, X),</a></div>
+      <div class="Code"><a name="1003971">&nbsp;&nbsp;(OUTPUT3,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INTEST, PI),&nbsp;&nbsp;(INTERNAL,&nbsp;&nbsp;&nbsp;&nbsp; INTEST, X),</a></div>
+      <div class="Code"><a name="1003972">&nbsp;&nbsp;(CONTROL,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXTEST, X),&nbsp;&nbsp; (CONTROLR,&nbsp;&nbsp;&nbsp;&nbsp; EXTEST, X),</a></div>
+      <div class="Code"><a name="1003973">&nbsp;&nbsp;(CONTROL,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SAMPLE, PI),&nbsp;&nbsp;(CONTROLR,&nbsp;&nbsp;&nbsp;&nbsp; SAMPLE, PI),</a></div>
+      <div class="Code"><a name="1003974">&nbsp;&nbsp;(CONTROL,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INTEST, PI),&nbsp;&nbsp;(CONTROLR,&nbsp;&nbsp;&nbsp;&nbsp; INTEST, PI),</a></div>
+      <div class="Code"><a name="1003975">&nbsp;&nbsp;(BIDIR_IN,&nbsp;&nbsp;&nbsp;&nbsp; EXTEST, PI),&nbsp;&nbsp;(BIDIR_OUT,&nbsp;&nbsp;&nbsp;&nbsp;EXTEST, X),</a></div>
+      <div class="Code"><a name="1003976">&nbsp;&nbsp;(BIDIR_IN,&nbsp;&nbsp;&nbsp;&nbsp; SAMPLE, PI),&nbsp;&nbsp;(BIDIR_OUT,&nbsp;&nbsp;&nbsp;&nbsp;SAMPLE, PI),</a></div>
+      <div class="Code"><a name="1003977">&nbsp;&nbsp;(BIDIR_IN,&nbsp;&nbsp;&nbsp;&nbsp; INTEST, X),&nbsp;&nbsp; (BIDIR_OUT,&nbsp;&nbsp;&nbsp;&nbsp;INTEST, PI),</a></div>
+      <div class="Code"><a name="1003978">&nbsp;&nbsp;(OBSERVE_ONLY, SAMPLE, PI),&nbsp;&nbsp;(OBSERVE_ONLY, EXTEST, PI) );</a></div>
+      <div class="Code"><a name="1003979">&nbsp;</a></div>
+      <div class="Code"><a name="1003980">-- Description for f11-18, f11-30, f11-34c, f11-34d, f11-36c, f11-46d</a></div>
+      <div class="Code"><a name="1003981">&nbsp;</a></div>
+      <div class="Code"><a name="1003982">constant BC_1 : CELL_INFO := </a></div>
+      <div class="Code"><a name="1003983">&nbsp;((INPUT,&nbsp;&nbsp; EXTEST,&nbsp;&nbsp;PI),&nbsp;&nbsp;(OUTPUT2,&nbsp;&nbsp;EXTEST,&nbsp;&nbsp;PI),</a></div>
+      <div class="Code"><a name="1003984">&nbsp;&nbsp;(INPUT,&nbsp;&nbsp; SAMPLE,&nbsp;&nbsp;PI),&nbsp;&nbsp;(OUTPUT2,&nbsp;&nbsp;SAMPLE,&nbsp;&nbsp;PI),</a></div>
+      <div class="Code"><a name="1003985">&nbsp;&nbsp;(INPUT,&nbsp;&nbsp; INTEST,&nbsp;&nbsp;PI),&nbsp;&nbsp;(OUTPUT2,&nbsp;&nbsp;INTEST,&nbsp;&nbsp;PI),</a></div>
+      <div class="Code"><a name="1003986">&nbsp;&nbsp;(OUTPUT3, EXTEST,&nbsp;&nbsp;PI),&nbsp;&nbsp;(INTERNAL, EXTEST,&nbsp;&nbsp;PI),</a></div>
+      <div class="Code"><a name="1003987">&nbsp;&nbsp;(OUTPUT3, SAMPLE,&nbsp;&nbsp;PI),&nbsp;&nbsp;(INTERNAL, SAMPLE,&nbsp;&nbsp;PI),</a></div>
+      <div class="Code"><a name="1003988">&nbsp;&nbsp;(OUTPUT3, INTEST,&nbsp;&nbsp;PI),&nbsp;&nbsp;(INTERNAL, INTEST,&nbsp;&nbsp;PI),</a></div>
+      <div class="Code"><a name="1003989">&nbsp;&nbsp;(CONTROL, EXTEST,&nbsp;&nbsp;PI),&nbsp;&nbsp;(CONTROLR, EXTEST,&nbsp;&nbsp;PI),</a></div>
+      <div class="Code"><a name="1003990">&nbsp;&nbsp;(CONTROL, SAMPLE,&nbsp;&nbsp;PI),&nbsp;&nbsp;(CONTROLR, SAMPLE,&nbsp;&nbsp;PI),</a></div>
+      <div class="Code"><a name="1003991">&nbsp;&nbsp;(CONTROL, INTEST,&nbsp;&nbsp;PI),&nbsp;&nbsp;(CONTROLR, INTEST,&nbsp;&nbsp;PI) );</a></div>
+      <div class="Code"><a name="1003992">&nbsp;</a></div>
+      <div class="Code"><a name="1003993">-- Description for f11-14, f11-31, f11-35c, f11-35d, f11-37c,</a></div>
+      <div class="Code"><a name="1003994">--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; f11-38c, f11-39(output) and f11-41c</a></div>
+      <div class="Code"><a name="1003995">&nbsp;</a></div>
+      <div class="Code"><a name="1003996">constant BC_2 : CELL_INFO := </a></div>
+      <div class="Code"><a name="1003997">&nbsp;((INPUT,&nbsp;&nbsp; EXTEST,&nbsp;&nbsp;PI),&nbsp;&nbsp;(OUTPUT2, EXTEST,&nbsp;&nbsp; UPD),</a></div>
+      <div class="Code"><a name="1003998">&nbsp;&nbsp;(INPUT,&nbsp;&nbsp; SAMPLE,&nbsp;&nbsp;PI),&nbsp;&nbsp;(OUTPUT2, SAMPLE,&nbsp;&nbsp; PI),</a></div>
+      <div class="Code"><a name="1003999">&nbsp;&nbsp;(INPUT,&nbsp;&nbsp; INTEST,&nbsp;&nbsp;UPD),&nbsp;&nbsp;-- Intest on output2 not supported</a></div>
+      <div class="Code"><a name="1004000">&nbsp;&nbsp;(OUTPUT3, EXTEST,&nbsp;&nbsp;UPD), (INTERNAL, EXTEST,&nbsp;&nbsp;PI),</a></div>
+      <div class="Code"><a name="1004001">&nbsp;&nbsp;(OUTPUT3, SAMPLE,&nbsp;&nbsp;PI),&nbsp;&nbsp;(INTERNAL, SAMPLE,&nbsp;&nbsp;PI),</a></div>
+      <div class="Code"><a name="1004002">&nbsp;&nbsp;(OUTPUT3, INTEST,&nbsp;&nbsp;PI),&nbsp;&nbsp;(INTERNAL, INTEST,&nbsp;&nbsp;UPD),</a></div>
+      <div class="Code"><a name="1004003">&nbsp;&nbsp;(CONTROL, EXTEST,&nbsp;&nbsp;UPD), (CONTROLR, EXTEST, UPD),</a></div>
+      <div class="Code"><a name="1004004">&nbsp;&nbsp;(CONTROL, SAMPLE,&nbsp;&nbsp;PI),&nbsp;&nbsp;(CONTROLR, SAMPLE,&nbsp;&nbsp;PI),</a></div>
+      <div class="Code"><a name="1004005">&nbsp;&nbsp;(CONTROL, INTEST,&nbsp;&nbsp;PI),&nbsp;&nbsp;(CONTROLR, INTEST,&nbsp;&nbsp;PI) );</a></div>
+      <div class="Code"><a name="1004006">&nbsp;</a></div>
+      <div class="Code"><a name="1004007">-- Description for f11-15</a></div>
+      <div class="Code"><a name="1004008">&nbsp;</a></div>
+      <div class="Code"><a name="1004009">constant BC_3 : CELL_INFO := </a></div>
+      <div class="Code"><a name="1004010">&nbsp;((INPUT, EXTEST,&nbsp;&nbsp;PI),&nbsp;&nbsp;&nbsp;&nbsp;(INTERNAL, EXTEST,&nbsp;&nbsp;PI),</a></div>
+      <div class="Code"><a name="1004011">&nbsp;&nbsp;(INPUT, SAMPLE,&nbsp;&nbsp;PI),&nbsp;&nbsp;&nbsp;&nbsp;(INTERNAL, SAMPLE,&nbsp;&nbsp;PI),</a></div>
+      <div class="Code"><a name="1004012">&nbsp;&nbsp;(INPUT, INTEST,&nbsp;&nbsp;PI),&nbsp;&nbsp;&nbsp;&nbsp;(INTERNAL, INTEST,&nbsp;&nbsp;PI) );</a></div>
+      <div class="Code"><a name="1004013">&nbsp;</a></div>
+      <div class="Code"><a name="1004014">-- Description for f11-16, f11-17, f11-39(input)</a></div>
+      <div class="Code"><a name="1004015">&nbsp;</a></div>
+      <div class="Code"><a name="1004016">constant BC_4 : CELL_INFO := </a></div>
+      <div class="Code"><a name="1004017">&nbsp;((INPUT,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXTEST, PI),</a></div>
+      <div class="Code"><a name="1027168">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- Intest on input/observe_only not supported</a></div>
+      <div class="Code"><a name="1004018">&nbsp;&nbsp;(INPUT,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SAMPLE, PI),&nbsp;&nbsp;</a></div>
+      <div class="Code"><a name="1004019">&nbsp;&nbsp;(CLOCK,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXTEST, PI),&nbsp;&nbsp;(INTERNAL,&nbsp;&nbsp;&nbsp;&nbsp; EXTEST, PI),</a></div>
+      <div class="Code"><a name="1004020">&nbsp;&nbsp;(CLOCK,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SAMPLE, PI),&nbsp;&nbsp;(INTERNAL,&nbsp;&nbsp;&nbsp;&nbsp; SAMPLE, PI),</a></div>
+      <div class="Code"><a name="1004021">&nbsp;&nbsp;(CLOCK,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INTEST, PI),&nbsp;&nbsp;(INTERNAL,&nbsp;&nbsp;&nbsp;&nbsp; INTEST, PI),</a></div>
+      <div class="Code"><a name="1004022">&nbsp;&nbsp;(OBSERVE_ONLY, SAMPLE, PI),&nbsp;&nbsp;(OBSERVE_ONLY, EXTEST, PI) );</a></div>
+      <div class="Code"><a name="1004023">&nbsp;</a></div>
+      <div class="Code"><a name="1004024">-- Description for f11-46c, a combined Input/Control</a></div>
+      <div class="Code"><a name="1004025">&nbsp;</a></div>
+      <div class="Code"><a name="1004026">constant BC_5 : CELL_INFO := </a></div>
+      <div class="Code"><a name="1004027">&nbsp;((INPUT, EXTEST,&nbsp;&nbsp;PI),&nbsp;&nbsp; (CONTROL, EXTEST,&nbsp;&nbsp;PI),</a></div>
+      <div class="Code"><a name="1004028">&nbsp;&nbsp;(INPUT, SAMPLE,&nbsp;&nbsp;PI),&nbsp;&nbsp; (CONTROL, SAMPLE,&nbsp;&nbsp;PI),</a></div>
+      <div class="Code"><a name="1004029">&nbsp;&nbsp;(INPUT, INTEST,&nbsp;&nbsp;UPD),&nbsp;&nbsp;(CONTROL, INTEST,&nbsp;&nbsp;UPD) );</a></div>
+      <div class="Code"><a name="1004030">&nbsp;</a></div>
+      <div class="Code"><a name="1004031">-- Description for f11-38d, a reversible cell</a></div>
+      <div class="Code"><a name="1004032">-- !! Not recommended; replaced by BC_7 below !!</a></div>
+      <div class="Code"><a name="1004033">&nbsp;</a></div>
+      <div class="Code"><a name="1004034">constant BC_6 : CELL_INFO := </a></div>
+      <div class="Code"><a name="1004035">&nbsp;((BIDIR_IN, EXTEST,&nbsp;&nbsp;PI),&nbsp;&nbsp;(BIDIR_OUT, EXTEST,&nbsp;&nbsp;UPD),</a></div>
+      <div class="Code"><a name="1004036">&nbsp;&nbsp;(BIDIR_IN, SAMPLE,&nbsp;&nbsp;PI),&nbsp;&nbsp;(BIDIR_OUT, SAMPLE,&nbsp;&nbsp;PI),</a></div>
+      <div class="Code"><a name="1004037">&nbsp;&nbsp;(BIDIR_IN, INTEST,&nbsp;&nbsp;UPD), (BIDIR_OUT, INTEST,&nbsp;&nbsp;PI) );</a></div>
+      <div class="Code"><a name="1004038">&nbsp;</a></div>
+      <div class="Code"><a name="1004039">-- Description for f11-37d, self monitor reversible</a></div>
+      <div class="Code"><a name="1004040">-- !! Recommended over cell BC_6 !!</a></div>
+      <div class="Code"><a name="1004041">&nbsp;</a></div>
+      <div class="Code"><a name="1004042">constant BC_7 : CELL_INFO := </a></div>
+      <div class="Code"><a name="1004043">&nbsp;((BIDIR_IN, EXTEST,&nbsp;&nbsp;PI),&nbsp;&nbsp;(BIDIR_OUT, EXTEST,&nbsp;&nbsp;PO),</a></div>
+      <div class="Code"><a name="1004044">&nbsp;&nbsp;(BIDIR_IN, SAMPLE,&nbsp;&nbsp;PI),&nbsp;&nbsp;(BIDIR_OUT, SAMPLE,&nbsp;&nbsp;PI),</a></div>
+      <div class="Code"><a name="1004045">&nbsp;&nbsp;(BIDIR_IN, INTEST,&nbsp;&nbsp;UPD), (BIDIR_OUT, INTEST,&nbsp;&nbsp;PI) );</a></div>
+      <div class="Code"><a name="1004046">&nbsp;</a></div>
+      <div class="Code"><a name="1004047">-- Description for 11-40, f11-41d</a></div>
+      <div class="Code"><a name="1004048">&nbsp;</a></div>
+      <div class="Code"><a name="1004049">constant BC_8 : CELL_INFO :=</a></div>
+      <div class="Code"><a name="1004050">&nbsp;-- Intest on bidir not supported</a></div>
+      <div class="Code"><a name="1004051">&nbsp;((BIDIR_IN, EXTEST,&nbsp;&nbsp;PI),&nbsp;&nbsp;(BIDIR_OUT, EXTEST,&nbsp;&nbsp;PO),</a></div>
+      <div class="Code"><a name="1004052">&nbsp;&nbsp;(BIDIR_IN, SAMPLE,&nbsp;&nbsp;PI),&nbsp;&nbsp;(BIDIR_OUT, SAMPLE,&nbsp;&nbsp;PO) );</a></div>
+      <div class="Code"><a name="1004053">&nbsp;</a></div>
+      <div class="Code"><a name="1004054">-- Description for f11-32</a></div>
+      <div class="Code"><a name="1004055">&nbsp;</a></div>
+      <div class="Code"><a name="1004056">constant BC_9 : CELL_INFO :=</a></div>
+      <div class="Code"><a name="1004057">&nbsp;-- Self-monitoring output that supports Intest</a></div>
+      <div class="Code"><a name="1004058">&nbsp;((OUTPUT2, EXTEST,&nbsp;&nbsp;PO),&nbsp;&nbsp; (OUTPUT3, EXTEST,&nbsp;&nbsp;PO),</a></div>
+      <div class="Code"><a name="1004059">&nbsp;&nbsp;(OUTPUT2, SAMPLE,&nbsp;&nbsp;PI),&nbsp;&nbsp; (OUTPUT3, SAMPLE,&nbsp;&nbsp;PI),</a></div>
+      <div class="Code"><a name="1004060">&nbsp;&nbsp;(OUTPUT2, INTEST,&nbsp;&nbsp;PI),&nbsp;&nbsp; (OUTPUT3, INTEST,&nbsp;&nbsp;PI) );</a></div>
+      <div class="Code"><a name="1004061">&nbsp;</a></div>
+      <div class="Code"><a name="1004062">-- Description for f11-33</a></div>
+      <div class="Code"><a name="1004063">&nbsp;</a></div>
+      <div class="Code"><a name="1004064">constant BC_10 : CELL_INFO :=</a></div>
+      <div class="Code"><a name="1004065">&nbsp;-- Self-monitoring output that does not support Intest</a></div>
+      <div class="Code"><a name="1004066">&nbsp;((OUTPUT2, EXTEST,&nbsp;&nbsp;PO),&nbsp;&nbsp; (OUTPUT3, EXTEST,&nbsp;&nbsp;PO),</a></div>
+      <div class="Code"><a name="1004067">&nbsp;&nbsp;(OUTPUT2, SAMPLE,&nbsp;&nbsp;PO),&nbsp;&nbsp; (OUTPUT3, SAMPLE,&nbsp;&nbsp;PO) );</a></div>
+      <div class="Code"><a name="1004068">end STD_1149_1_2001;&nbsp;&nbsp;-- End of 1149.1-2001 Package Body</a></div>
+      <div class="Bottom_line"><a name="1004069">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

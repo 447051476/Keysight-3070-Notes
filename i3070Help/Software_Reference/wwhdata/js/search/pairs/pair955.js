@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("files","structure");
+x.t("files","log");
+x.t("formats","board");
+x.t("formats","data");
+x.t("file","board_xy");
+x.t("file","fixture");
+x.t("file","testorder");
+x.t("file","wirelist");
+x.t("board_xy","file");
+x.t("test","methods");
+x.t("defaults","files");
+x.t("methods","board");
+x.t("fixture","files");
+x.t("record","format");
+x.t("testorder","file");
+x.t("syntax","optional");
+x.t("board","file");
+x.t("board","defaults");
+x.t("data","formats");
+x.t("optional","test");
+x.t("structure","syntax");
+x.t("wirelist","file");
+x.t("log","record");
+}

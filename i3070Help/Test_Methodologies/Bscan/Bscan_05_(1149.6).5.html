@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>BSDL Extensions to IEEE Std 1149.1</title>
+    <link rel="StyleSheet" href="css/Bscan_05_(1149.6).css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_05_(1149.6).pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_05_(1149.6).1.html#">Testing Advanced I/O Devices</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_05_(1149.6).3.html#">Test Development</a> &gt; BSDL Extensions to IEEE Std 1149.1</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1002448">BSDL Extensions to IEEE Std 1149.1</a></div>
+      <div class="Body"><a name="1002449">It is imperative to have accurate and compliant BSDL for the 1149.6 tests to be generated correctly. </a></div>
+      <div class="Body"><a name="1002450">There are two new instructions, </a><span class="Code">EXTEST_PULSE</span> and <span class="Code">EXTEST_TRAIN</span>, and new boundary register cells also need to be identified.</div>
+      <div class="Body"><a name="1002451">For details, refer to IEEE Standard 1149.6-2003.</a></div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 5-1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1002452">Example BSDL taken from National part SCAN90004</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1002453">use STD_1149_1_2001.all;</a></div>
+      <div class="Code"><a name="1002454">use STD_1149_6_2003.all;</a></div>
+      <div class="Code"><a name="1002455">&nbsp;</a></div>
+      <div class="Code"><a name="1002456">attribute COMPONENT_CONFORMANCE of Scan90004 : entity is "STD_1149_1_2001";</a></div>
+      <div class="Code"><a name="1002457">&nbsp;</a></div>
+      <div class="Code"><a name="1002458">attribute PIN_MAP of Scan90004 : entity is PHYSICAL_PIN_MAP;</a></div>
+      <div class="Code"><a name="1002459">.</a></div>
+      <div class="Code"><a name="1002460">.</a></div>
+      <div class="Code"><a name="1002461">.</a></div>
+      <div class="Code"><a name="1002462">attribute INSTRUCTION_OPCODE of Scan90004 : entity is</a></div>
+      <div class="Code"><a name="1002463">"EXTEST          (000000010010),"&amp;         --012</a></div>
+      <div class="Code"><a name="1002464">"EXTEST_PULSE    (000000010110),"&amp;         --016</a></div>
+      <div class="Code"><a name="1002465">"EXTEST_TRAIN    (000000011110),"&amp;         --01E</a></div>
+      <div class="Code"><a name="1002466">"BYPASS          (111111111111),"&amp;         --FFF</a></div>
+      <div class="Code"><a name="1002467">"IDCODE          (000000000001),"&amp;         --001</a></div>
+      <div class="Code"><a name="1002468">"PRELOAD         (000000010000),"&amp;         --010</a></div>
+      <div class="Code"><a name="1002469">"SAMPLE          (000000010000),"&amp;         --010</a></div>
+      <div class="Code"><a name="1002470">"HIGHZ           (000000100000),"&amp;         --020</a></div>
+      <div class="Code"><a name="1002471">"CLAMP           (000001100000)"&amp;          --060</a></div>
+      <div class="Code"><a name="1002472">.</a></div>
+      <div class="Code"><a name="1002473">.</a></div>
+      <div class="Code"><a name="1002474">.</a></div>
+      <div class="Code"><a name="1002475">attribute REGISTER_ACCESS of Scan90004 : entity is</a></div>
+      <div class="Code"><a name="1002476">&nbsp;&nbsp;"BOUNDARY (EXTEST, EXTEST_TRAIN, EXTEST_PULSE, SAMPLE, PRELOAD)," &amp;</a></div>
+      <div class="Code"><a name="1002477">&nbsp;&nbsp;"DEVICE_ID    (IDCODE)," &amp;</a></div>
+      <div class="Code"><a name="1002478">&nbsp;&nbsp;"BYPASS       (CLAMP, HIGHZ, BYPASS)" ;</a></div>
+      <div class="Code"><a name="1002479">.</a></div>
+      <div class="Code"><a name="1002480">.</a></div>
+      <div class="Code"><a name="1002481">.</a></div>
+      <div class="Code"><a name="1002482">attribute AIO_COMPONENT_CONFORMANCE of Scan90004 : entity is</a></div>
+      <div class="Code"><a name="1002483">&nbsp;&nbsp;"STD_1149_6_2003";</a></div>
+      <div class="Code"><a name="1002484">&nbsp;</a></div>
+      <div class="Code"><a name="1002485">attribute AIO_Pin_Behavior of Scan90004 : entity is</a></div>
+      <div class="Code"><a name="1002486">&nbsp;&nbsp;"IN3p, IN2p, IN1p, IN0p : LP_time=10.0e-9 HP_time=1.0e-6;"&amp;</a></div>
+      <div class="Code"><a name="1002487">&nbsp;&nbsp;"OUT0p : AC_Select=12;"&amp;</a></div>
+      <div class="Code"><a name="1002488">&nbsp;&nbsp;"OUT1p : AC_Select=11;"&amp;</a></div>
+      <div class="Code"><a name="1002489">&nbsp;&nbsp;"OUT2p : AC_Select=10;"&amp;</a></div>
+      <div class="Code"><a name="1002490">&nbsp;&nbsp;"OUT3p : AC_Select=9";</a></div>
+      <div class="Bottom_line"><a name="1002491">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Multiple Board Tests</title>
+    <link rel="StyleSheet" href="css/release_to_production.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "release_to_production.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="release_to_production.01.html#">Release to Production</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="release_to_production.02.html#">Final Steps for Optional Test Methodologies</a> &gt; Multiple Board Tests</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="999624">Multiple Board Tests</a></div>
+      <div class="Body"><a name="999625">Additional considerations exist when using statistical quality control and for Dual-Well Shared Wiring.</a></div>
+      <div class="Head_4"><a name="999626">Using Statistical Quality Control</a></div>
+      <div class="Body"><a name="999629">For Panel Test and Throughput Multiplier, the testplan maintains separate information for each individual board and for the panel itself. It does this with the </a><span class="Code">board number is</span> statement. The board number for the panel is always zero (0). Individual board boards are numbered sequentially from 1 to 256. The following information is maintained under each board number:</div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="999630">datalogging buffers</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="999631">list of failing devices for </a><span class="Code">probe failures</span></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="List_-_Bullet_1_Tight_outer" style="margin-left: 3.5999999999999996pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="List_-_Bullet_1_Tight_inner" style="width: 14.4pt; white-space: nowrap">
+                <span class="Bold">•	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="List_-_Bullet_1_Tight_inner"><a name="999632">report buffers</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body"><a name="999633">There is a BATCH record and a BTEST record in each board's buffer and also in the panel's buffer. Panel data is logged to the panel buffer; board data is logged to the corresponding board buffer.</a></div>
+      <div class="Body"><a name="999634">The </a><span class="Code">log board</span> statement is enhanced to include parameters for the panel type and the panel type revision. These parameters are added to the BATCH log record to specify that the board is contained in a panel, and to identify the panel that contains the board.</div>
+      <div class="Body"><a name="999635">The </a><span class="Code">log board start</span> statement is enhanced to include the panel id. The panel id is added to the BTEST record to identify the panel that contains the board.</div>
+      <div class="Body"><a name="999636">Datalogging is described in </a><span class="Emphasis">Information Management</span>.</div>
+      <div class="Head_4"><a name="999637">Dual-Well Shared Wiring</a></div>
+      <div class="Body"><a name="999638">It is important to train operators to be careful when changing boards on the test fixture while another board is being tested. A board being removed from, or placed on the test fixture must not contact the fixture probes. The operator should examine the board to be sure there are no long leads or device pins protruding from the bottom (circuit side) of the board. The operator should not press down on the board being removed or added.</a></div>
+      <table class="Caution" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="999644"><img class="Default" src="images/02-CAUTION.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="999646">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #fcc207; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="999648">If a board being removed from, or placed on the test fixture contacts the fixture probes while another parallel-wired board is being tested, tests fail and the boards and testhead may be damaged.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="999650">When performing an ECO be sure that the change is made to all applicable board locations on the fixture. If you need to remove a wire, be sure to remove all parallel occurrences of that wire.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

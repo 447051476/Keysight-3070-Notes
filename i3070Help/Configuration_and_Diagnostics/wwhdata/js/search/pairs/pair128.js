@@ -1,0 +1,21 @@
+function FileData_Pairs(x)
+{
+x.t("execution","screen");
+x.t("menu","levels");
+x.t("organization","diagnostic");
+x.t("test","execution");
+x.t("keyboard","functions");
+x.t("functions","organization");
+x.t("running","diagnostics");
+x.t("diagnostics","menu");
+x.t("diagnostics","running");
+x.t("diagnostics","diagnostics");
+x.t("diagnostics","service");
+x.t("screen","test");
+x.t("screen","keyboard");
+x.t("package","diagnostics");
+x.t("package","screen");
+x.t("service","package");
+x.t("diagnostic","tests");
+x.t("levels","diagnostics");
+}

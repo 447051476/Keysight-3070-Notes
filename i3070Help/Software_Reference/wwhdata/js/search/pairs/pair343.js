@@ -1,0 +1,27 @@
+function FileData_Pairs(x)
+{
+x.t("currently","turned");
+x.t("refer","syntax");
+x.t("description","fbon");
+x.t("open","relays");
+x.t("turned","fboff");
+x.t("relays","previously");
+x.t("previously","connected");
+x.t("fbon","function");
+x.t("fboff","function");
+x.t("fboff","(bt-basic)");
+x.t("syntax","description");
+x.t("syntax","reference");
+x.t("function","open");
+x.t("function","turns");
+x.t("reference","fboff");
+x.t("connected","refer");
+x.t("title","turn");
+x.t("turns","vacuum");
+x.t("turn","vacuum");
+x.t("vacuum","currently");
+x.t("vacuum","fboff");
+x.t("(bt-basic)","fboff");
+x.t("(bt-basic)","syntax");
+x.t("(bt-basic)","title");
+}

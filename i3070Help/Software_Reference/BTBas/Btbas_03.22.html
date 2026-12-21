@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Local Parameters</title>
+    <link rel="StyleSheet" href="css/Btbas_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Btbas_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BT-Basic_toc.html#">BT-Basic Programming</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_03.01.html#">Branching, Looping, and Subprograms</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_03.18.html#">Subroutines</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Btbas_03.21.html#">Parameters of the Subroutine</a> &gt; Local Parameters</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1004878">Local Parameters</a></div>
+      <div class="Body"><a name="1004880">The local parameters are the variables (and @&lt;name&gt;'s) named in the body of the subroutine, but not in global statements. Local variables can be accessed only as long as the subroutine is running: they cease to exist once the exit is made from that subroutine. Local arrays must be dimensioned (</a><span class="Code">dim</span> statement) in the subroutine; so each time the subroutine is called, they are dimensioned as if for the first time.</div>
+      <div class="Body"><a name="1004881">Local @&lt;name&gt;'s are similar to local variables; the referenced file remains open only while the subroutine is running. When the exit occurs, if the file is still open it closes automatically.</a></div>
+      <div class="Body"><a name="1004882">Any labels used in the subroutine are also local, except for the actual name of the subroutine, which must be unique. Therefore, any given line label can appear in any number of subroutines (and in the main program). These labels cannot interfere with each other since a branch (</a><span class="Code">goto</span>) in one subroutine cannot go to a label in another subroutine, or to a label in the main program.</div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FBTBas\u002FBtbas_03.22.html#1004888', '');" title="Local Parameters" name="1004886">Example&nbsp;4-13</a></span> contains an example of a subroutine which uses a local variable. Each time an error occurs, the subroutine determines if the STOP key was pressed, or if a runtime error occurred, and prints the appropriate message. In this subroutine, variable <span class="Code">Stop_Key</span> is local.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 4-13	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1004888">Example of a subroutine that uses a local variable</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1004889">&nbsp;&nbsp;&nbsp;! Main program</a></div>
+      <div class="Code"><a name="1004890">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1004891">&nbsp;&nbsp;&nbsp;on error call Error_Message </a></div>
+      <div class="Code"><a name="1004892">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . . </a></div>
+      <div class="Code"><a name="1004893">&nbsp;&nbsp;&nbsp;end</a></div>
+      <div class="Code"><a name="1004894">&nbsp;</a></div>
+      <div class="Code"><a name="1004895">&nbsp;&nbsp;&nbsp;sub Error_Message </a></div>
+      <div class="Code"><a name="1004896">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Stop_Key = 248&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;! the error number if STOP was pressed</a></div>
+      <div class="Code"><a name="1004897">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if errn = Stop_Key then</a></div>
+      <div class="Code"><a name="1004898">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print datetime$; ": STOP key pressed." </a></div>
+      <div class="Code"><a name="1004899">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else</a></div>
+      <div class="Code"><a name="1004900">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print datetime$; " Runtime error "; errn </a></div>
+      <div class="Code"><a name="1004901">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end if</a></div>
+      <div class="Code"><a name="1004902">&nbsp;&nbsp;&nbsp;subend</a></div>
+      <div class="Bottom_line"><a name="1004903">&nbsp;</a></div>
+      <div class="Body"><a name="1004904">If a subroutine calls another subroutine, then the calling subroutine can pass its local variables to the called subroutine.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

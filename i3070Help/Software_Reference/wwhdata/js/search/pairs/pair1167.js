@@ -1,0 +1,26 @@
+function FileData_Pairs(x)
+{
+x.t("formatted","next");
+x.t("formatted","data");
+x.t("formatted","information");
+x.t("formatted","log");
+x.t("formats","log");
+x.t("summarize","log");
+x.t("creating","custom");
+x.t("custom","log");
+x.t("useful","creating");
+x.t("records","formatted");
+x.t("records","special");
+x.t("record","format");
+x.t("characters","rules");
+x.t("next","two");
+x.t("format","log");
+x.t("rules","formatting");
+x.t("data","formats");
+x.t("information","useful");
+x.t("two","topics");
+x.t("topics","summarize");
+x.t("special","characters");
+x.t("log","records");
+x.t("log","record");
+}

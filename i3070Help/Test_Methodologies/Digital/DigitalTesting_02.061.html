@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Identifying Pins to be Compressed</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_02.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_02.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.001.html#">Vector Control Language (VCL)</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.041.html#">Vector Execution Section</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_02.057.html#">Compression and Cyclic Redundancy Checks</a> &gt; Identifying Pins to be Compressed</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1006263">Identifying Pins to be Compressed</a></div>
+      <div class="Body"><a name="1006264">Pins which are receivers are included in the CRC. Receivers includes the output pins from the device, and pins which are bidirectional but which have been declared as outputs for the compressed vectors.</a></div>
+      <div class="Body"><a name="1006265">In the vectors which are to be compressed, assign known states (not Z or X) to the output pins that you want compressed. Pins assigned Z or X do not affect the CRC—you could use this to select individual pins to compress. The bits which are compressed come from the pass/fail circuits for each of the receivers on the pin cards.</a></div>
+      <div class="Body"><a name="1006266">From the CRC's point of view, it does not matter whether it receives 1's or 0's because it is not interpreting them as pass/fail data—it simply compresses them. What is important is the pattern of 1's and 0's: if the pattern is always the same, the test generates the same CRC and always passes. If the pattern is different, the test generates a different CRC and fails. Because of this, it does not matter what states you assign to the pins to be compressed, provided that you assign a known state so that a different CRC is produced if any of these pins actually fails.</a></div>
+      <div class="Body"><a name="1006267">As a possible aid in debugging the test, we suggest that you assign only 0's to the outputs to be compressed (except for outputs in a count field). If the expected input to a pass/fail gate is always a zero, then the output from each gate is always the same as the actual state just read from the device under test. This may help you when you have a failure and are debugging a VCL test.</a></div>
+      <div class="Body"><a name="1006268">You can allow the remaining outputs, that is, the ones that you are not interested in including in the CRC, to default to Z. They default automatically if they are not referenced in a vector. However, be aware of any pins that were defaulted to other states in the </a><span class="Code">assign to</span> statements—if any of those pins fail, they can affect the CRC.</div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

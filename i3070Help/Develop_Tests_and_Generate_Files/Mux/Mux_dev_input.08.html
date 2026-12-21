@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Validating Fixture Component Changes</title>
+    <link rel="StyleSheet" href="css/Mux_dev_input.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Mux_dev_input.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="Mux_dev_toc.html#">Developing Tests on Mux Platform</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Mux_dev_input.01.html#">Create Board Information</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Mux_dev_input.04.html#">Create Fixture Defaults and User-modifiable Fixture Component Files</a> &gt; Validating Fixture Component Changes</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1000124">Validating Fixture Component Changes</a></div>
+      <table class="Caution" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1000130"><img class="Default" src="images/02-CAUTION.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1000132">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #fcc207; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1000134">If a fixture directory already exists, back it up by moving it to a new name or location. You </a><span class="Emphasis">must</span> remove the <span class="Code">fixture.o</span> file to have the generate process show the result of adding fixture defaults and user-modifiable probes. The fixture directory will have some files overwritten during the following process.</div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1000136">The intent of this discussion is to outline a procedure for validating any changes made to fixture component files before doing full fixture development.</a></div>
+      <div class="Body"><a name="1000137">Changing the </a><span class="Code">Diameter</span> or the <span class="Code">CollisionDiameterMils</span> of a probe will impact minimum probe to probe clearances. These changes should be done with caution because it may increase the cost of building and maintaining your fixture.</div>
+      <div class="Body"><a name="1000138">To understand the ramifications of any changes made to the component files it is recommended that you execute the following procedure:</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1000139">Compile the </a><span class="Code">config</span>, <span class="Code">board</span>, <span class="Code">board_xy</span>, fixture defaults, and any custom libraries.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1000140">You may manually compile the files or use IPG Test Consultant to compile them.</a></div>
+      <table class="Note" style="text-align: left; width: 374.39856000000003pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 75.6pt">
+            <div class="anchor_to_column"><a name="1000146"><img class="Default" src="images/03-NOTE.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 7.2pt">
+            <div class="Table_-_row"><a name="1000148">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #9b9b9b; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 291.59856pt">
+            <div class="Note_text"><a name="1000150">Failure to compile the fixture defaults file will cause the software to ignore the optional fixture defaults files.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000152">Manually run Board Placement. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1000153">Run Board Placement with the Develop Board Test function of IPG Test Consultant or with the BT-Basic statements </a><span class="Code">board placement</span> and <span class="Code">board placement on</span>.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000154">Manually Run Probe Select.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1000155">Run Probe Select with the Develop Board Test function of IPG Test Consultant or with the BT-Basic statements </a><span class="Code">probe selection</span> and <span class="Code">probe selection on</span>.</div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000156">Open the </a><span class="Code">fixture/details</span> file.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1000157">Examine the clearances outlined in </a><span class="Code">CALCULATED PROBE TO PROBE CLEARANCES</span> in the file. A sample report for the standard fixture component files shipped with the system is shown in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002FMux\u002FMux_dev_input.08.html#1000173', '');" title="Validating Fixture Component Changes">Example&nbsp;1-1</a></span>. Please note that Probe Select will generate the table even if errors occur.</div>
+      <div class="Body_indented"><a name="1000161">The sort order of the report is significant. It is based on the usage field in the component files and clearances computed. The sort order shows what component pairs will be used first when a match is found. For example, two probe locations spaced 64.0 mils apart may be probed using a 100 mil and a 50&nbsp;mil probe, as indicated in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002FMux\u002FMux_dev_input.08.html#1000173', '');" title="Validating Fixture Component Changes">Example&nbsp;1-1</a></span>. Also see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Develop_Tests_and_Generate_Files', '..\u002FDevelop_Tests_and_Generate_Files\u002FMux\u002FMux_dev_input.09.html#', '');" title="Understanding Probe Spacing">Understanding Probe Spacing</a></span>. </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000168">Consult with your fixture vendor and make sure they are able to build the fixture with the modified clearances. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000169">Steps 2 to 5 may have to be repeated several times before achieving usable results. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Body_indented"><a name="1000170">For each iteration, the fixture directory should be removed before validating new changes to the fixture component files.</a></div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1000171">If you choose not to use the new fixture files, with the fixture defaults and user-modified probes, restore the backup fixture directory to the original board directory.</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 1-1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1000173">Probe to Probe Minimum Clearance Report</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1000174">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CALCULATED PROBE TO PROBE CLEARANCES</a></div>
+      <div class="Code"><a name="1000175">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;------------------------------------</a></div>
+      <div class="Code"><a name="1000176">&nbsp;</a></div>
+      <div class="Code"><a name="1000177">&nbsp;P r o b e&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;&nbsp;&nbsp;&nbsp;P r o b e&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Min Clearance</a></div>
+      <div class="Code"><a name="1000178">-----------------------------------------------------------</a></div>
+      <div class="Code"><a name="1000179">Long probe&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp; Long probe &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1000</a></div>
+      <div class="Code"><a name="1000180">100 Mil probe &nbsp;&nbsp;-&nbsp;&nbsp; Long probe &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;915</a></div>
+      <div class="Code"><a name="1000181">100 Mil probe &nbsp;&nbsp;-&nbsp;&nbsp; 100 Mil probe &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;850</a></div>
+      <div class="Code"><a name="1000182">&nbsp;75 Mil probe &nbsp;&nbsp;-&nbsp;&nbsp; Long probe &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;835</a></div>
+      <div class="Code"><a name="1000183">&nbsp;75 Mil probe &nbsp;&nbsp;-&nbsp;&nbsp; 100 Mil probe &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;770</a></div>
+      <div class="Code"><a name="1000184">&nbsp;75 Mil probe &nbsp;&nbsp;-&nbsp;&nbsp; &nbsp;75 Mil probe &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;700</a></div>
+      <div class="Code"><a name="1000185">&nbsp;50 Mil probe &nbsp;&nbsp;-&nbsp;&nbsp; Long probe &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;705</a></div>
+      <div class="Code"><a name="1000186">&nbsp;50 Mil probe &nbsp;&nbsp;-&nbsp;&nbsp; 100 Mil probe &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;640</a></div>
+      <div class="Code"><a name="1000187">&nbsp;50 Mil probe &nbsp;&nbsp;-&nbsp;&nbsp; &nbsp;75 Mil probe &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;570</a></div>
+      <div class="Code"><a name="1000188">&nbsp;50 Mil probe &nbsp;&nbsp;-&nbsp;&nbsp; &nbsp;50 Mil probe &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;490</a></div>
+      <div class="Code"><a name="1000189">Long probe&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;-&nbsp;&nbsp; 375 Mil tooling pin &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2895</a></div>
+      <div class="Code"><a name="1000190">Long probe&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;-&nbsp;&nbsp; 200 Mil tooling pin &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1495</a></div>
+      <div class="Code"><a name="1000191">100 Mil probe &nbsp;&nbsp;-&nbsp;&nbsp; 375 Mil tooling pin &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2830</a></div>
+      <div class="Code"><a name="1000192">100 Mil probe &nbsp;&nbsp;-&nbsp;&nbsp; 200 Mil tooling pin &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1430</a></div>
+      <div class="Code"><a name="1000193">&nbsp;75 Mil probe &nbsp;&nbsp;-&nbsp;&nbsp; 375 Mil tooling pin &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2760</a></div>
+      <div class="Code"><a name="1000194">&nbsp;75 Mil probe &nbsp;&nbsp;-&nbsp;&nbsp; 200 Mil tooling pin &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1360</a></div>
+      <div class="Code"><a name="1000195">&nbsp;50 Mil probe &nbsp;&nbsp;-&nbsp;&nbsp; 375 Mil tooling pin &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2680</a></div>
+      <div class="Code"><a name="1000196">&nbsp;50 Mil probe &nbsp;&nbsp;-&nbsp;&nbsp; 200 Mil tooling pin &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1280</a></div>
+      <div class="Bottom_line"><a name="1000197">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

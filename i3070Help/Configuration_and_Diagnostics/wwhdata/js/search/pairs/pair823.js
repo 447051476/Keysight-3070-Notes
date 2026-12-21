@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("shorts","test");
+x.t("shorts","x-buses");
+x.t("sub-mux","relay");
+x.t("uses","sub-mux");
+x.t("pin","card");
+x.t("relay","partial");
+x.t("partial","paths");
+x.t("detect","shorts");
+x.t("card","tests");
+x.t("inter-x-bus","shorts");
+x.t("test","uses");
+x.t("test","14026");
+x.t("relays","test");
+x.t("tests","relays");
+x.t("14026","inter-x-bus");
+x.t("14026","test");
+x.t("14026","diagnostics");
+x.t("diagnostics","hybrid-144");
+x.t("non-multiplexed","pin");
+x.t("hybrid-144","non-multiplexed");
+x.t("paths","detect");
+}

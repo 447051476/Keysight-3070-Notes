@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>TAP Signal Changes</title>
+    <link rel="StyleSheet" href="css/Bscan_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "Bscan_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="BScan_toc.html#">Boundary-Scan Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_03.01.html#">Scan Port Driver</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_03.10.html#">Using SPD</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="Bscan_03.28.html#">Using the TAP Controller State Diagram</a> &gt; TAP Signal Changes</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1002922">TAP Signal Changes</a></div>
+      <div class="Body"><a name="1002923">This section describes the changes in the TAP signals during the controller states.</a></div>
+      <div class="Body"><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_03.35.html#1002938', '');" title="TAP Signal Changes" name="1002926">Figure&nbsp;3-4</a></span> illustrates the sequence and timing of events with respect to TCK and TMS. Note that this is not real time, but time in reference to clicks on the <span class="k_regular">SHIFT-DR</span> and <span class="k_regular">EXIT1-DR</span> buttons.</div>
+      <div class="Body"><a name="1002932">As </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_03.35.html#1002938', '');" title="TAP Signal Changes">Figure&nbsp;3-4</a></span> shows, when you first click on <span class="k_regular">SHIFT-DR</span> no shifting occurs, but the TAP controller is set to change from the CAPTURE-DR state to the SHIFT-DR state on the next rising edge of TCK. (Nothing happens on screen, where you might expect to see a messasge in the Input area.)</div>
+      <div class="Body"><a name="1002934">On the second and all subsequent clicks on the </a><span class="k_regular">SHIFT-DR</span> button, TDI is set up such that the next valid data bit will be stable when the next rising edge of TCK occurs. On each rising edge of TCK (with TMS at logic 0), while in SHIFT-DR, prompts appear in the User Input Area, then data is shifted in TDI.</div>
+      <div class="Body"><a name="1002935">At the same time, TDO is enabled so that valid bits can be shifted out on the next falling edge of TCK. On each falling edge of TCK, while in SHIFT-DR, data is shifted out TDO; notice that the TDO receiver (in the tester) is inactive on rising edges of TCK. Note that the tester actually measures TDO somewhere in the middle of the vector cycle as a result of a receive delay.</a></div>
+      <div class="Body"><a name="1002936">When you are ready to shift the last input bit in TDI, you click on the state. This causes TMS to go high (logic 1) and the last output bit is shifted out TDO on the falling edge of TCK. The last input bit is then shifted in TDI on the next rising edge of TCK.</a></div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 3-4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1002938">Timing Diagram Showing Shift Events and TAP Signal Relationship</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1003114"><img class="Default" src="images/Bscan_03.35.1.png" width="519" height="337" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1003116">Notice that on the first falling edge, data can be shifted out of TDO even though nothing has been shifted in TDI. In this way, the IEEE Standard assures that data shifting out TDO of one device is set up properly for TDI on the next device. Mandating that TDO shifts lead TDI shifts by a half-cycle guarantees that the two devices would not be in a race condition.</a></div>
+      <div class="Body"><a name="1003119">If you look at </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_03.35.html#1003125', '');" title="TAP Signal Changes">Figure&nbsp;3-5</a></span>, you will see a flip-flop just before the TDO output that is enabled by the signal TCK* (an active-low signal). When TCK goes low during a shift phase (note also the shift enable at the output in <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FBscan\u002FBscan_03.35.html#1003125', '');" title="TAP Signal Changes">Figure&nbsp;3-5</a></span>), the data present in the target register's cell closest to TDO will be shifted out.</div>
+      <div class="Figure_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_full_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 3-5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_full_inner"><a name="1003125">Block Diagram of a Boundary-Scan Device</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_margin"><a name="1003430"><img class="Default" src="images/Bscan_03.35.2.png" width="643" height="514" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

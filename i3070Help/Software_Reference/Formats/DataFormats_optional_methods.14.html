@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Testplan and Testmain for Dual-Well Shared Wiring</title>
+    <link rel="StyleSheet" href="css/DataFormats_optional_methods.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DataFormats_optional_methods.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DataFormats_toc.html#">Data Formats</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DataFormats_optional_methods.01.html#">Structure and Syntax for Optional Test Methods</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DataFormats_optional_methods.02.html#">Multiple-Board Tests</a> &gt; Testplan and Testmain for Dual-Well Shared Wiring</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_2_top"><a name="1010563">Testplan and Testmain for Dual-Well Shared Wiring</a></div>
+      <div class="Body"><a name="1010564">You need to modify the section of the testmain called </a><span class="Code">MAIN LOOP FOR REPEATEDLY TESTING A BOARD</span>. You need to modify the testmain for your use model.</div>
+      <table class="Caution" style="text-align: left; width: 468pt" cellspacing="0" summary="">
+        <caption></caption>
+        <tr>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 79.2pt">
+            <div class="anchor_to_column"><a name="1010570"><img class="Default" src="images/02-CAUTION.png" width="94" height="26" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+          </td>
+          <td style="padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 10.8pt">
+            <div class="Table_-_row"><a name="1010572">&nbsp;</a></div>
+          </td>
+          <td style="border-bottom-color: #fcc207; border-bottom-style: solid; border-bottom-width: 0.5pt; padding-bottom: 6pt; padding-left: 0pt; padding-right: 0pt; padding-top: 0pt; vertical-align: top; width: 378pt">
+            <div class="Note_text"><a name="1010574">Never allow the vacuum for more than one parallel-wired board to be actuated at any one time. Having the vacuum for two or more parallel-wired boards actuated at the same time connects the boards in parallel. This causes all tests to fail and might damage the boards and the testhead.</a></div>
+          </td>
+        </tr>
+      </table>
+      <div class="Body"><a name="1010576">The following procedure describes a testmain for testing two identical parallel-wired boards. The testmain tests one board on the left side while the operator loads a board on the right side. The testmain then tests the board on the right side while the operator loads a new board on the left side. The left side is controlled by vacuum well A; the right side is controlled by vacuum well B.</a></div>
+      <div class="Numbered_-_1_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">1	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_inner"><a name="1010577">Initialize variables for board names and vacuum wells. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1010578">Find the following comment lines in the testmain (approximately line&nbsp;53):<br /></a><span class="Code">&nbsp;&nbsp;!&nbsp;&nbsp;MAIN LOOP FOR REPEATEDLY TESTING A BOARD<br />&nbsp;&nbsp;!&nbsp;&nbsp;&nbsp;(executed only once if "learning")</span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1010579">Insert these lines just after the comments: <br /></a><span class="Code">&nbsp;&nbsp;Side_A = 0 | Side_B = 1 | Side_Flag = Side_A<br />&nbsp;&nbsp;! The test always starts with Side_A (left side)</span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">2	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1010581">Add lines to prompt the operator to load the next board to be tested. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1010582">Find the following line in the testmain (approximately 7 lines from where you are now): <br /></a><span class="Code">&nbsp;&nbsp;print | print Place_Board_Prompt$</span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1010583">Comment that line and add the following lines:<br /></a><span class="Code">! print | print Place_Board_Prompt$<br />if Side_Flag = Side_A then<br />&nbsp;&nbsp;&nbsp;print "Place a board on the " &amp;Invon$&amp; "LEFT" &amp;Invoff$&amp; " side of the fixture."<br />else<br />&nbsp;&nbsp;&nbsp;print "Place a board on the " &amp;Invon$&amp; "RIGHT" &amp;Invoff$&amp; " side of the fixture."<br />end if<br />print "and press " &amp;Invon$&amp; "START" &amp;Invoff$</span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">3	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1010584">Add lines to automatically specify which board is NOT being tested. </a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1010585">Find the following comment line in the testmain (approximately line&nbsp;92 of the testmain including the previous additions): <br /></a><span class="Code">! if not learning then select boards on panel BoardSet(*)</span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1010586">Then add the following lines after the comment: <br /></a><span class="Code">&nbsp;&nbsp;BoardSet (1) = 1<br />&nbsp;&nbsp;BoardSet (2) = 1<br />&nbsp;&nbsp;if Side_Flag = Side_A then<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BoardSet (2) = 0<br />&nbsp;&nbsp;else<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BoardSet (1) = 0<br />&nbsp;&nbsp;end if</span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1010587">Edit the </a><span class="Code">vacuum on</span> statements for multiple wells. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1010588">Find the following comment in the testmain (approximately line 139 including the previous additions): <br /></a><span class="Code">!&nbsp;&nbsp;ACTIVATE VACUUM IN PREPARATION FOR TEST</span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1010589">Comment the </a><span class="Code">if</span> statement and add the following lines: <br /><span class="Code">!&nbsp;&nbsp;if Tests_On_This_Panel = 1 then faon 0<br />if Side_Flag = Side_A then<br />&nbsp;&nbsp;&nbsp;faon<br />else<br />&nbsp;&nbsp;&nbsp;fbon<br />end if</span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1010590">Edit the </a><span class="Code">vacuum off</span> statements for multiple wells. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1010591">Find the following comment in the testmain (approximately line 185 including the previous additions): <br /></a><span class="Code">! REMOVE BOARD FROM TESTHEAD AND GENERATE PASS/FAIL MESSAGE...</span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1010592">Comment the </a><span class="Code">faoff</span> statement and add the following lines:<br /><span class="Code">!&nbsp;&nbsp;faoff<br />if Side_Flag = Side_A then<br />&nbsp;&nbsp;&nbsp;faoff<br />else<br />&nbsp;&nbsp;&nbsp;fboff<br />end if</span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">6	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1010594">Change the </a><span class="Code">Side_Flag</span> to test the other board. </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">a	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_inner"><a name="1010595">Find the following comment in the testmain (approximately line 306 including the previous additions): <br /></a><span class="Code">!&nbsp;&nbsp;END OF MAIN LOOP</span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Step_A_002b_outer" style="margin-left: 18pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Step_A_002b_inner" style="width: 14.399999999999998pt; white-space: nowrap">
+                <span class="k_regular">b	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Step_A_002b_inner"><a name="1010596">Insert the following line </a><span class="Emphasis">before</span> the <span class="Code">goto Wait_For_Start</span> statement: <br /><span class="Code">Side_Flag = not Side_Flag<br />goto Wait_For_Start<br />!  END OF MAIN LOOP</span> </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Numbered_-_1_002b_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Numbered_-_1_002b_inner" style="width: 18pt; white-space: nowrap">
+                <span class="k_regular">7	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Numbered_-_1_002b_inner"><a name="1010597">Set the graphics selection window either OFF or ON with the </a><span class="Code">Using_Graphics</span> parameter in the <span class="Code">Set_Custom_Options</span> subroutine.</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Head_4_top"><a name="1010598">Board Selection</a></div>
+      <div class="Body"><a name="1010599">If you want to give the operator control over which board they want to test, change </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FFormats\u002FDataFormats_optional_methods.14.html#1010581', '');" title="Testplan and Testmain for Dual-Well Shared Wiring">step&nbsp;2</a></span> and ignore <span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FFormats\u002FDataFormats_optional_methods.14.html#1010594', '');" title="Testplan and Testmain for Dual-Well Shared Wiring">step&nbsp;6</a></span>. </div>
+      <div class="Body"><a name="1011704">To change </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Software_Reference', '..\u002FSoftware_Reference\u002FFormats\u002FDataFormats_optional_methods.14.html#1010581', '');" title="Testplan and Testmain for Dual-Well Shared Wiring">step&nbsp;2</a></span>, add lines to query the operator which board they want to test next, then prompt them to load the board and press start. Refer to the following example to modify the <span class="Code">testmain</span> for your particular use model.</div>
+      <div class="Example_title_full_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_full_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 6-5	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_full_inner"><a name="1011537">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code_full"><a name="1010611">&nbsp;&nbsp;&nbsp;&nbsp;! print | print Place_Board_Prompt$</a></div>
+      <div class="Code_full"><a name="1010612">&nbsp;&nbsp;&nbsp;&nbsp;question "Testing on the RIGHT side of the fixture next?  (YES/NO)", Side_Flag</a></div>
+      <div class="Code_full"><a name="1010613">&nbsp;&nbsp;&nbsp;&nbsp;if Side_Flag = Side_A then</a></div>
+      <div class="Code_full"><a name="1010614">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print "Place a board on the " &amp;Invon$&amp; "LEFT" &amp;Invoff$&amp; " side of the fixture."</a></div>
+      <div class="Code_full"><a name="1010615">&nbsp;&nbsp;&nbsp;&nbsp;else</a></div>
+      <div class="Code_full"><a name="1010616">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print "Place a board on the " &amp;Invon$&amp; "RIGHT" &amp;Invoff$&amp; " side of the fixture."</a></div>
+      <div class="Code_full"><a name="1010617">&nbsp;&nbsp;&nbsp;&nbsp;end if</a></div>
+      <div class="Code_full"><a name="1010618">&nbsp;&nbsp;&nbsp;&nbsp;print "and press " &amp;Invon$&amp; "START" &amp;Invoff$</a></div>
+      <div class="Bottom_line_full"><a name="1011607">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

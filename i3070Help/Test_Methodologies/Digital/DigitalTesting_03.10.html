@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Synchronizing the Reference Clock Externally (pll)</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.06.html#">System Clocks</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.07.html#">Reference Clock (TCLK)</a> &gt; Synchronizing the Reference Clock Externally (pll)</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3_top"><a name="1003782">Synchronizing the Reference Clock Externally (pll)</a></div>
+      <div class="Body"><a name="1003787">If the reference clock (TCLK) is to be synchronized by an external clock, then two steps are required: establishing the resource and specifying the timing. As with the internal clock, different statements are used to establish timing depending on whether or not the test uses timing sets. Establishing the resource is the same for both types of tests.</a></div>
+      <div class="Head_4"><a name="1003789">Establishing the Resource</a></div>
+      <div class="Body"><a name="1003790">The </a><span class="Code">outputs reference clock</span> statement, in the Declaration section of the test, specifies which node or pin on the board under test is the output from the external clock that is to synchronize the reference clock. Only one pin can be specified for any one VCL test.</div>
+      <div class="Body"><a name="1003793">As shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.10.html#1003800', '');" title="Synchronizing the Reference Clock Externally (pll)">Figure&nbsp;3-4</a></span>, the following example statements specify an external source to synchronize the reference clock. In this case, the external clock signal, <span class="Code">Ext_clock</span>, is output from node <span class="Code">CLK20</span> on the board under test:</div>
+      <div class="Code"><a name="1003795">&nbsp;&nbsp;assign Ext_Clock to nodes "CLK20"</a></div>
+      <div class="Code"><a name="1003796">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1003797">&nbsp;&nbsp;outputs reference clock Ext_Clock</a></div>
+      <div class="Body"><a name="1003798">The </a><span class="Code">assign</span> statement assigns the group name <span class="Code">Ext_Clock</span> to the signal <span class="Code">CLK20</span>, and the <span class="Code">outputs reference clock</span> statement specifies that the signal <span class="Code">CLK20</span> will synchronize the reference clock.</div>
+      <div class="Figure_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Figure_title_inner" style="width: 64.8pt; white-space: nowrap">
+                <span class="k_regular">Figure 3-4	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Figure_title_inner"><a name="1003800">Synchronizing the reference clock externally (</a><span class="Code">pll</span>)</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="anchor_to_column"><a name="1003838"><img class="Default" src="images/DigitalTesting_03.10.1.png" width="507" height="291" style="display: block; float: none; left: 0.0; top: 0.0" alt="" /></a></div>
+      <div class="Body"><a name="1003840">Two pins on the Module Control Card for each module are available as receivers to synchronize the reference clock. These are pins 2 and 3, with pin 1 as the reference clock ground. Because there are two pins on each Module Control Card, a board test on a 4‑module system could use up to eight different external clocks to synchronize the reference clock at different times throughout the board test.</a></div>
+      <div class="Head_4_top"><a name="1003842">Vector cycle/Receive delay Tests</a></div>
+      <div class="Body"><a name="1003843">Timing is specified in the Declaration section of the test by the </a><span class="Code">vector cycle</span> statement with the <span class="Code">pll</span> (phase‑lock loop) option. For example,</div>
+      <div class="Code"><a name="1003844">vector cycle 150n pll 75n period edge falling</a></div>
+      <div class="Body"><a name="1003845">indicates that the reference clock is to synchronize to the falling edge of an external clock, which has a period of 75&nbsp;ns. The vector cycle time can be from 1 to 255 times the external clock period. In this example, the vector cycle time is 150&nbsp;ns, which is twice the clock period.</a></div>
+      <div class="Body"><a name="1003846">Please note that the external clock period specified in the </a><span class="Code">vector cycle</span> statement is the expected clock period. This is the time that will be used by the SAFEGUARD routines in calculating the safe time that the test can run. When the test runs, if the actual period of the external clock is different, then the test timing will change accordingly (see <span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.11.html#', '');" title="Expected and Actual Clock Periods">Expected and Actual Clock Periods</a></span> for more details).</div>
+      <div class="Head_4"><a name="1003851">Tests with Timing Sets (Mux Systems)</a></div>
+      <div class="Body"><a name="1003852">The </a><span class="Code">events every</span> statement in the Timing section of the test specifies the period of both clocks: first, of the reference clock (TCLK), and then, of the synchronizing (external) clock. Here is an example statement:</div>
+      <div class="Code"><a name="1003853">events every 300n pll 300n period edge rising </a></div>
+      <div class="Body"><a name="1003854">As discussed below, the periods of the two clocks do not necessarily have to be the same; however, in this example they are the same, 300 ns. In this example, the </a><span class="Code">edge rising</span> indicates that the reference clock (TCLK) is to synchronize to the rising edge of the external clock.</div>
+      <div class="Body"><a name="1003855">The period of the reference clock can be the same as the period of the external clock, or some multiple or submultiple of it. As shown in </a><span class="CrossRef"><a href="javascript:WWHClickedPopup('Test_Methodologies', '..\u002FTest_Methodologies\u002FDigital\u002FDigitalTesting_03.10.html#1003800', '');" title="Synchronizing the Reference Clock Externally (pll)">Figure&nbsp;3-4</a></span>, the following example statement, doubles the period from the external clock:</div>
+      <div class="Code"><a name="1003859">events every 90n pll 45n period edge falling </a></div>
+      <div class="Body"><a name="1003860">Similarly, the external clock's period can be divided; in this example, the period is divided by 4:</a></div>
+      <div class="Code"><a name="1003861">events every 75n pll 300n period edge rising</a></div>
+      <div class="Body"><a name="1003862">You can use any power of 2 to multiply or divide the periods, except that periods must fall within the ranges for the clocks as specified by your system's specifications.</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

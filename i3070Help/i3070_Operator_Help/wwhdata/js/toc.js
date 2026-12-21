@@ -1,0 +1,43 @@
+function  WWHBookData_AddTOCEntries(P)
+{
+var A=P.fN("i3070 Operator Help","0#");
+A=P.fN("i3070 Series 5 ICT System","1#");
+var B=A.fN("i3070 Series\u00a05 In-Circuit Test System","2#");
+B=A.fN("Safety Information","3#");
+var C=B.fN("The Emergency Shutdown (or Emergency Off, EMO) Switch","4#");
+B=A.fN("Operator Instructions","5#");
+C=B.fN("Logging on to the test station","6#");
+C=B.fN("Running the Confirmation program","7#");
+C=B.fN("Running a board test","8#");
+C=B.fN("Stopping the testplan","9#");
+C=B.fN("Changing the test fixture","10#");
+B=A.fN("Rotating the testhead","11#");
+B=A.fN("Adjusting the monitor and keyboard position","12#");
+B=A.fN("Best Practices","13#");
+A=P.fN("i3070 Series 5i Inline ICT System","14#");
+B=A.fN("Safety Information","15#");
+C=B.fN("Warning and Hazard Labels","15#1002413");
+C=B.fN("Emergency Stop","16#");
+B=A.fN("Overview of the i3070 Inline System","17#");
+B=A.fN("Logging In to the System","18#");
+C=B.fN("Logging Off","19#");
+B=A.fN("Production Testing","20#");
+C=B.fN("Stopping the testplan","21#");
+C=B.fN("Tower Light Indication","22#");
+C=B.fN("Optional DUT Access","23#");
+A=P.fN("The Operator Interface","24#");
+B=A.fN("Introduction","25#");
+B=A.fN("Functions on the Menus","26#");
+C=B.fN("File Menu","27#");
+C=B.fN("View Menu","28#");
+C=B.fN("Actions Menu","29#");
+B=A.fN("ICT Browser","30#");
+C=B.fN("Changing the Display Settings","31#");
+C=B.fN("Browse or Search for Features","32#");
+C=B.fN("Viewing Highlighted Devices","33#");
+C=B.fN("Finding Pins on the Board","34#");
+A=P.fN("i3070 4-Module Inline In-Circuit Test System","35#");
+B=A.fN("Overview of the System","36#");
+B=A.fN("Production Testing","37#");
+C=B.fN("Stopping the testplan","38#");
+}

@@ -1,0 +1,23 @@
+function FileData_Pairs(x)
+{
+x.t("probe","device");
+x.t("hardware","reference");
+x.t("test","fixture");
+x.t("fixture","probe");
+x.t("fixture","testhead");
+x.t("fixture","pull-down");
+x.t("device","test");
+x.t("testhead","vacuum");
+x.t("reference","i3070");
+x.t("activates","test");
+x.t("holds","test");
+x.t("subsystem","activates");
+x.t("subsystem","holds");
+x.t("pull-down","subsystem");
+x.t("pull-down","vacuum");
+x.t("i3070","subsystems");
+x.t("vacuum","subsystem");
+x.t("vacuum","subsystems");
+x.t("subsystems","hardware");
+x.t("subsystems","fixture");
+}

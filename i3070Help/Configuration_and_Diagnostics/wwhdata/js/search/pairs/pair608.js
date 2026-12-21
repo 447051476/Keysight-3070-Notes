@@ -1,0 +1,19 @@
+function FileData_Pairs(x)
+{
+x.t("detector","range");
+x.t("attenuator","test");
+x.t("card","test");
+x.t("test","calibrates");
+x.t("test","4503");
+x.t("range","amplifier\u2019s");
+x.t("calibrates","detector");
+x.t("tests","asru");
+x.t("autoadjust","tests");
+x.t("asru","card");
+x.t("calibrate","attenuator");
+x.t("diagnostics","autoadjust");
+x.t("amplifier\u2019s","attenuator");
+x.t("4503","test");
+x.t("4503","calibrate");
+x.t("4503","diagnostics");
+}

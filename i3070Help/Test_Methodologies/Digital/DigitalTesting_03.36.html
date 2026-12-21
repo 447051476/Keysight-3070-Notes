@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <!-- MOTW-DISABLED saved from url=(0014)about:internet -->
+    <title>Defining Multiple Sets of PCF Pins</title>
+    <link rel="StyleSheet" href="css/DigitalTesting_03.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../css/webworks.css" type="text/css" media="all" />
+    <link rel="StyleSheet" href="../keysight.css" type="text/css" media="all" />
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/context.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/towwhdir.js"></script>
+    <script type="text/javascript" language="JavaScript1.2" src="../wwhdata/common/wwhpagef.js"></script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        var  WebWorksRootPath = "../";
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        // Set reference to top level help frame
+        //
+        var  WWHFrame = WWHGetWWHFrame("../", true);
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        function  WWHPDFLink()
+        {
+          return "DigitalTesting_03.pdf";
+        }
+      // -->
+    </script>
+    <script type="text/javascript" language="JavaScript1.2" src="../scripts/expand.js"></script>
+  </head>
+  <body onload="WWHUpdate();" onunload="WWHUnload();" onkeydown="WWHHandleKeyDown((document.all||document.getElementById||document.layers)?event:null);" onkeypress="WWHHandleKeyPress((document.all||document.getElementById||document.layers)?event:null);" onkeyup="WWHHandleKeyUp((document.all||document.getElementById||document.layers)?event:null);">
+    <br />
+    <div class="WebWorks_Breadcrumbs" style="text-align: left;">
+      <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_toc.html#">Digital Testing</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.01.html#">Advanced Testing With VCL</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.29.html#">PCF (Pattern Capture Format) Vectors</a> &gt; <a class="WebWorks_Breadcrumb_Link" href="DigitalTesting_03.34.html#">Integrating PCF Vectors into the Test</a> &gt; Defining Multiple Sets of PCF Pins</div>
+    <hr align="left" width="95%" />
+    <blockquote>
+      <div class="Head_3"><a name="1005101">Defining Multiple Sets of PCF Pins</a></div>
+      <div class="Body"><a name="1005103">If the VCL test requires more than one set of PCF pins then the sets must be named. Other statements can then refer to the sets by name. For example, the following statements assign groups of pins to three sets of PCF pins, named </a><span class="Code">Inputs</span>, <span class="Code">Outputs</span> and <span class="Code">All</span>. <span class="Code">All</span> is declared as the default set. Notice that any one group of pins can belong to more than one set.</div>
+      <div class="Example_title_outer" style="margin-left: 0pt">
+        <table border="0" cellspacing="0" cellpadding="0" summary="" role="presentation">
+          <tr style="vertical-align: baseline">
+            <td>
+              <div class="Example_title_inner" style="width: 75.6pt; white-space: nowrap">
+                <span class="k_regular">Example 3-11	</span>
+              </div>
+            </td>
+            <td width="100%">
+              <div class="Example_title_inner"><a name="1005104">&nbsp;</a></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="Code"><a name="1005105">&nbsp;&nbsp;! in the Declaration Section</a></div>
+      <div class="Code"><a name="1005106">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1005107">&nbsp;&nbsp;assign In to nodes										"A", "B", "C", "D"</a></div>
+      <div class="Code"><a name="1005108">&nbsp;&nbsp;assign Bidirs to nodes										"E", "F"</a></div>
+      <div class="Code"><a name="1005109">&nbsp;&nbsp;assign Out to nodes										"G", "H", "I", "J"</a></div>
+      <div class="Code"><a name="1005110">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1005111">&nbsp;&nbsp;inputs In</a></div>
+      <div class="Code"><a name="1005112">&nbsp;&nbsp;outputs Out</a></div>
+      <div class="Code"><a name="1005113">&nbsp;&nbsp;bidirectional Bidirs</a></div>
+      <div class="Code"><a name="1005114">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1005115">&nbsp;&nbsp;pcf order Inputs is In, Bidirs</a></div>
+      <div class="Code"><a name="1005116">&nbsp;&nbsp;pcf order Outputs is Bidirs, Out</a></div>
+      <div class="Code"><a name="1005117">&nbsp;&nbsp;pcf order default All is In, Bidirs, Out</a></div>
+      <div class="Code"><a name="1005118">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1005119">&nbsp;&nbsp;! in the Vector Execution section</a></div>
+      <div class="Code"><a name="1005120">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Code"><a name="1005121">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use pcf order Inputs</a></div>
+      <div class="Code"><a name="1005122">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .</a></div>
+      <div class="Bottom_line"><a name="1005123">&nbsp;</a></div>
+      <script type="text/javascript" language="JavaScript1.2">
+        <!--
+          // Clear related topics
+          //
+          WWHClearRelatedTopics();
+
+          document.writeln(WWHRelatedTopicsInlineHTML());
+        // -->
+      </script>
+    </blockquote>
+    <script type="text/javascript" language="JavaScript1.2">
+      <!--
+        document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag() + WWHALinksDivTag());
+      // -->
+    </script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+function FileData_Pairs(x)
+{
+x.t("probe","receiver");
+x.t("probe","test");
+x.t("probe","present");
+x.t("receiver","levels");
+x.t("card","test");
+x.t("determines","probe");
+x.t("test","calibrates");
+x.t("test","4536");
+x.t("test","4537");
+x.t("calibrates","probe");
+x.t("tests","asru");
+x.t("autoadjust","tests");
+x.t("4536","determines");
+x.t("4537","test");
+x.t("4537","calibrate");
+x.t("4537","diagnostics");
+x.t("4537","runs");
+x.t("asru","card");
+x.t("calibrate","probe");
+x.t("diagnostics","autoadjust");
+x.t("runs","test");
+x.t("levels","test");
+}

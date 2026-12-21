@@ -1,0 +1,22 @@
+function FileData_Pairs(x)
+{
+x.t("execute","self-tests");
+x.t("efs","board");
+x.t("self-test","requires");
+x.t("test","0251");
+x.t("test","causes");
+x.t("requires","efs");
+x.t("handler","execute");
+x.t("handler","self-test");
+x.t("handler","test");
+x.t("handler","tests");
+x.t("tests","test");
+x.t("tests","board");
+x.t("0251","test");
+x.t("0251","handler");
+x.t("0251","diagnostics");
+x.t("board","handler");
+x.t("diagnostics","system");
+x.t("causes","board");
+x.t("system","tests");
+}

@@ -1,0 +1,19 @@
+function FileData_Pairs(x)
+{
+x.t("regulator","maintenance");
+x.t("regulator","compressed");
+x.t("regulator","draining");
+x.t("components","compressed");
+x.t("reservoir","adjusting");
+x.t("pressure","regulator");
+x.t("air","pressure");
+x.t("adjusting","pressure");
+x.t("maintenance","maintenance");
+x.t("maintenance","replacement");
+x.t("maintenance","system");
+x.t("compressed","air");
+x.t("draining","reservoir");
+x.t("replacement","system");
+x.t("system","components");
+x.t("system","maintenance");
+}

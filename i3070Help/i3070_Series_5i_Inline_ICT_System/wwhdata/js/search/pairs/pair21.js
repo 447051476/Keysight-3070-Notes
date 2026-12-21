@@ -1,0 +1,24 @@
+function FileData_Pairs(x)
+{
+x.t("below","keepout");
+x.t("keepout","area");
+x.t("necessary","during");
+x.t("during","fixture");
+x.t("fixturing","guidelines");
+x.t("guidelines","board");
+x.t("placement","specifications");
+x.t("area","necessary");
+x.t("fixture","development");
+x.t("specifications","optional");
+x.t("given","below");
+x.t("board","placement");
+x.t("board","stopper");
+x.t("figure","optional");
+x.t("dimensions","optional");
+x.t("optional","board");
+x.t("stopper","fixturing");
+x.t("stopper","specifications");
+x.t("stopper","given");
+x.t("stopper","dimensions");
+x.t("development","figure");
+}
